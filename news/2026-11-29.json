@@ -1,0 +1,151 @@
+{
+ "date": "2026-11-29",
+ "title": "AI jitters, tariff fears sink VN-Index 3.4%",
+ "src": {
+  "name": "bne IntelliNews (via Yahoo Finance)",
+  "url": "https://finance.yahoo.com/markets/stocks/articles/vietnams-vn-index-slumps-3-053619795.html"
+ },
+ "en": [
+  "Vietnam's benchmark VN-Index tumbled 3.42% on November 26, shedding 57.77 points to settle at 1,629.68 as selling gathered steam into the close.",
+  "The rout was broad-based, with decliners swamping advancers by 285 to 46 and only three VN30 constituents, Vinamilk, Masan Consumer and SeABank, managing to buck the trend.",
+  "The slide came as investors worldwide, spooked by the prospect of higher US interest rates, dumped AI-related stocks, while a proposed US tariff of up to 35% on Vietnamese exports under a Section 301 probe added to the gloom.",
+  "Tech heavyweight FPT has shed roughly a third of its market value since late September despite solid earnings, as investors fret that artificial intelligence could eat into its core software services."
+ ],
+ "vi": [
+  "Chỉ số chuẩn VN-Index của Việt Nam lao dốc 3,42% trong phiên 26/11, mất 57,77 điểm và chốt ở mức 1.629,68 điểm khi lực bán dồn dập mạnh dần về cuối phiên.",
+  "Đợt bán tháo diễn ra trên diện rộng, số mã giảm áp đảo số mã tăng với tỷ lệ 285 so với 46, và chỉ ba cổ phiếu trong rổ VN30 là Vinamilk, Masan Consumer và SeABank đi ngược được xu hướng chung.",
+  "Đà giảm diễn ra khi nhà đầu tư toàn cầu, lo ngại trước triển vọng lãi suất Mỹ tăng cao hơn, đã bán tháo cổ phiếu liên quan đến AI, trong khi đề xuất của Mỹ áp thuế lên tới 35% đối với hàng xuất khẩu của Việt Nam theo cuộc điều tra Mục 301 càng khiến tâm lý thêm ảm đạm.",
+  "Cổ phiếu công nghệ trụ cột FPT đã mất khoảng một phần ba giá trị vốn hóa kể từ cuối tháng 9 dù kết quả kinh doanh vẫn vững, do nhà đầu tư lo rằng trí tuệ nhân tạo có thể bào mòn mảng dịch vụ phần mềm cốt lõi của công ty."
+ ],
+ "k": [
+  [
+   "benchmark",
+   "tumbled",
+   "shedding",
+   "settle at",
+   "gathered steam",
+   "into the close"
+  ],
+  [
+   "rout",
+   "broad-based",
+   "decliners",
+   "advancers",
+   "constituents",
+   "buck the trend"
+  ],
+  [
+   "slide",
+   "spooked by",
+   "dumped",
+   "added to the gloom",
+   "probe"
+  ],
+  [
+   "heavyweight",
+   "shed",
+   "market value",
+   "solid earnings",
+   "fret",
+   "eat into"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "benchmark",
+   "k": "Từ",
+   "vi": "(chỉ số) chuẩn, tham chiếu",
+   "note": "Dùng làm tính từ trước index/rate/yield để chỉ thước đo chính của thị trường.",
+   "ex": "The benchmark 10-year Treasury yield climbed to its highest level in a month.",
+   "exVi": "Lợi suất trái phiếu kho bạc kỳ hạn 10 năm, mức tham chiếu chuẩn, đã leo lên mức cao nhất trong một tháng."
+  },
+  {
+   "t": "shed … points",
+   "k": "Cụm từ",
+   "vi": "mất … điểm",
+   "note": "'Shed' (quá khứ: shed) là động từ quen thuộc của báo chí để nói chỉ số/cổ phiếu mất điểm hoặc mất giá trị; cũng dùng 'shed jobs' (cắt giảm việc làm).",
+   "ex": "The Nikkei shed more than 800 points as the yen strengthened sharply.",
+   "exVi": "Chỉ số Nikkei mất hơn 800 điểm khi đồng yên tăng giá mạnh."
+  },
+  {
+   "t": "gather steam",
+   "k": "Thành ngữ",
+   "vi": "mạnh dần lên, tăng tốc",
+   "note": "Mô tả một xu hướng, đà bán/mua hay một quá trình đang ngày càng mạnh; tương đương 'gather pace' hoặc 'gain momentum'.",
+   "ex": "The recovery in consumer spending gathered steam in the third quarter.",
+   "exVi": "Đà phục hồi chi tiêu tiêu dùng mạnh dần lên trong quý III."
+  },
+  {
+   "t": "into the close",
+   "k": "Cụm từ",
+   "vi": "về cuối phiên (giao dịch)",
+   "note": "'The close' là thời điểm đóng cửa phiên; 'into the close' nhấn mạnh diễn biến kéo dài đến tận cuối phiên.",
+   "ex": "Buying interest picked up into the close, helping the index end higher.",
+   "exVi": "Lực mua tăng lên về cuối phiên, giúp chỉ số đóng cửa cao hơn."
+  },
+  {
+   "t": "rout",
+   "k": "Từ",
+   "vi": "cuộc bán tháo, đợt sụt giảm thảm hại",
+   "note": "Danh từ mạnh hơn 'sell-off', chỉ sự lao dốc dữ dội, diện rộng; hay gặp 'market rout', 'bond rout'.",
+   "ex": "The bond market rout pushed mortgage rates to a two-decade high.",
+   "exVi": "Đợt bán tháo trên thị trường trái phiếu đẩy lãi suất vay mua nhà lên mức cao nhất trong hai thập kỷ."
+  },
+  {
+   "t": "broad-based",
+   "k": "Từ",
+   "vi": "trên diện rộng",
+   "note": "Tính từ chỉ một biến động lan ra nhiều ngành, nhiều mã chứ không chỉ một nhóm nhỏ.",
+   "ex": "Price increases were broad-based, affecting food, energy and services.",
+   "exVi": "Giá tăng trên diện rộng, ảnh hưởng đến thực phẩm, năng lượng và dịch vụ."
+  },
+  {
+   "t": "buck the trend",
+   "k": "Thành ngữ",
+   "vi": "đi ngược xu hướng chung",
+   "note": "Dùng khi một cổ phiếu, ngành hay công ty diễn biến khác hẳn (thường là tốt hơn) so với phần còn lại.",
+   "ex": "Gold miners bucked the trend, rising as the broader market fell.",
+   "exVi": "Cổ phiếu khai thác vàng đi ngược xu hướng, tăng giá trong khi thị trường chung giảm."
+  },
+  {
+   "t": "spooked by",
+   "k": "Cụm từ",
+   "vi": "hoảng sợ, lo ngại vì",
+   "note": "'Spook' (làm hoảng sợ) rất hay dùng trong tin tài chính, thường ở dạng bị động 'be spooked by' hoặc chủ động 'spook investors/markets'.",
+   "ex": "Investors were spooked by signs that the central bank may delay rate cuts.",
+   "exVi": "Nhà đầu tư hoảng sợ trước dấu hiệu ngân hàng trung ương có thể trì hoãn việc hạ lãi suất."
+  },
+  {
+   "t": "add to the gloom",
+   "k": "Thành ngữ",
+   "vi": "khiến tình hình/tâm lý thêm ảm đạm",
+   "note": "Dùng khi một tin xấu chồng thêm lên bối cảnh vốn đã tiêu cực.",
+   "ex": "Weak factory data added to the gloom surrounding the euro zone economy.",
+   "exVi": "Số liệu sản xuất yếu càng khiến bức tranh kinh tế khu vực đồng euro thêm ảm đạm."
+  },
+  {
+   "t": "heavyweight",
+   "k": "Từ",
+   "vi": "(cổ phiếu/doanh nghiệp) trụ cột, có tỷ trọng lớn",
+   "note": "Chỉ cổ phiếu vốn hóa lớn có ảnh hưởng mạnh đến chỉ số, hoặc doanh nghiệp đầu ngành; hay đi kèm tên ngành: 'tech heavyweight', 'banking heavyweight'.",
+   "ex": "Banking heavyweights led the gains, lifting the index above 1,700 points.",
+   "exVi": "Các cổ phiếu ngân hàng trụ cột dẫn dắt đà tăng, đưa chỉ số vượt mốc 1.700 điểm."
+  },
+  {
+   "t": "fret",
+   "k": "Từ",
+   "vi": "lo lắng, băn khoăn",
+   "note": "Động từ báo chí thay cho 'worry', thường đi với 'that' hoặc 'about/over'.",
+   "ex": "Exporters fret that a stronger currency will erode their competitiveness.",
+   "exVi": "Các nhà xuất khẩu lo rằng đồng nội tệ mạnh lên sẽ làm xói mòn sức cạnh tranh của họ."
+  },
+  {
+   "t": "eat into",
+   "k": "Cụm động từ",
+   "vi": "bào mòn, ăn mòn dần",
+   "note": "Dùng khi một yếu tố làm giảm dần lợi nhuận, thị phần, tiền tiết kiệm…; tân ngữ thường là profits, margins, savings, market share.",
+   "ex": "Rising raw material costs are eating into the manufacturer's profit margins.",
+   "exVi": "Chi phí nguyên liệu tăng đang bào mòn biên lợi nhuận của nhà sản xuất."
+  }
+ ]
+}
