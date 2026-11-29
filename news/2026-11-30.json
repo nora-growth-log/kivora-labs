@@ -1,0 +1,149 @@
+{
+ "date": "2026-11-30",
+ "title": "Iraq row forces OPEC+ to punt on 2027 quotas",
+ "src": {
+  "name": "Reuters (via Business Recorder)",
+  "url": "https://www.brecorder.com/news/40451258/opec-fails-to-make-progress-on-key-2027-decisions-as-rifts-emerge"
+ },
+ "en": [
+  "OPEC+ failed to break the deadlock over its 2027 output policy at Sunday's meeting, after Iraq pushed back against the findings of the group's first-ever review of members' production capacity.",
+  "The producer group kicked the can down the road, keeping current output targets unchanged for the first quarter of 2027 and putting off a decision on quotas for the subsequent period until its June meeting, or earlier if market conditions permit.",
+  "Preliminary findings pegged Iraq's capacity at 4.9 million barrels per day, a figure Baghdad dismisses as too low, and the country has threatened to walk away from the group unless its quota is raised.",
+  "Rystad Energy analyst Jorge Leon said OPEC+ had merely bought time, as oil prices that rallied above $100 a barrel earlier this year on the Iran war have eased in recent weeks amid rising Gulf exports and expectations of a supply glut in 2027."
+ ],
+ "vi": [
+  "OPEC+ đã không thể phá vỡ thế bế tắc về chính sách sản lượng năm 2027 tại cuộc họp hôm Chủ nhật, sau khi Iraq phản đối kết quả đợt rà soát năng lực sản xuất của các thành viên lần đầu tiên của khối.",
+  "Nhóm các nhà sản xuất đã trì hoãn giải quyết vấn đề, giữ nguyên mục tiêu sản lượng hiện tại cho quý I/2027 và lùi quyết định về hạn ngạch cho giai đoạn tiếp theo đến cuộc họp tháng Sáu, hoặc sớm hơn nếu điều kiện thị trường cho phép.",
+  "Kết quả sơ bộ ước tính năng lực của Iraq ở mức 4,9 triệu thùng/ngày, con số mà Baghdad bác bỏ vì cho là quá thấp, và nước này đã dọa rời khỏi khối nếu hạn ngạch của mình không được nâng lên.",
+  "Nhà phân tích Jorge Leon của Rystad Energy cho rằng OPEC+ chỉ đang câu giờ, trong bối cảnh giá dầu – vốn tăng vọt lên trên 100 USD/thùng hồi đầu năm do chiến tranh Iran – đã hạ nhiệt trong những tuần gần đây nhờ xuất khẩu từ vùng Vịnh tăng và kỳ vọng nguồn cung dư thừa vào năm 2027."
+ ],
+ "k": [
+  [
+   "failed to break the deadlock",
+   "output policy",
+   "pushed back against",
+   "first-ever",
+   "production capacity"
+  ],
+  [
+   "kicked the can down the road",
+   "output targets",
+   "putting off",
+   "subsequent period",
+   "if market conditions permit"
+  ],
+  [
+   "Preliminary findings",
+   "pegged",
+   "at 4.9 million barrels per day",
+   "dismisses as too low",
+   "walk away from",
+   "unless its quota is raised"
+  ],
+  [
+   "had merely bought time",
+   "rallied above $100 a barrel",
+   "have eased",
+   "amid rising Gulf exports",
+   "supply glut"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "break the deadlock",
+   "k": "Thành ngữ",
+   "vi": "phá vỡ thế bế tắc",
+   "note": "Dùng khi các bên đàm phán mắc kẹt, không ai chịu nhượng bộ; hay đi với 'fail to', 'over' + vấn đề tranh chấp.",
+   "ex": "Negotiators worked through the night to break the deadlock over the budget ceiling.",
+   "exVi": "Các nhà đàm phán làm việc xuyên đêm để phá vỡ thế bế tắc về trần ngân sách."
+  },
+  {
+   "t": "push back against",
+   "k": "Cụm động từ",
+   "vi": "phản đối, chống lại (một đề xuất, quyết định)",
+   "note": "Sắc thái phản kháng có lập luận; danh từ là 'pushback'. Cũng dùng 'push back on'.",
+   "ex": "Retailers pushed back against the proposed tax on imported goods.",
+   "exVi": "Các nhà bán lẻ phản đối đề xuất đánh thuế hàng nhập khẩu."
+  },
+  {
+   "t": "first-ever",
+   "k": "Từ",
+   "vi": "lần đầu tiên (từ trước đến nay)",
+   "note": "Tính từ nhấn mạnh hơn 'first', đứng trước danh từ: first-ever review, first-ever loss.",
+   "ex": "The carmaker posted its first-ever quarterly loss.",
+   "exVi": "Hãng xe công bố khoản lỗ quý đầu tiên trong lịch sử."
+  },
+  {
+   "t": "kick the can down the road",
+   "k": "Thành ngữ",
+   "vi": "trì hoãn, đẩy vấn đề sang sau",
+   "note": "Mang ý phê phán: né giải quyết vấn đề khó bằng cách lùi thời hạn. Rất phổ biến trong tin chính sách.",
+   "ex": "Lawmakers kicked the can down the road with another short-term spending bill.",
+   "exVi": "Các nhà lập pháp lại trì hoãn vấn đề bằng một dự luật chi tiêu ngắn hạn khác."
+  },
+  {
+   "t": "put off",
+   "k": "Cụm động từ",
+   "vi": "hoãn lại",
+   "note": "Tương đương 'postpone'; theo sau là danh từ hoặc V-ing: put off a decision, put off raising rates.",
+   "ex": "The central bank put off raising interest rates until inflation data come in.",
+   "exVi": "Ngân hàng trung ương hoãn tăng lãi suất cho tới khi có số liệu lạm phát."
+  },
+  {
+   "t": "if market conditions permit",
+   "k": "Cụm từ",
+   "vi": "nếu điều kiện thị trường cho phép",
+   "note": "Cụm điều kiện quen thuộc trong thông cáo của doanh nghiệp, ngân hàng trung ương, tổ chức như OPEC.",
+   "ex": "The company plans to list its shares next year if market conditions permit.",
+   "exVi": "Công ty dự định niêm yết cổ phiếu vào năm sau nếu điều kiện thị trường cho phép."
+  },
+  {
+   "t": "peg … at",
+   "k": "Cụm động từ",
+   "vi": "ước tính/định ở mức …",
+   "note": "'Peg' còn nghĩa là neo (tỷ giá), nhưng 'peg something at + con số' hay dùng để nói một con số được ước tính.",
+   "ex": "Analysts peg the cost of the project at around $2 billion.",
+   "exVi": "Giới phân tích ước tính chi phí dự án vào khoảng 2 tỷ USD."
+  },
+  {
+   "t": "dismiss … as",
+   "k": "Cụm động từ",
+   "vi": "bác bỏ, gạt đi vì cho là …",
+   "note": "Cấu trúc 'dismiss sth as + tính từ/danh từ' để chỉ ai đó không chấp nhận một nhận định.",
+   "ex": "The ministry dismissed the report as inaccurate.",
+   "exVi": "Bộ đã bác bỏ báo cáo vì cho là thiếu chính xác."
+  },
+  {
+   "t": "walk away from",
+   "k": "Cụm động từ",
+   "vi": "rút lui khỏi, từ bỏ (thỏa thuận, liên minh)",
+   "note": "Dùng cho việc rời bỏ một thỏa thuận, cuộc đàm phán hay thương vụ.",
+   "ex": "The buyer walked away from the deal after the due diligence review.",
+   "exVi": "Bên mua đã rút khỏi thương vụ sau đợt thẩm định."
+  },
+  {
+   "t": "buy time",
+   "k": "Thành ngữ",
+   "vi": "câu giờ, kéo dài thời gian",
+   "note": "Hoãn để có thêm thời gian, thường chưa giải quyết được gốc rễ vấn đề.",
+   "ex": "The emergency loan only bought time for the struggling developer.",
+   "exVi": "Khoản vay khẩn cấp chỉ giúp nhà phát triển đang gặp khó câu thêm thời gian."
+  },
+  {
+   "t": "rally",
+   "k": "Từ",
+   "vi": "tăng mạnh, phục hồi mạnh (giá)",
+   "note": "Động từ/danh từ chỉ giá tài sản tăng mạnh; 'rally above + mức giá'.",
+   "ex": "Gold rallied above $3,000 an ounce as investors sought safe havens.",
+   "exVi": "Giá vàng tăng mạnh lên trên 3.000 USD/ounce khi nhà đầu tư tìm nơi trú ẩn an toàn."
+  },
+  {
+   "t": "supply glut",
+   "k": "Cụm từ",
+   "vi": "tình trạng dư thừa nguồn cung",
+   "note": "'Glut' = lượng quá nhiều so với nhu cầu, thường kéo giá xuống; hay gặp với dầu, chip, nông sản.",
+   "ex": "A supply glut in memory chips dragged down prices last year.",
+   "exVi": "Tình trạng dư cung chip nhớ đã kéo giá đi xuống vào năm ngoái."
+  }
+ ]
+}
