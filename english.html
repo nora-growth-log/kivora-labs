@@ -136,13 +136,13 @@ details summary::-webkit-details-marker{display:none}
 .acts{grid-template-columns:1fr}.act{flex-direction:row;min-height:64px;justify-content:flex-start;text-align:left;gap:14px}
 .opts{grid-template-columns:1fr}
 .q{font-size:20px}}
-.appnav{position:sticky;top:0;z-index:8;display:flex;justify-content:center;gap:6px;padding:8px 12px calc(8px);background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-bottom:2px solid rgba(0,0,0,.05)}.appnav a{font:700 14px/1 "Nunito","Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;color:#8A7896;padding:10px 16px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center}.appnav a.on{color:#fff;background:#E0588C}.appnav a.on.x{background:#1F6B32}#syncbar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font:700 13px/1.3 Nunito,system-ui,sans-serif;color:var(--soft);padding:6px 12px}#syncbar button{border:0;background:none;color:var(--lavD);font:800 13px Nunito,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}</style>
+.appnav{position:sticky;top:0;z-index:8;display:flex;justify-content:center;gap:6px;padding:8px 12px calc(8px);background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-bottom:2px solid rgba(0,0,0,.05)}.appnav a{font:700 14px/1 "Nunito","Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;color:#8A7896;padding:10px 16px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}@media(max-width:440px){.appnav{gap:3px;padding-left:6px;padding-right:6px}.appnav a{padding:10px 9px;font-size:13px}}.appnav a.on{color:#fff;background:#E0588C}.appnav a.on.x{background:#1F6B32}#syncbar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font:700 13px/1.3 Nunito,system-ui,sans-serif;color:var(--soft);padding:6px 12px}#syncbar button{border:0;background:none;color:var(--lavD);font:800 13px Nunito,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}</style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 </head>
 <body>
-<nav class="appnav"><a href="./" class="">Excel</a><a href="english.html" class="on ">Từ vựng</a><a href="newsroom.html" class="">Newsroom</a></nav>
+<nav class="appnav"><a href="./" class="">Excel</a><a href="english.html" class="on ">Từ vựng</a><a href="newsroom.html" class="">Newsroom</a><a href="mindmap.html" class="">Sơ đồ tư duy</a></nav>
 <div class="wrap" id="app"></div>
 <nav class="tabs" id="tabs">
 <button class="tab on" data-t="home" id="t-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Hôm nay</button>
