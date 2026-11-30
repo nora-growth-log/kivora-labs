@@ -31,7 +31,8 @@ select{min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radi
 .btn.on{background:var(--acc);color:#fff}
 .btn.danger{background:#fde4e4;color:#a33a3a}
 main{position:relative;flex:1;overflow:hidden;touch-action:none;background:#fff}
-#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#stage{cursor:grab}body.panning #stage{cursor:grabbing}body.panning .node{box-shadow:none;transition:none}body.panning #world{pointer-events:none}
 #links{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
 .node{position:absolute;border:2px solid;border-radius:16px;padding:9px 12px 10px;font-size:14.5px;line-height:1.42;box-shadow:0 1px 0 rgba(60,40,80,.04),0 8px 18px -12px rgba(80,60,100,.45);cursor:pointer;user-select:none;-webkit-user-select:none;overflow-wrap:anywhere}
 .node.d0{font-size:18px;line-height:1.25;font-weight:800;text-align:center;padding:18px 20px;border-radius:44px}
@@ -251,11 +252,16 @@ function render(keepView){
     else{const L=a.dir<0;sx=L?a.x:a.x+a.w;ex=L?b.x:b.x+b.w;sy=acy;ey=bcy;const k=(L?-1:1)*Math.min(170,60+Math.abs(ey-sy)*.25);c1=[sx+k,sy];c2=[ex+k,ey]}
     lp+=`<path d="M${sx} ${sy}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${ex} ${ey}" fill="none" stroke="#9b87d6" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#lkA)"/>`}
   links.innerHTML=`<defs><marker id="lkA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b87d6"/></marker></defs>`+paths+lp;bounds={x1,y1,x2,y2};
-  if(!keepView)fit();
+  rootPos=pos[m.root.id]||null;if(!keepView)fitStart();
 }
-function apply(){world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`}
+let rafA=0;function apply(){if(rafA)return;rafA=requestAnimationFrame(()=>{rafA=0;world.style.transform=`translate3d(${view.x}px,${view.y}px,0) scale(${view.k})`})}
 function fit(){if(!bounds)return;const r=stage.getBoundingClientRect(),bw=bounds.x2-bounds.x1+60,bh=bounds.y2-bounds.y1+60;
   view.k=clamp(Math.min(r.width/bw,(r.height-70)/bh),.12,1.1);view.x=r.width/2-(bounds.x1+bounds.x2)/2*view.k;view.y=(r.height-50)/2-(bounds.y1+bounds.y2)/2*view.k;apply()}
+let rootPos=null;
+function fitStart(){if(!bounds)return;const r=stage.getBoundingClientRect(),bw=bounds.x2-bounds.x1+60,bh=bounds.y2-bounds.y1+60;
+  const kf=Math.min(r.width/bw,(r.height-70)/bh);if(r.width<900){fit();return}
+  const k=clamp(Math.min(r.width/bw,1),.6,1);if(k<=kf+1e-6){fit();return}
+  view.k=k;view.x=r.width/2-(bounds.x1+bounds.x2)/2*k;view.y=24-bounds.y1*k;apply()}
 function zoomAt(f,cx,cy){const r=stage.getBoundingClientRect();cx??=r.width/2;cy??=r.height/2;const k=clamp(view.k*f,.12,2.5);
   view.x=cx-(cx-view.x)*k/view.k;view.y=cy-(cy-view.y)*k/view.k;view.k=k;apply()}
 
@@ -315,12 +321,12 @@ stage.addEventListener("pointerdown",e=>{if(e.target.closest(".zoom,.tools,#empt
   if(pts.size===1)g={t:"pan",sx:e.clientX,sy:e.clientY,ox:view.x,oy:view.y,moved:false,tg:e.target};
   else if(pts.size===2){const[a,b]=[...pts.values()],r=stage.getBoundingClientRect();g={t:"pinch",d:Math.hypot(a.x-b.x,a.y-b.y)||1,k:view.k,mx:(a.x+b.x)/2-r.left,my:(a.y+b.y)/2-r.top,ox:view.x,oy:view.y}}});
 stage.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!g)return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(g.t==="pan"){const dx=e.clientX-g.sx,dy=e.clientY-g.sy;if(Math.abs(dx)+Math.abs(dy)>7)g.moved=true;if(g.moved){view.x=g.ox+dx;view.y=g.oy+dy;apply()}}
+  if(g.t==="pan"){const dx=e.clientX-g.sx,dy=e.clientY-g.sy;if(Math.abs(dx)+Math.abs(dy)>7)g.moved=true;if(g.moved){if(!document.body.classList.contains("panning"))document.body.classList.add("panning");view.x=g.ox+dx;view.y=g.oy+dy;apply()}}
   else if(pts.size>=2){const[a,b]=[...pts.values()],k=clamp(g.k*Math.hypot(a.x-b.x,a.y-b.y)/g.d,.12,2.5),wx=(g.mx-g.ox)/g.k,wy=(g.my-g.oy)/g.k;
     view.k=k;view.x=g.mx-wx*k;view.y=g.my-wy*k;apply()}});
-function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(g&&g.t==="pan"&&!g.moved&&pts.size===0)tap(g.tg);if(pts.size===0||g?.t==="pinch")g=pts.size?{t:"none"}:null}
+function up(e){document.body.classList.remove("panning");if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(g&&g.t==="pan"&&!g.moved&&pts.size===0)tap(g.tg);if(pts.size===0||g?.t==="pinch")g=pts.size?{t:"none"}:null}
 stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
-stage.addEventListener("wheel",e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+stage.addEventListener("wheel",e=>{e.preventDefault();const r=stage.getBoundingClientRect();if(e.ctrlKey||e.metaKey){zoomAt(Math.exp(-e.deltaY*(e.ctrlKey&&!e.metaKey&&Math.abs(e.deltaY)<40?.01:.0015)),e.clientX-r.left,e.clientY-r.top);return}const f=e.deltaMode===1?32:1;if(e.shiftKey&&!e.deltaX){view.x-=e.deltaY*f}else{view.x-=e.deltaX*f;view.y-=e.deltaY*f}apply()},{passive:false});
 function tap(t){if(linkFrom){doLink(t);return}
   const xb=t.closest&&t.closest("[data-x]");if(xb&&!xb.closest(".hide")){const id=xb.dataset.x;showX.has(id)?showX.delete(id):showX.add(id);render(true);return}
   const f=t.closest&&t.closest("[data-fold]");if(f){const e=idx[f.dataset.fold];if(e){snap();e.n.fold=!e.n.fold;commit()}return}
@@ -386,10 +392,19 @@ pickInitial();if(mjOK())render(true);if(document.fonts&&document.fonts.ready)doc
 /* ---------- Kivora Labs: đồng bộ Firebase (cùng tài khoản với các trang khác) ---------- */
 const CFG={apiKey:"AIzaSyBOUCXDR6U5h9DBkeKzLmcuhOqZbscCsnY",authDomain:"nora-apps-e3607.firebaseapp.com",projectId:"nora-apps-e3607",storageBucket:"nora-apps-e3607.firebasestorage.app",messagingSenderId:"858032496117",appId:"1:858032496117:web:02e8a0e223caeddc7994bc"};
 let FBA=null,user=null,unsub=null;try{if(window.firebase){firebase.initializeApp(CFG);FBA={auth:firebase.auth(),db:firebase.firestore()}}}catch(e){FBA=null}
-const PFX="mm_";
-function mkDb(col){return{collection(){return{
-  doc(id){const r=col.doc(PFX+id);return{set:m=>r.set({data:JSON.stringify(m),updated:Date.now()}),delete:()=>r.delete()}},
-  onSnapshot(ok,bad){return col.onSnapshot(s=>ok({metadata:s.metadata,docChanges:()=>s.docChanges().filter(c=>c.doc.id.startsWith(PFX)).map(c=>({type:c.type,doc:{id:c.doc.id.slice(PFX.length),data:()=>{try{return JSON.parse(c.doc.data().data)}catch(x){return null}}}}))}),bad)}}}}}
+/* Cả sổ nằm trong 1 tài liệu users/{uid}/lumora/mindmap = {data: JSON, updated}, giống các tab khác.
+   Lớp này giả lập giao diện collection("maps") để phần còn lại của sổ không phải đổi. */
+function mkDb(ref){let rc={},ready=false,readyRes;const readyP=new Promise(r=>readyRes=r);
+  async function write(){await readyP;return ref.set({data:JSON.stringify(rc),updated:Date.now()})}
+  return{collection(){return{
+    doc(id){return{set:async m=>{await readyP;rc[id]=JSON.parse(JSON.stringify(m));return write()},delete:async()=>{await readyP;delete rc[id];return write()}}},
+    onSnapshot(ok,bad){return ref.onSnapshot({includeMetadataChanges:false},sn=>{let nw={};const d=sn.exists?sn.data():null;
+      if(d&&d.data){try{nw=JSON.parse(d.data)||{}}catch(x){nw={}}}
+      if(sn.metadata.hasPendingWrites&&ready)return;
+      const ch=[];for(const[id,v]of Object.entries(nw)){if(!(id in rc))ch.push({type:"added",id,v});else if(JSON.stringify(rc[id])!==JSON.stringify(v))ch.push({type:"modified",id,v})}
+      for(const id of Object.keys(rc))if(!(id in nw))ch.push({type:"removed",id});
+      if(!sn.metadata.fromCache||ready){rc=nw;if(!ready){ready=true;readyRes()}}else return;
+      ok({metadata:sn.metadata,docChanges:()=>ch.map(c=>({type:c.type,doc:{id:c.id,data:()=>c.v}}))})},bad)}}}}}
 function bar(){const b=$("mSync");if(!b)return;b.hidden=!FBA;if(user){b.dataset.sync="out";b.textContent="Đăng xuất ("+(user.email||"")+")"}else{b.dataset.sync="in";b.textContent="Đăng nhập để đồng bộ"}}
 function fbErr(e){const c=(e&&e.code)||'';return /invalid-email/.test(c)?'Email chưa đúng định dạng.':/(wrong-password|user-not-found|invalid-credential|invalid-login)/.test(c)?'Email hoặc mật khẩu chưa đúng.':/too-many-requests/.test(c)?'Thử sai nhiều lần quá, đợi một lát rồi thử lại nhé.':/network/.test(c)?'Không có mạng. Kiểm tra kết nối rồi thử lại.':'Có lỗi xảy ra'+(c?' ('+c+')':'')+'. Thử lại nhé.'}
 function gate(show){let g=$("gate");if(!show){if(g)g.remove();return}if(g)return;
@@ -446,7 +461,7 @@ function startSync(){const lt=setTimeout(()=>setStatus("Chưa tải được d�
 if(!FBA){setStatus(Object.keys(maps).length?"Lưu trên máy này":"Chưa kết nối – lưu trên máy này");if(!cur)render();applySeeds()}
 else FBA.auth.onAuthStateChanged(u=>{user=u;if(unsub){unsub();unsub=null}db=null;
   if(!u){setStatus("Chưa đăng nhập · đang lưu trên máy này");let later=false;try{later=!!sessionStorage.getItem("kivora-mm-later")}catch(x){}if(!later)gate(true);applySeeds();return}
-  gate(false);setStatus("Đang đồng bộ…");db=mkDb(FBA.db.collection("users").doc(u.uid).collection("lumora"));startSync()});
+  gate(false);setStatus("Đang đồng bộ…");db=mkDb(FBA.db.collection("users").doc(u.uid).collection("lumora").doc("mindmap"));startSync()});
 }
 </script>
 </body>
