@@ -86,8 +86,8 @@ body.recall #world{filter:blur(16px);opacity:.3}
 .menu button:hover{background:var(--accbg)}
 @media(max-width:560px){.brand span{display:none}.top{flex-wrap:nowrap}.btn{padding:0 12px}select{flex:1 1 0;padding:0 8px}}
 [hidden]{display:none!important}
+@media(min-width:900px){.top select{max-width:300px}}
 .appnav{position:sticky;top:0;z-index:8;display:flex;justify-content:center;gap:6px;padding:8px 12px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-bottom:2px solid rgba(0,0,0,.05);flex-wrap:wrap}.appnav a{font:700 14px/1 "Nunito","Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;color:#8A7896;padding:10px 16px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}@media(max-width:440px){.appnav{gap:3px;padding-left:6px;padding-right:6px}.appnav a{padding:10px 9px;font-size:13px}}.appnav a.on{color:#fff;background:#8f7bd8}
-#syncbar{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font:700 13px/1.3 Nunito,system-ui,sans-serif;color:var(--muted);padding:4px 12px;background:#fff}#syncbar button{border:0;background:none;color:#5a4890;font:800 13px Nunito,sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
 #gate .box label{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:4px}
 </style>
 <script>window.MathJax={options:{menuOptions:{settings:{assistiveMml:false}}},svg:{fontCache:"local"},startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{if(window.__mjReady)window.__mjReady()})}}};</script>
@@ -95,7 +95,6 @@ body.recall #world{filter:blur(16px);opacity:.3}
 </head>
 <body>
 <nav class="appnav"><a href="./">Excel</a><a href="english.html">Từ vựng</a><a href="newsroom.html">Newsroom</a><a href="mindmap.html" class="on">Sơ đồ tư duy</a></nav>
-<div id="syncbar"></div>
 <header class="top">
   <div class="brand"><i aria-hidden="true"></i><span>Sổ sơ đồ tư duy</span></div>
   <select id="subSel" aria-label="Chọn môn"></select>
@@ -111,6 +110,7 @@ body.recall #world{filter:blur(16px);opacity:.3}
   <button data-m="del">Xoá chương</button>
   <button data-m="import">Nhập dữ liệu</button>
   <button data-m="export">Xuất dữ liệu</button>
+  <button id="mSync" hidden></button>
 </div>
 <main id="stage">
   <div id="world"><svg id="links"></svg><div id="nodes"></div></div>
@@ -390,7 +390,7 @@ const PFX="mm_";
 function mkDb(col){return{collection(){return{
   doc(id){const r=col.doc(PFX+id);return{set:m=>r.set({data:JSON.stringify(m),updated:Date.now()}),delete:()=>r.delete()}},
   onSnapshot(ok,bad){return col.onSnapshot(s=>ok({metadata:s.metadata,docChanges:()=>s.docChanges().filter(c=>c.doc.id.startsWith(PFX)).map(c=>({type:c.type,doc:{id:c.doc.id.slice(PFX.length),data:()=>{try{return JSON.parse(c.doc.data().data)}catch(x){return null}}}}))}),bad)}}}}}
-function bar(){const b=$("syncbar");b.innerHTML=user?`<span>☁️ ${esc(user.email||"")}</span><button type="button" data-sync="out">Đăng xuất</button>`:FBA?'<button type="button" data-sync="in">Đăng nhập để đồng bộ</button>':'';b.hidden=!b.innerHTML}
+function bar(){const b=$("mSync");if(!b)return;b.hidden=!FBA;if(user){b.dataset.sync="out";b.textContent="Đăng xuất ("+(user.email||"")+")"}else{b.dataset.sync="in";b.textContent="Đăng nhập để đồng bộ"}}
 function fbErr(e){const c=(e&&e.code)||'';return /invalid-email/.test(c)?'Email chưa đúng định dạng.':/(wrong-password|user-not-found|invalid-credential|invalid-login)/.test(c)?'Email hoặc mật khẩu chưa đúng.':/too-many-requests/.test(c)?'Thử sai nhiều lần quá, đợi một lát rồi thử lại nhé.':/network/.test(c)?'Không có mạng. Kiểm tra kết nối rồi thử lại.':'Có lỗi xảy ra'+(c?' ('+c+')':'')+'. Thử lại nhé.'}
 function gate(show){let g=$("gate");if(!show){if(g)g.remove();return}if(g)return;
   g=document.createElement("div");g.id="gate";g.className="dlg";
