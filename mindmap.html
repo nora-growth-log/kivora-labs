@@ -48,6 +48,7 @@ body.recall #world{filter:blur(16px);opacity:.3}
 .recIt{display:flex;gap:8px;align-items:flex-start;padding:8px 8px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.4}
 .recIt input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--acc)}
 .recIt.miss{background:#fff6f0}.node.linking{outline:3px dashed var(--acc);outline-offset:4px}
+#fmtBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}#fmtBar button{min-width:40px;min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:900;font-size:16px}#fmtBar span{font-size:12px;color:var(--muted)}mark{background:#fff1a8;color:inherit;border-radius:3px;padding:0 2px}
 .sub{font-size:13px;font-weight:800;color:var(--muted);margin:12px 0 4px}.ics{display:flex;flex-wrap:wrap;gap:6px}
 .icb{min-width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:19px}.icb.cur{box-shadow:0 0 0 3px var(--acc)}
 .sw.tc{display:grid;place-items:center;font-weight:800;color:var(--muted)}
@@ -127,6 +128,7 @@ body.full .appnav,body.full header.top{display:none!important}
 <div class="sheet" id="sheet" hidden>
   <div class="grip"></div>
   <div class="row"><label for="ta">Nội dung ý</label><button class="btn ghost" id="done">Xong</button></div>
+  <div id="fmtBar" role="toolbar" aria-label="Định dạng phần chữ đang bôi đen"><button type="button" data-w="b" aria-label="In đậm"><b>B</b></button><button type="button" data-w="hl" aria-label="Tô nền vàng"><mark>Tô</mark></button><button type="button" data-w="c1" aria-label="Tô màu chữ" style="color:#c0392b">A</button><button type="button" data-w="c2" aria-label="Tô màu chữ" style="color:#d35400">A</button><button type="button" data-w="c3" aria-label="Tô màu chữ" style="color:#b7950b">A</button><button type="button" data-w="c4" aria-label="Tô màu chữ" style="color:#1e8449">A</button><button type="button" data-w="c5" aria-label="Tô màu chữ" style="color:#1f6fb2">A</button><button type="button" data-w="c6" aria-label="Tô màu chữ" style="color:#7d3c98">A</button><button type="button" data-w="c7" aria-label="Tô màu chữ" style="color:#3b3342">A</button><span>← bôi đen chữ rồi bấm</span></div>
   <textarea id="ta"></textarea>
   <div class="hint">Giải thích ẩn: viết <b>**Thuật ngữ**: giải thích</b> → phần sau dấu : (hoặc =) sẽ ẩn sau nút 💡<br>Mẹo: **chữ đậm** · `hàm Excel` · công thức đặt trong $…$, ví dụ $\dfrac{a}{b}$, $R_t$, $\sigma^2$, $\bar R$, $\sqrt{T}$</div>
   <div class="acts">
@@ -143,7 +145,7 @@ body.full .appnav,body.full header.top{display:none!important}
     <button class="btn danger" data-a="del">Xoá ý</button>
   </div>
   <div class="sws" id="sws"></div>
-  <div class="sub">Màu chữ</div><div class="sws" id="tcs"></div>
+  <div class="sub">Màu chữ cả ô</div><div class="sws" id="tcs"></div>
   <div class="sub">Biểu tượng</div><div class="ics" id="ics"></div><div id="lks" hidden></div>
 </div>
 <div class="sheet" id="rec" hidden>
@@ -169,7 +171,8 @@ const pending={},saving={},saveT={};
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const plain=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const TCI=["","#c0392b","#d35400","#b7950b","#1e8449","#1f6fb2","#7d3c98","#3b3342"];
+const plain=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/==(.+?)==/g,"<mark>$1</mark>").replace(/\{c([1-7])\}(.+?)\{\/c\}/g,(m,i,t)=>`<span style="color:${TCI[+i]}">${t}</span>`).replace(/\n/g,"<br>");
 const MATH=/\$(?![\s\d])([^$\n]+?)\$/g;
 const fmt=s=>String(s??"").split(/(`[^`\n]+`)/).map(p=>{if(/^`[^`\n]+`$/.test(p))return `<code>${esc(p.slice(1,-1))}</code>`;
   let out="",last=0;p.replace(MATH,(m,tex,i)=>{out+=plain(p.slice(last,i))+`<span class="mx${isBlk(tex)?" blk":""}" data-tex="${esc(tex)}">${esc(tex)}</span>`;last=i+m.length;return m});return out+plain(p.slice(last))}).join("");
@@ -207,7 +210,7 @@ const TC=["","#c0392b","#d35400","#b7950b","#1e8449","#1f6fb2","#7d3c98","#3b334
 const ICONS=["","📌","💡","⚠️","✅","❌","❓","🔑","⭐","🔥","📈","📉","💰","🏦","📊","🌍","⏰","📝"];
 const okC=c=>typeof c==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(c);
 function isBlk(t){return t.length>16||/\\(d?frac|sum|sqrt|left|prod)/.test(t)}
-const short=t=>{const s=String(t||"").replace(/\*\*|`|\$/g,"").replace(/\s+/g," ").trim();return s.length>30?s.slice(0,30)+"…":s};
+const short=t=>{const s=String(t||"").replace(/\*\*|`|\$|==|\{c[1-7]\}|\{\/c\}/g,"").replace(/\s+/g," ").trim();return s.length>30?s.slice(0,30)+"…":s};
 function lks(){const m=maps[cur];return m&&Array.isArray(m.links)?m.links.filter(l=>Array.isArray(l)&&l.length===2):[]}
 function doLink(t){const el=t.closest&&t.closest(".node"),id=el&&el.dataset.id,f=linkFrom;linkFrom=null;
   if(id&&id!==f&&idx[id]&&idx[f]){snap();const m=maps[cur],L=m.links||(m.links=[]);const k=L.findIndex(l=>l[0]===f&&l[1]===id||l[0]===id&&l[1]===f);
@@ -224,6 +227,7 @@ function body(n){const t=String(n.t??""),m=t.match(SPLIT);if(!m)return fmt(t)||"
 
 /* ---------- render ---------- */
 let focus=null;
+const wOf=(n,d)=>/\\begin\{array\}/.test(n.t||"")?Math.max(W[d],560):W[d];
 function render(keepView){
   const m=maps[cur];$("empty").hidden=!!m;
   if(!m){nodesEl.innerHTML="";links.innerHTML="";closeSheet();return}
@@ -234,12 +238,12 @@ function render(keepView){
     const bg=e.d===0?"#FFEFD9":e.d===1||n.star?p[0]:p[1],bd=e.d===0?"#F2AE7E":p[2];
     const hid=quiz&&e.d>=2&&!shown.has(n.id);
     const fold=(n.c&&n.c.length&&e.d>0&&n!==R)?`<button class="fold" data-fold="${esc(n.id)}" style="border-color:${bd}" aria-label="Thu gọn hoặc mở">${n.fold?n.c.length:"–"}</button>`:"";
-    return `<div class="node d${d}${n.star?" star":""}${n.id===sel?" sel":""}${hid?" hide":""}${n.id===linkFrom?" linking":""}" data-id="${esc(n.id)}" style="width:${W[d]}px;background:${bg};border-color:${bd}${okC(n.tc)?";color:"+n.tc:""}"><div class="tx">${n.star?'<span class="st">★</span>':""}${n.ic?`<span class="ic">${esc(n.ic)}</span>`:""}${body(n)}</div>${fold}</div>`}).join("");
+    return `<div class="node d${d}${n.star?" star":""}${n.id===sel?" sel":""}${hid?" hide":""}${n.id===linkFrom?" linking":""}" data-id="${esc(n.id)}" style="width:${wOf(n,d)}px;background:${bg};border-color:${bd}${okC(n.tc)?";color:"+n.tc:""}"><div class="tx">${n.star?'<span class="st">★</span>':""}${n.ic?`<span class="ic">${esc(n.ic)}</span>`:""}${body(n)}</div>${fold}</div>`}).join("");
   typeset(nodesEl);
   const H={};for(const el of nodesEl.children)H[el.dataset.id]=el.offsetHeight;
   const pos={},sh={},hgt=n=>H[n.id]||40;
   const size=n=>{const k=n.fold?[]:(n.c||[]);let s=0;k.forEach(c=>s+=size(c));s+=Math.max(0,k.length-1)*GY;return sh[n.id]=Math.max(hgt(n),s)};
-  const place=(n,d,ax,top,dir)=>{const w=W[Math.min(d,2)],h=hgt(n);pos[n.id]={x:dir>0?ax:ax-w,y:top+sh[n.id]/2-h/2,w,h,dir};
+  const place=(n,d,ax,top,dir)=>{const w=wOf(n,Math.min(d,2)),h=hgt(n);pos[n.id]={x:dir>0?ax:ax-w,y:top+sh[n.id]/2-h/2,w,h,dir};
     const k=n.fold?[]:(n.c||[]);let tot=0;k.forEach(c=>tot+=sh[c.id]);tot+=Math.max(0,k.length-1)*GY;
     let y=top+(sh[n.id]-tot)/2;const cx=dir>0?ax+w+GX:ax-w-GX;k.forEach(c=>{place(c,d+1,cx,y,dir);y+=sh[c.id]+GY})};
   const r=R,w0=W[0],h0=hgt(r);pos[r.id]={x:-w0/2,y:-h0/2,w:w0,h:h0,dir:0};
@@ -266,7 +270,7 @@ let rafA=0;function apply(){if(rafA)return;rafA=requestAnimationFrame(()=>{rafA=
 function fit(){if(!bounds)return;const r=stage.getBoundingClientRect(),bw=bounds.x2-bounds.x1+60,bh=bounds.y2-bounds.y1+60;
   view.k=clamp(Math.min(r.width/bw,(r.height-70)/bh),.12,1.1);view.x=r.width/2-(bounds.x1+bounds.x2)/2*view.k;view.y=(r.height-50)/2-(bounds.y1+bounds.y2)/2*view.k;apply()}
 let rootPos=null;
-function fplain(t){return String(t||"").replace(/^(\*\*[^*\n]+\*\*)[\s\S]*$/,"$1").replace(/\*\*|`|\$/g,"").split("\n")[0].slice(0,80)}
+function fplain(t){return String(t||"").replace(/^(\*\*[^*\n]+\*\*)[\s\S]*$/,"$1").replace(/\*\*|`|\$|==|\{c[1-7]\}|\{\/c\}/g,"").split("\n")[0].slice(0,80)}
 function anyOpen(r){return(r.c||[]).some(function f(n){return n.c&&n.c.length&&(!n.fold||false)||(n.c||[]).some(f)})}
 $("foldAll").onclick=()=>{const m=maps[cur];if(!m)return;snap();const open=anyOpen(m.root);
   (function w(n,d){if(d>0&&n.c&&n.c.length)n.fold=open?true:false;(n.c||[]).forEach(c=>w(c,d+1))})(m.root,0);
@@ -274,6 +278,14 @@ $("foldAll").onclick=()=>{const m=maps[cur];if(!m)return;snap();const open=anyOp
 function setFull(on){document.body.classList.toggle("full",on);$("zfull").textContent=on?"✕":"⛶";$("zfull").setAttribute("aria-label",on?"Thoát toàn màn hình":"Toàn màn hình");
   const de=document.documentElement;try{if(on&&!document.fullscreenElement&&de.requestFullscreen)de.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(x){}
   setTimeout(()=>render(true),60)}
+$("fmtBar").addEventListener("pointerdown",e=>{if(e.target.closest("button"))e.preventDefault()});
+$("fmtBar").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const w=b.dataset.w,st=ta.selectionStart,en=ta.selectionEnd;
+  if(st==null||st===en){setStatus("Bôi đen phần chữ cần định dạng trước");return}
+  let t=ta.value.slice(st,en);const lead=t.match(/^\s*/)[0],trail=t.match(/\s*$/)[0];t=t.trim();
+  const [a,z]=w==="b"?["**","**"]:w==="hl"?["==","=="]:["{"+w+"}","{/c}"];
+  let core=t.replace(/^\{c[1-7]\}([\s\S]*)\{\/c\}$/,"$1");
+  const out=(w==="b"&&/^\*\*[\s\S]*\*\*$/.test(t))?t.slice(2,-2):(w==="hl"&&/^==[\s\S]*==$/.test(t))?t.slice(2,-2):(w[0]==="c"?a+core+z:a+t+z);
+  ta.focus();ta.setRangeText(lead+out+trail,st,en,"select");ta.dispatchEvent(new Event("input"))});
 $("focusBack").onclick=()=>{focus=null;render(false)};
 $("zfull").onclick=()=>setFull(!document.body.classList.contains("full"));
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("full"))setFull(false)});
@@ -447,8 +459,14 @@ async function applySeeds(){let idxJ=null;try{const r=await fetch("mindmaps/inde
   if(!idxJ||!Array.isArray(idxJ.maps))return;let seen={};try{seen=JSON.parse(localStorage.getItem("kivora-mm-seeds")||"{}")}catch(e){}
   let added=0;for(const it of idxJ.maps){if(!it||!it.id||!it.file)continue;const key=it.id+"@"+(it.v||1);if(seen[key]||maps[it.id]){seen[key]=1;continue}
     try{const r=await fetch("mindmaps/"+it.file+"?t="+Date.now());const m=await r.json();if(valid(m)){maps[it.id]=m;queueSave(it.id);added++}seen[key]=1}catch(e){}}
+  /* Bổ sung nhánh vào chương đã có: chỉ thêm khi chương tồn tại và nhánh chưa có, không đụng phần bạn tự sửa */
+  const has=(n,id)=>n.id===id||(n.c||[]).some(c=>has(c,id)),find=(n,id)=>n.id===id?n:(n.c||[]).reduce((f,c)=>f||find(c,id),null);
+  for(const pt of(Array.isArray(idxJ.patches)?idxJ.patches:[])){const m=pt&&maps[pt.map];if(!m||!pt.node||!pt.node.id||seen["p:"+pt.id])continue;
+    if(has(m.root,pt.node.id)){seen["p:"+pt.id]=1;continue}const par=find(m.root,pt.parent)||m.root;
+    const kids=par.c||(par.c=[]);const ai=pt.after?kids.findIndex(c=>c.id===pt.after):-1;kids.splice(ai>=0?ai+1:kids.length,0,clone(pt.node));
+    seen["p:"+pt.id]=1;queueSave(pt.map);added++;if(pt.map===cur)render(true)}
   try{localStorage.setItem("kivora-mm-seeds",JSON.stringify(seen))}catch(e){}
-  if(added){renderSel();if(!maps[cur])pickInitial();setStatus("Đã thêm "+added+" chương mới")}}
+  if(added){renderSel();if(!maps[cur])pickInitial();setStatus("Đã cập nhật nội dung mới ("+added+")")}}
 
 /* ---------- Nhập / xuất dữ liệu ---------- */
 function importObj(o){let src=o&&o.maps&&typeof o.maps==="object"?o.maps:o;const out={};
@@ -462,7 +480,7 @@ async function doImport(){const d=$("dlg");
   const got=importObj(o),ids=Object.keys(got);if(!ids.length){setStatus("Không tìm thấy chương nào trong dữ liệu");return}
   const dup=ids.filter(id=>maps[id]).length;
   if(dup&&!await ask({title:"Ghi đè?",msg:`Có ${dup} chương trùng với chương đang có. Nhập sẽ thay bằng bản trong tệp.`,ok:"Nhập"}))return;
-  for(const id of ids){maps[id]=got[id];queueSave(id)}renderSel();openMap(ids[0]);setStatus("Đã nhập "+ids.length+" chương")}
+  for(const id of ids){maps[id]=got[id];queueSave(id)}renderSel();openMap(ids[0]);setStatus("Đã nhập "+ids.length+" chương");setTimeout(applySeeds,800)}
 function doExport(){const txt=JSON.stringify({app:"mindbook",exported:Date.now(),maps});
   try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="so-do-tu-duy.json";document.body.appendChild(a);a.click();a.remove()}catch(e){}
   ask({title:"Xuất dữ liệu",msg:"Đã tải tệp so-do-tu-duy.json. Bạn cũng có thể chép nội dung trong ô dưới.",area:true,ok:"Đóng"});const A=$("dA");A.value=txt;A.readOnly=true;A.onfocus=()=>A.select()}
