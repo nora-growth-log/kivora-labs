@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-01",
+ "title": "Vietnam pencils in double-digit growth for 2027",
+ "src": {
+  "name": "VNA (VietnamPlus)",
+  "url": "https://en.vietnamplus.vn/na-resolution-sets-target-of-at-least-10-gdp-growth-for-2027-post356269.vnp"
+ },
+ "en": [
+  "Vietnam has set its sights on economic growth of at least 10% next year, after National Assembly President Tran Thanh Man signed off on the country's 2027 socio-economic development plan, the Vietnam News Agency reported.",
+  "The resolution, which lawmakers voted through on November 7, pencils in GDP per capita of roughly $6,100 while aiming to keep average consumer price inflation in check at around 4.5%.",
+  "It also calls for merchandise exports to climb 15%, total social investment to account for an estimated 36-38% of GDP, and the digital economy to make up about 23.5% of the economy.",
+  "Billed as a year of \"acceleration and breakthrough\", 2027 is meant to lay the groundwork for the 2026-2030 five-year plan, with the double-digit push to be pursued without sacrificing macroeconomic stability or major economic balances."
+ ],
+ "vi": [
+  "Việt Nam đặt mục tiêu tăng trưởng kinh tế ít nhất 10% trong năm tới, sau khi Chủ tịch Quốc hội Trần Thanh Mẫn ký thông qua kế hoạch phát triển kinh tế - xã hội năm 2027 của đất nước, Thông tấn xã Việt Nam đưa tin.",
+  "Nghị quyết, được các đại biểu Quốc hội biểu quyết thông qua hôm 7/11, dự kiến GDP bình quân đầu người đạt khoảng 6.100 USD, đồng thời hướng tới kiểm soát lạm phát giá tiêu dùng bình quân ở mức khoảng 4,5%.",
+  "Nghị quyết cũng yêu cầu kim ngạch xuất khẩu hàng hóa tăng 15%, tổng vốn đầu tư toàn xã hội chiếm khoảng 36-38% GDP, và kinh tế số chiếm khoảng 23,5% nền kinh tế.",
+  "Được coi là năm \"tăng tốc, bứt phá\", 2027 được kỳ vọng sẽ đặt nền móng cho kế hoạch 5 năm 2026-2030, với nỗ lực tăng trưởng hai con số phải đi kèm việc không đánh đổi ổn định kinh tế vĩ mô hay các cân đối lớn của nền kinh tế."
+ ],
+ "k": [
+  [
+   "set its sights on",
+   "economic growth of at least 10%",
+   "signed off on",
+   "socio-economic development plan"
+  ],
+  [
+   "voted through",
+   "pencils in",
+   "GDP per capita",
+   "consumer price inflation",
+   "in check"
+  ],
+  [
+   "calls for",
+   "merchandise exports",
+   "climb 15%",
+   "total social investment",
+   "account for",
+   "make up"
+  ],
+  [
+   "Billed as",
+   "lay the groundwork for",
+   "five-year plan",
+   "double-digit push",
+   "without sacrificing",
+   "macroeconomic stability",
+   "major economic balances"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "set one's sights on",
+   "k": "Thành ngữ",
+   "vi": "nhắm tới, đặt mục tiêu",
+   "note": "Diễn tả quyết tâm theo đuổi một mục tiêu cụ thể; 'one's' đổi theo chủ ngữ (its, their…). Theo sau là danh từ hoặc V-ing.",
+   "ex": "The carmaker has set its sights on doubling its market share in Southeast Asia.",
+   "exVi": "Hãng xe đặt mục tiêu tăng gấp đôi thị phần tại Đông Nam Á."
+  },
+  {
+   "t": "sign off on",
+   "k": "Cụm động từ",
+   "vi": "ký duyệt, phê chuẩn chính thức",
+   "note": "Dùng khi người có thẩm quyền chính thức chấp thuận một kế hoạch, ngân sách, thương vụ.",
+   "ex": "The board signed off on a $2 billion share buyback.",
+   "exVi": "Hội đồng quản trị đã phê duyệt kế hoạch mua lại 2 tỷ USD cổ phiếu."
+  },
+  {
+   "t": "vote through",
+   "k": "Cụm động từ",
+   "vi": "biểu quyết thông qua",
+   "note": "Dùng cho cơ quan lập pháp, hội đồng; tân ngữ có thể đứng giữa: 'vote the bill through'.",
+   "ex": "Parliament voted through the new tax package by a narrow margin.",
+   "exVi": "Quốc hội đã biểu quyết thông qua gói thuế mới với cách biệt sít sao."
+  },
+  {
+   "t": "pencil in",
+   "k": "Cụm động từ",
+   "vi": "dự kiến, đưa vào kế hoạch (tạm thời)",
+   "note": "Nghĩa gốc là ghi bằng bút chì, tức có thể thay đổi; báo chí kinh tế dùng cho các con số dự báo, mục tiêu.",
+   "ex": "Analysts have pencilled in two rate cuts for next year.",
+   "exVi": "Các nhà phân tích dự kiến sẽ có hai đợt giảm lãi suất trong năm tới."
+  },
+  {
+   "t": "keep … in check",
+   "k": "Thành ngữ",
+   "vi": "kiềm chế, giữ trong tầm kiểm soát",
+   "note": "Hay đi với inflation, costs, spending; phần giữa là đối tượng cần kiềm chế.",
+   "ex": "The central bank raised rates to keep inflation in check.",
+   "exVi": "Ngân hàng trung ương tăng lãi suất để kiềm chế lạm phát."
+  },
+  {
+   "t": "call for",
+   "k": "Cụm động từ",
+   "vi": "yêu cầu, đề ra (trong văn bản, kế hoạch)",
+   "note": "Chủ ngữ thường là văn bản (resolution, plan, deal): 'call for X to do Y'.",
+   "ex": "The plan calls for public investment to rise 20% next year.",
+   "exVi": "Kế hoạch đề ra mục tiêu đầu tư công tăng 20% vào năm tới."
+  },
+  {
+   "t": "account for",
+   "k": "Cụm động từ",
+   "vi": "chiếm (tỷ trọng)",
+   "note": "Dùng để nêu tỷ lệ trong tổng thể: 'account for 30% of …'.",
+   "ex": "Electronics account for roughly a third of Vietnam's exports.",
+   "exVi": "Hàng điện tử chiếm khoảng một phần ba kim ngạch xuất khẩu của Việt Nam."
+  },
+  {
+   "t": "make up",
+   "k": "Cụm động từ",
+   "vi": "chiếm, cấu thành",
+   "note": "Gần nghĩa 'account for'; báo chí hay dùng luân phiên hai cụm này để tránh lặp từ.",
+   "ex": "Small businesses make up more than 90% of registered firms.",
+   "exVi": "Doanh nghiệp nhỏ chiếm hơn 90% số doanh nghiệp đăng ký."
+  },
+  {
+   "t": "(be) billed as",
+   "k": "Cụm từ",
+   "vi": "được coi là, được giới thiệu là",
+   "note": "Dùng khi nêu cách một sự kiện, sản phẩm được quảng bá hay định danh; hay đứng đầu câu dạng 'Billed as …,'.",
+   "ex": "Billed as the biggest IPO of the decade, the listing drew huge investor interest.",
+   "exVi": "Được coi là đợt IPO lớn nhất thập kỷ, thương vụ niêm yết thu hút sự quan tâm lớn của nhà đầu tư."
+  },
+  {
+   "t": "lay the groundwork for",
+   "k": "Thành ngữ",
+   "vi": "đặt nền móng cho",
+   "note": "Chỉ việc chuẩn bị điều kiện cho một bước phát triển sau; đồng nghĩa 'pave the way for'.",
+   "ex": "The trade deal lays the groundwork for deeper investment ties.",
+   "exVi": "Hiệp định thương mại đặt nền móng cho quan hệ đầu tư sâu rộng hơn."
+  },
+  {
+   "t": "double-digit",
+   "k": "Từ",
+   "vi": "hai con số (từ 10% trở lên)",
+   "note": "Tính từ ghép đứng trước danh từ: double-digit growth/inflation/gains.",
+   "ex": "The company posted double-digit revenue growth for a third straight year.",
+   "exVi": "Công ty ghi nhận doanh thu tăng trưởng hai con số năm thứ ba liên tiếp."
+  },
+  {
+   "t": "without sacrificing",
+   "k": "Cụm từ",
+   "vi": "mà không đánh đổi, không hy sinh",
+   "note": "Theo sau là danh từ chỉ thứ cần giữ: stability, quality, growth.",
+   "ex": "Policymakers want to cut the deficit without sacrificing growth.",
+   "exVi": "Các nhà hoạch định chính sách muốn giảm thâm hụt mà không đánh đổi tăng trưởng."
+  }
+ ]
+}
