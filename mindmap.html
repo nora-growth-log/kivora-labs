@@ -60,6 +60,8 @@ body.recall #world{filter:blur(16px);opacity:.3}
 .zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px}
 .zoom button,.tools button{min-width:44px;height:44px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:18px;box-shadow:0 6px 14px -10px rgba(80,60,100,.5)}
 .tools{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap}
+#stage,#stage *:not(input):not(textarea),.tools,.zoom,.appnav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.full .appnav,body.full header.top{display:none!important}
 .tools button{font-size:14px;padding:0 14px}
 .tools button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #status{pointer-events:none;position:absolute;top:10px;right:12px;font-size:12.5px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.9);padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
@@ -117,8 +119,8 @@ body.recall #world{filter:blur(16px);opacity:.3}
   <div id="world"><svg id="links"></svg><div id="nodes"></div></div>
   <div id="empty" hidden><div><h2>Chưa có chương nào</h2><p>Tạo môn và chương đầu tiên rồi thêm các ý vào sơ đồ.</p><button class="btn" id="emptyNew">＋ Tạo chương</button></div></div>
   <div id="status">Đang tải…</div>
-  <div class="tools"><button id="quizBtn">Ôn tập</button><button id="xBtn">💡 Hiện hết</button><button id="recBtn">🧠 Nhớ lại</button><button id="undoBtn" aria-label="Hoàn tác">↶</button></div>
-  <div class="zoom"><button id="zin" aria-label="Phóng to">+</button><button id="zfit" aria-label="Vừa màn hình">⤢</button><button id="zout" aria-label="Thu nhỏ">−</button></div>
+  <div class="tools"><button id="quizBtn">Ôn tập</button><button id="xBtn">💡 Hiện hết</button><button id="recBtn">🧠 Nhớ lại</button><button id="foldAll">📕 Thu lại hết</button><button id="undoBtn" aria-label="Hoàn tác">↶</button></div>
+  <div class="zoom"><button id="zin" aria-label="Phóng to">+</button><button id="zfit" aria-label="Vừa màn hình">⤢</button><button id="zout" aria-label="Thu nhỏ">−</button><button id="zfull" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></div>
 </main>
 <div class="sheet" id="sheet" hidden>
   <div class="grip"></div>
@@ -252,12 +254,22 @@ function render(keepView){
     else{const L=a.dir<0;sx=L?a.x:a.x+a.w;ex=L?b.x:b.x+b.w;sy=acy;ey=bcy;const k=(L?-1:1)*Math.min(170,60+Math.abs(ey-sy)*.25);c1=[sx+k,sy];c2=[ex+k,ey]}
     lp+=`<path d="M${sx} ${sy}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${ex} ${ey}" fill="none" stroke="#9b87d6" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#lkA)"/>`}
   links.innerHTML=`<defs><marker id="lkA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b87d6"/></marker></defs>`+paths+lp;bounds={x1,y1,x2,y2};
+  {const fb=$("foldAll");if(fb)fb.textContent=anyOpen(m.root)?"📕 Thu lại hết":"📖 Mở hết"}
   rootPos=pos[m.root.id]||null;if(!keepView)fitStart();
 }
 let rafA=0;function apply(){if(rafA)return;rafA=requestAnimationFrame(()=>{rafA=0;world.style.transform=`translate3d(${view.x}px,${view.y}px,0) scale(${view.k})`})}
 function fit(){if(!bounds)return;const r=stage.getBoundingClientRect(),bw=bounds.x2-bounds.x1+60,bh=bounds.y2-bounds.y1+60;
   view.k=clamp(Math.min(r.width/bw,(r.height-70)/bh),.12,1.1);view.x=r.width/2-(bounds.x1+bounds.x2)/2*view.k;view.y=(r.height-50)/2-(bounds.y1+bounds.y2)/2*view.k;apply()}
 let rootPos=null;
+function anyOpen(r){return(r.c||[]).some(function f(n){return n.c&&n.c.length&&(!n.fold||false)||(n.c||[]).some(f)})}
+$("foldAll").onclick=()=>{const m=maps[cur];if(!m)return;snap();const open=anyOpen(m.root);
+  (function w(n,d){if(d>0&&n.c&&n.c.length)n.fold=open?true:false;(n.c||[]).forEach(c=>w(c,d+1))})(m.root,0);
+  if(open)delete m.root.fold;render(false);queueSave(cur)};
+function setFull(on){document.body.classList.toggle("full",on);$("zfull").textContent=on?"✕":"⛶";$("zfull").setAttribute("aria-label",on?"Thoát toàn màn hình":"Toàn màn hình");
+  const de=document.documentElement;try{if(on&&!document.fullscreenElement&&de.requestFullscreen)de.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(x){}
+  setTimeout(()=>render(true),60)}
+$("zfull").onclick=()=>setFull(!document.body.classList.contains("full"));
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("full"))setFull(false)});
 function fitStart(){if(!bounds)return;const r=stage.getBoundingClientRect(),bw=bounds.x2-bounds.x1+60,bh=bounds.y2-bounds.y1+60;
   const kf=Math.min(r.width/bw,(r.height-70)/bh);if(r.width<900){fit();return}
   const k=clamp(Math.min(r.width/bw,1),.6,1);if(k<=kf+1e-6){fit();return}
@@ -316,7 +328,7 @@ async function newMap(sub){let s=typeof sub==="string"?sub:(curSub&&curSub!==NOS
 
 /* ---------- pointer: pan, pinch, tap ---------- */
 const pts=new Map();let g=null;
-stage.addEventListener("pointerdown",e=>{if(e.target.closest(".zoom,.tools,#empty,#status"))return;
+stage.addEventListener("pointerdown",e=>{if(e.target.closest(".zoom,.tools,#empty,#status"))return;if(e.pointerType==="mouse"&&!e.target.closest("input,textarea,select,[contenteditable]")){e.preventDefault();try{getSelection().removeAllRanges()}catch(x){}}
   stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pts.size===1)g={t:"pan",sx:e.clientX,sy:e.clientY,ox:view.x,oy:view.y,moved:false,tg:e.target};
   else if(pts.size===2){const[a,b]=[...pts.values()],r=stage.getBoundingClientRect();g={t:"pinch",d:Math.hypot(a.x-b.x,a.y-b.y)||1,k:view.k,mx:(a.x+b.x)/2-r.left,my:(a.y+b.y)/2-r.top,ox:view.x,oy:view.y}}});
