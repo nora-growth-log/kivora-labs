@@ -60,6 +60,7 @@ body.recall #world{filter:blur(16px);opacity:.3}
 .zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px}
 .zoom button,.tools button{min-width:44px;height:44px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:18px;box-shadow:0 6px 14px -10px rgba(80,60,100,.5)}
 .tools{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap}
+#focusBar{position:absolute;left:12px;top:12px;z-index:5;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px 12px 6px 6px;font-size:14px;box-shadow:0 6px 16px -10px rgba(80,60,100,.5)}#focusBar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#focusBack{min-height:40px;border:0;border-radius:10px;background:var(--accbg);color:#5a4890;font-weight:800;padding:0 12px;white-space:nowrap}
 #stage,#stage *:not(input):not(textarea),.tools,.zoom,.appnav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.full .appnav,body.full header.top{display:none!important}
 .tools button{font-size:14px;padding:0 14px}
@@ -119,6 +120,7 @@ body.full .appnav,body.full header.top{display:none!important}
   <div id="world"><svg id="links"></svg><div id="nodes"></div></div>
   <div id="empty" hidden><div><h2>Chưa có chương nào</h2><p>Tạo môn và chương đầu tiên rồi thêm các ý vào sơ đồ.</p><button class="btn" id="emptyNew">＋ Tạo chương</button></div></div>
   <div id="status">Đang tải…</div>
+  <div id="focusBar" hidden><button id="focusBack">← Cả chương</button><span>Đang xem riêng: <b></b></span></div>
   <div class="tools"><button id="quizBtn">Ôn tập</button><button id="xBtn">💡 Hiện hết</button><button id="recBtn">🧠 Nhớ lại</button><button id="foldAll">📕 Thu lại hết</button><button id="undoBtn" aria-label="Hoàn tác">↶</button></div>
   <div class="zoom"><button id="zin" aria-label="Phóng to">+</button><button id="zfit" aria-label="Vừa màn hình">⤢</button><button id="zout" aria-label="Thu nhỏ">−</button><button id="zfull" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button></div>
 </main>
@@ -133,6 +135,7 @@ body.full .appnav,body.full header.top{display:none!important}
     <button class="btn" data-a="bulk">＋ Nhiều ý</button>
     <button class="btn ghost" data-a="frac">½ Phân số</button>
     <button class="btn ghost" data-a="star">★ Quan trọng</button>
+    <button class="btn ghost" data-a="focus">🔍 Xem riêng nhánh</button>
     <button class="btn ghost" data-a="fold">Thu gọn</button>
     <button class="btn ghost" data-a="up">↑ Lên</button>
     <button class="btn ghost" data-a="down">↓ Xuống</button>
@@ -158,7 +161,7 @@ Thương phiếu – không có tài sản bảo đảm…"></textarea>
 <script>
 {
 const PAL=[["#F8C8DC","#FDE9F1","#E89AB8"],["#FFD8B8","#FFF0E4","#F2AE7E"],["#FFEFA3","#FFF9DC","#DCC452"],["#C4EBD3","#E8F8EE","#7FCB9E"],["#DCCCF5","#F2ECFC","#A98EDC"],["#C6E2F7","#E8F4FC","#7FB4E0"],["#BFEAE6","#E4F6F4","#72C3BA"],["#DCEFB8","#F2F9E3","#A2C964"]];
-const W=[270,220,290],GX=86,GY=12,GY1=30,LS="mindbook-maps-v1",LC="mindbook-cur";
+const W=innerWidth>=900?[300,270,380]:[270,220,290],GX=innerWidth>=900?70:86,GY=10,GY1=24,LS="mindbook-maps-v1",LC="mindbook-cur";
 const $=id=>document.getElementById(id);
 const stage=$("stage"),world=$("world"),nodesEl=$("nodes"),links=$("links"),sheet=$("sheet"),ta=$("ta");
 let db=null,maps={},cur=null,sel=null,quiz=false,shown=new Set(),view={x:0,y:0,k:1},bounds=null,idx={},undo=[],typing=false;
@@ -220,15 +223,17 @@ function body(n){const t=String(n.t??""),m=t.match(SPLIT);if(!m)return fmt(t)||"
   return fmt(m[1])+` <button class="xbtn" data-x="${esc(n.id)}" aria-label="${open?"Ẩn giải thích":"Xem giải thích"}">${open?"Ẩn":"💡 Xem"}</button>`+(open?`<div class="xp">${fmt(m[2])}</div>`:"")}
 
 /* ---------- render ---------- */
+let focus=null;
 function render(keepView){
   const m=maps[cur];$("empty").hidden=!!m;
   if(!m){nodesEl.innerHTML="";links.innerHTML="";closeSheet();return}
-  index(m.root);const vis=[];
-  (function walk(n){vis.push(n);if(!n.fold)(n.c||[]).forEach(walk)})(m.root);
-  nodesEl.innerHTML=vis.map(n=>{const e=idx[n.id],d=Math.min(e.d,2),p=PAL[e.b%8];
+  index(m.root);if(focus&&!idx[focus])focus=null;const R=focus?idx[focus].n:m.root;const vis=[];
+  (function walk(n){vis.push(n);if(!n.fold||n===R)(n.c||[]).forEach(walk)})(R);
+  {const fc=$("focusBar");fc.hidden=!focus;if(focus)fc.querySelector("b").textContent=fplain(R.t)}
+  const rd=idx[R.id].d;nodesEl.innerHTML=vis.map(n=>{const e=idx[n.id],d=Math.min(e.d-rd,2),p=PAL[e.b%8];
     const bg=e.d===0?"#FFEFD9":e.d===1||n.star?p[0]:p[1],bd=e.d===0?"#F2AE7E":p[2];
     const hid=quiz&&e.d>=2&&!shown.has(n.id);
-    const fold=(n.c&&n.c.length&&e.d>0)?`<button class="fold" data-fold="${esc(n.id)}" style="border-color:${bd}" aria-label="Thu gọn hoặc mở">${n.fold?n.c.length:"–"}</button>`:"";
+    const fold=(n.c&&n.c.length&&e.d>0&&n!==R)?`<button class="fold" data-fold="${esc(n.id)}" style="border-color:${bd}" aria-label="Thu gọn hoặc mở">${n.fold?n.c.length:"–"}</button>`:"";
     return `<div class="node d${d}${n.star?" star":""}${n.id===sel?" sel":""}${hid?" hide":""}${n.id===linkFrom?" linking":""}" data-id="${esc(n.id)}" style="width:${W[d]}px;background:${bg};border-color:${bd}${okC(n.tc)?";color:"+n.tc:""}"><div class="tx">${n.star?'<span class="st">★</span>':""}${n.ic?`<span class="ic">${esc(n.ic)}</span>`:""}${body(n)}</div>${fold}</div>`}).join("");
   typeset(nodesEl);
   const H={};for(const el of nodesEl.children)H[el.dataset.id]=el.offsetHeight;
@@ -237,8 +242,8 @@ function render(keepView){
   const place=(n,d,ax,top,dir)=>{const w=W[Math.min(d,2)],h=hgt(n);pos[n.id]={x:dir>0?ax:ax-w,y:top+sh[n.id]/2-h/2,w,h,dir};
     const k=n.fold?[]:(n.c||[]);let tot=0;k.forEach(c=>tot+=sh[c.id]);tot+=Math.max(0,k.length-1)*GY;
     let y=top+(sh[n.id]-tot)/2;const cx=dir>0?ax+w+GX:ax-w-GX;k.forEach(c=>{place(c,d+1,cx,y,dir);y+=sh[c.id]+GY})};
-  const r=m.root,w0=W[0],h0=hgt(r);pos[r.id]={x:-w0/2,y:-h0/2,w:w0,h:h0,dir:0};
-  const kids=r.fold?[]:(r.c||[]);const sides={R:[],L:[]};kids.forEach((c,i)=>{size(c);sides[sideOf(c,i,kids.length)].push(c)});
+  const r=R,w0=W[0],h0=hgt(r);pos[r.id]={x:-w0/2,y:-h0/2,w:w0,h:h0,dir:0};
+  const kids=(r.fold&&r===m.root)?[]:(r.c||[]);const sides={R:[],L:[]};kids.forEach((c,i)=>{size(c);sides[sideOf(c,i,kids.length)].push(c)});
   for(const s of["R","L"]){const arr=sides[s];let tot=arr.reduce((a,c)=>a+sh[c.id],0)+Math.max(0,arr.length-1)*GY1;let y=-tot/2;
     arr.forEach(c=>{place(c,1,s==="R"?w0/2+GX:-w0/2-GX,y,s==="R"?1:-1);y+=sh[c.id]+GY1})}
   let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9,paths="";
@@ -255,12 +260,13 @@ function render(keepView){
     lp+=`<path d="M${sx} ${sy}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${ex} ${ey}" fill="none" stroke="#9b87d6" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" marker-end="url(#lkA)"/>`}
   links.innerHTML=`<defs><marker id="lkA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9b87d6"/></marker></defs>`+paths+lp;bounds={x1,y1,x2,y2};
   {const fb=$("foldAll");if(fb)fb.textContent=anyOpen(m.root)?"📕 Thu lại hết":"📖 Mở hết"}
-  rootPos=pos[m.root.id]||null;if(!keepView)fitStart();
+  rootPos=pos[R.id]||null;if(!keepView)fitStart();
 }
 let rafA=0;function apply(){if(rafA)return;rafA=requestAnimationFrame(()=>{rafA=0;world.style.transform=`translate3d(${view.x}px,${view.y}px,0) scale(${view.k})`})}
 function fit(){if(!bounds)return;const r=stage.getBoundingClientRect(),bw=bounds.x2-bounds.x1+60,bh=bounds.y2-bounds.y1+60;
   view.k=clamp(Math.min(r.width/bw,(r.height-70)/bh),.12,1.1);view.x=r.width/2-(bounds.x1+bounds.x2)/2*view.k;view.y=(r.height-50)/2-(bounds.y1+bounds.y2)/2*view.k;apply()}
 let rootPos=null;
+function fplain(t){return String(t||"").replace(/^(\*\*[^*\n]+\*\*)[\s\S]*$/,"$1").replace(/\*\*|`|\$/g,"").split("\n")[0].slice(0,80)}
 function anyOpen(r){return(r.c||[]).some(function f(n){return n.c&&n.c.length&&(!n.fold||false)||(n.c||[]).some(f)})}
 $("foldAll").onclick=()=>{const m=maps[cur];if(!m)return;snap();const open=anyOpen(m.root);
   (function w(n,d){if(d>0&&n.c&&n.c.length)n.fold=open?true:false;(n.c||[]).forEach(c=>w(c,d+1))})(m.root,0);
@@ -268,6 +274,7 @@ $("foldAll").onclick=()=>{const m=maps[cur];if(!m)return;snap();const open=anyOp
 function setFull(on){document.body.classList.toggle("full",on);$("zfull").textContent=on?"✕":"⛶";$("zfull").setAttribute("aria-label",on?"Thoát toàn màn hình":"Toàn màn hình");
   const de=document.documentElement;try{if(on&&!document.fullscreenElement&&de.requestFullscreen)de.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(x){}
   setTimeout(()=>render(true),60)}
+$("focusBack").onclick=()=>{focus=null;render(false)};
 $("zfull").onclick=()=>setFull(!document.body.classList.contains("full"));
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.body.classList.contains("full"))setFull(false)});
 function fitStart(){if(!bounds)return;const r=stage.getBoundingClientRect(),bw=bounds.x2-bounds.x1+60,bh=bounds.y2-bounds.y1+60;
@@ -281,7 +288,7 @@ function zoomAt(f,cx,cy){const r=stage.getBoundingClientRect();cx??=r.width/2;cy
 function renderSel(){if(cur&&maps[cur])curSub=subOf(maps[cur]);const subs=subjects();if(curSub&&!subs.includes(curSub))subs.push(curSub);
   $("subSel").innerHTML=(subs.length?"":`<option value="" disabled selected>Chưa có môn</option>`)+subs.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("")+`<option value="__new">＋ Thêm môn…</option>`;if(curSub)$("subSel").value=curSub;
   const s=$("mapSel");s.innerHTML=chaps(curSub).map(([id,m])=>`<option value="${esc(id)}">${esc(m.title||"Chương chưa đặt tên")}</option>`).join("");if(cur)s.value=cur}
-function openMap(id){if(!$("rec").hidden)closeRec();cur=id;sel=null;shown.clear();showX.clear();linkFrom=null;quiz=false;$("quizBtn").classList.remove("on");$("quizBtn").textContent="Ôn tập";closeSheet();renderSel();lsSave();render()}
+function openMap(id){focus=null;if(!$("rec").hidden)closeRec();cur=id;sel=null;shown.clear();showX.clear();linkFrom=null;quiz=false;$("quizBtn").classList.remove("on");$("quizBtn").textContent="Ôn tập";closeSheet();renderSel();lsSave();render()}
 function pickInitial(){let c=null;try{c=localStorage.getItem(LC)}catch(e){}const list=sorted();openMap(maps[c]?c:(list[0]?list[0][0]:null))}
 
 /* ---------- editing ---------- */
@@ -293,7 +300,7 @@ function fillSheet(){const e=idx[sel];if(!e){sheet.hidden=true;return}const n=e.
   if(document.activeElement!==ta)ta.value=n.t;
   const q=a=>sheet.querySelector(`[data-a="${a}"]`);
   q("sib").hidden=q("del").hidden=q("up").hidden=q("down").hidden=e.d===0;q("side").hidden=e.d!==1;q("fold").hidden=!(n.c&&n.c.length);
-  q("fold").textContent=n.fold?"Mở rộng":"Thu gọn";q("star").classList.toggle("on",!!n.star);
+  q("fold").textContent=n.fold?"Mở rộng":"Thu gọn";q("focus").hidden=!(n.c&&n.c.length)||e.d===0;q("focus").textContent=focus===n.id?"↩ Bỏ xem riêng":"🔍 Xem riêng nhánh";q("star").classList.toggle("on",!!n.star);
   const sw=$("sws");sw.hidden=e.d!==1;if(e.d===1)sw.innerHTML=PAL.map((p,i)=>`<button class="sw${(n.col??-1)===i||(n.col==null&&e.b===i)?" cur":""}" data-col="${i}" style="background:${p[0]}" aria-label="Màu ${i+1}"></button>`).join("");fillExtra(n)}
 function newNodeFocus(n){sel=n.id;commit();sheet.hidden=false;ta.value=n.t;ta.focus();ta.select()}
 async function act(a){const e=idx[sel];if(!e)return;const n=e.n,p=e.p;
@@ -303,6 +310,7 @@ async function act(a){const e=idx[sel];if(!e)return;const n=e.n,p=e.p;
   else if(a==="sib"){snap();const c=mk("Ý mới");p.c.splice(p.c.indexOf(n)+1,0,c);newNodeFocus(c)}
   else if(a==="bulk"){const t=await ask({title:"Thêm nhiều ý",msg:"Mỗi dòng là một ý. Thụt đầu dòng 2 dấu cách để tạo ý con.",area:true,ok:"Thêm"});
     if(t&&t.trim()){snap();(n.c||(n.c=[])).push(...parse(t));n.fold=false;commit()}}
+  else if(a==="focus"){focus=focus===n.id?null:n.id;sel=null;closeSheet();n.fold=false;render(false);return}
   else if(a==="star"){snap();n.star=!n.star;commit()}
   else if(a==="fold"){snap();n.fold=!n.fold;commit()}
   else if(a==="up"||a==="down"){const i=p.c.indexOf(n),j=a==="up"?i-1:i+1;if(j<0||j>=p.c.length)return;snap();[p.c[i],p.c[j]]=[p.c[j],p.c[i]];commit()}
@@ -328,7 +336,7 @@ async function newMap(sub){let s=typeof sub==="string"?sub:(curSub&&curSub!==NOS
 
 /* ---------- pointer: pan, pinch, tap ---------- */
 const pts=new Map();let g=null;
-stage.addEventListener("pointerdown",e=>{if(e.target.closest(".zoom,.tools,#empty,#status"))return;if(e.pointerType==="mouse"&&!e.target.closest("input,textarea,select,[contenteditable]")){e.preventDefault();try{getSelection().removeAllRanges()}catch(x){}}
+stage.addEventListener("pointerdown",e=>{if(e.target.closest(".zoom,.tools,#empty,#status,#focusBar"))return;if(e.pointerType==="mouse"&&!e.target.closest("input,textarea,select,[contenteditable]")){e.preventDefault();try{getSelection().removeAllRanges()}catch(x){}}
   stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pts.size===1)g={t:"pan",sx:e.clientX,sy:e.clientY,ox:view.x,oy:view.y,moved:false,tg:e.target};
   else if(pts.size===2){const[a,b]=[...pts.values()],r=stage.getBoundingClientRect();g={t:"pinch",d:Math.hypot(a.x-b.x,a.y-b.y)||1,k:view.k,mx:(a.x+b.x)/2-r.left,my:(a.y+b.y)/2-r.top,ox:view.x,oy:view.y}}});
