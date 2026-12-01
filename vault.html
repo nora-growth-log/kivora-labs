@@ -420,7 +420,9 @@ $("menu").addEventListener("click",async e=>{const k=e.target.dataset.m;$("menu"
   if(k==="import"){let txt=null;await modal(`<h3>Nhập dữ liệu</h3><p>Dán dữ liệu đã xuất từ sổ sơ đồ tư duy cũ (hoặc tệp sao lưu Vault), hoặc chọn tệp .json.</p><input type="file" id="iF" accept=".json,application/json"><label for="iA">Hoặc dán vào đây</label><textarea id="iA"></textarea><div class="row"><button class="btn" data-r="0">Huỷ</button><button class="btn pri" id="iOk">Nhập</button></div>`,(d,done)=>{
       d.querySelector("#iOk").onclick=async()=>{let t=d.querySelector("#iA").value.trim();const f=d.querySelector("#iF").files[0];if(!t&&f)t=await f.text();txt=t;done(1)}});
     if(!txt)return;let o;try{o=JSON.parse(txt)}catch(x){toast("Dữ liệu không đúng định dạng");return}
-    if(o&&o.lessons){let n=0;for(const [id,l] of Object.entries(o.lessons))if(valid(l)){lessons[id]=l;queueSave(id);n++}toast("Đã nhập "+n+" bài");renderLib();return}
+    if(o&&o.lessons){let n=0;for(const [id,l] of Object.entries(o.lessons))if(valid(l)){lessons[id]={...l,updated:Date.now()};queueSave(id);n++}
+      let d=0;for(const id of (Array.isArray(o.remove)?o.remove:[]))if(lessons[id]&&!o.lessons[id]){histPush&&(()=>{const c=cur;cur=id;histPush(id);cur=c})();delete lessons[id];queueSave(id,true);d++}
+      toast("Đã nhập "+n+" bài"+(d?", xoá "+d+" bài cũ":""));renderLib();return}
     const maps=o&&o.maps&&typeof o.maps==="object"?o.maps:o;const seen=seenGet();for(const k2 of Object.keys(maps||{}))delete seen["mm:"+k2];seenSet(seen);
     const n=convertMaps(maps,true);toast(n?"Đã chuyển "+n+" sơ đồ thành bài học":"Không có sơ đồ mới để chuyển");renderLib()}
   if(k==="sync"){if(!FBA)return;if(user)FBA.auth.signOut();else{try{sessionStorage.removeItem("kivora-vault-later")}catch(x){}gate(true)}}});
