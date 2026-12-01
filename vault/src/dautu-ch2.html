@@ -10,6 +10,7 @@
 <tr><td>Tên khác</td><td>Tương đương tiền (cash equivalents)</td><td>—</td></tr>
 <tr><td>Gồm</td><td>Tín phiếu kho bạc, chứng chỉ tiền gửi, thương phiếu…</td><td>Trái phiếu dài hạn, cổ phiếu, quyền chọn, hợp đồng tương lai</td></tr>
 </tbody></table>
+<figure class="fig"><img src="vault/img/dt2-nhom-tai-san.svg" alt="Sơ đồ thị trường tài chính chia thành thị trường tiền tệ và thị trường vốn"><figcaption>Hình minh hoạ: các nhóm tài sản tài chính trong chương này</figcaption></figure>
 <div class="def"><p><b>Chỉ số thị trường</b> (market index): danh mục chuẩn dùng để đo kết quả chung của thị trường.</p></div>
 
 <h2>2.1 Thị trường tiền tệ</h2>
@@ -36,6 +37,7 @@
 <div class="def"><p><b>Giá chào mua</b> (bid price): giá thấp hơn một chút mà bạn nhận được khi <b>BÁN</b> cho nhà giao dịch.</p></div>
 <div class="def"><p><b>Chênh lệch giá mua – bán</b> (bid–ask spread): giá chào bán trừ giá chào mua; là lợi nhuận của nhà giao dịch.</p></div>
 <p class="tip">💡 Cách nhớ: nhìn từ phía <b>nhà giao dịch</b>. Họ “chào mua” (bid) ở giá thấp và “chào bán” (ask) ở giá cao, ăn phần chênh lệch.</p>
+<figure class="fig"><img src="vault/img/dt2-gia-mua-ban.svg" alt="Trục giá với giá chào mua thấp hơn giá chào bán, phần chênh lệch là lợi nhuận nhà giao dịch"><figcaption>Hình minh hoạ: giá chào mua, giá chào bán và chênh lệch (số liệu tín phiếu 18/11/2021)</figcaption></figure>
 
 <h3>Hai cách tính lợi suất tín phiếu</h3>
 <div class="def"><p><b>Lợi suất chiết khấu ngân hàng</b> (bank-discount yield): mức chiết khấu so với mệnh giá, quy ra năm theo năm 360 ngày, tính theo phần trăm mệnh giá.</p></div>
@@ -48,6 +50,7 @@
 <div class="def"><p><b>Lợi suất tương đương trái phiếu</b> (bond-equivalent yield): lợi suất tính trên giá thực trả, quy ra năm theo 365 ngày.</p></div>
 <div class="fx">$$y_{\text{tương đương}} = \left(\dfrac{\text{Mệnh giá}}{\text{Giá}} - 1\right) \times \dfrac{365}{n}$$</div>
 <p>Lợi suất tương đương trái phiếu <b>luôn cao hơn</b> lợi suất chiết khấu ngân hàng.</p>
+<figure class="fig"><img src="vault/img/dt2-tin-phieu.svg" alt="Dòng thời gian: trả 9.998,41 USD hôm nay, nhận 10.000 USD sau 127 ngày"><figcaption>Hình minh hoạ: cùng một tín phiếu, hai cách tính lợi suất cho hai con số khác nhau</figcaption></figure>
 
 <h3>📊 Ví dụ trong sách: Hình 2.1 – Bảng lợi suất tín phiếu kho bạc (14/7/2021)</h3>
 <table class="tb num"><thead><tr><th>Đáo hạn</th><th>Số ngày đến đáo hạn</th><th>Chào mua</th><th>Chào bán</th><th>Thay đổi</th><th>Lợi suất chào bán</th></tr></thead><tbody>
@@ -115,6 +118,7 @@
 <li>Thường qua đêm; phần giá tăng thêm chính là lãi qua đêm.</li>
 <li>Chứng khoán chính phủ làm tài sản bảo đảm → rủi ro tín dụng rất thấp.</li>
 </ul>
+<figure class="fig"><img src="vault/img/dt2-repo.svg" alt="Hôm nay nhà giao dịch bán chứng khoán lấy tiền, ngày mai mua lại với giá cao hơn"><figcaption>Hình minh hoạ: hợp đồng mua lại (repo) qua hai ngày</figcaption></figure>
 <div class="def"><p><b>Repo có kỳ hạn</b> (term repo): repo có kỳ hạn từ 30 ngày trở lên.</p></div>
 <div class="def"><p><b>Repo đảo ngược</b> (reverse repo): nhà giao dịch MUA chứng khoán của nhà đầu tư và cam kết BÁN lại với giá cao hơn, tức là cho vay.</p></div>
 <div class="def"><p><b>Quỹ liên bang</b> (federal funds): tiền ngân hàng gửi trong tài khoản dự trữ bắt buộc tại Cục Dự trữ Liên bang.</p></div>
@@ -276,6 +280,7 @@
 <div class="fx">$$r_{\text{chịu thuế}} = \dfrac{r_{\text{địa phương}}}{1-t}$$<p>t = thuế suất biên kết hợp liên bang và tiểu bang.</p></div>
 <div class="def"><p><b>Thuế suất ngưỡng</b> (cutoff tax bracket): mức thuế suất tại đó nhà đầu tư thấy hai loại trái phiếu như nhau.</p></div>
 <div class="fx">$$t^{*} = 1 - \dfrac{r_{\text{địa phương}}}{r_{\text{chịu thuế}}}$$<p>Thuế suất trên ngưỡng → chọn trái phiếu địa phương.</p></div>
+<figure class="fig"><img src="vault/img/dt2-thue-suat-nguong.svg" alt="Đồ thị lợi suất chịu thuế tương đương tăng theo thuế suất, cắt đường 5% tại thuế suất 20%"><figcaption>Hình minh hoạ: trái phiếu địa phương 4% và trái phiếu chịu thuế 5%, ngưỡng là 20% (câu hỏi ôn tập 5)</figcaption></figure>
 <div class="ex"><p><b>Ví dụ:</b> thuế suất 30%. Trái phiếu miễn thuế 4% tương đương 4% / 0,7 = <mark>5,71%</mark> chịu thuế. Trái phiếu chịu thuế 6% chỉ còn 6% × 0,7 = 4,2% sau thuế, lớn hơn 4% → chọn trái phiếu chịu thuế.</p>
 <p><b>Ví dụ 2.1 trong sách:</b> tỷ lệ lợi suất địa phương / chịu thuế khoảng 0,70 → thuế suất ngưỡng 30%. Tỷ lệ càng cao → ngưỡng càng thấp → càng nhiều người muốn mua trái phiếu địa phương.</p></div>
 <div class="event"><p><b>📌 Năm 2011: tỷ lệ lợi suất địa phương / doanh nghiệp tăng vọt</b></p><ul><li>Nguyên nhân: lo ngại tài chính bấp bênh của một số tiểu bang, thành phố.</li><li>Hậu quả: nhà đầu tư đòi chênh lệch tín dụng cao hơn.</li></ul></div>
@@ -327,6 +332,7 @@
 <li>Khi thanh lý: chỉ nhận phần còn lại sau thuế, nhân viên, nhà cung cấp, trái chủ, chủ nợ.</li>
 <li>Khi hoạt động: hưởng lợi nhuận sau lãi vay và thuế; phần đó được chia cổ tức hoặc giữ lại tái đầu tư.</li>
 </ul>
+<figure class="fig"><img src="vault/img/dt2-thu-tu-doi-tai-san.svg" alt="Bốn bậc: chủ nợ, trái chủ, cổ đông ưu đãi, cổ đông phổ thông"><figcaption>Hình minh hoạ: thứ tự được trả khi công ty phá sản</figcaption></figure>
 <div class="def"><p><b>Trách nhiệm hữu hạn</b> (limited liability): cổ đông mất tối đa số tiền đã đầu tư; không phải dùng nhà, xe, tài sản cá nhân để trả nợ công ty.</p></div>
 <div class="ex"><p><b>Ví dụ Intel:</b> mua 100 cổ phiếu × 55 USD = 5.500 USD. Được hưởng cổ tức và quyền biểu quyết; lãi tiềm năng không giới hạn; lỗ tối đa 5.500 USD.</p></div>
 
@@ -374,6 +380,7 @@
 <tr><td><b>Gia quyền đều</b> (equally weighted)</td><td>Như nhau</td><td>Bỏ số tiền bằng nhau vào mỗi cổ phiếu</td><td>—</td></tr>
 </tbody></table>
 
+<figure class="fig"><img src="vault/img/dt2-chi-so.svg" alt="Biểu đồ cột: ABC tăng 20%, XYZ giảm 10%, chỉ số theo giá giảm 4%, theo giá trị tăng 15%, gia quyền đều tăng 5%"><figcaption>Hình minh hoạ: cùng hai cổ phiếu (Ví dụ 2.2 và 2.4), ba cách tính cho ba kết quả</figcaption></figure>
 <h3>Gia quyền theo giá: Dow Jones</h3>
 <div class="def"><p><b>Gia quyền theo giá</b> (price-weighted): chỉ số bằng trung bình giá các cổ phiếu thành phần; cổ phiếu giá cao chi phối chỉ số.</p></div>
 <div class="def"><p><b>Chỉ số Công nghiệp Dow Jones</b> (Dow Jones Industrial Average): chỉ số gia quyền theo giá của 30 công ty lớn “blue-chip” của Mỹ (blue-chip: công ty hàng đầu, uy tín, hoạt động ổn định).</p></div>
@@ -455,6 +462,7 @@
 <div class="ex"><p><b>Ví dụ ngô:</b> 1 hợp đồng = 5.000 giạ, giá tương lai 5,64 USD/giạ. Giá khi đáo hạn 5,66 USD.</p>
 <p>$$\text{Lãi bên mua} = 5.000 \times (5{,}66 - 5{,}64) = 100 \text{ USD}$$</p><p>Bên bán lỗ 100 USD.</p></div>
 
+<figure class="fig"><img src="vault/img/dt2-quyen-chon.svg" alt="Ba đồ thị lãi lỗ: quyền chọn mua, quyền chọn bán, vị thế mua hợp đồng tương lai"><figcaption>Hình minh hoạ: lãi lỗ khi đáo hạn, giá thực hiện 50, phí quyền chọn mua 4 và quyền chọn bán 6 (câu hỏi ôn tập 5)</figcaption></figure>
 <h3>So sánh quyền chọn và hợp đồng tương lai</h3>
 <table class="tb"><thead><tr><th></th><th>Quyền chọn</th><th>Hợp đồng tương lai</th></tr></thead><tbody>
 <tr><td>Bên mua</td><td>QUYỀN mua (quyền chọn mua)</td><td>NGHĨA VỤ mua (vị thế mua)</td></tr>
