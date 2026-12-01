@@ -1,0 +1,148 @@
+{
+ "date": "2026-12-02",
+ "title": "Hot data sends Treasury yields back above 5%",
+ "src": {
+  "name": "Reuters (via Investing.com)",
+  "url": "https://investing.com/news/economy-news/trading-day-a-story-of-ai-and-economic-resilience-5059838"
+ },
+ "en": [
+  "U.S. Treasury yields climbed back above the 5% mark on Tuesday as a raft of upbeat economic data cemented bets that the Federal Reserve is poised to tighten policy again at its meeting next week.",
+  "The benchmark 10-year yield jumped 13 basis points, while the policy-sensitive two-year yield rose 10 basis points, after figures showed job openings in October hit their highest level in two and a half years.",
+  "Adding fuel to the bond sell-off, the ISM manufacturing index came in at a robust 55.4 for November, while the Atlanta Fed's GDPNow tracker ratcheted up its fourth-quarter growth estimate to 3.1% from 1.9%.",
+  "The dollar firmed for a fourth straight session, yet Wall Street shrugged off the rate jitters, with the Nasdaq gaining 1.3% on the back of a 4.7% surge in chip stocks."
+ ],
+ "vi": [
+  "Lợi suất trái phiếu Kho bạc Mỹ hôm thứ Ba đã leo trở lại trên mốc 5%, khi hàng loạt số liệu kinh tế khả quan củng cố đặt cược rằng Cục Dự trữ Liên bang (Fed) sẵn sàng thắt chặt chính sách thêm lần nữa tại cuộc họp tuần tới.",
+  "Lợi suất trái phiếu kỳ hạn 10 năm, mức tham chiếu chủ chốt, tăng vọt 13 điểm cơ bản, còn lợi suất kỳ hạn 2 năm, vốn nhạy cảm với chính sách, tăng 10 điểm cơ bản, sau khi số liệu cho thấy số việc làm còn trống trong tháng 10 cao nhất trong hai năm rưỡi.",
+  "Càng đổ thêm dầu vào làn sóng bán tháo trái phiếu, chỉ số sản xuất ISM tháng 11 đạt mức vững vàng 55,4, trong khi công cụ GDPNow của Fed Atlanta nâng ước tính tăng trưởng quý IV lên 3,1% từ 1,9%.",
+  "Đồng USD mạnh lên phiên thứ tư liên tiếp, nhưng Phố Wall vẫn phớt lờ nỗi lo lãi suất, với chỉ số Nasdaq tăng 1,3% nhờ cổ phiếu chip bứt phá 4,7%."
+ ],
+ "k": [
+  [
+   "climbed back above",
+   "a raft of",
+   "cemented bets",
+   "is poised to",
+   "tighten policy"
+  ],
+  [
+   "benchmark 10-year yield",
+   "basis points",
+   "policy-sensitive",
+   "job openings",
+   "two and a half years"
+  ],
+  [
+   "Adding fuel to",
+   "bond sell-off",
+   "came in at",
+   "ratcheted up",
+   "fourth-quarter growth estimate"
+  ],
+  [
+   "firmed for a fourth straight session",
+   "shrugged off",
+   "rate jitters",
+   "on the back of",
+   "chip stocks"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "climb back above",
+   "k": "Cụm động từ",
+   "vi": "leo trở lại trên (một mốc)",
+   "note": "Dùng khi giá, lợi suất, chỉ số vượt lại một ngưỡng từng bị rơi xuống dưới. Thường đi với 'the … mark' hoặc 'the … level'.",
+   "ex": "Brent crude climbed back above $90 a barrel after OPEC+ signalled tighter supply.",
+   "exVi": "Dầu Brent leo trở lại trên 90 USD/thùng sau khi OPEC+ phát tín hiệu thắt chặt nguồn cung."
+  },
+  {
+   "t": "a raft of",
+   "k": "Thành ngữ",
+   "vi": "hàng loạt, một loạt",
+   "note": "Cách nói báo chí cho 'nhiều', hay đi với data, measures, reforms, earnings reports.",
+   "ex": "The government unveiled a raft of measures to revive the property market.",
+   "exVi": "Chính phủ công bố hàng loạt biện pháp nhằm vực dậy thị trường bất động sản."
+  },
+  {
+   "t": "cement bets that …",
+   "k": "Cụm từ",
+   "vi": "củng cố đặt cược rằng…",
+   "note": "'Cement' nghĩa đen là 'trát xi măng', nghĩa bóng là làm cho chắc chắn hơn. Báo tài chính hay dùng với kỳ vọng của thị trường về lãi suất.",
+   "ex": "Soft inflation figures cemented bets that the central bank would cut rates in March.",
+   "exVi": "Số liệu lạm phát dịu bớt đã củng cố đặt cược rằng ngân hàng trung ương sẽ hạ lãi suất vào tháng 3."
+  },
+  {
+   "t": "(be) poised to",
+   "k": "Cụm từ",
+   "vi": "sẵn sàng, sắp sửa (làm gì)",
+   "note": "Diễn tả điều gần như chắc chắn sắp xảy ra; trang trọng hơn 'about to'.",
+   "ex": "Vietnam's exports are poised to hit a record high this year.",
+   "exVi": "Xuất khẩu của Việt Nam sắp đạt mức cao kỷ lục trong năm nay."
+  },
+  {
+   "t": "tighten policy",
+   "k": "Cụm từ",
+   "vi": "thắt chặt chính sách (tiền tệ)",
+   "note": "Tức là tăng lãi suất hoặc rút bớt thanh khoản; ngược nghĩa với 'ease policy' (nới lỏng).",
+   "ex": "Few economists expect the central bank to tighten policy before the election.",
+   "exVi": "Ít nhà kinh tế dự đoán ngân hàng trung ương sẽ thắt chặt chính sách trước bầu cử."
+  },
+  {
+   "t": "policy-sensitive",
+   "k": "Từ",
+   "vi": "nhạy cảm với chính sách (lãi suất)",
+   "note": "Tính từ ghép, thường dùng cho lợi suất trái phiếu kỳ hạn ngắn (2 năm) vì nó phản ứng nhanh nhất với kỳ vọng về lãi suất điều hành.",
+   "ex": "The policy-sensitive two-year yield fell sharply after the jobs report.",
+   "exVi": "Lợi suất kỳ hạn 2 năm, vốn nhạy cảm với chính sách, giảm mạnh sau báo cáo việc làm."
+  },
+  {
+   "t": "add fuel to …",
+   "k": "Thành ngữ",
+   "vi": "đổ thêm dầu vào…, làm (xu hướng) mạnh thêm",
+   "note": "Dùng khi một sự kiện làm một xu hướng hoặc mối lo đang có trở nên mạnh hơn. Dạng đầy đủ: 'add fuel to the fire'.",
+   "ex": "Weak factory data added fuel to fears of a recession.",
+   "exVi": "Số liệu nhà máy yếu kém càng làm dấy lên nỗi lo suy thoái."
+  },
+  {
+   "t": "sell-off",
+   "k": "Từ",
+   "vi": "đợt bán tháo",
+   "note": "Danh từ (có gạch nối); động từ là 'sell off'. Bán tháo trái phiếu khiến giá giảm và lợi suất tăng.",
+   "ex": "The sell-off in tech shares wiped billions off the index.",
+   "exVi": "Đợt bán tháo cổ phiếu công nghệ đã thổi bay hàng tỷ USD khỏi chỉ số."
+  },
+  {
+   "t": "come in at",
+   "k": "Cụm động từ",
+   "vi": "đạt mức, ở mức (khi số liệu được công bố)",
+   "note": "Rất hay dùng khi báo số liệu thực tế công bố, thường so sánh với dự báo: 'came in at X, above forecasts of Y'.",
+   "ex": "Inflation came in at 3.2%, slightly below market expectations.",
+   "exVi": "Lạm phát ở mức 3,2%, thấp hơn một chút so với kỳ vọng của thị trường."
+  },
+  {
+   "t": "ratchet up",
+   "k": "Cụm động từ",
+   "vi": "nâng dần lên, đẩy lên",
+   "note": "'Ratchet' là bánh cóc chỉ quay một chiều, nên cụm này gợi ý tăng từng nấc và khó quay lại. Ngược nghĩa: 'ratchet down'.",
+   "ex": "Analysts ratcheted up their earnings forecasts for the bank.",
+   "exVi": "Các nhà phân tích nâng dự báo lợi nhuận của ngân hàng."
+  },
+  {
+   "t": "shrug off",
+   "k": "Cụm động từ",
+   "vi": "phớt lờ, bỏ qua (tin xấu)",
+   "note": "Dùng khi thị trường không bị ảnh hưởng bởi một tin tiêu cực.",
+   "ex": "Asian stocks shrugged off the tariff threat and closed higher.",
+   "exVi": "Chứng khoán châu Á phớt lờ mối đe dọa thuế quan và đóng cửa tăng điểm."
+  },
+  {
+   "t": "on the back of",
+   "k": "Thành ngữ",
+   "vi": "nhờ vào, được thúc đẩy bởi",
+   "note": "Chỉ nguyên nhân dẫn đến một diễn biến, thường là tích cực; tương đương 'thanks to', 'driven by'.",
+   "ex": "The dong strengthened on the back of strong FDI inflows.",
+   "exVi": "Đồng tiền Việt Nam mạnh lên nhờ dòng vốn FDI dồi dào."
+  }
+ ]
+}
