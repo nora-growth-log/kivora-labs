@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vault · Kivora Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>window.MathJax={tex:{inlineMath:[["$","$"]],displayMath:[["$$","$$"]]},svg:{fontCache:"global"},startup:{typeset:false}};</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+/* Vault: thư viện bài học của Nora. Cùng bảng màu với các tab khác của Kivora Labs. */
+:root{color-scheme:light;--bg:#FFF5FA;--card:#fff;--ink:#4A3856;--soft:#8A7896;--line:#F1DCEA;--brand:#E0588C;
+--lav:#E9DEFF;--lavD:#7A58D6;--mint:#D3F4E4;--mintD:#2A9A6E;--sky:#D7EAFF;--skyD:#3B7DD6;--butter:#FFF2C4;--butterD:#A87900;--peach:#FFE3D1;--peachD:#CC6830;--pink:#FFDDEA}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--line) 1.5px,transparent 1.6px);background-size:22px 22px;color:var(--ink);font:17px/1.65 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lavD);outline-offset:2px}
+.appnav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:6px;padding:8px 12px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:2px solid rgba(0,0,0,.05)}
+.appnav a{font:700 14px/1 Nunito,system-ui,sans-serif;text-decoration:none;color:#8A7896;padding:10px 16px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.appnav a.on{color:#fff;background:#8f7bd8}
+@media(max-width:440px){.appnav{gap:3px;padding-left:6px;padding-right:6px}.appnav a{padding:10px 9px;font-size:13px}}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 16px 120px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.2}
+.btn{border:2px solid var(--line);background:#fff;border-radius:99px;min-height:44px;padding:0 16px;font-weight:800;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn.pri{background:var(--lavD);border-color:var(--lavD);color:#fff}
+.btn.ok{background:var(--mintD);border-color:var(--mintD);color:#fff}
+.btn.danger{color:#b03a3a}
+.iconbtn{border:2px solid var(--line);background:#fff;border-radius:12px;width:44px;height:44px;display:inline-grid;place-items:center;font-weight:900}
+#status{font-size:13px;color:var(--soft);font-weight:700}
+/* ---------- Thư viện ---------- */
+.libhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 16px}
+.libhead h1{margin:0 auto 0 0;font-size:clamp(32px,6vw,42px);color:var(--brand)}
+.search{flex:1 1 220px;max-width:360px;border:2px solid var(--line);border-radius:99px;padding:10px 16px;background:#fff;min-height:44px}
+.subj{margin:22px 0 10px;font-size:22px;color:var(--lavD)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px 18px;text-align:left;box-shadow:0 4px 0 rgba(74,56,86,.06);display:flex;flex-direction:column;gap:6px;min-height:120px}
+.card:hover{border-color:#d9c6f0}
+.card b{font:700 19px/1.25 "Baloo 2",Nunito,sans-serif}
+.card small{color:var(--soft);font-size:13px}
+.empty{background:#fff;border:2px dashed var(--line);border-radius:20px;padding:28px;text-align:center;color:var(--soft)}
+/* ---------- Bài học ---------- */
+.lbar{position:sticky;top:57px;z-index:15;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;background:linear-gradient(var(--bg) 80%,transparent)}
+.lbar .sp{flex:1}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.toc{position:sticky;top:122px;max-height:calc(100vh - 140px);overflow:auto;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px;font-size:14px;line-height:1.35}
+.toc b{display:block;margin-bottom:6px;color:var(--soft);font-size:12px;letter-spacing:.04em}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:6px 8px;border-radius:8px}
+.toc a.h3{padding-left:20px;color:var(--soft);font-size:13px}
+.toc a:hover,.toc a.on{background:var(--lav)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.toc{display:none;position:fixed;inset:auto 10px 10px 10px;top:auto;max-height:60vh;z-index:30;box-shadow:0 20px 50px -20px rgba(60,40,80,.5)}.toc.open{display:block}}
+@media(min-width:901px){#tocBtn{display:none}}
+.paper{background:#fff;border:2px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,44px);box-shadow:0 6px 0 rgba(74,56,86,.05)}
+.ttl{font:800 clamp(28px,5vw,38px)/1.15 "Baloo 2",Nunito,sans-serif;color:var(--brand);margin:0 0 4px;outline:none}
+.meta{color:var(--soft);font-size:14px;margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.meta select,.meta input{border:2px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff;font-size:14px}
+/* nội dung */
+.doc{outline:none}
+.doc h2{font-size:clamp(24px,4vw,30px);color:var(--lavD);margin:38px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--lav)}
+.doc h2:first-child{margin-top:8px}
+.doc h3{font-size:21px;color:var(--peachD);margin:28px 0 10px}
+.doc p{margin:8px 0}
+.doc ul,.doc ol{margin:8px 0;padding-left:26px}
+.doc li{margin:4px 0}
+.doc .intro{font-size:18px;background:var(--lav);border-radius:14px;padding:14px 18px}
+.doc .def{background:#F4F0FF;border-left:5px solid var(--lavD);border-radius:10px;padding:8px 14px;margin:10px 0}
+.doc .def>p:first-child>b:first-child{color:var(--lavD)}
+.doc .ex{background:#EFFAF4;border-left:5px solid var(--mintD);border-radius:10px;padding:10px 16px;margin:12px 0}
+.doc .event{background:#FFF4EA;border-left:5px solid var(--peachD);border-radius:10px;padding:10px 16px;margin:12px 0}
+.doc .fx{background:#F3F8FF;border:2px solid var(--sky);border-radius:12px;padding:10px 14px;margin:12px 0;overflow-x:auto}
+.doc .fx p{font-size:14px;color:var(--soft);margin:4px 0 0}
+.doc .tip{background:var(--butter);border-radius:10px;padding:8px 14px}
+.doc mark{background:#fff1a8;color:inherit;border-radius:3px;padding:0 2px}
+.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;line-height:1.4}
+.doc .tbw{overflow-x:auto;margin:12px 0}
+.doc .tbw table{margin:0}
+.doc th,.doc td{border:1.5px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+.doc th{background:#FAF5FD;font-weight:800}
+.doc table.num td:not(:first-child),.doc table.num th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.doc tr.hl td{background:#FCE3E3;font-weight:800}
+.doc details.q{border:2px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
+.doc details.q>summary{padding:10px 14px;font-weight:800;cursor:pointer;list-style:none;position:relative;padding-left:40px}
+.doc details.q>summary::before{content:"❓";position:absolute;left:12px;top:10px}
+.doc details.q>summary::-webkit-details-marker{display:none}
+.doc details.q[open]>summary{border-bottom:2px dashed var(--line)}
+.doc details.q>div{padding:8px 14px;background:#FAFFFC;border-radius:0 0 12px 12px}
+.doc mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.doc mjx-container[display="true"]>svg{max-width:100%;height:auto}
+@media(max-width:600px){.lbar .lb{display:none}.lbar{gap:6px}.lbar .btn{padding:0 13px}.tbar{top:112px;max-height:40vh;overflow:auto}.wrap{padding-left:10px;padding-right:10px}.paper{border-radius:18px}}
+.doc mjx-container[display="true"]{margin:6px 0!important}
+/* che định nghĩa để tự nhớ lại */
+body.quiz .doc .def>p:first-child{cursor:pointer}
+body.quiz .doc .def:not(.peek)>p:first-child{color:transparent;text-shadow:0 0 9px rgba(74,56,86,.55)}
+body.quiz .doc .def:not(.peek)>p:first-child>b:first-child{color:var(--lavD);text-shadow:none}
+body.quiz .doc .def:not(.peek)>p:first-child *:not(b:first-child){color:transparent}
+body.quiz .doc .def:not(.peek) mjx-container{filter:blur(6px)}
+/* ---------- Chế độ sửa ---------- */
+body.edit .doc{min-height:300px;border-radius:12px;box-shadow:0 0 0 3px var(--lav)}
+body.edit .doc details.q>div{display:block}
+body.edit .doc details.q:not([open])>div{border-top:2px dashed var(--line)}
+.tbar{position:sticky;top:118px;z-index:14;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px;margin-bottom:14px;box-shadow:0 10px 24px -18px rgba(60,40,80,.5)}
+.tbar button{min-width:40px;height:40px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:800;padding:0 10px;font-size:14px}
+.tbar button.sw{min-width:30px;width:30px;padding:0;border-radius:50%}
+.tbar .sep{width:1px;height:28px;background:var(--line);margin:0 2px}
+.tbar .grp{display:flex;gap:4px;align-items:center}
+/* ---------- Hộp thoại ---------- */
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(60,40,80,.35);display:grid;place-items:center;padding:16px}
+.box{background:#fff;border-radius:22px;padding:20px;width:min(460px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 60px -20px rgba(60,40,80,.5)}
+.box h3{margin:0 0 8px;font-size:22px;color:var(--lavD)}
+.box label{display:block;font-size:13px;font-weight:800;color:var(--soft);margin:10px 0 4px}
+.box input,.box select,.box textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.box textarea{min-height:120px}
+.box .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.menu{position:absolute;right:0;top:50px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px;z-index:40;min-width:240px;box-shadow:0 20px 40px -20px rgba(60,40,80,.5)}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;font-weight:700;font-size:15px}
+.menu button:hover{background:var(--lav)}
+.rel{position:relative}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;z-index:60;max-width:90vw}
+@media print{.appnav,.lbar,.toc,.tbar,#toast{display:none!important}.layout{display:block}.paper{border:0;box-shadow:none;padding:0}body{background:#fff}.doc details.q>div{display:block}}
+</style>
+</head>
+<body>
+<nav class="appnav"><a href="./">Excel</a><a href="english.html">Từ vựng</a><a href="newsroom.html">Newsroom</a><a href="vault.html" class="on">Vault</a></nav>
+<div class="wrap">
+
+<section id="lib">
+  <div class="libhead">
+    <h1>Vault</h1>
+    <input id="q" class="search" type="search" placeholder="Tìm bài học hoặc thuật ngữ…" aria-label="Tìm bài học">
+    <button class="btn pri" id="newBtn">+ Bài mới</button>
+    <div class="rel"><button class="iconbtn" id="menuBtn" aria-label="Thêm lựa chọn">⋯</button>
+      <div class="menu" id="menu" hidden>
+        <button data-m="import">Nhập từ sổ sơ đồ tư duy cũ</button>
+        <button data-m="export">Xuất toàn bộ Vault (tệp sao lưu)</button>
+        <button data-m="sync" id="mSync">Đăng nhập để đồng bộ</button>
+      </div></div>
+  </div>
+  <div id="status"></div>
+  <div id="libList"></div>
+</section>
+
+<section id="les" hidden>
+  <div class="lbar">
+    <button class="btn" id="backBtn" aria-label="Về thư viện">←<span class="lb"> Thư viện</span></button>
+    <button class="btn" id="tocBtn" aria-label="Mục lục">☰<span class="lb"> Mục lục</span></button>
+    <span class="sp"></span>
+    <button class="btn" id="quizBtn" title="Che phần giải thích của định nghĩa để tự nhớ lại" aria-label="Che định nghĩa">🙈<span class="lb"> Che định nghĩa</span></button>
+    <button class="btn" id="qaBtn" aria-label="Mở hết đáp án">❓<span class="lb"> Mở hết đáp án</span></button>
+    <button class="btn pri" id="editBtn">✏️<span class="lb2"> Sửa</span></button>
+    <div class="rel"><button class="iconbtn" id="lmBtn" aria-label="Thêm lựa chọn cho bài">⋯</button>
+      <div class="menu" id="lmenu" hidden>
+        <button data-l="print">In hoặc lưu PDF</button>
+        <button data-l="dup">Nhân bản bài này</button>
+        <button data-l="del" class="danger">Xoá bài này</button>
+      </div></div>
+  </div>
+  <div class="tbar" id="tbar" hidden>
+    <div class="grp"><button data-c="h2" title="Tiêu đề lớn">Tiêu đề lớn</button><button data-c="h3" title="Tiêu đề nhỏ">Tiêu đề nhỏ</button><button data-c="p" title="Đoạn thường">Đoạn</button></div>
+    <span class="sep"></span>
+    <div class="grp"><button data-c="bold" aria-label="In đậm"><b>B</b></button><button data-c="italic" aria-label="In nghiêng"><i>I</i></button><button data-c="hl" aria-label="Tô nền vàng"><mark style="background:#fff1a8">Tô</mark></button>
+      <button class="sw" data-color="#c0392b" style="background:#c0392b" aria-label="Chữ đỏ"></button><button class="sw" data-color="#d35400" style="background:#d35400" aria-label="Chữ cam"></button><button class="sw" data-color="#1e8449" style="background:#1e8449" aria-label="Chữ xanh lá"></button><button class="sw" data-color="#1f6fb2" style="background:#1f6fb2" aria-label="Chữ xanh dương"></button><button class="sw" data-color="#7d3c98" style="background:#7d3c98" aria-label="Chữ tím"></button><button class="sw" data-color="#4A3856" style="background:#4A3856" aria-label="Chữ màu thường"></button>
+      <button data-c="clear" title="Bỏ định dạng chữ">Bỏ định dạng</button></div>
+    <span class="sep"></span>
+    <div class="grp"><button data-c="ul" title="Danh sách chấm">• Danh sách</button><button data-c="ol" title="Danh sách số">1. Danh sách</button></div>
+    <span class="sep"></span>
+    <div class="grp"><button data-c="def">Ô định nghĩa</button><button data-c="ex">Ô ví dụ</button><button data-c="event">Ô sự kiện</button><button data-c="fx">Công thức</button><button data-c="q">Câu hỏi</button><button data-c="table">Bảng</button></div>
+    <span class="sep"></span>
+    <div class="grp"><button data-c="undo" aria-label="Hoàn tác">↶</button><button data-c="redo" aria-label="Làm lại">↷</button><button data-c="done" style="background:var(--mintD);color:#fff;border-color:var(--mintD)">✓ Xong</button></div>
+  </div>
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="Mục lục"></nav>
+    <article class="paper">
+      <h1 class="ttl" id="ttl"></h1>
+      <div class="meta" id="meta"></div>
+      <div class="doc" id="doc"></div>
+    </article>
+  </div>
+</section>
+</div>
+<div id="toast" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const LS="kivora-vault-v1",LSS="kivora-vault-seen";
+let lessons={},cur=null,editing=false,pending={},timers={};
+let toastT=0;function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2600)}
+function setStatus(t){$("status").textContent=t||""}
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||"{}");if(o&&typeof o==="object")lessons=o}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(lessons))}catch(e){}}
+function seenGet(){try{return JSON.parse(localStorage.getItem(LSS)||"{}")}catch(e){return{}}}
+function seenSet(o){try{localStorage.setItem(LSS,JSON.stringify(o))}catch(e){}}
+const valid=l=>l&&typeof l==="object"&&typeof l.title==="string"&&typeof l.html==="string";
+
+/* ---------- Làm sạch HTML (chỉ giữ thẻ an toàn) ---------- */
+const OK_TAGS=new Set("P H2 H3 H4 B STRONG I EM U MARK SPAN BR UL OL LI DIV TABLE THEAD TBODY TR TH TD DETAILS SUMMARY A SUB SUP CODE BLOCKQUOTE HR".split(" "));
+const OK_CLS=new Set(["def","ex","event","fx","tip","intro","q","tb","num","hl","tbw"]);
+function clean(html){const d=new DOMParser().parseFromString("<div>"+html+"</div>","text/html").body.firstChild;
+  (function walk(n){for(const c of [...n.childNodes]){if(c.nodeType===3)continue;if(c.nodeType!==1){c.remove();continue}
+    if(c.tagName==="FONT"){const s=document.createElement("span");if(c.color)s.style.color=c.color;s.append(...c.childNodes);c.replaceWith(s);walk(s);continue}
+    if(!OK_TAGS.has(c.tagName)){if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|svg|SVG|MJX-CONTAINER|IMG|VIDEO|AUDIO)$/i.test(c.tagName)){c.remove();continue}const f=document.createDocumentFragment();f.append(...c.childNodes);c.replaceWith(f);walk(n);return}
+    for(const a of [...c.attributes]){const k=a.name.toLowerCase();
+      if(k==="class"){const v=a.value.split(/\s+/).filter(x=>OK_CLS.has(x));v.length?c.setAttribute("class",v.join(" ")):c.removeAttribute("class")}
+      else if(k==="style"){const col=c.style.color,bg=c.style.backgroundColor;c.removeAttribute("style");if(col)c.style.color=col;if(bg&&c.tagName!=="TD")c.style.backgroundColor=bg}
+      else if(k==="href"){if(!/^(https?:|#)/i.test(a.value))c.removeAttribute("href")}
+      else if(!(["colspan","rowspan","open","id"].includes(k)))c.removeAttribute(a.name)}
+    walk(c)}})(d);
+  return d.innerHTML}
+
+/* ---------- Thư viện ---------- */
+function plainText(html){return new DOMParser().parseFromString(html,"text/html").body.textContent||""}
+function renderLib(){const q=$("q").value.trim().toLowerCase();const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").toLowerCase();const nq=norm(q);
+  const arr=Object.entries(lessons).filter(([id,l])=>valid(l)&&(!nq||norm(l.title+" "+(l.subject||"")).includes(nq)||norm(plainText(l.html)).includes(nq)));
+  const by={};for(const [id,l] of arr)(by[l.subject||"Chưa xếp môn"]||(by[l.subject||"Chưa xếp môn"]=[])).push([id,l]);
+  const subs=Object.keys(by).sort((a,b)=>a==="Chưa xếp môn"?1:b==="Chưa xếp môn"?-1:a.localeCompare(b,"vi"));
+  const cmp=(a,b)=>a[1].title.localeCompare(b[1].title,"vi",{numeric:true});
+  $("libList").innerHTML=subs.length?subs.map(s=>`<h2 class="subj">${esc(s)}</h2><div class="grid">${by[s].sort(cmp).map(([id,l])=>{const n=(l.html.match(/<h2/g)||[]).length,qn=(l.html.match(/<details/g)||[]).length;
+    return `<button class="card" data-open="${esc(id)}"><b>${esc(l.title)}</b><small>${n?n+" phần":""}${n&&qn?" · ":""}${qn?qn+" câu hỏi ôn tập":""}</small><small>Sửa lần cuối ${new Date(l.updated||l.created||Date.now()).toLocaleDateString("vi-VN")}</small></button>`}).join("")}</div>`).join("")
+    :`<div class="empty">${q?"Không tìm thấy bài nào.":"Vault chưa có bài nào. Bấm <b>+ Bài mới</b>, hoặc ⋯ → <b>Nhập từ sổ sơ đồ tư duy cũ</b>."}</div>`}
+$("libList").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash="#/"+encodeURIComponent(b.dataset.open)});
+$("q").addEventListener("input",renderLib);
+
+/* ---------- Mở bài ---------- */
+function route(){const m=location.hash.match(/^#\/(.+)$/);const id=m&&decodeURIComponent(m[1]);
+  if(id&&lessons[id]){if(editing&&cur&&cur!==id)finishEdit();cur=id;$("lib").hidden=true;$("les").hidden=false;renderLesson();window.scrollTo(0,0)}
+  else{if(editing)finishEdit();cur=null;$("les").hidden=true;$("lib").hidden=false;document.body.classList.remove("quiz");renderLib()}}
+window.addEventListener("hashchange",route);
+$("backBtn").onclick=()=>{location.hash=""};
+function subjects(){return [...new Set(Object.values(lessons).filter(valid).map(l=>l.subject||"").filter(Boolean))].sort((a,b)=>a.localeCompare(b,"vi"))}
+function renderLesson(){const l=lessons[cur];if(!l)return;
+  $("ttl").textContent=l.title;$("ttl").contentEditable=editing?"plaintext-only":"false";
+  if(editing&&$("ttl").contentEditable!=="plaintext-only")$("ttl").contentEditable="true";
+  $("meta").innerHTML=editing?`Môn: <input id="subIn" list="subList" value="${esc(l.subject||"")}" placeholder="Tên môn"><datalist id="subList">${subjects().map(s=>`<option value="${esc(s)}">`).join("")}</datalist>`
+    :`<span>📚 ${esc(l.subject||"Chưa xếp môn")}</span><span>· Sửa lần cuối ${new Date(l.updated||Date.now()).toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"})}</span>`;
+  const doc=$("doc");doc.innerHTML=l.html;doc.contentEditable=editing?"true":"false";
+  doc.querySelectorAll("table").forEach(t=>{if(!t.parentElement.classList.contains("tbw")){const w=document.createElement("div");w.className="tbw";t.replaceWith(w);w.append(t)}});
+  let i=0;doc.querySelectorAll("h2,h3").forEach(h=>h.id="s"+(++i));
+  $("toc").innerHTML=`<b>MỤC LỤC</b>`+[...doc.querySelectorAll("h2,h3")].map(h=>`<a href="#${h.id}" class="${h.tagName.toLowerCase()}" data-toc="${h.id}">${esc(h.textContent)}</a>`).join("");
+  $("tbar").hidden=!editing;$("editBtn").hidden=editing;$("quizBtn").hidden=editing;$("qaBtn").hidden=editing;
+  document.body.classList.toggle("edit",editing);
+  if(editing){doc.querySelectorAll("details.q").forEach(d=>d.open=true)}else typeset(doc)}
+let mjTries=0;function typeset(el){if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([el]).catch(()=>{})}else if(mjTries++<40)setTimeout(()=>typeset(el),250)}
+$("toc").addEventListener("click",e=>{const a=e.target.closest("[data-toc]");if(!a)return;e.preventDefault();const h=$(a.dataset.toc);if(h)h.scrollIntoView({behavior:"smooth",block:"start"});$("toc").classList.remove("open")});
+$("tocBtn").onclick=()=>$("toc").classList.toggle("open");
+$("quizBtn").onclick=()=>{const on=!document.body.classList.contains("quiz");document.body.classList.toggle("quiz",on);$("quizBtn").innerHTML=on?"👀<span class=\"lb\"> Hiện định nghĩa</span>":"🙈<span class=\"lb\"> Che định nghĩa</span>";$("doc").querySelectorAll(".def.peek").forEach(d=>d.classList.remove("peek"));if(on)toast("Đọc thuật ngữ, tự nói định nghĩa, rồi chạm vào ô để kiểm tra")};
+$("doc").addEventListener("click",e=>{if(editing||!document.body.classList.contains("quiz"))return;const d=e.target.closest(".def");if(d)d.classList.toggle("peek")});
+$("qaBtn").onclick=()=>{const ds=[...$("doc").querySelectorAll("details.q")];const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);$("qaBtn").innerHTML=open?"❓<span class=\"lb\"> Đóng hết đáp án</span>":"❓<span class=\"lb\"> Mở hết đáp án</span>"};
+
+/* ---------- Sửa bài ---------- */
+$("editBtn").onclick=()=>{editing=true;document.body.classList.remove("quiz");renderLesson();$("doc").focus()};
+function collect(){const l=lessons[cur];if(!l)return false;const doc=$("doc");
+  const c=doc.cloneNode(true);c.querySelectorAll(".tbw").forEach(w=>w.replaceWith(...w.childNodes));c.querySelectorAll("h2[id],h3[id]").forEach(h=>h.removeAttribute("id"));c.querySelectorAll("details").forEach(d=>d.removeAttribute("open"));
+  const html=clean(c.innerHTML),title=($("ttl").textContent||"").trim()||"Bài chưa đặt tên",sub=$("subIn")?$("subIn").value.trim():l.subject||"";
+  if(html===l.html&&title===l.title&&sub===(l.subject||""))return false;
+  l.html=html;l.title=title;l.subject=sub;l.updated=Date.now();l.edited=true;queueSave(cur);return true}
+function finishEdit(){collect();editing=false;if(cur&&lessons[cur])renderLesson();toast("Đã lưu")}
+let autoT=0;
+$("doc").addEventListener("input",()=>{if(!editing)return;clearTimeout(autoT);autoT=setTimeout(collect,1500)});
+$("ttl").addEventListener("input",()=>{if(!editing)return;clearTimeout(autoT);autoT=setTimeout(collect,1500)});
+document.addEventListener("change",e=>{if(e.target.id==="subIn")collect()});
+$("ttl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("doc").focus()}});
+$("doc").addEventListener("paste",e=>{if(!editing)return;e.preventDefault();const t=(e.clipboardData||window.clipboardData).getData("text/plain");document.execCommand("insertText",false,t)});
+$("tbar").addEventListener("pointerdown",e=>{if(e.target.closest("button"))e.preventDefault()});
+function blockOf(node){const doc=$("doc");while(node&&node!==doc&&!(node.nodeType===1&&/^(P|H2|H3|LI|DIV|DETAILS|TABLE|UL|OL)$/.test(node.tagName)&&node.parentNode===doc))node=node.parentNode;return node&&node!==doc?node:null}
+function insertBlock(html){const doc=$("doc");const sel=getSelection();let b=sel.rangeCount?blockOf(sel.anchorNode):null;
+  const t=document.createElement("template");t.innerHTML=html;const frag=t.content;const first=frag.firstElementChild;
+  if(b)b.after(frag);else doc.append(frag);
+  if(first){const r=document.createRange();const target=first.querySelector("p,summary,td,th")||first;r.selectNodeContents(target);sel.removeAllRanges();sel.addRange(r)}
+  doc.dispatchEvent(new Event("input"))}
+$("tbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!editing)return;const c=b.dataset.c,col=b.dataset.color;
+  try{document.execCommand("styleWithCSS",false,true)}catch(x){}
+  if(col){document.execCommand("foreColor",false,col);return}
+  const selTxt=String(getSelection()||"");
+  switch(c){
+    case"h2":case"h3":case"p":document.execCommand("formatBlock",false,"<"+c+">");break;
+    case"bold":document.execCommand("bold");break;
+    case"italic":document.execCommand("italic");break;
+    case"hl":document.execCommand("hiliteColor",false,"#fff1a8")||document.execCommand("backColor",false,"#fff1a8");break;
+    case"clear":document.execCommand("removeFormat");break;
+    case"ul":document.execCommand("insertUnorderedList");break;
+    case"ol":document.execCommand("insertOrderedList");break;
+    case"def":insertBlock(`<div class="def"><p><b>${esc(selTxt||"Thuật ngữ")}</b> (tiếng Anh): giải thích…</p></div>`);break;
+    case"ex":insertBlock(`<div class="ex"><p><b>Ví dụ:</b> ${esc(selTxt||"…")}</p></div>`);break;
+    case"event":insertBlock(`<div class="event"><p><b>📌 ${esc(selTxt||"Tên sự kiện")}</b></p><ol><li>Chuyện gì đã xảy ra…</li></ol></div>`);break;
+    case"fx":insertBlock(`<div class="fx">$$${esc(selTxt||"\\text{Kết quả} = \\dfrac{a}{b}")}$$<p>Giải thích ký hiệu…</p></div>`);toast("Công thức viết giữa hai cặp $$ … $$, hiện đẹp khi bấm Xong");break;
+    case"q":insertBlock(`<details class="q" open><summary>${esc(selTxt||"Câu hỏi?")}</summary><div><p>Đáp án…</p></div></details>`);break;
+    case"table":{const td=cellAtCaret();if(td){rowColDlg(td);break}}insertBlock(`<table class="tb"><thead><tr><th>Cột 1</th><th>Cột 2</th><th>Cột 3</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table>`);toast("Muốn thêm dòng hoặc cột: đặt con trỏ trong bảng rồi bấm Bảng");break;
+    case"undo":document.execCommand("undo");break;
+    case"redo":document.execCommand("redo");break;
+    case"done":finishEdit();break}});
+function cellAtCaret(){const sel=getSelection();if(!sel.rangeCount)return null;let n=sel.anchorNode;while(n&&n.nodeType!==1)n=n.parentNode;const td=n&&n.closest&&n.closest("td,th");return td&&$("doc").contains(td)?td:null}
+async function rowColDlg(td){const k=await choose("Bảng",["Thêm dòng bên dưới","Thêm cột bên phải","Xoá dòng này","Xoá cột này","Tô đỏ dòng này (dòng ví dụ)"]);if(k==null)return;
+  const tr=td.parentNode,tbl=td.closest("table"),ci=[...tr.children].indexOf(td);
+  if(k===0){const nr=document.createElement("tr");for(let i=0;i<tr.children.length;i++)nr.appendChild(document.createElement("td"));tr.after(nr)}
+  if(k===1)tbl.querySelectorAll("tr").forEach(r=>{const c=r.children[ci];if(c){const x=document.createElement(c.tagName.toLowerCase());c.after(x)}});
+  if(k===2&&tbl.querySelectorAll("tr").length>1)tr.remove();
+  if(k===3)tbl.querySelectorAll("tr").forEach(r=>{if(r.children.length>1&&r.children[ci])r.children[ci].remove()});
+  if(k===4)tr.classList.toggle("hl");
+  $("doc").dispatchEvent(new Event("input"))}
+
+/* ---------- Hộp thoại ---------- */
+function modal(inner,onReady){return new Promise(res=>{const d=document.createElement("div");d.className="dlg";d.innerHTML=`<div class="box">${inner}</div>`;document.body.appendChild(d);
+  const done=v=>{d.remove();res(v)};d.addEventListener("click",e=>{if(e.target===d)done(null);const b=e.target.closest("[data-r]");if(b)done(b.dataset.r)});onReady&&onReady(d,done)})}
+async function choose(title,opts){const r=await modal(`<h3>${esc(title)}</h3>${opts.map((o,i)=>`<button class="btn" style="width:100%;margin:4px 0;justify-content:flex-start" data-r="${i}">${esc(o)}</button>`).join("")}<div class="row"><button class="btn" data-r="x">Huỷ</button></div>`);return r==null||r==="x"?null:+r}
+async function confirmBox(title,msg,ok){return await modal(`<h3>${esc(title)}</h3><p>${esc(msg)}</p><div class="row"><button class="btn" data-r="0">Huỷ</button><button class="btn pri" data-r="1">${esc(ok)}</button></div>`)==="1"}
+
+/* ---------- Bài mới, xoá, nhân bản ---------- */
+$("newBtn").onclick=async()=>{let out=null;await modal(`<h3>Bài mới</h3><label for="nT">Tên bài</label><input id="nT" placeholder="Ví dụ: Chương 3 – Cách chứng khoán được giao dịch"><label for="nS">Môn</label><input id="nS" list="nSL" placeholder="Ví dụ: Đầu tư"><datalist id="nSL">${subjects().map(s=>`<option value="${esc(s)}">`).join("")}</datalist><div class="row"><button class="btn" data-r="0">Huỷ</button><button class="btn pri" id="nOk">Tạo</button></div>`,(d,done)=>{d.querySelector("#nT").focus();
+    d.querySelector("#nOk").onclick=()=>{out={t:d.querySelector("#nT").value.trim(),s:d.querySelector("#nS").value.trim()};done(1)}});
+  if(!out)return;const id="l"+uid();lessons[id]={title:out.t||"Bài chưa đặt tên",subject:out.s,html:`<h2>Phần 1</h2><div class="def"><p><b>Thuật ngữ</b> (tiếng Anh): giải thích…</p></div><ul><li>Ý chính…</li></ul>`,created:Date.now(),updated:Date.now()};
+  queueSave(id);editing=true;location.hash="#/"+encodeURIComponent(id)};
+$("lmBtn").onclick=e=>{e.stopPropagation();$("lmenu").hidden=!$("lmenu").hidden};
+$("menuBtn").onclick=e=>{e.stopPropagation();$("menu").hidden=!$("menu").hidden};
+document.addEventListener("click",e=>{if(!e.target.closest(".rel")){$("menu").hidden=true;$("lmenu").hidden=true}});
+$("lmenu").addEventListener("click",async e=>{const k=e.target.dataset.l;$("lmenu").hidden=true;const l=lessons[cur];if(!k||!l)return;
+  if(k==="print"){document.querySelectorAll("#doc details").forEach(d=>d.open=true);window.print()}
+  if(k==="dup"){const id="l"+uid();lessons[id]={...l,title:l.title+" (bản sao)",created:Date.now(),updated:Date.now()};queueSave(id);location.hash="#/"+encodeURIComponent(id)}
+  if(k==="del"&&await confirmBox("Xoá bài?",`Xoá “${l.title}” khỏi Vault trên mọi thiết bị. Không hoàn tác được.`,"Xoá")){const id=cur;delete lessons[id];editing=false;queueSave(id,true);location.hash=""}});
+
+/* ---------- Chuyển sơ đồ tư duy cũ thành bài học ---------- */
+const TCI=["","#c0392b","#d35400","#b7950b","#1e8449","#1f6fb2","#7d3c98","#3b3342"];
+const SPLIT=/^(\*\*[^*\n]+\*\*(?:[ \t]*\([^()\n]*\))?)[ \t]*[:=][ \t]*([\s\S]+)$/;
+function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/==(.+?)==/g,"<mark>$1</mark>").replace(/\{c([1-7])\}(.+?)\{\/c\}/g,(m,i,t)=>`<span style="color:${TCI[+i]}">${t}</span>`).replace(/\n/g,"<br>")}
+function mapToHtml(m){const out=[];const strip=t=>String(t||"").replace(/^\*\*(.+)\*\*$/,"$1");
+  function one(n){const t=String(n.t||""),kids=(n.c||[]);const sp=t.match(SPLIT);
+    if(sp&&/❓/.test(sp[1]))return `<details class="q"><summary>${inl(sp[1].replace(/\*\*/g,"").replace("❓","").trim())}</summary><div><p>${inl(sp[2])}</p></div></details>`;
+    if(sp)return `<div class="def"><p>${inl(sp[1])}: ${inl(sp[2])}</p>${kids.length?list(kids):""}</div>`;
+    if(/^📌/.test(t))return `<div class="event"><p><b>${inl(t.replace(/\*\*/g,""))}</b></p>${list(kids)}</div>`;
+    return null}
+  function list(kids){let h="",ul=[];const flush=()=>{if(ul.length){h+="<ul>"+ul.join("")+"</ul>";ul=[]}};
+    for(const k of kids){const b=one(k);if(b){flush();h+=b;continue}const t=String(k.t||"");
+      if((k.c||[]).length){const inner=list(k.c);ul.push(`<li>${inl(t)}${inner}</li>`)}else ul.push(`<li>${inl(t)}</li>`)}
+    flush();return h}
+  for(const s of (m.root&&m.root.c)||[]){out.push(`<h2>${inl(strip(s.t))}</h2>`);
+    for(const n of s.c||[]){const b=one(n);if(b){out.push(b);continue}
+      if((n.c||[]).length){out.push(`<h3>${inl(strip(n.t))}</h3>`+list(n.c))}else out.push(`<ul><li>${inl(n.t)}</li></ul>`)}}
+  return clean(out.join("\n"))}
+function convertMaps(maps,quiet){let n=0;const seen=seenGet();
+  for(const [mid,m] of Object.entries(maps||{})){if(!m||!m.root)continue;const id="mm-"+mid;
+    if(lessons[id]||seen["mm:"+mid])continue;if(SKIP_MAPS[mid]&&lessons[SKIP_MAPS[mid]]){seen["mm:"+mid]=1;continue}
+    lessons[id]={title:m.title||"Bài từ sơ đồ",subject:m.subject||"",html:mapToHtml(m),created:m.created||Date.now(),updated:Date.now(),from:"mindmap"};seen["mm:"+mid]=1;queueSave(id);n++}
+  seenSet(seen);if(n&&!quiet)toast("Đã chuyển "+n+" sơ đồ thành bài học");return n}
+const SKIP_MAPS={ch2:"dautu-ch2"};
+
+/* ---------- Bài do Claude soạn sẵn (thư mục vault/ trong repo) ---------- */
+async function applySeeds(){let j=null;try{const r=await fetch("vault/index.json?t="+Date.now());if(r.ok)j=await r.json()}catch(e){}
+  if(!j||!Array.isArray(j.lessons))return;const seen=seenGet();let n=0;
+  for(const it of j.lessons){if(!it||!it.id||!it.file)continue;const key="seed:"+it.id+"@"+(it.v||1);if(seen[key])continue;
+    if(lessons[it.id]&&(lessons[it.id].v||1)>=(it.v||1)){seen[key]=1;continue}
+    if(lessons[it.id]&&lessons[it.id].edited){seen[key]=1;continue}
+    try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const l=await r.json();if(valid(l)){lessons[it.id]={...l,v:it.v||1,created:l.created||Date.now(),updated:Date.now()};queueSave(it.id);n++}seen[key]=1}catch(e){}}
+  seenSet(seen);if(n){toast("Có "+n+" bài học mới trong Vault");route()}}
+
+/* ---------- Nhập, xuất ---------- */
+$("menu").addEventListener("click",async e=>{const k=e.target.dataset.m;$("menu").hidden=true;if(!k)return;
+  if(k==="export"){const txt=JSON.stringify({app:"kivora-vault",exported:Date.now(),lessons});try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="vault-sao-luu.json";document.body.appendChild(a);a.click();a.remove()}catch(x){}toast("Đã tải tệp vault-sao-luu.json")}
+  if(k==="import"){let txt=null;await modal(`<h3>Nhập dữ liệu</h3><p>Dán dữ liệu đã xuất từ sổ sơ đồ tư duy cũ (hoặc tệp sao lưu Vault), hoặc chọn tệp .json.</p><input type="file" id="iF" accept=".json,application/json"><label for="iA">Hoặc dán vào đây</label><textarea id="iA"></textarea><div class="row"><button class="btn" data-r="0">Huỷ</button><button class="btn pri" id="iOk">Nhập</button></div>`,(d,done)=>{
+      d.querySelector("#iOk").onclick=async()=>{let t=d.querySelector("#iA").value.trim();const f=d.querySelector("#iF").files[0];if(!t&&f)t=await f.text();txt=t;done(1)}});
+    if(!txt)return;let o;try{o=JSON.parse(txt)}catch(x){toast("Dữ liệu không đúng định dạng");return}
+    if(o&&o.lessons){let n=0;for(const [id,l] of Object.entries(o.lessons))if(valid(l)){lessons[id]=l;queueSave(id);n++}toast("Đã nhập "+n+" bài");renderLib();return}
+    const maps=o&&o.maps&&typeof o.maps==="object"?o.maps:o;const seen=seenGet();for(const k2 of Object.keys(maps||{}))delete seen["mm:"+k2];seenSet(seen);
+    const n=convertMaps(maps,true);toast(n?"Đã chuyển "+n+" sơ đồ thành bài học":"Không có sơ đồ mới để chuyển");renderLib()}
+  if(k==="sync"){if(!FBA)return;if(user)FBA.auth.signOut();else{try{sessionStorage.removeItem("kivora-vault-later")}catch(x){}gate(true)}}});
+
+/* ---------- Đồng bộ Firebase (tài khoản chung Kivora Labs / My Life Dashboard) ---------- */
+const CFG={apiKey:"AIzaSyBOUCXDR6U5h9DBkeKzLmcuhOqZbscCsnY",authDomain:"nora-apps-e3607.firebaseapp.com",projectId:"nora-apps-e3607",storageBucket:"nora-apps-e3607.firebasestorage.app",messagingSenderId:"858032496117",appId:"1:858032496117:web:02e8a0e223caeddc7994bc"};
+let FBA=null,user=null,col=null,unsub=null;try{if(window.firebase){firebase.initializeApp(CFG);FBA={auth:firebase.auth(),db:firebase.firestore()}}}catch(e){FBA=null}
+const DOC=id=>"vault_"+id.replace(/[^A-Za-z0-9_-]/g,"_");
+function queueSave(id,del){pending[id]=del?"del":"set";lsSave();clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),600);if(!cur)renderLib()}
+async function flush(id){if(!col){setStatus(user?"Đang chờ kết nối…":"Đã lưu trên máy này");return}const what=pending[id];if(!what)return;
+  try{if(what==="del")await col.doc(DOC(id)).delete();else{const l=lessons[id];if(!l){delete pending[id];return}await col.doc(DOC(id)).set({kind:"vault",lid:id,data:JSON.stringify(l),updated:l.updated||Date.now()})}
+    if(pending[id]===what)delete pending[id];setStatus("Đã đồng bộ")}catch(e){setStatus("Chưa đồng bộ được"+(e&&e.code?" ("+e.code+")":"")+" · vẫn lưu trên máy này")}}
+function updSync(){const b=$("mSync");b.hidden=!FBA;b.textContent=user?"Đăng xuất ("+(user.email||"")+")":"Đăng nhập để đồng bộ"}
+function fbErr(e){const c=(e&&e.code)||"";return /invalid-email/.test(c)?"Email chưa đúng định dạng.":/(wrong-password|user-not-found|invalid-credential|invalid-login)/.test(c)?"Email hoặc mật khẩu chưa đúng.":/too-many-requests/.test(c)?"Thử sai nhiều lần quá, đợi một lát rồi thử lại.":/network/.test(c)?"Không có mạng.":"Có lỗi xảy ra"+(c?" ("+c+")":"")+"."}
+function gate(show){let g=$("gate");if(!show){if(g)g.remove();return}if(g)return;g=document.createElement("div");g.id="gate";g.className="dlg";
+  g.innerHTML=`<form class="box" id="gForm"><h3>Đăng nhập</h3><p>Dùng tài khoản chung của Kivora Labs và My Life Dashboard để Vault đồng bộ giữa điện thoại, iPad và máy tính.</p><label for="gE">Email</label><input id="gE" type="email" autocomplete="email" required><label for="gP">Mật khẩu</label><input id="gP" type="password" autocomplete="current-password" minlength="6" required><p id="gM" role="alert" style="min-height:1.4em;color:#a33a3a"></p><div class="row"><button class="btn" type="button" id="gL">Để sau</button><button class="btn pri" type="submit">Đăng nhập</button></div></form>`;
+  document.body.appendChild(g);g.querySelector("#gL").onclick=()=>{try{sessionStorage.setItem("kivora-vault-later","1")}catch(x){}gate(false)};
+  g.querySelector("#gForm").addEventListener("submit",e=>{e.preventDefault();const m=g.querySelector("#gM");m.textContent="Đang đăng nhập…";FBA.auth.signInWithEmailAndPassword(g.querySelector("#gE").value.trim(),g.querySelector("#gP").value).catch(x=>m.textContent=fbErr(x))})}
+async function migrateFromMindmap(){let maps=null;try{const s=await FBA.db.collection("users").doc(user.uid).collection("lumora").doc("mindmap").get();if(s.exists&&s.data().data)maps=JSON.parse(s.data().data)}catch(e){}
+  let local=null;try{local=JSON.parse(localStorage.getItem("mindbook-maps-v1")||"null")}catch(e){}
+  const all={...(local&&typeof local==="object"?(local.maps||local):{}),...(maps||{})};return convertMaps(all)}
+function startSync(){let first=true;
+  unsub=col.where("kind","==","vault").onSnapshot(s=>{const remote=new Set();let changed=false;
+    for(const ch of s.docChanges()){const d=ch.doc.data(),id=d&&d.lid;if(!id)continue;if(ch.type!=="removed")remote.add(id);if(pending[id])continue;
+      if(ch.type==="removed"){if(lessons[id]){delete lessons[id];changed=true}}
+      else{let l=null;try{l=JSON.parse(d.data)}catch(e){}if(valid(l)&&(!lessons[id]||(l.updated||0)>=(lessons[id].updated||0))){if(!(editing&&id===cur)){lessons[id]=l;changed=true}}}}
+    if(first&&!s.metadata.fromCache){s.docs.forEach(d=>remote.add(d.data().lid));for(const id of Object.keys(lessons))if(!remote.has(id))queueSave(id);first=false;
+      migrateFromMindmap().then(()=>applySeeds());setStatus("Đã đồng bộ")}
+    lsSave();if(changed){if(cur&&!editing&&lessons[cur])renderLesson();else if(cur&&!lessons[cur])location.hash="";else if(!cur)renderLib()}},
+  err=>setStatus("Chưa đồng bộ được"+(err&&err.code?" ("+err.code+")":"")+" · vẫn lưu trên máy này"))}
+
+lsLoad();route();
+if(!FBA){setStatus("Đang lưu trên máy này");let local=null;try{local=JSON.parse(localStorage.getItem("mindbook-maps-v1")||"null")}catch(e){}if(local)convertMaps(local.maps||local);applySeeds()}
+else FBA.auth.onAuthStateChanged(u=>{user=u;updSync();if(unsub){unsub();unsub=null}col=null;
+  if(!u){setStatus("Chưa đăng nhập · đang lưu trên máy này");let later=false;try{later=!!sessionStorage.getItem("kivora-vault-later")}catch(x){}if(!later)gate(true);applySeeds();return}
+  gate(false);setStatus("Đang đồng bộ…");col=FBA.db.collection("users").doc(u.uid).collection("lumora");for(const id of Object.keys(pending))flush(id);startSync()});
+updSync();
+</script>
+</body>
