@@ -129,6 +129,8 @@ body.edit .doc details.q:not([open])>div{border-top:2px dashed var(--line)}
 .menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;font-weight:700;font-size:15px}
 .menu button:hover{background:var(--lav)}
 .rel{position:relative}
+#lightbox{position:fixed;inset:0;z-index:70;background:rgba(40,28,52,.85);overflow:auto;-webkit-overflow-scrolling:touch;padding:50px 10px 20px}#lightbox img{display:block;width:max(100%,860px);max-width:none;height:auto;margin:0 auto;background:#fff;border-radius:10px}#lightbox button{position:fixed;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;font-weight:900}#lightbox p{position:fixed;top:14px;left:14px;margin:0;color:#fff;font-size:13px;font-weight:700}
+.doc figure.fig img{cursor:zoom-in}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;z-index:60;max-width:90vw}
 @media print{.appnav,.lbar,.toc,.tbar,#toast{display:none!important}.layout{display:block}.paper{border:0;box-shadow:none;padding:0}body{background:#fff}.doc details.q>div{display:block}}
 </style>
@@ -266,7 +268,8 @@ document.querySelector(".tocpeek").addEventListener("click",e=>{e.stopPropagatio
 document.addEventListener("click",e=>{if(!e.target.closest("#toc"))$("toc").classList.remove("open")});
 let lastY=0;addEventListener("scroll",()=>{const y=scrollY;if(!cur){lastY=y;return}if(y>lastY+8&&y>140)document.body.classList.add("hidebar");else if(y<lastY-8||y<60)document.body.classList.remove("hidebar");lastY=y},{passive:true});
 $("quizBtn").onclick=()=>{const on=!document.body.classList.contains("quiz");document.body.classList.toggle("quiz",on);$("quizBtn").innerHTML=on?"👀<span class=\"lb\"> Hiện định nghĩa</span>":"🙈<span class=\"lb\"> Che định nghĩa</span>";$("doc").querySelectorAll(".def.peek").forEach(d=>d.classList.remove("peek"));if(on)toast("Đọc thuật ngữ, tự nói định nghĩa, rồi chạm vào ô để kiểm tra")};
-$("doc").addEventListener("click",e=>{if(editing||!document.body.classList.contains("quiz"))return;const d=e.target.closest(".def");if(d)d.classList.toggle("peek")});
+$("doc").addEventListener("click",e=>{const im=!editing&&e.target.closest("figure.fig img");if(im){const lb=document.createElement("div");lb.id="lightbox";lb.innerHTML=`<p>Vuốt hoặc kéo để xem hết hình</p><button aria-label="Đóng">✕</button><img src="${im.getAttribute("src")}" alt="">`;lb.onclick=ev=>{if(ev.target.tagName!=="IMG")lb.remove()};document.body.appendChild(lb);return}
+  if(editing||!document.body.classList.contains("quiz"))return;const d=e.target.closest(".def");if(d)d.classList.toggle("peek")});
 $("qaBtn").onclick=()=>{const ds=[...$("doc").querySelectorAll("details.q")];const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);$("qaBtn").innerHTML=open?"❓<span class=\"lb\"> Đóng hết đáp án</span>":"❓<span class=\"lb\"> Mở hết đáp án</span>"};
 
 /* ---------- Sửa bài ---------- */
