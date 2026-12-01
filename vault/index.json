@@ -1,6 +1,14 @@
 {
  "lessons": [
   {
+   "id": "dautu-ch1",
+   "file": "dautu-ch1.json",
+   "v": 1,
+   "replaces": [
+    "mm-ch1"
+   ]
+  },
+  {
    "id": "dautu-ch2",
    "file": "dautu-ch2.json",
    "v": 2

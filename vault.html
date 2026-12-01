@@ -357,7 +357,7 @@ function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/==(
 function mapToHtml(m){const out=[];const strip=t=>String(t||"").replace(/^\*\*(.+)\*\*$/,"$1");
   function one(n){const t=String(n.t||""),kids=(n.c||[]);const sp=t.match(SPLIT);
     if(sp&&/❓/.test(sp[1]))return `<details class="q"><summary>${inl(sp[1].replace(/\*\*/g,"").replace("❓","").trim())}</summary><div><p>${inl(sp[2])}</p></div></details>`;
-    if(sp)return `<div class="def"><p>${inl(sp[1])}: ${inl(sp[2])}</p>${kids.length?list(kids):""}</div>`;
+    if(sp)return `<div class="def"><p>${inl(sp[1])}: ${inl(sp[2])}</p></div>${kids.length?list(kids):""}`;
     if(/^📌/.test(t))return `<div class="event"><p><b>${inl(t.replace(/\*\*/g,""))}</b></p>${list(kids)}</div>`;
     return null}
   function list(kids){let h="",ul=[];const flush=()=>{if(ul.length){h+="<ul>"+ul.join("")+"</ul>";ul=[]}};
@@ -373,7 +373,7 @@ function convertMaps(maps,quiet){let n=0;const seen=seenGet();
     if(lessons[id]||seen["mm:"+mid])continue;if(SKIP_MAPS[mid]&&lessons[SKIP_MAPS[mid]]){seen["mm:"+mid]=1;continue}
     lessons[id]={title:m.title||"Bài từ sơ đồ",subject:m.subject||"",html:mapToHtml(m),created:m.created||Date.now(),updated:Date.now(),from:"mindmap"};seen["mm:"+mid]=1;queueSave(id);n++}
   seenSet(seen);if(n&&!quiet)toast("Đã chuyển "+n+" sơ đồ thành bài học");return n}
-const SKIP_MAPS={ch2:"dautu-ch2"};
+const SKIP_MAPS={ch1:"dautu-ch1",ch2:"dautu-ch2"};
 
 /* ---------- Bài do Claude soạn sẵn (thư mục vault/ trong repo) ---------- */
 const updates={};
@@ -385,7 +385,8 @@ async function applySeeds(){let j=null;try{const r=await fetch("vault/index.json
   for(const it of j.lessons){if(!it||!it.id||!it.file)continue;const key="seed:"+it.id+"@"+(it.v||1);if(seen[key])continue;
     if(lessons[it.id]&&(lessons[it.id].v||1)>=(it.v||1)){seen[key]=1;continue}
     if(lessons[it.id]&&lessons[it.id].edited){updates[it.id]=it;continue}
-    try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const l=await r.json();if(valid(l)){lessons[it.id]={...l,v:it.v||1,created:l.created||Date.now(),updated:Date.now()};queueSave(it.id);n++}seen[key]=1}catch(e){}}
+    try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const l=await r.json();if(valid(l)){lessons[it.id]={...l,v:it.v||1,created:l.created||Date.now(),updated:Date.now()};queueSave(it.id);n++;
+      for(const old of it.replaces||[]){const o=lessons[old];if(!o)continue;if(o.edited){o.title=o.title.replace(/ \(bản tự chuyển từ sơ đồ\)$/,"")+" (bản tự chuyển từ sơ đồ)";o.updated=Date.now();queueSave(old)}else{delete lessons[old];queueSave(old,true)}}}seen[key]=1}catch(e){}}
   seenSet(seen);if(n){toast("Có "+n+" bài học mới trong Vault");route()}else if(cur&&updates[cur]&&!editing)renderLesson()}
 
 /* ---------- Nhập, xuất ---------- */
