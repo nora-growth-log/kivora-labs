@@ -172,6 +172,8 @@ body.edit .paper{margin-right:44px}
     <div class="rel"><button class="iconbtn" id="lmBtn" aria-label="Thêm lựa chọn cho bài">⋯</button>
       <div class="menu" id="lmenu" hidden>
         <button data-l="print">In hoặc lưu PDF</button>
+        <button data-l="hist">Các bản đã lưu trước đây</button>
+        <button data-l="orig" id="origBtn">Khôi phục bản gốc Claude soạn</button>
         <button data-l="dup">Nhân bản bài này</button>
         <button data-l="del" class="danger">Xoá bài này</button>
       </div></div>
@@ -271,7 +273,23 @@ $("qaBtn").onclick=()=>{const ds=[...$("doc").querySelectorAll("details.q")];con
 
 /* ---------- Sửa bài ---------- */
 $("updBtn").onclick=()=>applyUpdate(cur);
-$("editBtn").onclick=()=>{editing=true;document.body.classList.remove("quiz");renderLesson();$("doc").focus()};
+/* ---------- Lịch sử: lưu bản trước mỗi lần sửa (trên máy này) ---------- */
+const HK=id=>"kivora-vault-hist-"+id;
+function histGet(id){try{return JSON.parse(localStorage.getItem(HK(id))||"[]")}catch(e){return[]}}
+function histPush(id){const l=lessons[id];if(!l)return;const h=histGet(id);if(h.length&&h[0].html===l.html&&h[0].title===l.title)return;
+  h.unshift({t:Date.now(),title:l.title,subject:l.subject||"",html:l.html});while(h.length>10)h.pop();
+  for(;;){try{localStorage.setItem(HK(id),JSON.stringify(h));break}catch(e){if(h.length<=1)break;h.pop()}}}
+function restoreTo(v){const id=cur,l=lessons[id];histPush(id);l.html=v.html;l.title=v.title||l.title;l.updated=Date.now();l.edited=true;queueSave(id);editing=false;renderLesson();toast("Đã khôi phục. Bản trước đó vẫn nằm trong “Các bản đã lưu trước đây”")}
+/* ---------- Hoàn tác / làm lại khi đang sửa ---------- */
+let ustack=[],uidx=-1,uT=0;
+function snapNow(){const h=$("doc").innerHTML;if(ustack[uidx]===h)return;ustack=ustack.slice(0,uidx+1);ustack.push(h);if(ustack.length>80)ustack.shift();uidx=ustack.length-1}
+function snapSoon(){clearTimeout(uT);uT=setTimeout(snapNow,450)}
+function setDoc(h){const d=$("doc");d.innerHTML=h;const r=document.createRange();r.selectNodeContents(d);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);clearTimeout(autoT);autoT=setTimeout(collect,1500)}
+function undo(){clearTimeout(uT);snapNow();if(uidx<=0){toast("Không còn gì để hoàn tác");return}uidx--;setDoc(ustack[uidx])}
+function redo(){if(uidx>=ustack.length-1){toast("Không còn gì để làm lại");return}uidx++;setDoc(ustack[uidx])}
+$("doc").addEventListener("keydown",e=>{if(!editing)return;const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&k==="z"){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&k==="y"){e.preventDefault();redo()}});
+$("doc").addEventListener("beforeinput",e=>{if(!editing)return;if(e.inputType==="historyUndo"){e.preventDefault();undo()}else if(e.inputType==="historyRedo"){e.preventDefault();redo()}});
+$("editBtn").onclick=()=>{histPush(cur);editing=true;document.body.classList.remove("quiz");renderLesson();ustack=[$("doc").innerHTML];uidx=0;$("doc").focus()};
 function collect(){const l=lessons[cur];if(!l)return false;const doc=$("doc");
   const c=doc.cloneNode(true);c.querySelectorAll(".tbw").forEach(w=>w.replaceWith(...w.childNodes));c.querySelectorAll("h2[id],h3[id]").forEach(h=>h.removeAttribute("id"));c.querySelectorAll("details").forEach(d=>d.removeAttribute("open"));
   const html=clean(c.innerHTML),title=($("ttl").textContent||"").trim()||"Bài chưa đặt tên",sub=$("subIn")?$("subIn").value.trim():l.subject||"";
@@ -279,7 +297,7 @@ function collect(){const l=lessons[cur];if(!l)return false;const doc=$("doc");
   l.html=html;l.title=title;l.subject=sub;l.updated=Date.now();l.edited=true;queueSave(cur);return true}
 function finishEdit(){collect();editing=false;if(cur&&lessons[cur])renderLesson();toast("Đã lưu")}
 let autoT=0;
-$("doc").addEventListener("input",()=>{if(!editing)return;clearTimeout(autoT);autoT=setTimeout(collect,1500)});
+$("doc").addEventListener("input",()=>{if(!editing)return;snapSoon();clearTimeout(autoT);autoT=setTimeout(collect,1500)});
 $("ttl").addEventListener("input",()=>{if(!editing)return;clearTimeout(autoT);autoT=setTimeout(collect,1500)});
 document.addEventListener("change",e=>{if(e.target.id==="subIn")collect()});
 $("ttl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("doc").focus()}});
@@ -291,7 +309,7 @@ function insertBlock(html){const doc=$("doc");const sel=getSelection();let b=sel
   if(b)b.after(frag);else doc.append(frag);
   if(first){const r=document.createRange();const target=first.querySelector("p,summary,td,th")||first;r.selectNodeContents(target);sel.removeAllRanges();sel.addRange(r)}
   doc.dispatchEvent(new Event("input"))}
-$("tbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!editing)return;const c=b.dataset.c,col=b.dataset.color;
+$("tbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!editing)return;const c=b.dataset.c,col=b.dataset.color;if(c!=="undo"&&c!=="redo"&&c!=="done"){clearTimeout(uT);snapNow();setTimeout(snapNow,0)}
   try{document.execCommand("styleWithCSS",false,true)}catch(x){}
   if(col){document.execCommand("foreColor",false,col);return}
   const selTxt=String(getSelection()||"");
@@ -311,8 +329,8 @@ $("tbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b|
     case"table":{const td=cellAtCaret();if(td){rowColDlg(td);break}}insertBlock(`<table class="tb"><thead><tr><th>Cột 1</th><th>Cột 2</th><th>Cột 3</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table>`);toast("Muốn thêm dòng hoặc cột: đặt con trỏ trong bảng rồi bấm Bảng");break;
     case"unbox":{const bx=boxAtCaret();if(bx){unwrap(bx);toast("Đã bỏ ô, giữ lại chữ")}else toast("Đặt con trỏ vào trong ô muốn bỏ trước");break}
     case"img":pickImage();break;
-    case"undo":document.execCommand("undo");break;
-    case"redo":document.execCommand("redo");break;
+    case"undo":undo();break;
+    case"redo":redo();break;
     case"done":finishEdit();break}});
 function boxAtCaret(sel){const s=getSelection();if(!s.rangeCount)return null;let n=s.anchorNode;while(n&&n.nodeType!==1)n=n.parentNode;const b=n&&n.closest&&n.closest(sel||".def,.ex,.event,.fx,.tip,.intro");return b&&$("doc").contains(b)?b:null}
 function unwrap(b){const kids=[...b.childNodes];if(b.classList.contains("fx")){/* công thức: giữ nguyên nội dung dạng đoạn */}
@@ -342,10 +360,16 @@ $("newBtn").onclick=async()=>{let out=null;await modal(`<h3>Bài mới</h3><labe
     d.querySelector("#nOk").onclick=()=>{out={t:d.querySelector("#nT").value.trim(),s:d.querySelector("#nS").value.trim()};done(1)}});
   if(!out)return;const id="l"+uid();lessons[id]={title:out.t||"Bài chưa đặt tên",subject:out.s,html:`<h2>Phần 1</h2><div class="def"><p><b>Thuật ngữ</b> (tiếng Anh): giải thích…</p></div><ul><li>Ý chính…</li></ul>`,created:Date.now(),updated:Date.now()};
   queueSave(id);editing=true;location.hash="#/"+encodeURIComponent(id)};
-$("lmBtn").onclick=e=>{e.stopPropagation();$("lmenu").hidden=!$("lmenu").hidden};
+$("lmBtn").onclick=e=>{e.stopPropagation();$("origBtn").hidden=!seedInfo[cur];$("lmenu").hidden=!$("lmenu").hidden};
 $("menuBtn").onclick=e=>{e.stopPropagation();$("menu").hidden=!$("menu").hidden};
 document.addEventListener("click",e=>{if(!e.target.closest(".rel")){$("menu").hidden=true;$("lmenu").hidden=true}});
 $("lmenu").addEventListener("click",async e=>{const k=e.target.dataset.l;$("lmenu").hidden=true;const l=lessons[cur];if(!k||!l)return;
+  if(k==="hist"){const h=histGet(cur);if(!h.length){toast("Chưa có bản cũ nào trên máy này");return}
+    const i=await choose("Chọn bản muốn khôi phục",h.map(v=>new Date(v.t).toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"})+" · "+v.title));if(i==null)return;
+    if(await confirmBox("Khôi phục bản này?","Nội dung hiện tại sẽ được cất vào danh sách bản cũ, nên bạn vẫn quay lại được.","Khôi phục"))restoreTo(h[i])}
+  if(k==="orig"){const it=seedInfo[cur];if(!it){toast("Bài này không có bản gốc do Claude soạn");return}
+    if(!await confirmBox("Khôi phục bản gốc?","Thay nội dung bằng bản Claude soạn. Nội dung hiện tại được cất vào “Các bản đã lưu trước đây”.","Khôi phục"))return;
+    try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const o=await r.json();if(!valid(o))throw 0;restoreTo(o);lessons[cur].edited=false;lessons[cur].v=it.v||1;queueSave(cur)}catch(e){toast("Chưa tải được bản gốc, thử lại sau")}}
   if(k==="print"){document.querySelectorAll("#doc details").forEach(d=>d.open=true);window.print()}
   if(k==="dup"){const id="l"+uid();lessons[id]={...l,title:l.title+" (bản sao)",created:Date.now(),updated:Date.now()};queueSave(id);location.hash="#/"+encodeURIComponent(id)}
   if(k==="del"&&await confirmBox("Xoá bài?",`Xoá “${l.title}” khỏi Vault trên mọi thiết bị. Không hoàn tác được.`,"Xoá")){const id=cur;delete lessons[id];editing=false;queueSave(id,true);location.hash=""}});
@@ -378,11 +402,12 @@ const SKIP_MAPS={ch1:"dautu-ch1",ch2:"dautu-ch2"};
 /* ---------- Bài do Claude soạn sẵn (thư mục vault/ trong repo) ---------- */
 const updates={};
 async function applyUpdate(id){const it=updates[id];if(!it)return;try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const l=await r.json();if(!valid(l))throw 0;
-  const old=lessons[id],bid="l"+uid();lessons[bid]={...old,title:old.title+" (bản cũ của bạn)",created:Date.now(),updated:Date.now()};queueSave(bid);
+  histPush(id);const old=lessons[id],bid="l"+uid();lessons[bid]={...old,title:old.title+" (bản cũ của bạn)",created:Date.now(),updated:Date.now()};queueSave(bid);
   lessons[id]={...l,v:it.v||1,created:old.created||Date.now(),updated:Date.now()};queueSave(id);delete updates[id];const sn=seenGet();sn["seed:"+id+"@"+(it.v||1)]=1;seenSet(sn);renderLesson();toast("Đã cập nhật. Bản cũ được giữ trong Vault")}catch(e){toast("Chưa tải được bản mới")}}
+const seedInfo={};
 async function applySeeds(){let j=null;try{const r=await fetch("vault/index.json?t="+Date.now());if(r.ok)j=await r.json()}catch(e){}
   if(!j||!Array.isArray(j.lessons))return;const seen=seenGet();let n=0;
-  for(const it of j.lessons){if(!it||!it.id||!it.file)continue;const key="seed:"+it.id+"@"+(it.v||1);if(seen[key])continue;
+  for(const it of j.lessons){if(!it||!it.id||!it.file)continue;seedInfo[it.id]=it;const key="seed:"+it.id+"@"+(it.v||1);if(seen[key])continue;
     if(lessons[it.id]&&(lessons[it.id].v||1)>=(it.v||1)){seen[key]=1;continue}
     if(lessons[it.id]&&lessons[it.id].edited){updates[it.id]=it;continue}
     try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const l=await r.json();if(valid(l)){lessons[it.id]={...l,v:it.v||1,created:l.created||Date.now(),updated:Date.now()};queueSave(it.id);n++;
