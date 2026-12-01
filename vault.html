@@ -74,14 +74,14 @@ body.reading.hidebar .lbar{transform:translateY(-110%)}
 .doc p{margin:8px 0}
 .doc ul,.doc ol{margin:8px 0;padding-left:26px}
 .doc li{margin:4px 0}
-.doc .intro{font-size:17px;background:var(--lav);border-radius:14px;padding:14px 18px}
-.doc .def{background:#F4F0FF;border-left:5px solid var(--lavD);border-radius:10px;padding:8px 14px;margin:10px 0}
+.doc .intro{font-size:17px;background:#F9F7FF;border-radius:14px;padding:14px 18px}
+.doc .def{background:#FBFAFF;border-left:5px solid var(--lavD);border-radius:10px;padding:8px 14px;margin:10px 0}
 .doc .def>p:first-child>b:first-child{color:var(--lavD)}
-.doc .ex{background:#EFFAF4;border-left:5px solid var(--mintD);border-radius:10px;padding:10px 16px;margin:12px 0}
-.doc .event{background:#FFF4EA;border-left:5px solid var(--peachD);border-radius:10px;padding:10px 16px;margin:12px 0}
-.doc .fx{background:#F3F8FF;border:2px solid var(--sky);border-radius:12px;padding:10px 14px;margin:12px 0;overflow-x:auto}
+.doc .ex{background:#F8FDFA;border-left:5px solid var(--mintD);border-radius:10px;padding:10px 16px;margin:12px 0}
+.doc .event{background:#FFFBF7;border-left:5px solid var(--peachD);border-radius:10px;padding:10px 16px;margin:12px 0}
+.doc .fx{background:#FAFCFF;border:1.5px solid #E6F0FD;border-radius:12px;padding:10px 14px;margin:12px 0;overflow-x:auto}
 .doc .fx p{font-size:14px;color:var(--soft);margin:4px 0 0}
-.doc .tip{background:var(--butter);border-radius:10px;padding:8px 14px}
+.doc .tip{background:#FFFCEF;border-radius:10px;padding:8px 14px}
 .doc figure.fig{margin:16px 0;text-align:center}.doc figure.fig img{max-width:100%;height:auto;border-radius:12px;border:1.5px solid var(--line);background:#fff}.doc figure.fig figcaption{font-size:13px;color:var(--soft);margin-top:6px}
 .doc img{max-width:100%;height:auto}
 .doc mark{background:#fff1a8;color:inherit;border-radius:3px;padding:0 2px}
@@ -89,18 +89,18 @@ body.reading.hidebar .lbar{transform:translateY(-110%)}
 .doc .tbw{overflow-x:auto;margin:12px 0}
 .doc .tbw table{margin:0}
 .doc th,.doc td{border:1.5px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
-.doc th{background:#FAF5FD;font-weight:800}
+.doc th{background:#FCFAFE;font-weight:800}
 .doc table.num td:not(:first-child),.doc table.num th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
-.doc tr.hl td{background:#FCE3E3;font-weight:800}
+.doc tr.hl td{background:#FDF3F3;font-weight:800}
 .doc details.q{border:2px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
 .doc details.q>summary{padding:10px 14px;font-weight:800;cursor:pointer;list-style:none;position:relative;padding-left:40px}
 .doc details.q>summary::before{content:"❓";position:absolute;left:12px;top:10px}
 .doc details.q>summary::-webkit-details-marker{display:none}
 .doc details.q[open]>summary{border-bottom:2px dashed var(--line)}
-.doc details.q>div{padding:8px 14px;background:#FAFFFC;border-radius:0 0 12px 12px}
+.doc details.q>div{padding:8px 14px;background:#FCFEFD;border-radius:0 0 12px 12px}
 .doc mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .doc mjx-container[display="true"]>svg{max-width:100%;height:auto}
-@media(max-width:600px){.lbar .lb{display:none}.lbar{gap:6px}.lbar .btn{padding:0 13px}.tbar{top:50px;max-height:40vh;overflow:auto}.wrap{padding-left:10px;padding-right:10px}.paper{border-radius:18px}}
+@media(max-width:600px){.lbar .lb{display:none}.lbar{gap:6px}.lbar .btn{padding:0 13px}.wrap{padding-left:10px;padding-right:10px}.paper{border-radius:18px}}
 .doc mjx-container[display="true"]{margin:6px 0!important}
 /* che định nghĩa để tự nhớ lại */
 body.quiz .doc .def>p:first-child{cursor:pointer}
@@ -112,11 +112,17 @@ body.quiz .doc .def:not(.peek) mjx-container{filter:blur(6px)}
 body.edit .doc{min-height:300px;border-radius:12px;box-shadow:0 0 0 3px var(--lav)}
 body.edit .doc details.q>div{display:block}
 body.edit .doc details.q:not([open])>div{border-top:2px dashed var(--line)}
-.tbar{position:sticky;top:50px;z-index:14;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px;margin-bottom:14px;box-shadow:0 10px 24px -18px rgba(60,40,80,.5)}
-.tbar button{min-width:40px;height:40px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:800;padding:0 10px;font-size:14px}
-.tbar button.sw{min-width:30px;width:30px;padding:0;border-radius:50%}
-.tbar .sep{width:1px;height:28px;background:var(--line);margin:0 2px}
-.tbar .grp{display:flex;gap:4px;align-items:center}
+.tbar{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:3px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:5px;max-height:calc(100vh - 20px);overflow-y:auto;box-shadow:0 12px 30px -18px rgba(60,40,80,.55)}
+.tbar button{width:34px;height:32px;border:0;border-radius:8px;background:none;font-weight:800;padding:0;font-size:15px;line-height:1;display:grid;place-items:center;color:var(--ink)}
+.tbar button:hover{background:var(--lav)}
+.tbar button.sw{width:18px;height:18px;border-radius:50%;margin:1px}
+.tbar .sws{display:grid;grid-template-columns:18px 18px;gap:4px;justify-items:center;padding:3px 0}.tbar .sws button[data-c]{grid-column:span 2;width:34px;height:28px}
+.tbar .sep{width:22px;height:1px;background:var(--line);margin:2px 0;flex:none}
+.tbar .grp{display:flex;flex-direction:column;gap:1px;align-items:center}
+.tbar .dot{display:block;width:16px;height:12px;border-radius:3px;opacity:.85}
+.tbar button.done{background:var(--mintD);color:#fff;margin-top:2px}
+body.edit .paper{margin-right:44px}
+@media(max-width:700px){.tbar{top:auto;bottom:8px;left:8px;right:8px;transform:none;flex-direction:row;overflow-x:auto;overflow-y:hidden;max-height:none}.tbar .grp{flex-direction:row}.tbar .sws{display:flex;gap:4px}.tbar .sep{width:1px;height:22px}.tbar>*,.tbar button{flex:none}.tbar .grp{gap:2px}.tbar button{width:36px;height:36px}.tbar button.sw{width:22px;height:22px}.tbar .sws{align-items:center;padding:0 4px}body.edit .paper{margin-right:0;margin-bottom:60px}}
 /* ---------- Hộp thoại ---------- */
 .dlg{position:fixed;inset:0;z-index:50;background:rgba(60,40,80,.35);display:grid;place-items:center;padding:16px}
 .box{background:#fff;border-radius:22px;padding:20px;width:min(460px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 60px -20px rgba(60,40,80,.5)}
@@ -171,17 +177,7 @@ body.edit .doc details.q:not([open])>div{border-top:2px dashed var(--line)}
       </div></div>
   </div>
   <div class="tbar" id="tbar" hidden>
-    <div class="grp"><button data-c="h2" title="Tiêu đề lớn">Tiêu đề lớn</button><button data-c="h3" title="Tiêu đề nhỏ">Tiêu đề nhỏ</button><button data-c="p" title="Đoạn thường">Đoạn</button></div>
-    <span class="sep"></span>
-    <div class="grp"><button data-c="bold" aria-label="In đậm"><b>B</b></button><button data-c="italic" aria-label="In nghiêng"><i>I</i></button><button data-c="hl" aria-label="Tô nền vàng"><mark style="background:#fff1a8">Tô</mark></button>
-      <button class="sw" data-color="#c0392b" style="background:#c0392b" aria-label="Chữ đỏ"></button><button class="sw" data-color="#d35400" style="background:#d35400" aria-label="Chữ cam"></button><button class="sw" data-color="#1e8449" style="background:#1e8449" aria-label="Chữ xanh lá"></button><button class="sw" data-color="#1f6fb2" style="background:#1f6fb2" aria-label="Chữ xanh dương"></button><button class="sw" data-color="#7d3c98" style="background:#7d3c98" aria-label="Chữ tím"></button><button class="sw" data-color="#4A3856" style="background:#4A3856" aria-label="Chữ màu thường"></button>
-      <button data-c="clear" title="Bỏ định dạng chữ">Bỏ định dạng</button></div>
-    <span class="sep"></span>
-    <div class="grp"><button data-c="ul" title="Danh sách chấm">• Danh sách</button><button data-c="ol" title="Danh sách số">1. Danh sách</button></div>
-    <span class="sep"></span>
-    <div class="grp"><button data-c="def">Ô định nghĩa</button><button data-c="ex">Ô ví dụ</button><button data-c="event">Ô sự kiện</button><button data-c="fx">Công thức</button><button data-c="q">Câu hỏi</button><button data-c="table">Bảng</button><button data-c="img">Ảnh</button><button data-c="unbox" title="Biến ô đang chọn thành chữ thường">Bỏ ô</button></div>
-    <span class="sep"></span>
-    <div class="grp"><button data-c="undo" aria-label="Hoàn tác">↶</button><button data-c="redo" aria-label="Làm lại">↷</button><button data-c="done" style="background:var(--mintD);color:#fff;border-color:var(--mintD)">✓ Xong</button></div>
+<div class="grp"><button data-c="h2" title="Tiêu đề lớn" aria-label="Tiêu đề lớn"><b style="font-size:17px">T</b></button><button data-c="h3" title="Tiêu đề nhỏ" aria-label="Tiêu đề nhỏ"><b style="font-size:13px">T</b></button><button data-c="p" title="Đoạn thường" aria-label="Đoạn thường">¶</button></div><span class="sep"></span><div class="grp"><button data-c="bold" title="In đậm" aria-label="In đậm"><b>B</b></button><button data-c="italic" title="In nghiêng" aria-label="In nghiêng"><i>I</i></button><button data-c="hl" title="Tô nền vàng" aria-label="Tô nền vàng"><span style="background:#FFF1A8;padding:0 3px;border-radius:3px">A</span></button></div><span class="sep"></span><div class="grp sws"><button class="sw" data-color="#C0392B" style="background:#C0392B" title="Chữ đỏ" aria-label="Chữ đỏ"></button><button class="sw" data-color="#CC6830" style="background:#CC6830" title="Chữ cam" aria-label="Chữ cam"></button><button class="sw" data-color="#A87900" style="background:#A87900" title="Chữ vàng đậm" aria-label="Chữ vàng đậm"></button><button class="sw" data-color="#2A9A6E" style="background:#2A9A6E" title="Chữ xanh lá" aria-label="Chữ xanh lá"></button><button class="sw" data-color="#3B7DD6" style="background:#3B7DD6" title="Chữ xanh dương" aria-label="Chữ xanh dương"></button><button class="sw" data-color="#7A58D6" style="background:#7A58D6" title="Chữ tím" aria-label="Chữ tím"></button><button class="sw" data-color="#4A3856" style="background:#4A3856" title="Chữ màu thường" aria-label="Chữ màu thường"></button><button data-c="clear" title="Bỏ định dạng chữ" aria-label="Bỏ định dạng chữ">⌀</button></div><span class="sep"></span><div class="grp"><button data-c="ul" title="Danh sách chấm" aria-label="Danh sách chấm">•≡</button><button data-c="ol" title="Danh sách số" aria-label="Danh sách số">1≡</button></div><span class="sep"></span><div class="grp"><button data-c="def" title="Ô định nghĩa (bấm lại để bỏ ô)" aria-label="Ô định nghĩa (bấm lại để bỏ ô)"><i class="dot" style="background:#7A58D6"></i></button><button data-c="ex" title="Ô ví dụ (bấm lại để bỏ ô)" aria-label="Ô ví dụ (bấm lại để bỏ ô)"><i class="dot" style="background:#2A9A6E"></i></button><button data-c="event" title="Ô sự kiện (bấm lại để bỏ ô)" aria-label="Ô sự kiện (bấm lại để bỏ ô)"><i class="dot" style="background:#CC6830"></i></button><button data-c="fx" title="Công thức" aria-label="Công thức">∑</button><button data-c="q" title="Câu hỏi ôn tập" aria-label="Câu hỏi ôn tập">?</button><button data-c="table" title="Bảng (đặt con trỏ trong bảng để thêm, xoá dòng, cột)" aria-label="Bảng (đặt con trỏ trong bảng để thêm, xoá dòng, cột)">▦</button><button data-c="img" title="Chèn ảnh" aria-label="Chèn ảnh">🖼</button><button data-c="unbox" title="Bỏ ô, giữ lại chữ" aria-label="Bỏ ô, giữ lại chữ">⬚</button></div><span class="sep"></span><div class="grp"><button data-c="undo" title="Hoàn tác" aria-label="Hoàn tác">↶</button><button data-c="redo" title="Làm lại" aria-label="Làm lại">↷</button><button data-c="done" title="Xong, lưu bài" aria-label="Xong, lưu bài" class="done">✓</button></div>
   </div>
   <div class="layout">
     <div class="tocpeek" aria-hidden="true"><span>MỤC LỤC</span></div><nav class="toc" id="toc" aria-label="Mục lục"></nav>
@@ -254,7 +250,8 @@ function renderLesson(){const l=lessons[cur];if(!l)return;
   $("meta").innerHTML=editing?`Môn: <input id="subIn" list="subList" value="${esc(l.subject||"")}" placeholder="Tên môn"><datalist id="subList">${subjects().map(s=>`<option value="${esc(s)}">`).join("")}</datalist>`
     :`<span>📚 ${esc(l.subject||"Chưa xếp môn")}</span><span>· Sửa lần cuối ${new Date(l.updated||Date.now()).toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"})}</span>`;
   $("updBar").hidden=!(updates[cur]&&!editing);
-  const doc=$("doc");doc.innerHTML=l.html;doc.contentEditable=editing?"true":"false";
+  const OLDC={"#1f6fb2":"#3B7DD6","#c0392b":"#C0392B","#1e8449":"#2A9A6E","#d35400":"#CC6830","#b7950b":"#A87900","#7d3c98":"#7A58D6","#3b3342":"#4A3856"};
+  const doc=$("doc");doc.innerHTML=l.html.replace(/#(1f6fb2|c0392b|1e8449|d35400|b7950b|7d3c98|3b3342)\b/gi,m=>OLDC[m.toLowerCase()]||m);doc.contentEditable=editing?"true":"false";
   doc.querySelectorAll("table").forEach(t=>{if(!t.parentElement.classList.contains("tbw")){const w=document.createElement("div");w.className="tbw";t.replaceWith(w);w.append(t)}});
   let i=0;doc.querySelectorAll("h2,h3").forEach(h=>h.id="s"+(++i));
   $("toc").innerHTML=`<b>MỤC LỤC</b>`+[...doc.querySelectorAll("h2,h3")].map(h=>`<a href="#${h.id}" class="${h.tagName.toLowerCase()}" data-toc="${h.id}">${esc(h.textContent)}</a>`).join("");
@@ -302,7 +299,7 @@ $("tbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b|
     case"h2":case"h3":case"p":document.execCommand("formatBlock",false,"<"+c+">");break;
     case"bold":document.execCommand("bold");break;
     case"italic":document.execCommand("italic");break;
-    case"hl":document.execCommand("hiliteColor",false,"#fff1a8")||document.execCommand("backColor",false,"#fff1a8");break;
+    case"hl":document.execCommand("hiliteColor",false,"#FFF1A8")||document.execCommand("backColor",false,"#FFF1A8");break;
     case"clear":document.execCommand("removeFormat");break;
     case"ul":document.execCommand("insertUnorderedList");break;
     case"ol":document.execCommand("insertOrderedList");break;
@@ -354,7 +351,7 @@ $("lmenu").addEventListener("click",async e=>{const k=e.target.dataset.l;$("lmen
   if(k==="del"&&await confirmBox("Xoá bài?",`Xoá “${l.title}” khỏi Vault trên mọi thiết bị. Không hoàn tác được.`,"Xoá")){const id=cur;delete lessons[id];editing=false;queueSave(id,true);location.hash=""}});
 
 /* ---------- Chuyển sơ đồ tư duy cũ thành bài học ---------- */
-const TCI=["","#c0392b","#d35400","#b7950b","#1e8449","#1f6fb2","#7d3c98","#3b3342"];
+const TCI=["","#C0392B","#CC6830","#A87900","#2A9A6E","#3B7DD6","#7A58D6","#4A3856"];
 const SPLIT=/^(\*\*[^*\n]+\*\*(?:[ \t]*\([^()\n]*\))?)[ \t]*[:=][ \t]*([\s\S]+)$/;
 function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/==(.+?)==/g,"<mark>$1</mark>").replace(/\{c([1-7])\}(.+?)\{\/c\}/g,(m,i,t)=>`<span style="color:${TCI[+i]}">${t}</span>`).replace(/\n/g,"<br>")}
 function mapToHtml(m){const out=[];const strip=t=>String(t||"").replace(/^\*\*(.+)\*\*$/,"$1");
