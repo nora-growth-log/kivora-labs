@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-03",
+ "title": "Vietnam's factories hum along despite job cuts",
+ "src": {
+  "name": "VnEconomy",
+  "url": "https://en.vneconomy.vn/vietnam-manufacturing-pmi-holds-firm-at-521-in-november.htm"
+ },
+ "en": [
+  "Vietnam's manufacturing sector remained firmly in growth territory in November, with the S&P Global PMI edging down to 52.1 from 52.3 in October but holding above the 50.0 mark for a 17th straight month.",
+  "Total new orders picked up at their fastest clip in three months, buoyed by stronger sales at home, even as new export orders slipped for a fourth consecutive month amid lacklustre external demand.",
+  "Factory headcounts, however, shrank at the steepest pace since April, as firms leaned on efficiency gains to lift output rather than taking on extra staff.",
+  "Pricier oil and fuel kept cost pressures elevated, yet business confidence climbed to a nine-month high on hopes of stronger demand and a calmer geopolitical backdrop."
+ ],
+ "vi": [
+  "Ngành sản xuất của Việt Nam tiếp tục duy trì vững vàng trong vùng tăng trưởng vào tháng 11, khi chỉ số PMI của S&P Global nhích xuống 52,1 từ mức 52,3 của tháng 10 nhưng vẫn giữ trên mốc 50,0 tháng thứ 17 liên tiếp.",
+  "Tổng số đơn đặt hàng mới tăng với tốc độ nhanh nhất trong ba tháng nhờ được tiếp sức bởi doanh số trong nước khởi sắc, dù đơn hàng xuất khẩu mới giảm tháng thứ tư liên tiếp trong bối cảnh nhu cầu bên ngoài ảm đạm.",
+  "Tuy nhiên, số lao động trong các nhà máy giảm với tốc độ mạnh nhất kể từ tháng 4, do doanh nghiệp dựa vào việc nâng cao hiệu suất để tăng sản lượng thay vì tuyển thêm nhân sự.",
+  "Giá dầu và nhiên liệu đắt đỏ hơn khiến áp lực chi phí vẫn ở mức cao, nhưng niềm tin kinh doanh lại tăng lên mức cao nhất trong chín tháng nhờ kỳ vọng nhu cầu mạnh hơn và bối cảnh địa chính trị êm dịu hơn."
+ ],
+ "k": [
+  ["remained firmly in growth territory", "edging down to", "holding above the 50.0 mark", "for a 17th straight month"],
+  ["picked up", "at their fastest clip", "buoyed by", "even as", "lacklustre external demand"],
+  ["headcounts", "at the steepest pace since April", "leaned on", "efficiency gains", "taking on extra staff"],
+  ["Pricier", "cost pressures", "business confidence", "a nine-month high", "on hopes of", "geopolitical backdrop"]
+ ],
+ "vocab": [
+  {"t": "in growth territory", "k": "Cụm từ", "vi": "trong vùng tăng trưởng", "note": "Với PMI, trên 50 là 'growth/expansion territory', dưới 50 là 'contraction territory'. Hay đi với remain, stay, slip into.", "ex": "China's services PMI slipped into contraction territory for the first time this year.", "exVi": "PMI dịch vụ của Trung Quốc lần đầu tiên trong năm nay rơi vào vùng thu hẹp."},
+  {"t": "edge down", "k": "Cụm động từ", "vi": "nhích xuống, giảm nhẹ", "note": "Diễn tả mức giảm nhỏ, từ từ. Ngược nghĩa: 'edge up/higher'. Thường đi với 'to' (mức mới) và 'from' (mức cũ).", "ex": "The unemployment rate edged down to 2.2% in the third quarter.", "exVi": "Tỷ lệ thất nghiệp nhích xuống 2,2% trong quý III."},
+  {"t": "for a … straight month", "k": "Cụm từ", "vi": "tháng thứ … liên tiếp", "note": "'Straight' ở đây nghĩa là liên tiếp, đồng nghĩa với 'consecutive' hay '… month running'. Dùng số thứ tự: a third, a 17th.", "ex": "Exports rose for a sixth straight month in October.", "exVi": "Xuất khẩu tăng tháng thứ sáu liên tiếp trong tháng 10."},
+  {"t": "pick up", "k": "Cụm động từ", "vi": "tăng lên, khởi sắc trở lại", "note": "Dùng cho nhu cầu, doanh số, tăng trưởng, lạm phát khi chúng mạnh lên. Danh từ: 'a pickup in demand'.", "ex": "Retail sales picked up ahead of the Lunar New Year holiday.", "exVi": "Doanh số bán lẻ tăng lên trước kỳ nghỉ Tết Nguyên đán."},
+  {"t": "at the fastest clip", "k": "Cụm từ", "vi": "với tốc độ nhanh nhất", "note": "'Clip' là cách nói báo chí cho 'pace/rate' (tốc độ). Cũng gặp 'at a brisk clip' (khá nhanh).", "ex": "Home prices rose at the fastest clip in two years.", "exVi": "Giá nhà tăng với tốc độ nhanh nhất trong hai năm."},
+  {"t": "buoyed by", "k": "Cụm từ", "vi": "được tiếp sức, được nâng đỡ bởi", "note": "'Buoy' là phao nổi; nghĩa bóng là giữ cho cái gì đó đi lên. Thường đặt sau dấu phẩy để nêu nguyên nhân tích cực.", "ex": "Bank shares rallied, buoyed by hopes of a rate cut.", "exVi": "Cổ phiếu ngân hàng tăng mạnh nhờ kỳ vọng hạ lãi suất."},
+  {"t": "even as", "k": "Từ", "vi": "ngay cả khi, dù cho (cùng lúc)", "note": "Liên từ nối hai diễn biến trái chiều xảy ra cùng lúc; mạnh hơn 'while' và báo chí rất hay dùng.", "ex": "Profits rose even as revenue fell slightly.", "exVi": "Lợi nhuận tăng dù doanh thu giảm nhẹ."},
+  {"t": "lacklustre", "k": "Từ", "vi": "ảm đạm, kém sắc", "note": "Tính từ chỉ hoạt động yếu, thiếu sức sống. Anh-Anh viết 'lacklustre', Anh-Mỹ viết 'lackluster'.", "ex": "The company blamed lacklustre consumer spending for its weak results.", "exVi": "Công ty đổ lỗi cho chi tiêu tiêu dùng ảm đạm khiến kết quả kinh doanh yếu."},
+  {"t": "headcount", "k": "Từ", "vi": "số lượng nhân sự, số lao động", "note": "Danh từ chỉ tổng số nhân viên của doanh nghiệp. Hay đi với cut, reduce, freeze.", "ex": "The bank plans to cut its headcount by 10% next year.", "exVi": "Ngân hàng dự kiến cắt giảm 10% nhân sự trong năm tới."},
+  {"t": "lean on", "k": "Cụm động từ", "vi": "dựa vào", "note": "Nghĩa bóng: trông cậy vào một nguồn lực hay biện pháp nào đó để đạt mục tiêu.", "ex": "The economy is leaning on public investment to offset weak exports.", "exVi": "Nền kinh tế đang dựa vào đầu tư công để bù đắp xuất khẩu yếu."},
+  {"t": "take on (staff)", "k": "Cụm động từ", "vi": "tuyển thêm (nhân sự)", "note": "'Take on' + workers/staff/employees nghĩa là thuê, tuyển dụng. Ngoài ra 'take on debt' là gánh thêm nợ.", "ex": "Garment makers are taking on more workers to meet year-end orders.", "exVi": "Các doanh nghiệp may mặc đang tuyển thêm công nhân để kịp đơn hàng cuối năm."},
+  {"t": "on hopes of …", "k": "Cụm từ", "vi": "nhờ kỳ vọng về…", "note": "Nêu lý do thị trường hay tâm lý đi lên. Biến thể: 'on hopes that + mệnh đề'; ngược lại là 'on fears of'.", "ex": "Oil prices rose on hopes of a supply deal between major producers.", "exVi": "Giá dầu tăng nhờ kỳ vọng các nhà sản xuất lớn đạt thỏa thuận về nguồn cung."}
+ ]
+}
