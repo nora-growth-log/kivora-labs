@@ -172,6 +172,7 @@ body.edit .paper{margin-right:44px}
     <div class="rel"><button class="iconbtn" id="lmBtn" aria-label="Thêm lựa chọn cho bài">⋯</button>
       <div class="menu" id="lmenu" hidden>
         <button data-l="print">In hoặc lưu PDF</button>
+        <button data-l="export">Xuất chương này (tệp .json)</button>
         <button data-l="hist">Các bản đã lưu trước đây</button>
         <button data-l="orig" id="origBtn">Khôi phục bản gốc Claude soạn</button>
         <button data-l="dup">Nhân bản bài này</button>
@@ -370,6 +371,9 @@ $("lmenu").addEventListener("click",async e=>{const k=e.target.dataset.l;$("lmen
   if(k==="orig"){const it=seedInfo[cur];if(!it){toast("Bài này không có bản gốc do Claude soạn");return}
     if(!await confirmBox("Khôi phục bản gốc?","Thay nội dung bằng bản Claude soạn. Nội dung hiện tại được cất vào “Các bản đã lưu trước đây”.","Khôi phục"))return;
     try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const o=await r.json();if(!valid(o))throw 0;restoreTo(o);lessons[cur].edited=false;lessons[cur].v=it.v||1;queueSave(cur)}catch(e){toast("Chưa tải được bản gốc, thử lại sau")}}
+  if(k==="export"){if(editing)collect();const L=lessons[cur];const txt=JSON.stringify({app:"kivora-vault",exported:Date.now(),lessons:{[cur]:L}});
+    const nm=String(L.title||cur).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||cur;
+    try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=nm+".json";document.body.appendChild(a);a.click();a.remove();toast("Đã tải tệp "+nm+".json")}catch(x){toast("Chưa xuất được, thử lại sau")}return}
   if(k==="print"){document.querySelectorAll("#doc details").forEach(d=>d.open=true);window.print()}
   if(k==="dup"){const id="l"+uid();lessons[id]={...l,title:l.title+" (bản sao)",created:Date.now(),updated:Date.now()};queueSave(id);location.hash="#/"+encodeURIComponent(id)}
   if(k==="del"&&await confirmBox("Xoá bài?",`Xoá “${l.title}” khỏi Vault trên mọi thiết bị. Không hoàn tác được.`,"Xoá")){const id=cur;delete lessons[id];editing=false;queueSave(id,true);location.hash=""}});
