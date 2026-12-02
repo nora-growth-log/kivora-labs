@@ -218,7 +218,7 @@ function clean(html){const d=new DOMParser().parseFromString("<div>"+html+"</div
     if(!OK_TAGS.has(c.tagName)){if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|svg|SVG|MJX-CONTAINER|VIDEO|AUDIO)$/i.test(c.tagName)){c.remove();continue}const f=document.createDocumentFragment();f.append(...c.childNodes);c.replaceWith(f);walk(n);return}
     for(const a of [...c.attributes]){const k=a.name.toLowerCase();
       if(k==="class"){const v=a.value.split(/\s+/).filter(x=>OK_CLS.has(x));v.length?c.setAttribute("class",v.join(" ")):c.removeAttribute("class")}
-      else if(k==="style"){const col=c.style.color,bg=c.style.backgroundColor;c.removeAttribute("style");if(col)c.style.color=col;if(bg&&c.tagName!=="TD")c.style.backgroundColor=bg}
+      else if(k==="style"){const col=c.style.color,bg=c.style.backgroundColor,fw=String(c.style.fontWeight||""),fs=String(c.style.fontStyle||""),td=String(c.style.textDecorationLine||c.style.textDecoration||"");c.removeAttribute("style");if(col)c.style.color=col;if(bg&&c.tagName!=="TD")c.style.backgroundColor=bg;if(/^(bold|bolder|[6-9]00|normal|400)$/.test(fw))c.style.fontWeight=fw;if(/^(italic|normal)$/.test(fs))c.style.fontStyle=fs;const tu=/underline/.test(td),tl=/line-through/.test(td);if(tu||tl)c.style.textDecoration=[tu?"underline":"",tl?"line-through":""].join(" ").trim();else if(/^none/.test(td))c.style.textDecoration="none"}
       else if(k==="href"){if(!/^(https?:|#)/i.test(a.value))c.removeAttribute("href")}
       else if(k==="src"){if(!(c.tagName==="IMG"&&/^(vault\/[\w\/.-]+|https:\/\/[^\s"]+|data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+)$/.test(a.value)))c.removeAttribute("src")}
       else if(k==="alt"&&c.tagName==="IMG"){}
