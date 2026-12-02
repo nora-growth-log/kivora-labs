@@ -1,0 +1,136 @@
+<p class="intro">Mô hình định giá tài sản vốn (<b>CAPM</b>) là một trụ cột của tài chính hiện đại: nó dự báo chính xác quan hệ giữa rủi ro và lợi nhuận kỳ vọng của một tài sản. Mô hình có hai công dụng: (1) cho <b>mức lợi nhuận chuẩn</b> để đánh giá khoản đầu tư (lợi nhuận dự báo cao hay thấp hơn mức “công bằng”); (2) giúp ước lượng lợi nhuận kỳ vọng của tài sản <b>chưa giao dịch</b> (IPO, dự án mới). Kết luận trung tâm: chỉ <b>rủi ro hệ thống</b> mới được thưởng phần bù rủi ro. (Phần này chỉ học mục 9.1; bỏ 9.2–9.4.)</p>
+
+<h2>Tổng quan</h2>
+<table class="tb"><thead><tr><th>Ý chính</th><th>Nội dung</th></tr></thead><tbody>
+<tr><td>Danh mục thị trường</td><td>Mọi nhà đầu tư nắm cùng danh mục rủi ro, đó chính là danh mục thị trường M</td></tr>
+<tr><td>Chiến lược thụ động hiệu quả</td><td>Nắm danh mục thị trường là hiệu quả (định lý quỹ tương hỗ)</td></tr>
+<tr><td>Phần bù rủi ro thị trường</td><td>E(R<sub>M</sub>) = Ā σ²<sub>M</sub></td></tr>
+<tr><td>Phần bù rủi ro từng chứng khoán</td><td>E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub>[E(r<sub>M</sub>) − r<sub>f</sub>]</td></tr>
+<tr><td>Đường thị trường chứng khoán (SML)</td><td>Đồ thị của quan hệ trên; alpha = khoảng cách so với SML</td></tr>
+</tbody></table>
+
+<h2>9.1 Mô hình định giá tài sản vốn</h2>
+<div class="def"><p><b>Mô hình định giá tài sản vốn</b> (capital asset pricing model – CAPM): tập hợp các dự báo về lợi nhuận kỳ vọng cân bằng của tài sản rủi ro.</p></div>
+<div class="event"><p><b>📌 Lịch sử</b></p><p>Markowitz đặt nền móng năm 1952. CAPM được công bố 12 năm sau (1964–1966) bởi William Sharpe, John Lintner và Jan Mossin. Khoảng thời gian dài cho thấy bước nhảy từ mô hình Markowitz sang CAPM không hề đơn giản.</p></div>
+<h3>📊 Bảng 9.1 trong sách: các giả định của CAPM</h3>
+<table class="tb"><thead><tr><th>Nhóm</th><th>Giả định</th></tr></thead><tbody>
+<tr><td rowspan="3"><b>1. Hành vi cá nhân</b></td><td>(a) Nhà đầu tư lý trí, tối ưu hóa trung bình – phương sai.</td></tr>
+<tr><td>(b) Cùng một kỳ hoạch định duy nhất.</td></tr>
+<tr><td>(c) Cùng một danh sách đầu vào: <b>kỳ vọng đồng nhất</b> (homogeneous expectations), phù hợp với giả định mọi thông tin liên quan đều công khai.</td></tr>
+<tr><td rowspan="4"><b>2. Cấu trúc thị trường</b></td><td>(a) Mọi tài sản do công chúng nắm giữ và giao dịch trên sàn công khai.</td></tr>
+<tr><td>(b) Vay và cho vay ở cùng lãi suất phi rủi ro; được bán khống.</td></tr>
+<tr><td>(c) Không có thuế.</td></tr>
+<tr><td>(d) Không có chi phí giao dịch.</td></tr>
+</tbody></table>
+<p class="tip">💡 Giả định khá mạnh, nhưng kết luận trung tâm (phần bù rủi ro tỷ lệ với rủi ro hệ thống, không phụ thuộc rủi ro riêng) vẫn đúng trong các mô hình mở rộng. Vì vậy CAPM đơn giản vẫn được dùng rộng rãi dù kiểm định thực nghiệm chưa hoàn toàn ủng hộ.</p>
+
+<h3>Danh mục thị trường</h3>
+<ul>
+<li>Mỗi nhà đầu tư dùng mô hình Markowitz: vẽ đường biên hiệu quả, kẻ CAL tiếp xúc để tìm danh mục P (giả định 1a, 2a, 2b).</li>
+<li>Cùng danh sách đầu vào (1c), cùng kỳ hạn (1b), không bị thuế hay chi phí giao dịch làm khác biệt (2c, 2d) → mọi người có <b>cùng đường biên</b>, cùng CAL tiếp xúc, <b>cùng danh mục P</b>.</li>
+<li>Danh mục thị trường là tổng hợp danh mục của mọi nhà đầu tư; nếu ai cũng giữ P thì thị trường cũng có tỷ trọng của P. Vậy <b>P chính là danh mục thị trường M</b>.</li>
+</ul>
+<div class="def"><p><b>Danh mục thị trường</b> (market portfolio – M): danh mục gia quyền theo giá trị của mọi tài sản có thể đầu tư; tỷ trọng mỗi cổ phiếu = giá trị thị trường của nó (giá × số cổ phiếu lưu hành) / tổng giá trị thị trường của mọi cổ phiếu.</p></div>
+<ul>
+<li>Ví dụ: Microsoft chiếm 1% danh mục rủi ro của mỗi người thì cũng chiếm 1% danh mục thị trường.</li>
+<li>Hệ quả: CAL của mỗi người cũng chính là <b>đường thị trường vốn (CML)</b>.</li>
+<li><b>Mọi tài sản đều phải có trong M</b>: nếu không ai muốn giữ cổ phiếu Delta Airlines, giá Delta rơi đến khi đủ hấp dẫn để được đưa vào danh mục tối ưu. Vấn đề chỉ là ở mức giá nào.</li>
+</ul>
+
+<h3>Chiến lược thụ động là hiệu quả</h3>
+<ul>
+<li>Trong thế giới CAPM, M là danh mục tiếp xúc tối ưu trên đường biên hiệu quả, và danh sách đầu vào chung đã phản ánh mọi thông tin liên quan.</li>
+<li>Do đó nhà đầu tư có thể <b>bỏ qua phân tích chứng khoán</b>, chỉ cần nắm danh mục thị trường. (Nếu ai cũng làm vậy thì không còn ai phân tích, và kết luận này không còn đúng; xem Chương 11.)</li>
+</ul>
+<div class="def"><p><b>Định lý quỹ tương hỗ</b> (mutual fund theorem): nếu mọi người tự nguyện nắm danh mục thị trường thì họ không phản đối việc thay toàn bộ cổ phiếu bằng chứng chỉ của một quỹ duy nhất nắm danh mục thị trường. Là một dạng khác của <b>tính chất tách biệt</b> (Chương 7).</p></div>
+<p>Ý nghĩa thực tiễn: nhà đầu tư thụ động có thể coi chỉ số thị trường là xấp xỉ đầu tiên hợp lý của danh mục rủi ro hiệu quả. Nếu chiến lược thụ động hiệu quả thì cố gắng đánh bại nó chỉ tốn chi phí nghiên cứu, giao dịch mà không có lợi ích bù lại.</p>
+<div class="event"><p><b>📌 Vì sao nên đầu tư vào quỹ chỉ số?</b> (Motley Fool)</p><ul>
+<li><b>Vụ cá cược của Warren Buffett</b>: ông cá rằng một quỹ chỉ số S&amp;P 500 sẽ thắng một quỹ phòng hộ quản lý chủ động trong 10 năm, và thắng áp đảo.</li>
+<li><b>Đa dạng hóa rộng</b>: quỹ theo S&amp;P 500 có khoảng 500 khoản đầu tư, biến động nhỏ hơn.</li>
+<li><b>Chi phí thấp</b>: nhiều quỹ chỉ số có tỷ lệ chi phí rất thấp so với trên 1% của quỹ chủ động; vòng quay thấp nên ít phát sinh thuế lãi vốn.</li>
+<li><b>Lợi nhuận tốt</b>: rất ít quỹ chủ động thắng S&amp;P 500 trong 5 năm theo số liệu của S&amp;P.</li>
+</ul></div>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 9.1 trong sách: nếu chỉ một số ít nhà đầu tư phân tích chứng khoán, còn lại đều nắm M, thì CML có còn là CAL hiệu quả cho người không phân tích không?</summary><div><p>Có. Người “không có thông tin” không biết người “có thông tin” dùng đầu vào gì, nhưng biết rằng nếu người kia có thông tin thì tỷ trọng thị trường là tối ưu. Lệch khỏi tỷ trọng đó là đặt cược mù, trung bình làm giảm hiệu quả đa dạng hóa mà không tăng được lợi nhuận kỳ vọng.</p></div></details>
+
+<h3>Phần bù rủi ro của danh mục thị trường</h3>
+<div class="fx">$$y = \dfrac{E(r_M) - r_f}{A\,\sigma_M^{2}} \quad (9.1)$$</div>
+<ul>
+<li>Trong nền kinh tế CAPM, vay và cho vay phi rủi ro diễn ra giữa các nhà đầu tư với nhau, nên tổng vay ròng bằng 0: tỷ trọng bình quân vào danh mục rủi ro ȳ = 1.</li>
+<li>Thay y = 1 và A bằng mức ngại rủi ro của nhà đầu tư đại diện Ā:</li>
+</ul>
+<div class="fx">$$E(R_M) = \bar{A}\,\sigma_M^{2} \quad (9.2)$$<p>Phần bù rủi ro cân bằng của thị trường tỷ lệ thuận với <b>rủi ro thị trường</b> (phương sai) và <b>mức ngại rủi ro bình quân</b>.</p></div>
+<p><b>Cơ chế cân bằng</b>: phần bù quá cao → cầu chứng khoán vượt cung → giá tăng → phần bù giảm. Phần bù quá thấp → nhà đầu tư không giữ hết lượng cổ phiếu → giá giảm. Cân bằng khi phần bù vừa đủ để nhà đầu tư giữ toàn bộ lượng cổ phiếu hiện có.</p>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 9.2 trong sách: thị trường cổ phiếu Mỹ có lợi nhuận vượt mức bình quân 8,92%, độ lệch chuẩn 20,3%. (a) Hệ số ngại rủi ro bình quân? (b) Nếu A = 3,5 thì phần bù rủi ro bằng bao nhiêu?</summary><div><p>(a) Ā = 0,0892/0,203² = <b>2,16</b>.</p><p>(b) E(R<sub>M</sub>) = 3,5 × 0,203² = 0,144 = <b>14,4%</b>.</p></div></details>
+
+<h3>Lợi nhuận kỳ vọng của từng chứng khoán</h3>
+<p>Phần bù rủi ro phù hợp của một tài sản do <b>mức đóng góp của nó vào rủi ro danh mục</b> của nhà đầu tư quyết định.</p>
+<ul>
+<li>Dùng ma trận hiệp phương sai có viền với tỷ trọng thị trường: đóng góp của cổ phiếu GE vào phương sai thị trường là tổng các số hạng trong cột GE:</li>
+</ul>
+<div class="fx">$$w_{GE}\left[\sum_{i=1}^{n} w_i\,\text{Cov}(R_i, R_{GE})\right] = w_{GE}\,\text{Cov}(R_M, R_{GE}) \quad (9.3)–(9.4)$$<p>Vì hiệp phương sai có tính cộng và Σ w<sub>i</sub>R<sub>i</sub> = R<sub>M</sub>.</p></div>
+<ul>
+<li>Cov âm: GE làm danh mục ổn định hơn, đóng góp “âm” vào rủi ro. Cov dương: GE khuếch đại biến động của danh mục.</li>
+<li>Đóng góp của GE vào phần bù rủi ro của thị trường: w<sub>GE</sub> E(R<sub>GE</sub>).</li>
+</ul>
+<div class="fx">$$\text{Tỷ lệ phần thưởng/rủi ro của GE} = \dfrac{w_{GE}E(R_{GE})}{w_{GE}\,\text{Cov}(R_{GE}, R_M)} = \dfrac{E(R_{GE})}{\text{Cov}(R_{GE}, R_M)}$$$$\text{Giá thị trường của rủi ro} = \dfrac{E(R_M)}{\sigma_M^{2}} \quad (9.5)$$</div>
+<div class="def"><p><b>Giá thị trường của rủi ro</b> (market price of risk): phần lợi nhuận tăng thêm mà nhà đầu tư đòi hỏi cho mỗi đơn vị rủi ro danh mục. Với thành phần của danh mục hiệu quả (như GE), rủi ro đo bằng đóng góp vào phương sai (hiệp phương sai với thị trường); với chính danh mục hiệu quả, rủi ro đo bằng phương sai.</p></div>
+<p><b>Nguyên tắc cân bằng</b>: mọi khoản đầu tư phải có cùng tỷ lệ phần thưởng/rủi ro. Nếu không, nhà đầu tư dồn về khoản tốt hơn, giá điều chỉnh đến khi bằng nhau:</p>
+<div class="fx">$$\dfrac{E(R_{GE})}{\text{Cov}(R_{GE}, R_M)} = \dfrac{E(R_M)}{\sigma_M^{2}} \quad (9.6) \;\Rightarrow\; E(R_{GE}) = \dfrac{\text{Cov}(R_{GE}, R_M)}{\sigma_M^{2}}\,E(R_M) \quad (9.7)$$</div>
+<div class="def"><p><b>Hệ số beta</b> (β): β<sub>i</sub> = Cov(R<sub>i</sub>, R<sub>M</sub>)/σ²<sub>M</sub>; đóng góp của chứng khoán vào phương sai thị trường, tính theo tỷ lệ của tổng phương sai thị trường.</p></div>
+<div class="fx">$$E(r_i) = r_f + \beta_i\,[E(r_M) - r_f] \quad (9.8)$$<p><b>Quan hệ lợi nhuận kỳ vọng – beta</b> (expected return–beta relationship): dạng CAPM quen thuộc nhất với người làm thực tế.</p></div>
+<ul>
+<li>Lợi nhuận kỳ vọng = lãi suất phi rủi ro (bù cho việc <b>“chờ đợi”</b> – giá trị thời gian của tiền) + phần bù rủi ro (bù cho việc <b>“lo lắng”</b>).</li>
+<li>Phần bù rủi ro = phần bù chuẩn của thị trường × rủi ro tương đối của tài sản (beta).</li>
+<li>Phần bù <b>không phụ thuộc tổng biến động</b>. Ví dụ: công ty phát triển thuốc mới có thể thành công rực rỡ hoặc thất bại hoàn toàn, phương sai rất cao, nhưng thành bại gần như độc lập với rủi ro vĩ mô nên đóng góp ít vào rủi ro danh mục, không cần phần bù lớn.</li>
+<li>CAPM: <b>rủi ro hệ thống được định giá</b>, rủi ro riêng thì không.</li>
+</ul>
+<h3>CAPM cho danh mục và beta của thị trường</h3>
+<div class="fx">$$E(r_P) = r_f + \beta_P\,[E(r_M) - r_f], \quad \beta_P = \sum_k w_k \beta_k$$$$\beta_M = \dfrac{\text{Cov}(R_M, R_M)}{\sigma_M^{2}} = \dfrac{\sigma_M^{2}}{\sigma_M^{2}} = 1 \quad (9.9)$$</div>
+<ul>
+<li>Beta bình quân gia quyền của mọi tài sản bằng 1.</li>
+<li>β &gt; 1: cổ phiếu <b>tấn công</b> (aggressive), nhạy hơn mức trung bình với biến động thị trường. β &lt; 1: cổ phiếu <b>phòng thủ</b> (defensive).</li>
+</ul>
+<p class="tip">💡 Cẩn thận: “công ty quản lý tốt sẽ có lợi nhuận cao” đúng với lợi nhuận trên nhà xưởng, máy móc, nhưng CAPM nói về lợi nhuận trên <b>chứng khoán</b>. Ai cũng biết công ty quản lý tốt thì giá cổ phiếu đã bị đẩy lên, người mua ở giá cao không có lợi nhuận vượt trội. Chỉ rủi ro (beta) mới quyết định lợi nhuận kỳ vọng.</p>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 9.3 trong sách: phần bù rủi ro thị trường 8%. Danh mục 75% Ford (β = 1,25), 25% Toyota (β = 1,10). Phần bù rủi ro của danh mục?</summary><div><p>β<sub>P</sub> = 0,75 × 1,25 + 0,25 × 1,10 = <b>1,2125</b>.</p><p>Phần bù = 1,2125 × 8% = <b>9,7%</b>.</p></div></details>
+
+<h3>Đường thị trường chứng khoán (SML)</h3>
+<div class="def"><p><b>Đường thị trường chứng khoán</b> (security market line – SML): đồ thị quan hệ lợi nhuận kỳ vọng – beta. Cắt trục tung tại r<sub>f</sub>; độ dốc là phần bù rủi ro thị trường E(r<sub>M</sub>) − r<sub>f</sub>; tại β = 1 đọc được E(r<sub>M</sub>).</p></div>
+<table class="tb"><thead><tr><th></th><th>CML</th><th>SML</th></tr></thead><tbody>
+<tr><td>Trục hoành</td><td>Độ lệch chuẩn σ</td><td>Beta β</td></tr>
+<tr><td>Áp dụng cho</td><td>Danh mục <b>hiệu quả</b> (kết hợp M và tài sản phi rủi ro)</td><td>Cả danh mục hiệu quả lẫn <b>từng tài sản</b></td></tr>
+<tr><td>Thước đo rủi ro</td><td>σ đúng với danh mục đa dạng hóa hiệu quả</td><td>Đóng góp vào phương sai danh mục (β)</td></tr>
+</tbody></table>
+<ul>
+<li>Tài sản được <b>định giá hợp lý</b> nằm đúng trên SML; trong cân bằng mọi chứng khoán đều nằm trên SML.</li>
+<li>Cổ phiếu bị <b>định giá thấp</b> (đáng mua) nằm <b>trên</b> SML; bị <b>định giá cao</b> nằm <b>dưới</b> SML.</li>
+</ul>
+<div class="def"><p><b>Alpha</b> (α): chênh lệch giữa lợi nhuận kỳ vọng thực sự (theo phân tích) và lợi nhuận cân bằng theo SML.</p></div>
+<div class="fx">$$\alpha = E(r) - \{r_f + \beta\,[E(r_M) - r_f]\}$$</div>
+<div class="ex"><p><b>🔍 Ví dụ trong sách (Hình 9.3)</b></p><p>E(r<sub>M</sub>) = 14%, β = 1,2, r<sub>f</sub> = 6%. Theo SML: 6 + 1,2 × (14 − 6) = <b>15,6%</b>.</p><p>Nếu dự báo cổ phiếu đem lại 17% thì α = 17 − 15,6 = <mark>1,4%</mark>.</p></div>
+<figure class="fig"><img src="vault/img/dt9-sml.svg" alt="SML đi từ 6% với độ dốc 8%, cổ phiếu beta 1,2 nằm trên SML 1,4%"><figcaption>Hình minh hoạ: SML và cổ phiếu có alpha dương (giống Hình 9.3 trong sách)</figcaption></figure>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 9.4 trong sách: XYZ có E(r) = 12%, β = 1; ABC có E(r) = 13%, β = 1,5; E(r<sub>M</sub>) = 11%, r<sub>f</sub> = 5%. Cổ phiếu nào đáng mua hơn? Alpha mỗi cổ phiếu?</summary><div><p>α<sub>XYZ</sub> = 12 − [5 + 1,0 × (11 − 5)] = <b>+1%</b></p><p>α<sub>ABC</sub> = 13 − [5 + 1,5 × (11 − 5)] = <b>−1%</b></p><p>XYZ nằm trên SML (đáng mua), ABC nằm dưới SML.</p></div></details>
+<h3>Ứng dụng của CAPM</h3>
+<ul>
+<li><b>Quản lý danh mục</b>: phân tích chứng khoán là đi tìm chứng khoán có alpha khác 0. Bắt đầu từ danh mục chỉ số thụ động, tăng tỷ trọng chứng khoán alpha dương, giảm tỷ trọng chứng khoán alpha âm (mô hình Treynor-Black, Chương 8).</li>
+<li><b>Hoạch định ngân sách vốn</b>: CAPM cho tỷ suất sinh lời đòi hỏi của dự án dựa trên beta dự án, tức <b>tỷ suất rào cản</b> (hurdle rate) để so với IRR.</li>
+<li><b>Định giá dịch vụ công ích bị điều tiết</b>: xác định lợi nhuận hợp lý doanh nghiệp được phép kiếm trên vốn đầu tư.</li>
+</ul>
+<div class="ex"><p><b>Ví dụ hoạch định ngân sách vốn</b> (theo kiểu Ví dụ 9.1): dự án mở rộng tốn 100 triệu USD, tạo dòng tiền tăng thêm 20 triệu USD/năm trong 10 năm. β dự án = 1,1; phần bù rủi ro thị trường 8%; r<sub>f</sub> = 3%.</p><p>Tỷ suất chiết khấu = 3 + 1,1 × 8 = <b>11,8%</b>.</p><p>NPV = −100 + 20 × [1 − 1,118<sup>−10</sup>]/0,118 = −100 + 20 × 5,6968 = <mark>13,94 triệu USD</mark> &gt; 0 → chấp nhận.</p></div>
+<div class="ex"><p><b>Ví dụ doanh nghiệp công ích bị điều tiết</b> (theo kiểu Ví dụ 9.2): cổ đông đã đầu tư 100 triệu USD, β vốn chủ = 0,6, lãi suất tín phiếu 3%, phần bù rủi ro thị trường 8%.</p><p>Lợi nhuận hợp lý = 3 + 0,6 × 8 = 7,8% × 100 triệu = <b>7,8 triệu USD</b>; doanh nghiệp được định giá bán ở mức kỳ vọng tạo ra lợi nhuận này.</p></div>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 9.5 trong sách: r<sub>f</sub> = 8%, E(r<sub>M</sub>) = 16%, β dự án = 1,3. (a) Tỷ suất đòi hỏi? (b) IRR kỳ vọng 19% thì có nên nhận?</summary><div><p>(a) 8 + 1,3 × (16 − 8) = <b>18,4%</b> (tỷ suất rào cản).</p><p>(b) IRR 19% &gt; 18,4% → <b>nên nhận</b>. Dự án có IRR ≤ 18,4% thì loại.</p></div></details>
+
+<h3>CAPM và mô hình chỉ số đơn</h3>
+<div class="fx">$$R_i = \alpha_i + \beta_i R_M + e_i \quad (9.10) \qquad E(R_i) = \alpha_i + \beta_i E(R_M) \quad (9.11)$$<p>Mô hình chỉ số: lợi nhuận vượt mức thực tế = phần do thị trường (β<sub>i</sub>R<sub>M</sub>) + phần bù phi thị trường (α<sub>i</sub>) + bất ngờ riêng của doanh nghiệp (e<sub>i</sub>, kỳ vọng bằng 0).</p></div>
+<div class="fx">$$\text{CAPM:}\quad E(R_i) = \beta_i\,E(R_M) \quad (9.12) \;\Rightarrow\; \alpha_i = 0 \text{ với mọi cổ phiếu}$$</div>
+<ul>
+<li>Lý do duy nhất để có phần bù là chịu rủi ro hệ thống. Alpha dương nghĩa là phần thưởng không cần rủi ro → nhà đầu tư săn mua, đẩy giá lên, lợi nhuận kỳ vọng giảm. Alpha âm → bị bán, giá giảm, lợi nhuận kỳ vọng tăng. Quá trình dừng khi mọi alpha bằng 0; lúc đó danh mục thị trường là danh mục rủi ro tối ưu.</li>
+<li>Ước lượng hồi quy trong một giai đoạn cụ thể sẽ có cổ phiếu alpha dương, cổ phiếu alpha âm (do kết quả bất ngờ), nhưng nếu CAPM đúng thì alpha ước lượng của một nhóm cổ phiếu phải <b>xoay quanh 0</b> (xem Chương 11).</li>
+</ul>
+
+<h2>Câu hỏi ôn tập</h2>
+<details class="q"><summary>Vì sao trong CAPM mọi nhà đầu tư đều nắm danh mục thị trường?</summary><div><p>Vì cùng danh sách đầu vào, cùng kỳ hạn, cùng lãi suất phi rủi ro, không thuế, không chi phí → cùng đường biên và cùng danh mục tiếp xúc. Tổng hợp mọi danh mục giống nhau chính là danh mục thị trường.</p></div></details>
+<details class="q"><summary>Theo CAPM, cổ phiếu có độ lệch chuẩn rất cao nhưng beta thấp có lợi nhuận kỳ vọng cao không?</summary><div><p>Không. Phần bù chỉ phụ thuộc beta (rủi ro hệ thống). Rủi ro riêng có thể đa dạng hóa nên không được thưởng.</p></div></details>
+<details class="q"><summary>r<sub>f</sub> = 4%, E(r<sub>M</sub>) = 10%. Cổ phiếu β = 1,5 đang được dự báo lợi nhuận 12%. Alpha? Nằm trên hay dưới SML?</summary><div><p>Theo SML: 4 + 1,5 × 6 = 13%. α = 12 − 13 = <b>−1%</b>: nằm <b>dưới</b> SML, bị định giá cao.</p></div></details>
+<details class="q"><summary>Danh mục gồm 40% cổ phiếu β = 0,8 và 60% cổ phiếu β = 1,3. Beta danh mục? Với r<sub>f</sub> = 3%, phần bù thị trường 7%, lợi nhuận kỳ vọng bao nhiêu?</summary><div><p>β<sub>P</sub> = 0,4 × 0,8 + 0,6 × 1,3 = <b>1,1</b>. E(r<sub>P</sub>) = 3 + 1,1 × 7 = <b>10,7%</b>.</p></div></details>
+<details class="q"><summary>CML và SML khác nhau ở điểm nào?</summary><div><p>CML: trục hoành là σ, chỉ đúng cho danh mục hiệu quả. SML: trục hoành là β, đúng cho cả từng tài sản và danh mục.</p></div></details>
+<details class="q"><summary>Phương trình 9.2 cho biết phần bù rủi ro thị trường phụ thuộc vào gì?</summary><div><p>Tỷ lệ thuận với phương sai của thị trường và mức ngại rủi ro bình quân của nhà đầu tư: E(R<sub>M</sub>) = Ā σ²<sub>M</sub>.</p></div></details>

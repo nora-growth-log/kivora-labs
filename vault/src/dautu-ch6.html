@@ -1,0 +1,169 @@
+<p class="intro">Xây dựng danh mục gồm hai việc: (1) chia vốn giữa <b>tài sản an toàn</b> (tín phiếu, quỹ thị trường tiền tệ) và <b>danh mục rủi ro</b>; (2) chọn thành phần của danh mục rủi ro. Chương này lo việc thứ nhất, gọi là quyết định <b>phân bổ vốn</b> (capital allocation). Quyết định tối ưu phụ thuộc vào cơ hội rủi ro – lợi nhuận mà danh mục rủi ro mang lại và mức <b>ngại rủi ro</b> của nhà đầu tư, được đo bằng <b>hàm thỏa dụng</b>.</p>
+
+<h2>Tổng quan</h2>
+<table class="tb"><thead><tr><th>Bước</th><th>Câu hỏi</th><th>Công cụ</th></tr></thead><tbody>
+<tr><td>Đo thái độ với rủi ro</td><td>Nhà đầu tư ngại rủi ro đến đâu?</td><td>Hàm thỏa dụng U = E(r) − ½Aσ², đường bàng quan</td></tr>
+<tr><td>Phần “kỹ thuật”</td><td>Kết hợp tài sản phi rủi ro và danh mục rủi ro được những gì?</td><td>Đường phân bổ vốn (CAL), hệ số Sharpe</td></tr>
+<tr><td>Phần “cá nhân”</td><td>Chọn điểm nào trên CAL?</td><td>y* = [E(r<sub>P</sub>) − r<sub>f</sub>] / (Aσ²<sub>P</sub>)</td></tr>
+<tr><td>Chiến lược thụ động</td><td>Không phân tích chứng khoán thì sao?</td><td>Đường thị trường vốn (CML)</td></tr>
+</tbody></table>
+
+<h2>6.1 Rủi ro và thái độ ngại rủi ro</h2>
+<h3>Rủi ro, đầu cơ và cờ bạc</h3>
+<div class="def"><p><b>Đầu cơ</b> (speculation): chấp nhận rủi ro đầu tư đáng kể để đổi lấy khoản lợi tương xứng, tức có <b>phần bù rủi ro dương</b> (lợi nhuận kỳ vọng cao hơn tài sản phi rủi ro).</p></div>
+<div class="def"><p><b>Cờ bạc</b> (gamble): đặt cược vào một kết quả không chắc chắn để hưởng chính cảm giác rủi ro, không có khoản lợi tương xứng.</p></div>
+<div class="def"><p><b>Trò chơi công bằng</b> (fair game): khoản đầu tư rủi ro có phần bù rủi ro bằng 0; về bản chất là cờ bạc.</p></div>
+<ul>
+<li>Muốn biến cờ bạc thành đầu cơ cần phần bù rủi ro đủ lớn để bù cho người ngại rủi ro.</li>
+<li>Người ngại rủi ro từ chối cờ bạc, nhưng có thể chấp nhận đầu cơ. Rủi ro càng lớn thì phần bù rủi ro đòi hỏi càng cao.</li>
+</ul>
+
+<h3>Ngại rủi ro và giá trị thỏa dụng</h3>
+<p>Dữ liệu lịch sử cho thấy tài sản rủi ro luôn có phần bù rủi ro, chứng tỏ phần lớn nhà đầu tư <b>ngại rủi ro</b> (risk averse): họ “phạt” lợi nhuận kỳ vọng tùy theo mức rủi ro.</p>
+<div class="fx">$$U = E(r) - \tfrac{1}{2} A \sigma^{2} \quad (6.1)$$<p>U = độ thỏa dụng; A = hệ số ngại rủi ro; E(r), σ nhập dạng số thập phân. Tài sản phi rủi ro (σ = 0) có U đúng bằng lợi suất của nó.</p></div>
+<h3>📊 Bảng 6.1 – 6.2 trong sách: ba danh mục rủi ro (r<sub>f</sub> = 2%)</h3>
+<table class="tb num"><thead><tr><th>Danh mục</th><th>Phần bù rủi ro</th><th>E(r)</th><th>σ</th><th>U khi A = 2</th><th>U khi A = 3,5</th><th>U khi A = 5</th></tr></thead><tbody>
+<tr><td>L (rủi ro thấp – trái phiếu ngắn hạn)</td><td>2%</td><td>4%</td><td>5%</td><td>0,0375</td><td>0,0356</td><td>0,0338</td></tr>
+<tr class="hl"><td>M (rủi ro vừa – trái phiếu dài hạn)</td><td>4%</td><td>6%</td><td>10%</td><td>0,0500</td><td><b>0,0425</b></td><td><b>0,0350</b></td></tr>
+<tr><td>H (rủi ro cao – cổ phiếu lớn)</td><td>8%</td><td>10%</td><td>20%</td><td><b>0,0600</b></td><td>0,0300</td><td>0,0000</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ (M)</b></p><p>A = 2: 0,06 − ½ × 2 × 0,1² = <mark>0,05</mark>; A = 3,5: 0,06 − ½ × 3,5 × 0,01 = 0,0425; A = 5: 0,06 − ½ × 5 × 0,01 = 0,035.</p><p>Kết luận: chỉ người ít ngại rủi ro nhất (A = 2) chọn H; người có A = 3,5 và A = 5 chọn M; không ai chọn L.</p></div>
+<div class="def"><p><b>Lợi suất tương đương chắc chắn</b> (certainty equivalent rate): lợi suất mà một khoản đầu tư phi rủi ro phải có để mang lại cùng độ thỏa dụng với danh mục rủi ro. Chính là giá trị U của danh mục. Danh mục chỉ đáng chọn nếu lợi suất tương đương chắc chắn cao hơn lãi suất phi rủi ro.</p></div>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 6.1 trong sách: danh mục có E(r) = 15%, σ = 30%; tín phiếu 2%. Người có A = 4 và A = 2 chọn gì?</summary><div><p>A = 4: U = 0,15 − ½ × 4 × 0,09 = <b>−0,03</b> &lt; 0,02 → chọn tín phiếu.</p><p>A = 2: U = 0,15 − ½ × 2 × 0,09 = <b>0,06</b> &gt; 0,02 → chọn danh mục rủi ro.</p></div></details>
+<table class="tb"><thead><tr><th>Loại nhà đầu tư</th><th>Hệ số A</th><th>Cách đánh giá</th></tr></thead><tbody>
+<tr><td>Ngại rủi ro (risk averse)</td><td>A &gt; 0</td><td>Trừ điểm theo rủi ro; từ chối trò chơi công bằng</td></tr>
+<tr><td>Trung lập với rủi ro (risk neutral)</td><td>A = 0</td><td>Chỉ nhìn lợi nhuận kỳ vọng; tương đương chắc chắn = E(r)</td></tr>
+<tr><td>Thích rủi ro (risk lover)</td><td>A &lt; 0</td><td>Cộng điểm cho “niềm vui” rủi ro; nhận cả trò chơi công bằng</td></tr>
+</tbody></table>
+
+<h3>Tiêu chí trung bình – phương sai (M-V)</h3>
+<div class="def"><p><b>Tiêu chí trung bình – phương sai</b> (mean-variance criterion): danh mục A <b>vượt trội</b> B nếu E(r<sub>A</sub>) ≥ E(r<sub>B</sub>) và σ<sub>A</sub> ≤ σ<sub>B</sub>, với ít nhất một bất đẳng thức là chặt.</p></div>
+<ul>
+<li>Trên mặt phẳng (σ, E(r)), hướng ưu tiên là <b>tây bắc</b>: lợi nhuận cao hơn, rủi ro thấp hơn.</li>
+<li>Danh mục ở góc phần tư I (tây bắc của P) vượt trội P; P vượt trội góc phần tư IV. Góc II và III thì tùy mức ngại rủi ro.</li>
+</ul>
+<div class="def"><p><b>Đường bàng quan</b> (indifference curve): đường nối mọi danh mục có <b>cùng độ thỏa dụng</b>. Rủi ro tăng thì lợi nhuận kỳ vọng phải tăng để giữ nguyên U, nên đường dốc lên.</p></div>
+<div class="ex"><p><b>Ví dụ các điểm cùng U = 0,02 với A = 4</b> (giống Bảng 6.3 trong sách):</p><p>σ = 10% cần E(r) = 0,02 + ½ × 4 × 0,01 = 4%; σ = 20% cần 10%; σ = 30% cần 20%; σ = 40% cần 34%.</p></div>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 6.2 trong sách: đường bàng quan của người ít ngại rủi ro hơn so với đường đi qua P thế nào?</summary><div><p><b>Thoải hơn</b> (ít dốc hơn): khi rủi ro tăng, họ chỉ cần ít lợi nhuận kỳ vọng tăng thêm để giữ nguyên độ thỏa dụng. Hai đường cắt nhau tại P, đường của người ngại rủi ro hơn dốc hơn.</p></div></details>
+<div class="event"><p><b>📌 Bảng hỏi đo mức chịu rủi ro của các công ty tư vấn</b></p><ul>
+<li>Hai câu hỏi lớn: (1) bạn <b>có khả năng</b> chịu bao nhiêu rủi ro (thu nhập ổn định, gần nghỉ hưu hay không)? (2) <b>tính cách</b> bạn chịu được bao nhiêu (lúc nào thì mất ngủ)?</li>
+<li>Câu hỏi mẫu: thị trường giảm mạnh thì bạn bán, giữ hay mua thêm? Cuối tháng bạn thiếu tiền, vừa đủ hay dư? Đổi tiền thưởng chắc chắn lấy trò tung đồng xu? Góp vốn vào công ty khởi nghiệp?</li>
+<li>Chấm điểm: (a) 1 điểm, (b) 2 điểm, (c) 3 điểm. Tổng càng cao thì càng chịu được rủi ro (A càng thấp).</li>
+</ul></div>
+<h3>Ước lượng mức ngại rủi ro</h3>
+<ul>
+<li>Bảng hỏi, kể cả bảng hỏi chọn giữa các phương án rủi ro giả định.</li>
+<li>Theo dõi tài khoản đầu tư thực: cơ cấu danh mục thay đổi theo thời gian.</li>
+<li>Quan sát hành vi nhóm: mua bảo hiểm, cung lao động, tiêu dùng.</li>
+</ul>
+
+<h2>6.2 Phân bổ vốn giữa danh mục rủi ro và phi rủi ro</h2>
+<ul>
+<li>Cách đơn giản nhất để kiểm soát rủi ro danh mục: điều chỉnh tỷ trọng giữa tín phiếu (tài sản an toàn) và tài sản rủi ro.</li>
+<li>John Bogle (Vanguard): phân bổ tài sản giải thích tới <b>94%</b> chênh lệch tổng lợi nhuận giữa các quỹ hưu trí.</li>
+<li>Khi chuyển tiền giữa danh mục rủi ro P và tài sản phi rủi ro F, <b>tỷ trọng tương đối</b> giữa các tài sản rủi ro trong P không đổi. Có thể coi P như một tài sản rủi ro duy nhất.</li>
+</ul>
+<div class="def"><p><b>Danh mục tổng thể</b> (complete portfolio) C: toàn bộ danh mục gồm cả phần phi rủi ro và phần rủi ro. <b>y</b> = tỷ trọng danh mục rủi ro P trong C.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ trong sách:</b> tổng 300.000 USD; 90.000 USD ở quỹ tiền tệ Ready Asset; 210.000 USD rủi ro gồm 113.400 cổ phiếu (E) và 96.600 trái phiếu dài hạn (B).</p>
+<p>Trong danh mục rủi ro: w<sub>E</sub> = 113.400/210.000 = 0,54; w<sub>B</sub> = 0,46.</p>
+<p>y = 210.000/300.000 = <mark>0,7</mark>; 1 − y = 0,3. Trong danh mục tổng thể: E = 0,378, B = 0,322.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ 6.2 trong sách: giảm y từ 0,7 xuống 0,56</b></p>
+<p>Phần rủi ro còn 0,56 × 300.000 = 168.000 USD → bán 42.000 USD, chuyển vào Ready Asset: 90.000 + 42.000 = 132.000 = 300.000 × 0,44.</p>
+<p>Bán đúng tỷ lệ: 0,54 × 42.000 = 22.680 USD cổ phiếu và 0,46 × 42.000 = 19.320 USD trái phiếu. Sau khi bán: E = 90.720/168.000 = 0,54; B = 77.280/168.000 = 0,46, <b>không đổi</b>.</p></div>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 6.3 trong sách: giữ 50% ngân sách ở Ready Asset thì vị thế cổ phiếu E bằng bao nhiêu tiền và chiếm bao nhiêu % danh mục tổng thể?</summary><div><p>y = 0,5 → E chiếm 0,5 × 54% = <b>27%</b>, tức 300.000 × 0,27 = <b>81.000 USD</b>.</p></div></details>
+
+<h2>6.3 Tài sản phi rủi ro</h2>
+<ul>
+<li>Chỉ chính phủ (nhờ quyền đánh thuế, kiểm soát cung tiền) mới phát hành trái phiếu không có rủi ro vỡ nợ.</li>
+<li>Không vỡ nợ chưa đủ để phi rủi ro <b>theo giá trị thực</b>: chỉ trái phiếu chỉ số hóa theo lạm phát, có kỳ hạn khớp thời gian nắm giữ mới đảm bảo lợi suất thực; kể cả vậy vẫn có rủi ro lãi suất thực.</li>
+<li>Thực tế: coi <b>tín phiếu kho bạc</b> là “tài sản phi rủi ro”: kỳ hạn ngắn nên giá ít nhạy với lãi suất, bất định lạm phát trong vài tuần, vài tháng không đáng kể so với rủi ro cổ phiếu.</li>
+<li>Nhiều người coi các công cụ thị trường tiền tệ và quỹ thị trường tiền tệ (nhất là quỹ chính phủ) là phi rủi ro trên thực tế.</li>
+</ul>
+
+<h2>6.4 Danh mục gồm một tài sản rủi ro và một tài sản phi rủi ro</h2>
+<p>Ví dụ xuyên suốt: E(r<sub>P</sub>) = 10%, σ<sub>P</sub> = 22%, r<sub>f</sub> = 2% → phần bù rủi ro 8%.</p>
+<div class="fx">$$r_C = y\,r_P + (1-y)\,r_f \quad (6.2)$$$$E(r_C) = r_f + y\,[E(r_P) - r_f] = 2 + 8y \quad (6.3)$$$$\sigma_C = y\,\sigma_P = 22y \quad (6.4)$$</div>
+<p>Lợi nhuận cơ sở là lãi suất phi rủi ro, cộng thêm một phần y của phần bù rủi ro. Độ lệch chuẩn tỷ lệ thuận với y.</p>
+<div class="def"><p><b>Tập cơ hội đầu tư</b> (investment opportunity set): tập các cặp (σ, E(r)) khả thi khi thay đổi y.</p></div>
+<div class="def"><p><b>Đường phân bổ vốn</b> (capital allocation line – CAL): đường thẳng từ r<sub>f</sub> đi qua P, thể hiện mọi kết hợp rủi ro – lợi nhuận có thể có.</p></div>
+<div class="def"><p><b>Hệ số Sharpe</b> (Sharpe ratio, reward-to-volatility ratio): độ dốc của CAL, tức lợi nhuận tăng thêm trên mỗi đơn vị rủi ro tăng thêm.</p></div>
+<div class="fx">$$S = \dfrac{E(r_P) - r_f}{\sigma_P} = \dfrac{8}{22} = 0{,}36 \quad (6.5) \qquad E(r_C) = 2\% + \dfrac{8}{22}\,\sigma_C \quad (6.6)$$</div>
+<figure class="fig"><img src="vault/img/dt6-cal.svg" alt="CAL đi từ rf 2% qua P (22%, 10%), sau P gãy xuống thoải hơn khi vay ở 4%"><figcaption>Hình minh hoạ: CAL từ F qua P; bên phải P là vùng đi vay (giống Hình 6.3 và 6.4 trong sách)</figcaption></figure>
+<div class="ex"><p><b>Ví dụ y = 0,5:</b> E(r<sub>C</sub>) = 2 + 0,5 × 8 = 6%; σ<sub>C</sub> = 11%; S = 4/11 = <mark>0,36</mark>, đúng bằng S của P.</p></div>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 6.4 trong sách: hệ số Sharpe của danh mục kết hợp có thể khác hệ số Sharpe của riêng P không?</summary><div><p>Không. S<sub>C</sub> = y[E(r<sub>P</sub>) − r<sub>f</sub>] / (yσ<sub>P</sub>) = [E(r<sub>P</sub>) − r<sub>f</sub>]/σ<sub>P</sub>, không phụ thuộc y. Mọi điểm trên CAL có cùng hệ số Sharpe.</p></div></details>
+<h3>Đòn bẩy: các điểm bên phải P</h3>
+<div class="ex"><p><b>🔍 Ví dụ 6.3 trong sách:</b> ngân sách 300.000 USD, vay thêm 120.000 USD, đầu tư toàn bộ 420.000 USD vào P.</p>
+<p>y = 420.000/300.000 = <mark>1,4</mark>; 1 − y = −0,4 (vị thế đi vay tài sản phi rủi ro).</p>
+<p>E(r<sub>C</sub>) = 2 + 1,4 × 8 = 13,2%; σ<sub>C</sub> = 1,4 × 22 = 30,8%; S = 11,2/30,8 = 0,36.</p></div>
+<ul>
+<li>Thực tế nhà đầu tư không phải chính phủ phải vay với lãi suất cao hơn r<sub>f</sub>. Nếu lãi suất đi vay r<sub>f</sub><sup>B</sup> = 4%, trong vùng vay (y &gt; 1) độ dốc chỉ còn (10 − 4)/22 = <b>0,27</b>, nên CAL bị <b>gãy</b> tại P.</li>
+<li>Cách vay đơn giản: tài khoản ký quỹ ở công ty môi giới (tối đa 50%). Vốn 300.000 USD vay thêm 300.000 USD → y = 2.</li>
+</ul>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 6.5 trong sách: E(r<sub>P</sub>) tăng từ 10% lên 12%, các thông số khác giữ nguyên. Độ dốc CAL khi y ≤ 1 và y &gt; 1?</summary><div><p>y ≤ 1: (12 − 2)/22 = 10/22 = <b>0,45</b> (trước: 8/22).</p><p>y &gt; 1: (12 − 4)/22 = 8/22 = <b>0,36</b> (trước: 6/22).</p></div></details>
+
+<h2>6.5 Mức chịu rủi ro và phân bổ tài sản</h2>
+<p>Cùng một CAL, người ngại rủi ro hơn giữ ít tài sản rủi ro hơn. Nhà đầu tư chọn y để <b>tối đa hóa U</b>.</p>
+<h3>📊 Bảng 6.4 trong sách: độ thỏa dụng theo y (A = 4)</h3>
+<table class="tb num"><thead><tr><th>y</th><th>E(r<sub>C</sub>)</th><th>σ<sub>C</sub></th><th>U = E(r) − ½Aσ²</th></tr></thead><tbody>
+<tr><td>0</td><td>0,020</td><td>0</td><td>0,0200</td></tr>
+<tr><td>0,1</td><td>0,028</td><td>0,022</td><td>0,0270</td></tr>
+<tr><td>0,2</td><td>0,036</td><td>0,044</td><td>0,0321</td></tr>
+<tr><td>0,3</td><td>0,044</td><td>0,066</td><td>0,0353</td></tr>
+<tr class="hl"><td>0,4</td><td>0,052</td><td>0,088</td><td>0,0365</td></tr>
+<tr><td>0,5</td><td>0,060</td><td>0,110</td><td>0,0358</td></tr>
+<tr><td>0,6</td><td>0,068</td><td>0,132</td><td>0,0332</td></tr>
+<tr><td>0,7</td><td>0,076</td><td>0,154</td><td>0,0286</td></tr>
+<tr><td>0,8</td><td>0,084</td><td>0,176</td><td>0,0220</td></tr>
+<tr><td>0,9</td><td>0,092</td><td>0,198</td><td>0,0136</td></tr>
+<tr><td>1,0</td><td>0,100</td><td>0,220</td><td>0,0032</td></tr>
+</tbody></table>
+<figure class="fig"><img src="vault/img/dt6-dung-ich-y.svg" alt="Đường cong U theo y tăng rồi giảm, đỉnh tại y bằng 0,41"><figcaption>Hình minh hoạ: U tăng rồi giảm theo y, đạt đỉnh tại y* = 0,41 (giống Hình 6.5 trong sách)</figcaption></figure>
+<div class="fx">$$\max_{y} U = r_f + y\,[E(r_P) - r_f] - \tfrac{1}{2} A y^{2}\sigma_P^{2} \;\Rightarrow\; y^{*} = \dfrac{E(r_P) - r_f}{A\,\sigma_P^{2}} \quad (6.7)$$<p>Tỷ trọng tối ưu tỷ lệ <b>thuận</b> với phần bù rủi ro, tỷ lệ <b>nghịch</b> với mức ngại rủi ro và phương sai.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ 6.4 trong sách: A = 4</b></p><p>y* = (0,10 − 0,02)/(4 × 0,22²) = 0,08/0,1936 = <mark>0,41</mark> → 41% vào P, 59% vào tài sản phi rủi ro.</p><p>E(r<sub>C</sub>) = 2 + 0,41 × 8 = <b>5,28%</b>; σ<sub>C</sub> = 0,41 × 22 = <b>9,02%</b>; phần bù 3,28%; 3,28/9,02 = 0,36 = hệ số Sharpe.</p></div>
+<h3>Cách nhìn bằng đường bàng quan</h3>
+<div class="fx">$$E(r)_{\text{cần}} = U + \tfrac{1}{2} A \sigma^{2} \quad (6.8)$$<p>Ví dụ A = 4, U = 0,02, σ = 1%: E(r) cần = 0,02 + ½ × 4 × 0,01² = 0,0202.</p></div>
+<table class="tb num"><thead><tr><th>σ</th><th>E(r) cần khi A = 2</th><th>E(r) cần khi A = 4</th></tr></thead><tbody>
+<tr><td>0</td><td>0,0200</td><td>0,0200</td></tr><tr><td>0,10</td><td>0,0300</td><td>0,0400</td></tr><tr><td>0,20</td><td>0,0600</td><td>0,1000</td></tr><tr><td>0,30</td><td>0,1100</td><td>0,2000</td></tr><tr><td>0,40</td><td>0,1800</td><td>0,3400</td></tr><tr><td>0,50</td><td>0,2700</td><td>0,5200</td></tr>
+</tbody></table>
+<p>Bảng 6.5 trong sách: các điểm cùng U = 0,02. Cả hai đường đều cắt trục tung tại 0,02; đường của người A = 4 <b>dốc hơn</b>.</p>
+<ul>
+<li>Đường bàng quan càng cao thì độ thỏa dụng càng cao.</li>
+<li>Danh mục tối ưu là điểm <b>tiếp xúc</b> giữa CAL và đường bàng quan cao nhất còn chạm CAL. Với A = 4, đó là đường U = 0,03653, tại σ<sub>C</sub> = 9,02%, E(r<sub>C</sub>) = 5,28%, đúng y* = 0,41.</li>
+<li>y* do <b>mức ngại rủi ro</b> (độ dốc đường bàng quan) và <b>hệ số Sharpe</b> (độ dốc CAL) quyết định.</li>
+</ul>
+<figure class="fig"><img src="vault/img/dt6-bang-quan.svg" alt="Ba đường bàng quan và CAL, đường U bằng 0,03653 tiếp xúc CAL tại điểm C"><figcaption>Hình minh hoạ: danh mục tổng thể tối ưu là điểm tiếp xúc C (giống Hình 6.7 trong sách)</figcaption></figure>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 6.6 trong sách: (a) A = 3 thì y*, E(r<sub>C</sub>), σ<sub>C</sub> thay đổi thế nào? (b) Lãi suất đi vay 4% &gt; lãi suất cho vay 2% ảnh hưởng ai?</summary><div><p>(a) y* = 0,08/(3 × 0,0484) = <b>0,55</b>; E(r<sub>C</sub>) = 0,02 + 0,55 × 0,08 = <b>6,4%</b>; σ<sub>C</sub> = 0,55 × 0,22 = <b>12,1%</b> (trước: 5,28% và 9,02%).</p><p>(b) Người có y* ≤ 1 (đang cho vay) không bị ảnh hưởng. Ngưỡng: y = 1 khi A = 0,08/0,0484 = <b>1,65</b>. Người có A &lt; 1,65 muốn đi vay sẽ bị ảnh hưởng. Ví dụ A = 1,1: nếu vay ở 2% thì y = 0,08/(1,1 × 0,0484) = 1,50; vay ở 4% thì y = 0,06/(1,1 × 0,0484) = 1,13, vay ít hơn.</p></div></details>
+<h3>Lợi nhuận không chuẩn</h3>
+<ul>
+<li>Phân tích trên ngầm giả định phân phối chuẩn (dùng σ làm thước đo rủi ro).</li>
+<li>Nếu đuôi dày, nên cung cấp thêm dự báo VaR, ES; nhà đầu tư có thể giảm tỷ trọng danh mục rủi ro so với mức tính theo phân phối chuẩn.</li>
+<li>Biến cố cực đoan hiếm nên gần như không thể ước lượng chính xác xác suất. <b>“Thiên nga đen”</b> (black swans) – biến cố hiếm nhưng tác động lớn – vẫn khiến nhà đầu tư lo ngại.</li>
+</ul>
+
+<h2>6.6 Chiến lược thụ động: đường thị trường vốn</h2>
+<div class="def"><p><b>Chiến lược thụ động</b> (passive strategy): quyết định danh mục không dựa vào bất kỳ phân tích chứng khoán trực tiếp hay gián tiếp nào.</p></div>
+<ul>
+<li>Danh mục rủi ro thụ động tự nhiên: danh mục cổ phiếu đa dạng hóa phản ánh giá trị toàn khu vực doanh nghiệp, tức tỷ trọng mỗi cổ phiếu bằng giá trị thị trường của nó trên tổng giá trị thị trường (ví dụ “U.S. Market”).</li>
+</ul>
+<div class="def"><p><b>Đường thị trường vốn</b> (capital market line – CML): CAL được tạo từ tín phiếu kho bạc ngắn hạn và một chỉ số cổ phiếu rộng.</p></div>
+<div class="event"><p><b>📌 Bảng 6.7 trong sách: thị trường cổ phiếu Mỹ 1927–2021</b></p><ul>
+<li>Phần bù rủi ro bình quân <b>8,87%</b>, độ lệch chuẩn <b>20,25%</b>, hệ số Sharpe <b>0,44</b>: mỗi 1% độ lệch chuẩn tăng thêm đem lại thêm 0,44% lợi nhuận vượt mức.</li>
+<li>Hệ số Sharpe giữa các giai đoạn con dao động từ <b>0,33 đến 0,76</b> (gấp hơn 2 lần).</li>
+<li>Bài học: phải rất khiêm tốn khi dùng dữ liệu lịch sử để dự báo.</li>
+</ul></div>
+<p><b>Hai lý do theo chiến lược thụ động</b></p>
+<ol>
+<li><b>Chi phí thấp</b>: chiến lược chủ động tốn thời gian, chi phí thông tin hoặc phí thuê chuyên gia. Thụ động chỉ tốn chi phí mua tín phiếu và phí rất thấp của quỹ chỉ số (ví dụ Vanguard 500 Index Fund theo S&amp;P 500; Total Stock Market Index Fund bao quát toàn thị trường Mỹ).</li>
+<li><b>Lợi ích “đi nhờ”</b> (free-rider benefit): nhiều nhà đầu tư chủ động am hiểu nhanh chóng đẩy giá tài sản bị định giá thấp lên và giá tài sản bị định giá cao xuống, nên hầu hết tài sản luôn được định giá gần hợp lý. Mua danh mục đa dạng hóa là “mua đúng giá”.</li>
+</ol>
+<div class="ex"><p><b>🔍 Suy ra hệ số ngại rủi ro của nhà đầu tư điển hình</b></p><p>Khoảng 69,3% tài sản ròng được đầu tư vào tài sản rủi ro (Bảng 1.1). Giả định danh mục này giống thị trường cổ phiếu Mỹ từ 1927:</p>
+<p>y* = 0,0887/(A × 0,2025²) = 0,693 → A = 0,0887/(0,693 × 0,2025²) = <mark>3,12</mark>.</p><p>Tính toán này rất mang tính suy đoán; nhiều nghiên cứu cho A của nhà đầu tư đại diện trong khoảng <b>2,0 – 4,0</b>.</p></div>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 6.7 trong sách: kỳ vọng về thị trường và lãi suất tín phiếu không đổi, nhưng tỷ trọng tín phiếu hiện nay cao hơn trước. Kết luận gì về mức chịu rủi ro?</summary><div><p>Nếu mọi thông số đầu tư không đổi, lý do duy nhất để tăng tín phiếu là <b>mức ngại rủi ro tăng</b>. Nếu thấy điều này khó tin thì phải xem lại giả định: có thể thị trường cổ phiếu Mỹ không phải đại diện tốt cho danh mục rủi ro tối ưu, hoặc nhà đầu tư kỳ vọng lãi suất thực của tín phiếu cao hơn.</p></div></details>
+
+<h2>Câu hỏi ôn tập</h2>
+<details class="q"><summary>Đầu cơ khác cờ bạc ở điểm nào?</summary><div><p>Đầu cơ có khoản lợi tương xứng (phần bù rủi ro dương); cờ bạc chấp nhận rủi ro vì thích rủi ro, không có phần bù. Người ngại rủi ro có thể đầu cơ nhưng không đánh bạc.</p></div></details>
+<details class="q"><summary>Trên CAL, hệ số Sharpe thay đổi thế nào khi y thay đổi?</summary><div><p>Không đổi (khi vay và cho vay cùng lãi suất). Nếu lãi suất đi vay cao hơn, hệ số Sharpe ở vùng y &gt; 1 thấp hơn.</p></div></details>
+<details class="q"><summary>r<sub>f</sub> = 3%, E(r<sub>P</sub>) = 11%, σ<sub>P</sub> = 20%, A = 2,5. Tính y*, E(r<sub>C</sub>), σ<sub>C</sub>.</summary><div><p>y* = 0,08/(2,5 × 0,04) = <b>0,8</b>. E(r<sub>C</sub>) = 3 + 0,8 × 8 = <b>9,4%</b>; σ<sub>C</sub> = 0,8 × 20 = <b>16%</b>.</p></div></details>
+<details class="q"><summary>Với số liệu câu trên, mức A nào thì nhà đầu tư dồn 100% vào P?</summary><div><p>y* = 1 → A = 0,08/0,04 = <b>2</b>. A &lt; 2 thì muốn đi vay.</p></div></details>
+<details class="q"><summary>Vì sao người ngại rủi ro hơn có đường bàng quan dốc hơn?</summary><div><p>Vì họ cần lợi nhuận kỳ vọng tăng nhiều hơn để bù cho mỗi đơn vị rủi ro tăng thêm (½Aσ² lớn hơn).</p></div></details>
+<details class="q"><summary>CML khác CAL ở điểm nào?</summary><div><p>CML là trường hợp đặc biệt của CAL, trong đó danh mục rủi ro là chỉ số thị trường rộng (chiến lược thụ động) và tài sản phi rủi ro là tín phiếu ngắn hạn.</p></div></details>

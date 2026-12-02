@@ -1,0 +1,221 @@
+<p class="intro">Tìm cổ phiếu bị định giá sai không dễ, nhưng chính việc liên tục tìm kiếm đó giữ cho thị trường gần hiệu quả. Chương này trình bày các công cụ của <b>phân tích cơ bản</b>: định giá so sánh, giá trị nội tại, <b>mô hình chiết khấu cổ tức</b> (DDM), <b>hệ số P/E</b> và mô hình <b>dòng tiền tự do</b>, rồi áp dụng cho Toyota và so sánh kết quả. (Phần này học 18.1–18.5; bỏ 18.6.)</p>
+
+<h2>Tổng quan</h2>
+<table class="tb"><thead><tr><th>Phương pháp</th><th>Ý tưởng</th><th>Công thức chính</th></tr></thead><tbody>
+<tr><td>So sánh (18.1)</td><td>So các tỷ số giá với công ty cùng ngành</td><td>P/E, P/B, P/S, PEG</td></tr>
+<tr><td>Giá trị nội tại (18.2)</td><td>PV dòng tiền nhà đầu tư nhận được</td><td>V₀ = (D₁ + P₁)/(1 + k)</td></tr>
+<tr><td>DDM (18.3)</td><td>PV mọi cổ tức tương lai</td><td>V₀ = D₁/(k − g)</td></tr>
+<tr><td>P/E (18.4)</td><td>Giá trên lợi nhuận phản ánh cơ hội tăng trưởng</td><td>P/E = (1 − b)/(k − ROE × b)</td></tr>
+<tr><td>Dòng tiền tự do (18.5)</td><td>PV dòng tiền tự do cho doanh nghiệp hoặc cho cổ đông</td><td>FCFF chiết khấu ở WACC; FCFE chiết khấu ở k<sub>E</sub></td></tr>
+</tbody></table>
+
+<h2>18.1 Định giá bằng so sánh</h2>
+<ul>
+<li>Mục tiêu của phân tích cơ bản: tìm cổ phiếu bị định giá sai so với giá trị “thật” (nội tại) suy ra từ dữ liệu tài chính.</li>
+<li>Nguồn dữ liệu: hệ thống <b>EDGAR</b> của SEC (mọi công ty đại chúng phải nộp báo cáo điện tử), các trang Yahoo Finance, MSN Money, Google Finance.</li>
+</ul>
+<div class="ex"><p><b>📊 Bảng 18.1 trong sách: Microsoft so với ngành phần mềm ứng dụng</b></p><ul>
+<li>Giá 287,12 USD/cổ phiếu, vốn hóa thị trường (market cap) 2.157 tỷ USD.</li>
+<li>Giá gấp 35,66 lần lợi nhuận 12 tháng gần nhất, 15,20 lần giá trị sổ sách, 13 lần doanh thu.</li>
+<li>P/E thấp hơn bình quân ngành, nhưng P/B, P/S và PEG cao hơn: các tín hiệu mâu thuẫn, cần mô hình định giá chặt chẽ hơn.</li>
+</ul></div>
+<div class="def"><p><b>Hệ số PEG</b>: P/E chia cho tốc độ tăng trưởng lợi nhuận; chuẩn hóa P/E theo tăng trưởng (công ty tăng trưởng nhanh thường có P/E cao).</p></div>
+<h3>Hạn chế của giá trị sổ sách</h3>
+<ul>
+<li>Cổ đông là <b>người hưởng phần còn lại</b> (residual claimants): giá trị của họ là tài sản trừ nợ.</li>
+<li><b>Giá trị sổ sách</b> (book value) dựa trên <b>giá gốc lịch sử</b> trừ khấu hao, không phải giá trị hiện tại. Nhiều tài sản (thương hiệu, chuyên môn tích lũy) không có trên báo cáo tài chính.</li>
+<li>Giá trị sổ sách <b>không phải “sàn”</b> của giá: năm 2022 có Honda, Mitsubishi, Citigroup bán dưới giá trị sổ sách.</li>
+</ul>
+<div class="def"><p><b>Giá trị thanh lý</b> (liquidation value): số tiền thu được khi chia nhỏ công ty, bán tài sản, trả nợ và chia phần còn lại cho cổ đông. Là thước đo “sàn” tốt hơn: nếu vốn hóa thấp hơn giá trị thanh lý, công ty thành mục tiêu thâu tóm.</p></div>
+<div class="def"><p><b>Chi phí thay thế</b> (replacement cost): chi phí tái tạo tài sản trừ nợ. Giá trị thị trường không thể cao hơn quá xa chi phí thay thế lâu dài vì đối thủ sẽ gia nhập.</p></div>
+<div class="def"><p><b>Hệ số q của Tobin</b> (Tobin’s q): giá thị trường chia chi phí thay thế. Dài hạn có xu hướng về 1, nhưng thực tế có thể lệch khỏi 1 rất lâu.</p></div>
+
+<h2>18.2 Giá trị nội tại và giá thị trường</h2>
+<div class="fx">$$E(r) = \dfrac{E(D_1) + [E(P_1) - P_0]}{P_0} = \underbrace{\dfrac{E(D_1)}{P_0}}_{\text{tỷ suất cổ tức}} + \underbrace{\dfrac{E(P_1) - P_0}{P_0}}_{\text{tỷ suất lãi vốn}}$$</div>
+<div class="ex"><p><b>🔍 Cổ phiếu ABC:</b> E(D₁) = 4 USD, P₀ = 48 USD, E(P₁) = 52 USD.</p><p>E(r) = (4 + 52 − 48)/48 = <b>16,7%</b>.</p><p>Tỷ suất đòi hỏi theo CAPM (r<sub>f</sub> = 6%, phần bù thị trường 5%, β = 1,2): k = 6% + 1,2 × 5% = <b>12%</b>. Lợi nhuận kỳ vọng vượt mức đòi hỏi 4,7%.</p></div>
+<div class="def"><p><b>Tỷ suất sinh lời đòi hỏi</b> (required rate of return) k: lợi nhuận nhà đầu tư đòi hỏi cho khoản đầu tư có rủi ro tương đương. Cổ phiếu định giá đúng thì lợi nhuận kỳ vọng = k.</p></div>
+<div class="def"><p><b>Giá trị nội tại</b> (intrinsic value) V₀: PV mọi dòng tiền nhà đầu tư nhận được trên mỗi cổ phiếu (cổ tức và tiền bán cổ phiếu), chiết khấu ở lãi suất điều chỉnh theo rủi ro k. V₀ &gt; giá thị trường → cổ phiếu bị định giá thấp, đáng mua.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ 18.1 trong sách</b></p><p>V₀ = (D₁ + P₁)/(1 + k) = (4 + 52)/1,12 = <mark>50 USD</mark>.</p><p>Ở giá 50 USD, cổ phiếu cho đúng 12%. Giá thực 48 USD &lt; 50 USD → lợi nhuận hơn mức công bằng: ABC là cổ phiếu <b>alpha dương</b>, nên mua nhiều hơn chiến lược thụ động. Ngược lại, V₀ &lt; giá thì mua ít hơn, thậm chí bán khống.</p></div>
+<div class="def"><p><b>Tỷ suất vốn hóa thị trường</b> (market capitalization rate): giá trị đồng thuận của tỷ suất sinh lời đòi hỏi k. Ai ước lượng V₀ khác giá thị trường tức là không đồng ý với đồng thuận về E(D₁), E(P₁) hoặc k.</p></div>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 18.1 trong sách: IBX dự kiến giá 59,77 USD sau một năm, hiện giá 50 USD, cổ tức năm tới 2,15 USD. β = 1,15, r<sub>f</sub> = 6%, E(r<sub>M</sub>) = 14%. Tính tỷ suất cổ tức, lãi vốn, HPR, k và V₀.</summary><div><p>(a) Tỷ suất cổ tức = 2,15/50 = <b>4,3%</b>; lãi vốn = (59,77 − 50)/50 = <b>19,54%</b>; HPR = <b>23,84%</b>.</p><p>(b) k = 6% + 1,15 × (14% − 6%) = <b>15,2%</b>.</p><p>(c) V₀ = (2,15 + 59,77)/1,152 = <b>53,75 USD</b> &gt; 50 USD → tín hiệu <b>mua</b>.</p></div></details>
+
+<h2>18.3 Mô hình chiết khấu cổ tức</h2>
+<div class="fx">$$V_0 = \dfrac{D_1 + P_1}{1+k} \quad (18.1)$$$$V_0 = \dfrac{D_1}{1+k} + \dfrac{D_2}{(1+k)^2} + \cdots + \dfrac{D_H + P_H}{(1+k)^H} \quad (18.2)$$$$V_0 = \dfrac{D_1}{1+k} + \dfrac{D_2}{(1+k)^2} + \dfrac{D_3}{(1+k)^3} + \cdots \quad (18.3)$$</div>
+<div class="def"><p><b>Mô hình chiết khấu cổ tức</b> (dividend discount model – DDM): giá cổ phiếu bằng PV mọi cổ tức kỳ vọng trong tương lai vô hạn.</p></div>
+<ul>
+<li>Giống công thức định giá trái phiếu (Chương 14): coupon ↔ cổ tức, mệnh giá ↔ giá bán. Khác ở chỗ cổ tức không chắc chắn, không có ngày đáo hạn, giá bán chưa biết.</li>
+<li>DDM <b>không bỏ qua lãi vốn</b>: giá bán P<sub>H</sub> chính là PV các cổ tức sau thời điểm H. Cuối cùng giá do dòng tiền cho cổ đông quyết định, tức cổ tức.</li>
+</ul>
+<h3>DDM tăng trưởng đều (mô hình Gordon)</h3>
+<div class="fx">$$V_0 = \dfrac{D_0(1+g)}{k-g} = \dfrac{D_1}{k-g} \quad (18.4)$$<p>Chia cho <b>D₁</b> (không phải D₀). Chỉ dùng được khi <b>g &lt; k</b>.</p></div>
+<div class="ex"><p><b>🔍 Steady State Electronics:</b> D₀ = 3,81 USD, g = 5%, k = 12%.</p><p>D₁ = 3,81 × 1,05 = 4,00; D₂ = 4,20; D₃ = 4,41…</p><p>V₀ = 4,00/(0,12 − 0,05) = <mark>57,14 USD</mark>.</p></div>
+<ul><li>g = 0: dòng cổ tức là niên kim vĩnh viễn, V₀ = D₁/k. Mô hình Gordon là công thức niên kim vĩnh viễn tăng trưởng.</li></ul>
+<div class="ex"><p><b>🔍 Ví dụ 18.2 trong sách: cổ phiếu ưu đãi</b></p><p>Cổ tức cố định 2 USD, tỷ suất chiết khấu 8%, g = 0: V₀ = 2/0,08 = <mark>25 USD</mark>.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ 18.3 trong sách: High Flyer Industries</b></p><p>Vừa trả cổ tức 3 USD, g = 8%, β = 1, r<sub>f</sub> = 6%, phần bù thị trường 8%.</p><p>D₁ = 3 × 1,08 = 3,24; k = 6% + 1 × 8% = 14% → V₀ = 3,24/(0,14 − 0,08) = <b>54 USD</b>.</p><p>Nếu β = 1,25: k = 6% + 1,25 × 8% = 16% → V₀ = 3,24/0,08 = <b>40,50 USD</b>. Rủi ro hơn thì giá trị thấp hơn.</p></div>
+<p><b>Giá trị cổ phiếu càng cao khi:</b></p>
+<ol><li>Cổ tức kỳ vọng mỗi cổ phiếu càng lớn.</li><li>Tỷ suất vốn hóa thị trường k càng thấp.</li><li>Tốc độ tăng cổ tức g càng cao.</li></ol>
+<p>Nếu g ước lượng lớn hơn k thì tốc độ đó không bền vững dài hạn; phải dùng DDM nhiều giai đoạn.</p>
+<h3>Giá tăng cùng tốc độ với cổ tức</h3>
+<div class="ex"><p>Steady State: P₁ = D₂/(k − g) = 4,20/0,07 = <b>60 USD</b> = 57,14 × 1,05. Tổng quát P₁ = P₀(1 + g).</p></div>
+<div class="fx">$$E(r) = \dfrac{D_1}{P_0} + \dfrac{P_1 - P_0}{P_0} = \dfrac{D_1}{P_0} + g \quad (18.5)$$<p>Nếu giá = giá trị nội tại thì E(r) = k, nên <b>k = D₁/P₀ + g</b>: công thức <b>dòng tiền chiết khấu</b> (DCF), dùng để suy ra k, ví dụ trong các phiên điều trần giá của doanh nghiệp công ích.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ 18.4 trong sách:</b> Steady State giành hợp đồng lớn, g tăng từ 5% lên 6%, D₁ vẫn 4 USD.</p><p>Giá mới = 4/(0,12 − 0,06) = <mark>66,67 USD</mark> (từ 57,14 USD): người đang nắm giữ được lợi bất ngờ.</p><p>Lợi nhuận kỳ vọng sau đó = 4/66,67 + 0,06 = <b>12%</b>, không đổi vì rủi ro không đổi.</p></div>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 18.2 trong sách: IBX có D₁ = 2,15 USD, g = 11,2%, k = 15,2%. (a) V₀? (b) Giá năm sau? (c) Lãi vốn, tỷ suất cổ tức, HPR?</summary><div><p>(a) V₀ = 2,15/(0,152 − 0,112) = <b>53,75 USD</b>.</p><p>(b) P₁ = 53,75 × 1,112 = <b>59,77 USD</b>.</p><p>(c) Lãi vốn 6,02 USD = <b>11,2%</b>; tỷ suất cổ tức 2,15/53,75 = <b>4%</b>; HPR = <b>15,2%</b> = k.</p></div></details>
+
+<h3>Giá hội tụ về giá trị nội tại</h3>
+<p>ABC: V₀ = 50 USD, P₀ = 48 USD (định giá thấp 2 USD), g = 4%, k = 12%, D₁ = 4 USD.</p>
+<table class="tb"><thead><tr><th>Giả định</th><th>Năm sau</th><th>HPR 1 năm</th></tr></thead><tbody>
+<tr><td>Chênh lệch <b>không bao giờ</b> biến mất, giá tăng theo g</td><td>V₁ = 52; P₁ = 48 × 1,04 = 49,92; chênh lệch 2,08</td><td>4/48 + 4% = 8,33% + 4% = <b>12,33%</b> (hơn mức đòi hỏi 33 điểm cơ bản mỗi năm)</td></tr>
+<tr><td>Chênh lệch biến mất <b>trong năm</b></td><td>P₁ = V₁ = 52</td><td>8,33% + (52 − 48)/48 = <b>16,67%</b>; các năm sau chỉ còn mức công bằng</td></tr>
+<tr><td>Hội tụ dần (ví dụ 5 năm)</td><td></td><td>Giữa 12,33% và 16,67%</td></tr>
+</tbody></table>
+
+<h3>Giá cổ phiếu và cơ hội đầu tư</h3>
+<div class="def"><p><b>Tỷ lệ chi trả cổ tức</b> (dividend payout ratio): phần lợi nhuận trả cổ tức. <b>Tỷ lệ tái đầu tư</b> (plowback ratio, earnings retention ratio) b: phần lợi nhuận giữ lại tái đầu tư = 1 − tỷ lệ chi trả.</p></div>
+<div class="ex"><p><b>🔍 Cash Cow và Growth Prospects:</b> mỗi công ty có EPS năm tới E₁ = 5 USD, k = 12,5%.</p>
+<p>Trả hết lợi nhuận: V₀ = 5/0,125 = <b>40 USD</b>, không tăng trưởng.</p>
+<p>Growth Prospects có dự án ROE = 15% &gt; k. Tài sản 100 triệu USD, 3 triệu cổ phiếu → lợi nhuận 15 triệu (EPS 5). Giữ lại b = 60%: tài sản tăng 9 triệu, tức 9%. Cổ tức D₁ = 40% × 5 = 2 USD.</p>
+<p>g = ROE × b = 0,15 × 0,60 = <mark>9%</mark> → P₀ = 2/(0,125 − 0,09) = <mark>57,14 USD</mark> &gt; 40 USD.</p></div>
+<div class="fx">$$g = \text{ROE} \times b$$<p><b>Tốc độ tăng trưởng bền vững</b> (sustainable growth rate): công ty có thể duy trì mãi với ROE và b cho trước.</p></div>
+<figure class="fig"><img src="vault/img/dt18-co-tuc-hai-chinh-sach.svg" alt="Cổ tức 5 USD cố định và cổ tức 2 USD tăng 9% mỗi năm, vượt nhau khoảng năm thứ 11"><figcaption>Hình minh hoạ: tái đầu tư nhiều thì cổ tức ban đầu thấp nhưng tăng nhanh hơn (giống Hình 18.1 trong sách)</figcaption></figure>
+<div class="def"><p><b>Giá trị hiện tại của cơ hội tăng trưởng</b> (present value of growth opportunities – PVGO): NPV của các khoản đầu tư tương lai của công ty.</p></div>
+<div class="fx">$$P_0 = \dfrac{E_1}{k} + \text{PVGO} \quad (18.6) \qquad 57{,}14 = 40 + 17{,}14$$<p>E₁/k = giá trị không tăng trưởng (tài sản hiện có).</p></div>
+<div class="event"><p><b>📌 Cắt cổ tức không phải lúc nào cũng làm giá giảm</b></p><ul>
+<li>Thực tế cắt cổ tức thường đi kèm giá giảm, vì thị trường coi đó là <b>tin xấu</b> về triển vọng; thông tin mới gây giảm giá, không phải bản thân việc giảm cổ tức.</li>
+<li>J.P. Morgan năm 2009 giảm cổ tức quý từ 38 cent xuống 5 cent, giá cổ phiếu lại <b>tăng khoảng 5%</b> vì thuyết phục được nhà đầu tư rằng cần giữ tiền để vượt suy thoái.</li>
+<li>Boeing tháng 3/2020 ngừng trả cổ tức, giá gần như không đổi vì việc cắt đã được dự đoán từ trước (COVID-19).</li>
+</ul></div>
+<div class="ex"><p><b>🔍 Tăng trưởng không đồng nghĩa với cơ hội tăng trưởng:</b> Cash Cow có ROE = 12,5% = k. Nếu giữ lại b = 0,6: g = 0,125 × 0,6 = 7,5% → P₀ = 2/(0,125 − 0,075) = <b>40 USD</b>, không khác chính sách không tăng trưởng. PVGO = 40 − 40 = 0.</p><p>Công ty có nhiều tiền mặt nhưng ít cơ hội đầu tư nên “vắt sữa”: trả tiền cho cổ đông, vì thế gọi là “bò sữa” (cash cow).</p></div>
+<div class="ex"><p><b>🔍 Ví dụ 18.5 trong sách: Takeover Target</b></p><p>Ban lãnh đạo cố tái đầu tư 60% lợi nhuận vào dự án ROE 10%, trong khi k = 15%. D₁ = 2 USD, E₁ = 5 USD.</p><p>g = 10% × 0,6 = 6% → P₀ = 2/(0,15 − 0,06) = <b>22,22 USD</b>.</p><p>PVGO = 22,22 − 5/0,15 = 22,22 − 33,33 = <mark>−11,11 USD</mark>: NPV dự án âm.</p><p>Dễ bị thâu tóm: công ty khác mua ở 22,22 USD, đổi sang trả hết lợi nhuận, giá trị lên 33,33 USD.</p></div>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 18.3 trong sách: b = 0,6; ROE = 20%; E₁ = 5 USD; k = 12,5%. Giá? Nếu ROE = 10% thì sao, so với b = 0?</summary><div><p>(a) g = 20% × 0,6 = 12%; D₁ = 0,4 × 5 = 2 → P₀ = 2/(0,125 − 0,12) = <b>400 USD</b>.</p><p>(b) ROE = 10%: g = 6% → P₀ = 2/(0,125 − 0,06) = <b>30,77 USD</b>; nếu b = 0: P₀ = 5/0,125 = <b>40 USD</b>. Đầu tư vào dự án ROE &lt; k làm giá giảm.</p></div></details>
+
+<h3>Vòng đời doanh nghiệp và mô hình tăng trưởng nhiều giai đoạn</h3>
+<ul>
+<li>Giai đoạn đầu: nhiều cơ hội đầu tư sinh lời → tỷ lệ chi trả thấp, tăng trưởng nhanh.</li>
+<li>Giai đoạn trưởng thành: năng lực đủ đáp ứng cầu, đối thủ gia nhập, ít cơ hội hấp dẫn → chi trả cổ tức cao hơn.</li>
+</ul>
+<div class="event"><p><b>📌 Bảng 18.2 trong sách (Value Line): phần mềm máy tính so với điện lực bờ Đông</b></p><ul>
+<li>Phần mềm: lợi nhuận trên vốn trung vị 20,8%, tái đầu tư cao (có công ty không trả cổ tức), tăng trưởng EPS trung vị 11,9%.</li>
+<li>Điện lực (doanh nghiệp trưởng thành): lợi nhuận trên vốn 6,0%, tỷ lệ chi trả 64%, tăng trưởng 6,0%.</li>
+<li>Dùng lợi nhuận trên vốn thay ROE vì ROE bị ảnh hưởng bởi đòn bẩy, mà điện lực dùng đòn bẩy nhiều hơn hẳn.</li>
+</ul></div>
+<div class="def"><p><b>DDM hai giai đoạn</b> (two-stage DDM): tính PV cổ tức giai đoạn tăng trưởng cao trước, rồi dùng DDM tăng trưởng đều cho phần còn lại.</p></div>
+<div class="ex"><p><b>🔍 Toyota (Hình 18.2 – báo cáo Value Line)</b></p>
+<p>Cổ tức dự báo: 2022: 4,45; 2023: 4,81; 2024: 5,18; 2025: 5,55 USD.</p>
+<p>Tăng trưởng dài hạn: ROE 9%, tỷ lệ chi trả 34% → g = 9% × (1 − 0,34) = 5,94% ≈ <b>6%</b>.</p>
+<p>k (CAPM): β = 0,8; r<sub>f</sub> = 2%; phần bù thị trường 8% → k = 2% + 0,8 × 8% = <b>8,4%</b>.</p>
+<p>P₂₀₂₅ = 5,55 × 1,06/(0,084 − 0,06) = <b>245,13 USD</b>.</p>
+<p>V₂₀₂₁ = 4,45/1,084 + 4,81/1,084² + 5,18/1,084³ + (5,55 + 245,13)/1,084⁴ = <mark>193,81 USD</mark>, so với giá thực 152,23 USD → có vẻ bị định giá thấp.</p></div>
+<p class="tip">💡 Đừng vội “đặt cược cả trang trại”: phần lớn giá trị đến từ giá bán năm 2025, rất nhạy với g và k. Tăng trưởng danh nghĩa 6% mãi mãi là khó tin khi tăng trưởng thực dài hạn của Mỹ chỉ khoảng 2–3%. Luôn làm <b>phân tích độ nhạy</b>: thay đổi nhỏ của g dài hạn và k làm giá trị thay đổi lớn; thay đổi cổ tức 2022–2025 ảnh hưởng ít.</p>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 18.4 trong sách: chứng minh giá trị nội tại của Toyota bằng 140,42 USD nếu g = 5%.</summary><div><p>P₂₀₂₅ = 5,55 × 1,05/(0,084 − 0,05) = <b>171,40 USD</b>.</p><p>V₂₀₂₁ = 4,45/1,084 + 4,81/1,084² + 5,18/1,084³ + (5,55 + 171,40)/1,084⁴ = <b>140,42 USD</b> → Toyota lại có vẻ bị định giá hơi cao.</p></div></details>
+<div class="def"><p><b>Mô hình tăng trưởng nhiều giai đoạn</b> (multistage growth models): ví dụ ba giai đoạn: tăng trưởng cao (hoặc dự báo từng năm), giai đoạn chuyển tiếp tăng trưởng giảm dần, và giai đoạn tăng trưởng bền vững.</p></div>
+<div class="ex"><p><b>📊 Bảng tính 18.1 trong sách: Toyota ba giai đoạn</b></p><p>Dùng cổ tức Value Line 2022–2025; tăng trưởng giảm tuyến tính từ 7,6% (giai đoạn 3 năm đến 2025) xuống 5% vào năm 2037; giá trị cuối kỳ tính bằng DDM tăng trưởng đều. PV dòng tiền ≈ <b>157 USD</b>.</p></div>
+
+<h2>18.4 Hệ số giá trên lợi nhuận (P/E)</h2>
+<h3>P/E và cơ hội tăng trưởng</h3>
+<div class="def"><p><b>Hệ số giá trên lợi nhuận</b> (price–earnings multiple, P/E ratio): giá mỗi cổ phiếu chia lợi nhuận mỗi cổ phiếu (EPS).</p></div>
+<div class="ex"><p>Cash Cow: P/E = 40/5 = <b>8,0</b>. Growth Prospects: P/E = 57,14/5 = <b>11,4</b> → P/E phản ánh cơ hội tăng trưởng.</p></div>
+<div class="fx">$$\dfrac{P_0}{E_1} = \dfrac{1}{k}\left[1 + \dfrac{\text{PVGO}}{E_1/k}\right] \quad (18.7)$$<p>PVGO = 0 thì P/E = 1/k. PVGO/(E/k) là tỷ lệ giữa giá trị cơ hội tăng trưởng và giá trị tài sản hiện có; P/E cao cho thấy nhiều cơ hội tăng trưởng.</p></div>
+<div class="ex"><p><b>Ví dụ 18.6 trong sách (Google/Alphabet):</b> dùng (18.7) với P/E dự phóng và k của Google, sách suy ra PVGO/PV(tài sản hiện có) ≈ 0,67: thị trường định giá cơ hội đầu tư tương lai của Google bằng khoảng <b>hai phần ba</b> mảng kinh doanh hiện có.</p></div>
+<div class="event"><p><b>📌 PepsiCo và Consolidated Edison, 2001–2020</b></p><p>P/E bình quân của PepsiCo 20,6, của Con Ed (điện lực) 15,7. Không có nghĩa PepsiCo bị định giá cao: EPS của PepsiCo tăng hơn gấp ba, còn Con Ed chỉ tăng 23%.</p></div>
+<div class="fx">$$P_0 = \dfrac{E_1(1-b)}{k - \text{ROE} \times b} \;\Rightarrow\; \dfrac{P_0}{E_1} = \dfrac{1-b}{k - \text{ROE} \times b} \quad (18.8)$$</div>
+<ul><li>P/E tăng theo ROE. P/E tăng theo b <b>chỉ khi ROE &gt; k</b>.</li></ul>
+<h3>📊 Bảng 18.3 trong sách: ảnh hưởng của ROE và b (k = 12%)</h3>
+<table class="tb num"><thead><tr><th rowspan="2">ROE</th><th colspan="4">A. Tốc độ tăng trưởng g</th><th colspan="4">B. Hệ số P/E</th></tr><tr><th>b = 0</th><th>0,25</th><th>0,50</th><th>0,75</th><th>b = 0</th><th>0,25</th><th>0,50</th><th>0,75</th></tr></thead><tbody>
+<tr><td>10%</td><td>0</td><td>2,5%</td><td>5,0%</td><td>7,5%</td><td>8,33</td><td>7,89</td><td>7,14</td><td>5,56</td></tr>
+<tr><td>12%</td><td>0</td><td>3,0%</td><td>6,0%</td><td>9,0%</td><td>8,33</td><td>8,33</td><td>8,33</td><td>8,33</td></tr>
+<tr class="hl"><td>14%</td><td>0</td><td>3,5%</td><td>7,0%</td><td>10,5%</td><td>8,33</td><td>8,82</td><td>10,00</td><td>16,67</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ (ROE = 14%, b = 0,5)</b></p><p>g = 14% × 0,5 = 7%; P/E = (1 − 0,5)/(0,12 − 0,07) = <mark>10</mark>.</p></div>
+<figure class="fig"><img src="vault/img/dt18-pe-ty-le-tai-dau-tu.svg" alt="P/E tăng theo b khi ROE lớn hơn k, không đổi khi bằng k, giảm khi nhỏ hơn k"><figcaption>Hình minh hoạ: tái đầu tư nhiều chỉ làm tăng P/E khi ROE &gt; k</figcaption></figure>
+<p class="tip">💡 Tái đầu tư nhiều hơn luôn làm g tăng, nhưng chỉ làm P/E tăng khi dự án có ROE cao hơn tỷ suất vốn hóa. ROE &lt; k thì tái đầu tư làm hại cổ đông.</p>
+<h3>Quy tắc kinh nghiệm: hệ số PEG</h3>
+<ul>
+<li>Phố Wall: tốc độ tăng trưởng nên xấp xỉ P/E, tức <b>PEG = (P/E)/g ≈ 1</b>.</li>
+<li>Peter Lynch (<i>One Up on Wall Street</i>): công ty được định giá hợp lý có P/E bằng tốc độ tăng lợi nhuận; P/E thấp hơn tốc độ tăng trưởng thì có thể là món hời.</li>
+</ul>
+<div class="ex"><p><b>🔍 Ví dụ 18.7 trong sách</b></p><p>r<sub>f</sub> = 8% (thời Lynch viết sách), phần bù thị trường 8% → k = 16% (β = 1); b = 0,4; ROE ≈ k = 16%.</p><p>g = 16% × 0,4 = <b>6,4%</b>; P/E = (1 − 0,4)/(0,16 − 0,064) = <b>6,25</b> ≈ g: đúng quy tắc.</p><p>Nhưng với lãi suất trái phiếu dài hạn thấp như hiện nay, P/E và g lệch nhau và PEG không còn quanh 1. Dù vậy PEG thấp hơn trung bình vẫn thường được coi là dấu hiệu bị định giá thấp.</p></div>
+<div class="event"><p><b>📌 Cơ hội tăng trưởng quyết định giá trị công ty khởi nghiệp</b></p><ul>
+<li>Năm 2021, vốn hóa Tesla lớn hơn Ford, GM, Honda và Toyota cộng lại, dù lợi nhuận ròng chưa bằng 1/10 tổng của họ.</li>
+<li>Ngày 3/2/2022, Meta Platforms hạ dự báo tăng trưởng doanh thu và báo số người dùng giảm: giá giảm 26% trong một ngày, vốn hóa mất hơn 230 tỷ USD, mức giảm một ngày lớn nhất từng có.</li>
+<li>IPO của Facebook năm 2012: ước tính của các nhà phân tích chênh lệch rất lớn, vì bất đồng về tốc độ tăng lợi nhuận và mức P/E hợp lý.</li>
+</ul></div>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 18.5 trong sách: ABC có ROE 12%, EPS kỳ vọng 2 USD, cổ tức 1,50 USD, k = 10%. (a) g, giá, P/E? (b) Nếu b = 0,4?</summary><div><p>(a) b = 0,50/2 = 0,25; g = 12% × 0,25 = <b>3%</b>; P₀ = 1,50/(0,10 − 0,03) = <b>21,43 USD</b>; P/E = <b>10,71</b>.</p><p>(b) D₁ = 0,6 × 2 = 1,20; g = 12% × 0,4 = <b>4,8%</b>; P₀ = 1,20/(0,10 − 0,048) = <b>23,08 USD</b>; P/E = <b>11,54</b>. ROE &gt; k nên tái đầu tư nhiều làm tăng giá.</p></div></details>
+<h3>P/E và rủi ro</h3>
+<div class="fx">$$\dfrac{P}{E} = \dfrac{1-b}{k-g}$$</div>
+<ul>
+<li>Giữ nguyên các yếu tố khác, cổ phiếu <b>rủi ro hơn</b> có k cao hơn nên <b>P/E thấp hơn</b>.</li>
+<li>Nhiều công ty khởi nghiệp rủi ro có P/E rất cao không mâu thuẫn: đó là kỳ vọng tăng trưởng cao. Cùng dự báo tăng trưởng thì rủi ro cao hơn cho P/E thấp hơn.</li>
+</ul>
+<h3>Cạm bẫy khi phân tích P/E</h3>
+<ol>
+<li><b>Lợi nhuận kế toán</b> phụ thuộc quy tắc có phần tùy ý (giá gốc khi khấu hao, định giá hàng tồn kho). Lạm phát cao thì chi phí theo giá gốc thấp hơn giá trị kinh tế thực, lợi nhuận “kém chất lượng”: P/E thường <b>tỷ lệ nghịch với lạm phát</b> (Hình 18.3).</li>
+<li><b>Quản trị lợi nhuận</b> (earnings management): tận dụng sự linh hoạt của quy tắc kế toán để làm lợi nhuận trông tốt hơn. Ví dụ <b>lợi nhuận dự phóng</b> (pro forma earnings) bỏ qua một số chi phí như chi phí tái cấu trúc. Kellogg cuối thập niên 1990 ghi nhận chi phí tái cấu trúc “một lần” chín quý liên tiếp.</li>
+<li><b>Chu kỳ kinh doanh</b>: P/E “bình thường” theo (18.8) là giá chia lợi nhuận xu hướng tương lai: <b>P/E dự phóng</b> (forward P/E). Báo chí đăng <b>P/E quá khứ</b> (trailing P/E), giá chia lợi nhuận gần nhất. Lợi nhuận tạm thời thấp → P/E cao; lợi nhuận tạm thời cao → P/E thấp. Ví dụ: Con Ed lợi nhuận giảm 2001–2003 thì P/E tăng; EPS của Pepsi tăng 17% (2008–2009) thì P/E giảm.</li>
+</ol>
+<ul><li>P/E khác nhau giữa các ngành (Hình 18.6): cao ở bán lẻ trực tuyến, công nghệ sinh học (nhiều cơ hội); thấp ở thép, hóa chất, thuốc lá (trưởng thành, ít cơ hội).</li></ul>
+<h3>P/E điều chỉnh theo chu kỳ (CAPE)</h3>
+<div class="def"><p><b>CAPE</b> (cyclically adjusted P/E) của Robert Shiller: giá chia lợi nhuận dài hạn bền vững, ước lượng bằng bình quân lợi nhuận đã điều chỉnh lạm phát trong khoảng 10 năm.</p></div>
+<ul>
+<li>CAPE mượt hơn P/E thông thường. Khủng hoảng 2008–2009: lợi nhuận giảm mạnh (đáy tháng 3/2009), giá giảm ít hơn nên P/E thông thường tăng vọt; CAPE chỉ tăng từ 13,3 (3/2009) lên 20,3 (cuối 2009).</li>
+<li>CAPE tương quan nghịch mạnh với lợi nhuận thị trường thập kỷ sau: CAPE cao có thể báo hiệu thị trường bị định giá cao.</li>
+</ul>
+<h3>Kết hợp P/E với DDM</h3>
+<div class="ex"><p><b>🔍 Toyota:</b> Value Line dự báo P/E năm 2025 là 12 và EPS 16,35 USD → P₂₀₂₅ = 12 × 16,35 = 196,20 USD.</p><p>V₂₀₂₁ = 4,45/1,084 + 4,81/1,084² + 5,18/1,084³ + (5,55 + 196,20)/1,084⁴ = <mark>158,38 USD</mark>.</p></div>
+<h3>Các tỷ số định giá so sánh khác</h3>
+<table class="tb"><thead><tr><th>Tỷ số</th><th>Ý nghĩa, khi nào dùng</th></tr></thead><tbody>
+<tr><td><b>Giá / giá trị sổ sách</b> (P/B)</td><td>Thị trường định giá công ty “mạnh tay” đến đâu so với giá trị sổ sách</td></tr>
+<tr><td><b>Giá / dòng tiền</b> (P/CF)</td><td>Dòng tiền ít bị ảnh hưởng bởi lựa chọn kế toán hơn lợi nhuận; dùng dòng tiền hoạt động hoặc dòng tiền tự do</td></tr>
+<tr><td><b>Giá / doanh thu</b> (P/S)</td><td>Cho công ty khởi nghiệp chưa có lợi nhuận (P/E vô nghĩa); khác nhau nhiều giữa các ngành vì biên lợi nhuận khác nhau</td></tr>
+<tr><td><b>Tự sáng tạo</b></td><td>Thập niên 1990, một số nhà phân tích định giá công ty Internet theo số lượt truy cập (“giá / lượt truy cập”), dù hóa ra quá hào phóng</td></tr>
+</tbody></table>
+<p>Các tỷ số định giá của S&amp;P 500 (Hình 18.8) khác nhau về mức nhưng tương quan chặt, tăng giảm cùng lúc.</p>
+
+<h2>18.5 Định giá bằng dòng tiền tự do</h2>
+<p>Hữu ích cho công ty <b>không trả cổ tức</b>, nhưng áp dụng được cho mọi công ty.</p>
+<div class="def"><p><b>Dòng tiền tự do cho doanh nghiệp</b> (free cash flow for the firm – FCFF): dòng tiền sau thuế từ hoạt động, trừ đầu tư vào tài sản cố định và vốn lưu động; dành cho cả chủ nợ lẫn cổ đông.</p></div>
+<div class="fx">$$\text{FCFF} = \text{EBIT}(1 - t_c) + \text{Khấu hao} - \text{Chi đầu tư vốn} - \text{Tăng NWC} \quad (18.9)$$<p>t<sub>c</sub> = thuế suất doanh nghiệp; NWC = vốn lưu động ròng.</p></div>
+<div class="def"><p><b>Dòng tiền tự do cho cổ đông</b> (free cash flow to equityholders – FCFE): FCFF trừ chi phí lãi vay sau thuế, cộng phần vay nợ ròng tăng thêm.</p></div>
+<div class="fx">$$\text{FCFE} = \text{FCFF} - \text{Lãi vay} \times (1 - t_c) + \text{Tăng nợ ròng} \quad (18.10)$$</div>
+<div class="fx">$$\text{Giá trị doanh nghiệp} = \sum_{t=1}^{T}\dfrac{\text{FCFF}_t}{(1+\text{WACC})^t} + \dfrac{V_T}{(1+\text{WACC})^T}, \quad V_T = \dfrac{\text{FCFF}_{T+1}}{\text{WACC} - g} \quad (18.11)$$<p>Giá trị vốn chủ = giá trị doanh nghiệp − giá trị thị trường của nợ.</p></div>
+<div class="fx">$$\text{Giá trị nội tại vốn chủ} = \sum_{t=1}^{T}\dfrac{\text{FCFE}_t}{(1+k_E)^t} + \dfrac{E_T}{(1+k_E)^T}, \quad E_T = \dfrac{\text{FCFE}_{T+1}}{k_E - g} \quad (18.12)$$</div>
+<ul>
+<li>Giá trị cuối kỳ có thể tính bằng niên kim vĩnh viễn tăng trưởng hoặc theo bội số EBIT, giá trị sổ sách, lợi nhuận, dòng tiền tự do. Giá trị nội tại phụ thuộc rất nhiều vào giá trị cuối kỳ.</li>
+</ul>
+<div class="ex"><p><b>📊 Bảng tính 18.2 trong sách: định giá Toyota bằng dòng tiền tự do</b></p><ol>
+<li>Panel A: dữ liệu Value Line cho 2021, 2022, 2025; các năm giữa nội suy.</li>
+<li>Panel B: lợi nhuận sau thuế + lãi vay sau thuế = EBIT(1 − t<sub>c</sub>); trừ thay đổi vốn lưu động; cộng khấu hao; trừ chi đầu tư vốn → FCFF 2022–2025. FCFE = FCFF − lãi vay sau thuế + nợ mới phát hành ròng.</li>
+<li>Panel C: WACC mỗi năm = bình quân chi phí nợ sau thuế (lợi suất trái phiếu hạng A1 khoảng 2,5%) và chi phí vốn chủ (CAPM). Tỷ lệ nợ/giá trị giảm từ 0,2924 (2021) xuống 0,2876 (2025), nên phải <b>bỏ đòn bẩy</b> beta rồi <b>gắn lại đòn bẩy</b> cho từng năm.</li>
+<li>Giá trị cuối kỳ: FCFF₂₀₂₅ × (1 + g)/(WACC₂₀₂₅ − g) với g = 5%.</li>
+<li>Giá trị nội tại = tổng PV dòng tiền + PV giá trị cuối kỳ; trừ nợ để ra vốn chủ; chia số cổ phiếu.</li>
+</ol></div>
+<div class="fx">$$\beta_U = \dfrac{\beta_L}{1 + (1-t)\,D/E} \qquad \beta_L = \beta_U\,[1 + (1-t)\,D/E]$$<p>Beta vốn chủ phản ánh cả rủi ro kinh doanh và rủi ro tài chính; bỏ đòn bẩy chỉ còn rủi ro kinh doanh.</p></div>
+<h3>So sánh các mô hình định giá</h3>
+<ul><li>Về lý thuyết, mô hình dòng tiền tự do nhất quán với DDM và cho cùng giá trị (Modigliani và Miller). Thực tế kết quả khác nhau vì phải đơn giản hóa: khi nào vào giai đoạn tăng trưởng đều, xử lý khấu hao thế nào, ROE bao nhiêu…</li></ul>
+<table class="tb num"><thead><tr><th>Mô hình (Toyota)</th><th>Giá trị nội tại (USD)</th></tr></thead><tbody>
+<tr><td>DDM hai giai đoạn (g = 6%)</td><td>193,81</td></tr>
+<tr class="hl"><td>DDM với giá trị cuối kỳ theo bội số P/E</td><td>158,38</td></tr>
+<tr><td>DDM ba giai đoạn</td><td>157</td></tr>
+<tr><td>Dòng tiền tự do cho cổ đông</td><td>thận trọng nhất, khoảng 15% dưới giá thị trường</td></tr>
+<tr><td>Giá thị trường (Value Line)</td><td>152,23</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Dòng tô đỏ:</b> 158,38/152,23 ≈ 1,04 → cao hơn giá thị trường khoảng 4%, là ước tính “mạnh tay” nhất trong nhóm dùng giả định tăng trưởng hợp lý.</p></div>
+<p class="tip">💡 Bài học: tính toán không khó, khó là bảo đảm <b>đầu vào hợp lý</b>. Hãy kiểm tra thực tế: tốc độ tăng trưởng bền vững có tin được không? Thời điểm vào tăng trưởng đều có hợp lý không? ROE và tỷ lệ tái đầu tư cuối cùng có nhất quán không? Các mô hình vẫn hữu ích vì cho ước tính sơ bộ và chỉ ra biến số ảnh hưởng nhiều nhất đến giá trị.</p>
+<h3>Vấn đề của các mô hình DCF</h3>
+<ul>
+<li>Phần lớn giá trị nằm ở <b>giá trị cuối kỳ</b>, rất nhạy với thay đổi nhỏ của đầu vào, nên ước tính DCF gần như luôn thiếu chính xác.</li>
+<li>Nhà đầu tư giá trị dùng <b>thứ bậc giá trị</b>, từ đáng tin nhất đến kém tin cậy nhất:</li>
+</ul>
+<ol>
+<li><b>Tài sản trên bảng cân đối</b> có thể bán được, có giá thị trường rõ (bất động sản, nhà xưởng, thiết bị).</li>
+<li><b>Lợi nhuận kinh tế trên tài sản hiện có</b> (giá trị kinh tế gia tăng – EVA): ví dụ Apple có ROE trên iPhone cao hơn nhiều so với chi phí vốn. Kém chắc chắn hơn vì đối thủ có thể gia nhập; cần đánh giá rào cản gia nhập.</li>
+<li><b>Cơ hội tăng trưởng</b>: kém tin cậy nhất; nhà đầu tư giá trị không phủ nhận nhưng ngờ vực việc gán giá trị chính xác (như Facebook mất một phần lớn giá trị trong một ngày).</li>
+</ol>
+
+<h2>Câu hỏi ôn tập</h2>
+<details class="q"><summary>Vì sao giá trị sổ sách không phải là “sàn” của giá cổ phiếu? Thước đo sàn tốt hơn là gì?</summary><div><p>Giá trị sổ sách dựa trên giá gốc lịch sử, không phản ánh giá trị hiện tại; thực tế có công ty bán dưới giá trị sổ sách. Giá trị thanh lý mỗi cổ phiếu là thước đo sàn tốt hơn.</p></div></details>
+<details class="q"><summary>Cổ phiếu vừa trả cổ tức 2 USD, g = 5%, k = 11%. Giá trị nội tại?</summary><div><p>D₁ = 2,10 → V₀ = 2,10/(0,11 − 0,05) = <b>35 USD</b>.</p></div></details>
+<details class="q"><summary>Giá 40 USD, D₁ = 1,60 USD, g = 7%. Tỷ suất vốn hóa thị trường k?</summary><div><p>k = 1,60/40 + 7% = 4% + 7% = <b>11%</b>.</p></div></details>
+<details class="q"><summary>E₁ = 4 USD, k = 10%, ROE = 15%, b = 0,5. Tính g, P₀, PVGO, P/E.</summary><div><p>g = 7,5%; D₁ = 2 → P₀ = 2/(0,10 − 0,075) = <b>80 USD</b>. PVGO = 80 − 4/0,10 = <b>40 USD</b>. P/E = <b>20</b>.</p></div></details>
+<details class="q"><summary>Khi nào tăng tỷ lệ tái đầu tư làm giá cổ phiếu giảm?</summary><div><p>Khi ROE &lt; k: tiền giữ lại được đầu tư vào dự án có lợi nhuận thấp hơn mức cổ đông có thể tự kiếm, PVGO âm.</p></div></details>
+<details class="q"><summary>Phân biệt P/E dự phóng và P/E quá khứ. Vì sao P/E quá khứ cao khi lợi nhuận tạm thời giảm?</summary><div><p>Dự phóng: giá / lợi nhuận xu hướng tương lai. Quá khứ: giá / lợi nhuận kế toán gần nhất. Giá phản ánh toàn bộ lợi nhuận tương lai nên giảm ít hơn lợi nhuận hiện tại, làm P/E quá khứ tăng.</p></div></details>
+<details class="q"><summary>Viết công thức FCFF và FCFE. Mỗi loại chiết khấu ở lãi suất nào?</summary><div><p>FCFF = EBIT(1 − t<sub>c</sub>) + khấu hao − chi đầu tư vốn − tăng NWC, chiết khấu ở <b>WACC</b>. FCFE = FCFF − lãi vay × (1 − t<sub>c</sub>) + tăng nợ ròng, chiết khấu ở <b>chi phí vốn chủ k<sub>E</sub></b>.</p></div></details>
