@@ -83,7 +83,7 @@
    "file": "kttccb-ch6.json",
    "v": 1
   },
-   {
+  {
    "id": "kttccb-ch7",
    "file": "kttccb-ch7.json",
    "v": 1,
@@ -91,3 +91,5 @@
     "kttccb-ch8"
    ]
   }
+ ]
+}
