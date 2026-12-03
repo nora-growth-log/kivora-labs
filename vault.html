@@ -50,6 +50,10 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.2}
 .card:hover{border-color:#d9c6f0}
 .card b{font:700 19px/1.25 "Baloo 2",Nunito,sans-serif}
 .card small{color:var(--soft);font-size:13px}
+.subjcard{min-height:110px;background:linear-gradient(135deg,#fff 60%,#F7F2FD)}
+.subjcard b{font-size:22px;color:var(--lavD)}
+.subjhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.subjhead h2{margin:0;font-size:clamp(24px,5vw,32px);color:var(--lavD)}
 .empty{background:#fff;border:2px dashed var(--line);border-radius:20px;padding:28px;text-align:center;color:var(--soft)}
 /* ---------- Bài học ---------- */
 .lbar{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 0;background:linear-gradient(var(--bg) 75%,transparent);transition:transform .25s}
@@ -119,6 +123,12 @@ body.quiz .doc .def:not(.peek)>p:first-child{color:transparent;text-shadow:0 0 9
 body.quiz .doc .def:not(.peek)>p:first-child>b:first-child{color:var(--lavD);text-shadow:none}
 body.quiz .doc .def:not(.peek)>p:first-child *:not(b:first-child){color:transparent}
 body.quiz .doc .def:not(.peek) mjx-container{filter:blur(6px)}
+/* căn lề */
+.doc .al-l{text-align:left!important}.doc .al-c{text-align:center!important}.doc .al-r{text-align:right!important}.doc .al-j{text-align:justify!important}
+.doc figure.fig.al-l img,.doc figure.fig.al-r img{display:inline-block}
+.doc table.tal-c,.doc table.tal-r,.doc table.tal-l{width:auto}
+.doc table.tal-c{margin-left:auto!important;margin-right:auto!important}.doc table.tal-r{margin-left:auto!important;margin-right:0!important}
+body.edit .doc img.imgsel{outline:3px solid var(--lavD);outline-offset:2px}
 /* ---------- Chế độ sửa ---------- */
 body.edit .doc{min-height:300px;border-radius:12px;box-shadow:0 0 0 3px var(--lav)}
 body.edit .doc details.q>div{display:block}
@@ -191,7 +201,7 @@ body.edit .paper{margin-right:44px}
       </div></div>
   </div>
   <div class="tbar" id="tbar" hidden>
-<div class="grp"><button data-c="h2" title="Tiêu đề lớn" aria-label="Tiêu đề lớn"><b style="font-size:17px">T</b></button><button data-c="h3" title="Tiêu đề nhỏ" aria-label="Tiêu đề nhỏ"><b style="font-size:13px">T</b></button><button data-c="p" title="Đoạn thường" aria-label="Đoạn thường">¶</button></div><span class="sep"></span><div class="grp"><button data-c="bold" title="In đậm" aria-label="In đậm"><b>B</b></button><button data-c="italic" title="In nghiêng" aria-label="In nghiêng"><i>I</i></button><button data-c="hl" title="Tô nền vàng" aria-label="Tô nền vàng"><span style="background:#FFF1A8;padding:0 3px;border-radius:3px">A</span></button></div><span class="sep"></span><div class="grp sws"><button class="sw" data-color="#C0392B" style="background:#C0392B" title="Chữ đỏ" aria-label="Chữ đỏ"></button><button class="sw" data-color="#CC6830" style="background:#CC6830" title="Chữ cam" aria-label="Chữ cam"></button><button class="sw" data-color="#A87900" style="background:#A87900" title="Chữ vàng đậm" aria-label="Chữ vàng đậm"></button><button class="sw" data-color="#2A9A6E" style="background:#2A9A6E" title="Chữ xanh lá" aria-label="Chữ xanh lá"></button><button class="sw" data-color="#3B7DD6" style="background:#3B7DD6" title="Chữ xanh dương" aria-label="Chữ xanh dương"></button><button class="sw" data-color="#7A58D6" style="background:#7A58D6" title="Chữ tím" aria-label="Chữ tím"></button><button class="sw" data-color="#4A3856" style="background:#4A3856" title="Chữ màu thường" aria-label="Chữ màu thường"></button><button data-c="clear" title="Bỏ định dạng chữ" aria-label="Bỏ định dạng chữ">⌀</button></div><span class="sep"></span><div class="grp"><button data-c="ul" title="Danh sách chấm" aria-label="Danh sách chấm">•≡</button><button data-c="ol" title="Danh sách số" aria-label="Danh sách số">1≡</button><button data-c="indent" title="Thụt vào (phím Tab) – trong danh sách sẽ thành cấp con" aria-label="Thụt vào">⇥</button><button data-c="outdent" title="Thụt ra (Shift + Tab)" aria-label="Thụt ra">⇤</button></div><span class="sep"></span><div class="grp"><button data-c="def" title="Ô định nghĩa (bấm lại để bỏ ô)" aria-label="Ô định nghĩa (bấm lại để bỏ ô)"><i class="dot" style="background:#7A58D6"></i></button><button data-c="ex" title="Ô ví dụ (bấm lại để bỏ ô)" aria-label="Ô ví dụ (bấm lại để bỏ ô)"><i class="dot" style="background:#2A9A6E"></i></button><button data-c="event" title="Ô sự kiện (bấm lại để bỏ ô)" aria-label="Ô sự kiện (bấm lại để bỏ ô)"><i class="dot" style="background:#CC6830"></i></button><button data-c="fx" title="Công thức" aria-label="Công thức">∑</button><button data-c="q" title="Câu hỏi ôn tập" aria-label="Câu hỏi ôn tập">?</button><button data-c="table" title="Bảng (đặt con trỏ trong bảng để thêm, xoá dòng, cột)" aria-label="Bảng (đặt con trỏ trong bảng để thêm, xoá dòng, cột)">▦</button><button data-c="img" title="Chèn ảnh" aria-label="Chèn ảnh">🖼</button><button data-c="unbox" title="Bỏ ô, giữ lại chữ" aria-label="Bỏ ô, giữ lại chữ">⬚</button></div><span class="sep"></span><div class="grp"><button data-c="undo" title="Hoàn tác" aria-label="Hoàn tác">↶</button><button data-c="redo" title="Làm lại" aria-label="Làm lại">↷</button><button data-c="done" title="Xong, lưu bài" aria-label="Xong, lưu bài" class="done">✓</button></div>
+<div class="grp"><button data-c="h2" title="Tiêu đề lớn" aria-label="Tiêu đề lớn"><b style="font-size:17px">T</b></button><button data-c="h3" title="Tiêu đề nhỏ" aria-label="Tiêu đề nhỏ"><b style="font-size:13px">T</b></button><button data-c="p" title="Đoạn thường" aria-label="Đoạn thường">¶</button></div><span class="sep"></span><div class="grp"><button data-c="bold" title="In đậm" aria-label="In đậm"><b>B</b></button><button data-c="italic" title="In nghiêng" aria-label="In nghiêng"><i>I</i></button><button data-c="hl" title="Tô nền vàng" aria-label="Tô nền vàng"><span style="background:#FFF1A8;padding:0 3px;border-radius:3px">A</span></button></div><span class="sep"></span><div class="grp sws"><button class="sw" data-color="#C0392B" style="background:#C0392B" title="Chữ đỏ" aria-label="Chữ đỏ"></button><button class="sw" data-color="#CC6830" style="background:#CC6830" title="Chữ cam" aria-label="Chữ cam"></button><button class="sw" data-color="#A87900" style="background:#A87900" title="Chữ vàng đậm" aria-label="Chữ vàng đậm"></button><button class="sw" data-color="#2A9A6E" style="background:#2A9A6E" title="Chữ xanh lá" aria-label="Chữ xanh lá"></button><button class="sw" data-color="#3B7DD6" style="background:#3B7DD6" title="Chữ xanh dương" aria-label="Chữ xanh dương"></button><button class="sw" data-color="#7A58D6" style="background:#7A58D6" title="Chữ tím" aria-label="Chữ tím"></button><button class="sw" data-color="#4A3856" style="background:#4A3856" title="Chữ màu thường" aria-label="Chữ màu thường"></button><button data-c="clear" title="Bỏ định dạng chữ" aria-label="Bỏ định dạng chữ">⌀</button></div><span class="sep"></span><div class="grp"><button data-c="ul" title="Danh sách chấm" aria-label="Danh sách chấm">•≡</button><button data-c="ol" title="Danh sách số" aria-label="Danh sách số">1≡</button><button data-c="indent" title="Thụt vào (phím Tab) – trong danh sách sẽ thành cấp con" aria-label="Thụt vào">⇥</button><button data-c="outdent" title="Thụt ra (Shift + Tab)" aria-label="Thụt ra">⇤</button></div><span class="sep"></span><div class="grp"><button data-c="al-l" title="Căn trái (chữ, ô bảng đang chọn hoặc hình đang chọn)" aria-label="Căn trái"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="15" y2="1"/><line x1="1" y1="5" x2="10" y2="5"/><line x1="1" y1="9" x2="15" y2="9"/><line x1="1" y1="13" x2="10" y2="13"/></svg></button><button data-c="al-c" title="Căn giữa (chữ, ô bảng đang chọn hoặc hình đang chọn)" aria-label="Căn giữa"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="15" y2="1"/><line x1="4" y1="5" x2="12" y2="5"/><line x1="1" y1="9" x2="15" y2="9"/><line x1="4" y1="13" x2="12" y2="13"/></svg></button><button data-c="al-r" title="Căn phải (chữ, ô bảng đang chọn hoặc hình đang chọn)" aria-label="Căn phải"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="15" y2="1"/><line x1="6" y1="5" x2="15" y2="5"/><line x1="1" y1="9" x2="15" y2="9"/><line x1="6" y1="13" x2="15" y2="13"/></svg></button><button data-c="al-j" title="Căn đều hai bên" aria-label="Căn đều hai bên"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="15" y2="1"/><line x1="1" y1="5" x2="15" y2="5"/><line x1="1" y1="9" x2="15" y2="9"/><line x1="1" y1="13" x2="15" y2="13"/></svg></button></div><span class="sep"></span><div class="grp"><button data-c="def" title="Ô định nghĩa (bấm lại để bỏ ô)" aria-label="Ô định nghĩa (bấm lại để bỏ ô)"><i class="dot" style="background:#7A58D6"></i></button><button data-c="ex" title="Ô ví dụ (bấm lại để bỏ ô)" aria-label="Ô ví dụ (bấm lại để bỏ ô)"><i class="dot" style="background:#2A9A6E"></i></button><button data-c="event" title="Ô sự kiện (bấm lại để bỏ ô)" aria-label="Ô sự kiện (bấm lại để bỏ ô)"><i class="dot" style="background:#CC6830"></i></button><button data-c="fx" title="Công thức" aria-label="Công thức">∑</button><button data-c="q" title="Câu hỏi ôn tập" aria-label="Câu hỏi ôn tập">?</button><button data-c="table" title="Bảng (đặt con trỏ trong bảng để thêm, xoá dòng, cột)" aria-label="Bảng (đặt con trỏ trong bảng để thêm, xoá dòng, cột)">▦</button><button data-c="img" title="Chèn ảnh" aria-label="Chèn ảnh">🖼</button><button data-c="unbox" title="Bỏ ô, giữ lại chữ" aria-label="Bỏ ô, giữ lại chữ">⬚</button></div><span class="sep"></span><div class="grp"><button data-c="undo" title="Hoàn tác" aria-label="Hoàn tác">↶</button><button data-c="redo" title="Làm lại" aria-label="Làm lại">↷</button><button data-c="done" title="Xong, lưu bài" aria-label="Xong, lưu bài" class="done">✓</button></div>
   </div>
   <div class="layout">
     <div class="tocpeek" aria-hidden="true"><span>MỤC LỤC</span></div><nav class="toc" id="toc" aria-label="Mục lục"></nav>
@@ -222,7 +232,7 @@ const valid=l=>l&&typeof l==="object"&&typeof l.title==="string"&&typeof l.html=
 
 /* ---------- Làm sạch HTML (chỉ giữ thẻ an toàn) ---------- */
 const OK_TAGS=new Set("P H2 H3 H4 B STRONG I EM U MARK SPAN BR UL OL LI DIV TABLE THEAD TBODY TR TH TD COLGROUP COL DETAILS SUMMARY A SUB SUP CODE BLOCKQUOTE HR FIGURE FIGCAPTION IMG".split(" "));
-const OK_CLS=new Set(["def","ex","event","fx","tip","intro","q","tb","num","hl","tbw","fig"]);
+const OK_CLS=new Set(["def","ex","event","fx","tip","intro","q","tb","num","hl","tbw","fig","al-l","al-c","al-r","al-j","tal-l","tal-c","tal-r"]);
 function clean(html){const d=new DOMParser().parseFromString("<div>"+html+"</div>","text/html").body.firstChild;
   (function walk(n){for(const c of [...n.childNodes]){if(c.nodeType===3)continue;if(c.nodeType!==1){c.remove();continue}
     if(c.tagName==="FONT"){const s=document.createElement("span");if(c.color)s.style.color=c.color;s.append(...c.childNodes);c.replaceWith(s);walk(s);continue}
@@ -240,23 +250,34 @@ function clean(html){const d=new DOMParser().parseFromString("<div>"+html+"</div
 
 /* ---------- Thư viện ---------- */
 function plainText(html){return new DOMParser().parseFromString(html,"text/html").body.textContent||""}
+const NOSUB="Chưa xếp môn";let curSub=null;
 function renderLib(){const q=$("q").value.trim().toLowerCase();const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").toLowerCase();const nq=norm(q);
   const arr=Object.entries(lessons).filter(([id,l])=>valid(l)&&(!nq||norm(l.title+" "+(l.subject||"")).includes(nq)||norm(plainText(l.html)).includes(nq)));
-  const by={};for(const [id,l] of arr)(by[l.subject||"Chưa xếp môn"]||(by[l.subject||"Chưa xếp môn"]=[])).push([id,l]);
-  const subs=Object.keys(by).sort((a,b)=>a==="Chưa xếp môn"?1:b==="Chưa xếp môn"?-1:a.localeCompare(b,"vi"));
+  const by={};for(const [id,l] of arr)(by[l.subject||NOSUB]||(by[l.subject||NOSUB]=[])).push([id,l]);
+  const subs=Object.keys(by).sort((a,b)=>a===NOSUB?1:b===NOSUB?-1:a.localeCompare(b,"vi"));
   const cmp=(a,b)=>a[1].title.localeCompare(b[1].title,"vi",{numeric:true});
-  $("libList").innerHTML=subs.length?subs.map(s=>`<h2 class="subj">${esc(s)}</h2><div class="grid">${by[s].sort(cmp).map(([id,l])=>{const n=(l.html.match(/<h2/g)||[]).length,qn=(l.html.match(/<details/g)||[]).length;
-    return `<button class="card" data-open="${esc(id)}"><b>${esc(l.title)}</b><small>${n?n+" phần":""}${n&&qn?" · ":""}${qn?qn+" câu hỏi ôn tập":""}</small><small>Sửa lần cuối ${new Date(l.updated||l.created||Date.now()).toLocaleDateString("vi-VN")}</small></button>`}).join("")}</div>`).join("")
-    :`<div class="empty">${q?"Không tìm thấy bài nào.":"Vault chưa có bài nào. Bấm <b>+ Bài mới</b>, hoặc ⋯ → <b>Nhập từ sổ sơ đồ tư duy cũ</b>."}</div>`}
+  const card=([id,l])=>{const n=(l.html.match(/<h2/g)||[]).length,qn=(l.html.match(/<details/g)||[]).length;
+    return `<button class="card" data-open="${esc(id)}"><b>${esc(l.title)}</b><small>${n?n+" phần":""}${n&&qn?" · ":""}${qn?qn+" câu hỏi ôn tập":""}</small><small>Sửa lần cuối ${new Date(l.updated||l.created||Date.now()).toLocaleDateString("vi-VN")}</small></button>`};
+  const empty=`<div class="empty">${q?"Không tìm thấy bài nào.":"Vault chưa có bài nào. Bấm <b>+ Bài mới</b>, hoặc ⋯ → <b>Nhập từ sổ sơ đồ tư duy cũ</b>."}</div>`;
+  /* cấp 2: các chương của một môn */
+  if(curSub){const list=(by[curSub]||[]).sort(cmp);
+    $("libList").innerHTML=`<div class="subjhead"><button class="btn" data-allsub="1">← Tất cả môn</button><h2>${esc(curSub)}</h2></div>`+(list.length?`<div class="grid">${list.map(card).join("")}</div>`:`<div class="empty">${q?"Không có chương nào khớp trong môn này.":"Môn này chưa có chương nào."}</div>`);return}
+  /* đang tìm: hiện thẳng kết quả theo môn */
+  if(nq){$("libList").innerHTML=subs.length?subs.map(s=>`<h2 class="subj">${esc(s)}</h2><div class="grid">${by[s].sort(cmp).map(card).join("")}</div>`).join(""):empty;return}
+  /* cấp 1: danh sách môn */
+  $("libList").innerHTML=subs.length?`<div class="grid">${subs.map(s=>{const L=by[s],last=Math.max(...L.map(([,l])=>l.updated||l.created||0));
+    return `<button class="card subjcard" data-sub="${esc(s)}"><b>📚 ${esc(s)}</b><small>${L.length} chương</small><small>${last?"Sửa lần cuối "+new Date(last).toLocaleDateString("vi-VN"):""}</small></button>`}).join("")}</div>`:empty}
+const subHash=s=>"#m/"+encodeURIComponent(s||NOSUB);
+$("libList").addEventListener("click",e=>{const a=e.target.closest("[data-allsub]");if(a){location.hash="";return}const sb=e.target.closest("[data-sub]");if(sb){location.hash=subHash(sb.dataset.sub)}});
 $("libList").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash="#/"+encodeURIComponent(b.dataset.open)});
 $("q").addEventListener("input",renderLib);
 
 /* ---------- Mở bài ---------- */
-function route(){const m=location.hash.match(/^#\/(.+)$/);const id=m&&decodeURIComponent(m[1]);
+function route(){const m=location.hash.match(/^#\/(.+)$/);const id=m&&decodeURIComponent(m[1]);const ms=location.hash.match(/^#m\/(.+)$/);let ns=null;try{ns=ms?decodeURIComponent(ms[1]):null}catch(x){}if(!id&&ns!==curSub){curSub=ns;$("q").value=""}
   document.body.classList.remove("hidebar");if(id&&lessons[id]){if(editing&&cur&&cur!==id)finishEdit();cur=id;document.body.classList.add("reading");$("lib").hidden=true;$("les").hidden=false;renderLesson();window.scrollTo(0,0)}
   else{if(editing)finishEdit();cur=null;document.body.classList.remove("reading");$("les").hidden=true;$("lib").hidden=false;document.body.classList.remove("quiz");renderLib()}}
 window.addEventListener("hashchange",route);
-$("backBtn").onclick=()=>{location.hash=""};
+$("backBtn").onclick=()=>{const l=lessons[cur];location.hash=l?subHash(l.subject):""};
 function subjects(){return [...new Set(Object.values(lessons).filter(valid).map(l=>l.subject||"").filter(Boolean))].sort((a,b)=>a.localeCompare(b,"vi"))}
 function renderLesson(){const l=lessons[cur];if(!l)return;
   $("ttl").textContent=l.title;$("ttl").contentEditable=editing?"plaintext-only":"false";
@@ -337,6 +358,7 @@ $("tbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b|
     case"ol":document.execCommand("insertOrderedList");break;
     case"indent":doIndent(false);break;
     case"outdent":doIndent(true);break;
+    case"al-l":case"al-c":case"al-r":case"al-j":doAlign(c);break;
     case"def":{const bx=boxAtCaret(".def");if(bx){unwrap(bx);toast("Đã bỏ ô, giữ lại chữ");break}}insertBlock(`<div class="def"><p><b>${esc(selTxt||"Thuật ngữ")}</b> (tiếng Anh): giải thích…</p></div>`);break;
     case"ex":{const bx=boxAtCaret(".ex");if(bx){unwrap(bx);toast("Đã bỏ ô, giữ lại chữ");break}}insertBlock(`<div class="ex"><p><b>Ví dụ:</b> ${esc(selTxt||"…")}</p></div>`);break;
     case"event":{const bx=boxAtCaret(".event");if(bx){unwrap(bx);toast("Đã bỏ ô, giữ lại chữ");break}}insertBlock(`<div class="event"><p><b>📌 ${esc(selTxt||"Tên sự kiện")}</b></p><ol><li>Chuyện gì đã xảy ra…</li></ol></div>`);break;
@@ -357,7 +379,8 @@ function addImage(f,at){const img=new Image();img.onload=()=>{const k=Math.min(1
     const url=c.toDataURL("image/jpeg",.82);URL.revokeObjectURL(img.src);if(url.length>700000){toast("Ảnh quá lớn, thử ảnh nhỏ hơn");return}
     insertBlock(`<figure class="fig"><img src="${url}" alt=""><figcaption>Chú thích ảnh…</figcaption></figure>`,at)};img.src=URL.createObjectURL(f)}
 function cellAtCaret(){const sel=getSelection();if(!sel.rangeCount)return null;let n=sel.anchorNode;while(n&&n.nodeType!==1)n=n.parentNode;const td=n&&n.closest&&n.closest("td,th");return td&&$("doc").contains(td)?td:null}
-async function rowColDlg(td){const k=await choose("Bảng",["Thêm dòng bên dưới","Thêm cột bên phải","Xoá dòng này","Xoá cột này","Tô đỏ dòng này (dòng ví dụ)","Bỏ kích thước đã kéo (bảng về tự động)"]);if(k==null)return;
+async function rowColDlg(td){const k=await choose("Bảng",["Thêm dòng bên dưới","Thêm cột bên phải","Xoá dòng này","Xoá cột này","Tô đỏ dòng này (dòng ví dụ)","Bỏ kích thước đã kéo (bảng về tự động)","Đặt cả bảng sang trái","Đặt cả bảng ở giữa","Đặt cả bảng sang phải","Bảng rộng hết khổ (bỏ căn bảng)"]);if(k==null)return;
+  if(k>=6){alignTable(td.closest("table"),["tal-l","tal-c","tal-r",""][k-6]);return}
   const tr=td.parentNode,tbl=td.closest("table"),ci=[...tr.children].indexOf(td),cg=tbl.querySelector(":scope>colgroup"),cx=cellCol(td);
   if(cg&&cg.children[cx]&&(k===1||k===3)){const col=cg.children[cx],w=parseFloat(col.style.width)||100,tw=parseFloat(tbl.style.width)||0;if(k===1){const nc=document.createElement("col");nc.style.width="100px";col.after(nc);if(tw)tbl.style.width=(tw+100)+"px"}else if(cg.children.length>1){col.remove();if(tw)tbl.style.width=Math.max(60,tw-w)+"px"}}
   if(k===5){if(cg)cg.remove();tbl.style.width="";tbl.style.tableLayout="";tbl.querySelectorAll("tr").forEach(r=>r.style.height="");if(!tbl.getAttribute("style"))tbl.removeAttribute("style")}
@@ -400,6 +423,30 @@ function doIndent(out){const doc=$("doc"),sel=getSelection();if(!sel.rangeCount|
   if(!blocks.length){const b=el.closest&&el.closest("p,h2,h3,h4,blockquote,div");if(b&&b!==doc&&doc.contains(b)&&!b.classList.contains("tbw"))blocks=[b]}
   if(!blocks.length)return;blocks.forEach(b=>shiftBlock(b,out));keep();doc.dispatchEvent(new Event("input"))}
 
+/* ---------- Căn lề: chữ, ô bảng, hình, cả bảng ---------- */
+const AL=["al-l","al-c","al-r","al-j"];let selImg=null;
+function setAl(el,c,keepLeft){el.classList.remove(...AL);if(c!=="al-l"||keepLeft)el.classList.add(c);if(!el.className)el.removeAttribute("class")}
+function selectImg(im){if(selImg)selImg.classList.remove("imgsel");selImg=im;if(im)im.classList.add("imgsel")}
+$("doc").addEventListener("click",e=>{if(!editing)return;const im=e.target.tagName==="IMG"?e.target:null;selectImg(im&&$("doc").contains(im)?im:null)});
+$("doc").addEventListener("keydown",()=>{if(selImg)selectImg(null)});
+function doAlign(c){const doc=$("doc"),sel=getSelection();
+  if(selImg&&doc.contains(selImg)){const f=selImg.closest("figure")||selImg.parentNode;if(f&&f!==doc){setAl(f,c==="al-j"?"al-c":c,f.tagName==="FIGURE");doc.dispatchEvent(new Event("input"))}return}
+  if(!sel.rangeCount||!doc.contains(sel.anchorNode)){toast("Đặt con trỏ vào chữ, ô bảng, hoặc bấm vào hình trước");return}
+  const r=sel.getRangeAt(0),elOf=n=>n&&(n.nodeType===1?n:n.parentNode);
+  const BL="p,h2,h3,h4,li,blockquote,figcaption,summary";
+  const pick=n=>{const el=elOf(n);if(!el||!el.closest)return null;const td=el.closest("td,th"),b=el.closest(BL);
+    if(td&&doc.contains(td)&&(!b||td.contains(b)))return td;if(b&&doc.contains(b))return b;
+    const f=el.closest("figure");if(f&&doc.contains(f))return f;const d=el.closest("div");return d&&d!==doc&&doc.contains(d)&&!d.classList.contains("tbw")?d:null};
+  const set=new Set();const sc=elOf(r.startContainer).closest&&elOf(r.startContainer).closest("td,th"),ec=elOf(r.endContainer).closest&&elOf(r.endContainer).closest("td,th");
+  if(sc&&ec&&sc!==ec&&sc.closest("table")===ec.closest("table"))sc.closest("table").querySelectorAll("td,th").forEach(x=>{if(r.intersectsNode(x))set.add(x)});
+  else if(r.collapsed){const b=pick(r.startContainer);if(b)set.add(b)}
+  else{const w=document.createTreeWalker(r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentNode,NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode())if(n.textContent.trim()&&r.intersectsNode(n)){const b=pick(n);if(b)set.add(b)}
+    if(!set.size){const b=pick(r.startContainer);if(b)set.add(b)}}
+  if(!set.size){toast("Đặt con trỏ vào đoạn chữ muốn căn trước");return}
+  set.forEach(b=>setAl(b,c,/^(TD|TH|FIGURE|FIGCAPTION)$/.test(b.tagName)));doc.dispatchEvent(new Event("input"))}
+function alignTable(tbl,c){tbl.classList.remove("tal-l","tal-c","tal-r");if(c)tbl.classList.add(c);if(!tbl.className)tbl.removeAttribute("class");$("doc").dispatchEvent(new Event("input"))}
+
 /* ---------- Kéo mép ô để đổi kích thước bảng ---------- */
 function cellCol(td){let i=0;for(const c of td.parentNode.children){if(c===td)break;i+=c.colSpan||1}return i+(td.colSpan||1)-1}
 function tblCols(t){let n=0;for(const r of t.rows){let s=0;for(const c of r.cells)s+=c.colSpan||1;n=Math.max(n,s)}return n}
@@ -433,7 +480,7 @@ async function choose(title,opts){const r=await modal(`<h3>${esc(title)}</h3>${o
 async function confirmBox(title,msg,ok){return await modal(`<h3>${esc(title)}</h3><p>${esc(msg)}</p><div class="row"><button class="btn" data-r="0">Huỷ</button><button class="btn pri" data-r="1">${esc(ok)}</button></div>`)==="1"}
 
 /* ---------- Bài mới, xoá, nhân bản ---------- */
-$("newBtn").onclick=async()=>{let out=null;await modal(`<h3>Bài mới</h3><label for="nT">Tên bài</label><input id="nT" placeholder="Ví dụ: Chương 3 – Cách chứng khoán được giao dịch"><label for="nS">Môn</label><input id="nS" list="nSL" placeholder="Ví dụ: Đầu tư"><datalist id="nSL">${subjects().map(s=>`<option value="${esc(s)}">`).join("")}</datalist><div class="row"><button class="btn" data-r="0">Huỷ</button><button class="btn pri" id="nOk">Tạo</button></div>`,(d,done)=>{d.querySelector("#nT").focus();
+$("newBtn").onclick=async()=>{let out=null;await modal(`<h3>Bài mới</h3><label for="nT">Tên bài</label><input id="nT" placeholder="Ví dụ: Chương 3 – Cách chứng khoán được giao dịch"><label for="nS">Môn</label><input id="nS" list="nSL" placeholder="Ví dụ: Đầu tư" value="${esc(curSub&&curSub!==NOSUB?curSub:"")}"><datalist id="nSL">${subjects().map(s=>`<option value="${esc(s)}">`).join("")}</datalist><div class="row"><button class="btn" data-r="0">Huỷ</button><button class="btn pri" id="nOk">Tạo</button></div>`,(d,done)=>{d.querySelector("#nT").focus();
     d.querySelector("#nOk").onclick=()=>{out={t:d.querySelector("#nT").value.trim(),s:d.querySelector("#nS").value.trim()};done(1)}});
   if(!out)return;const id="l"+uid();lessons[id]={title:out.t||"Bài chưa đặt tên",subject:out.s,html:`<h2>Phần 1</h2><div class="def"><p><b>Thuật ngữ</b> (tiếng Anh): giải thích…</p></div><ul><li>Ý chính…</li></ul>`,created:Date.now(),updated:Date.now()};
   queueSave(id);editing=true;location.hash="#/"+encodeURIComponent(id)};
@@ -452,7 +499,7 @@ $("lmenu").addEventListener("click",async e=>{const k=e.target.dataset.l;$("lmen
     try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=nm+".json";document.body.appendChild(a);a.click();a.remove();toast("Đã tải tệp "+nm+".json")}catch(x){toast("Chưa xuất được, thử lại sau")}return}
   if(k==="print"){document.querySelectorAll("#doc details").forEach(d=>d.open=true);window.print()}
   if(k==="dup"){const id="l"+uid();lessons[id]={...l,title:l.title+" (bản sao)",created:Date.now(),updated:Date.now()};queueSave(id);location.hash="#/"+encodeURIComponent(id)}
-  if(k==="del"&&await confirmBox("Xoá bài?",`Xoá “${l.title}” khỏi Vault trên mọi thiết bị. Không hoàn tác được.`,"Xoá")){const id=cur;delete lessons[id];editing=false;queueSave(id,true);location.hash=""}});
+  if(k==="del"&&await confirmBox("Xoá bài?",`Xoá “${l.title}” khỏi Vault trên mọi thiết bị. Không hoàn tác được.`,"Xoá")){const id=cur,sb=l.subject;delete lessons[id];editing=false;queueSave(id,true);location.hash=subHash(sb)}});
 
 /* ---------- Chuyển sơ đồ tư duy cũ thành bài học ---------- */
 const TCI=["","#C0392B","#CC6830","#A87900","#2A9A6E","#3B7DD6","#7A58D6","#4A3856"];
