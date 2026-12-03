@@ -1,0 +1,435 @@
+<p class="intro">Chương này trình bày <b>giá trị thời gian của tiền</b> và các công cụ đo lường <b>giá trị hiện tại</b>, <b>giá trị tương lai</b> của dòng tiền vào, ra trong tương lai. Nội dung gồm: lãi đơn và lãi kép, 5 bảng lãi kép, bài toán số tiền đơn, niên kim thường và niên kim đầu kỳ (giá trị tương lai và giá trị hiện tại), niên kim hoãn lại, định giá trái phiếu dài hạn, phương pháp lãi suất thực và cách tiếp cận dòng tiền kỳ vọng theo IFRS 13. Chương này không có mục so sánh IFRS và U.S. GAAP vì khái niệm giá trị thời gian của tiền dùng chung cho mọi chuẩn mực.</p>
+
+<h2>Tổng quan</h2>
+<table class="tb"><thead><tr><th>Mục tiêu</th><th>Nội dung chính</th></tr></thead><tbody>
+<tr><td>6.1 Khái niệm cơ bản</td><td>Ứng dụng trong kế toán; bản chất tiền lãi; lãi đơn, lãi kép; 5 bảng lãi kép; kỳ ghép lãi; lãi suất thực; 4 biến cơ bản</td></tr>
+<tr><td>6.2 Bài toán số tiền đơn</td><td>Giá trị tương lai, giá trị hiện tại của 1; tìm số kỳ, tìm lãi suất</td></tr>
+<tr><td>6.3 Niên kim – giá trị tương lai</td><td>Niên kim thường, niên kim đầu kỳ; tìm số tiền mỗi kỳ, số kỳ, giá trị tích lũy</td></tr>
+<tr><td>6.4 Niên kim – giá trị hiện tại</td><td>Niên kim thường, niên kim đầu kỳ; tìm giá trị hiện tại, lãi suất, số tiền mỗi kỳ</td></tr>
+<tr><td>6.5 Các vấn đề khác</td><td>Niên kim hoãn lại; định giá trái phiếu và phương pháp lãi suất thực; dòng tiền kỳ vọng và lãi suất phi rủi ro</td></tr>
+</tbody></table>
+<div class="event"><p><b>📌 Đo lường bằng cách nào? (mở đầu chương)</b></p>
+<ul>
+<li>Kế toán dùng <b>mô hình đo lường hỗn hợp</b>: nhiều khoản theo giá gốc (tài sản cố định, hàng tồn kho), ngày càng nhiều khoản theo <b>giá trị hợp lý</b> (fair value) (công cụ tài chính, tổn thất do suy giảm giá trị).</li>
+<li>Có giá thị trường (Cấp 1 trong thứ bậc giá trị hợp lý) thì dễ; không có thì phải dùng mô hình định giá (Cấp 3), thường là kỹ thuật <b>chiết khấu dòng tiền</b> gồm 3 yếu tố: (1) ước tính số tiền và thời điểm dòng tiền; (2) ước tính xác suất; (3) chọn lãi suất chiết khấu phù hợp.</li>
+<li>Ví dụ: Crédit Agricole, Royal Bank of Scotland, Dexia lỗ lớn với trái phiếu Hy Lạp khi thị trường đóng băng, không còn giá tin cậy; chứng khoán lãi suất đấu giá (ARS) mất giá đấu thầu hằng quý trong khủng hoảng, nhà đầu tư phải dùng mô hình.</li>
+<li>IASB hướng dẫn trong IFRS 13; Khuôn mẫu khái niệm cập nhật đề cập giá trị hiện hành (giá trị hợp lý, giá trị sử dụng, chi phí hiện hành). Nhóm Nguồn lực Định giá (Valuation Resource Group – VRG) góp ý các vấn đề như đo lường khoản thanh toán tiềm tàng trong hợp nhất kinh doanh (lưu ý: phải tính thuế khi ước tính dòng tiền).</li>
+</ul></div>
+
+<h2>6.1 Khái niệm cơ bản về giá trị thời gian của tiền</h2>
+<div class="def"><p><b>Giá trị thời gian của tiền</b> (time value of money): một đồng nhận hôm nay có giá trị hơn một đồng được hứa nhận trong tương lai, vì đồng hôm nay có thể đem đầu tư để nhận lãi.</p></div>
+<p>Muốn so sánh tiền hôm nay và tiền ngày mai “cùng một mặt bằng” thì dùng khái niệm <b>giá trị hiện tại</b>.</p>
+
+<h3>Ứng dụng trong kế toán</h3>
+<p>Khi không có giá thị trường, giá trị hợp lý được ước tính từ dòng tiền tương lai kỳ vọng (Cấp 3, chủ quan nhất vì dùng dữ liệu không quan sát được) bằng kỹ thuật giá trị hiện tại. 8 ứng dụng trong sách:</p>
+<ol>
+<li><b>Thương phiếu</b>: định giá khoản phải thu, phải trả dài hạn không có lãi suất ghi rõ hoặc lãi suất thấp hơn thị trường.</li>
+<li><b>Thuê tài sản</b>: định giá tài sản và nghĩa vụ thuê dài hạn; đo tiền thuê và khấu hao quyền thuê.</li>
+<li><b>Lương hưu và phúc lợi sau nghỉ hưu</b>: đo chi phí dịch vụ và nghĩa vụ phúc lợi.</li>
+<li><b>Tài sản dài hạn</b>: đánh giá phương án đầu tư bằng chiết khấu dòng tiền; định giá tài sản mua trả chậm; đo tổn thất suy giảm giá trị.</li>
+<li><b>Thanh toán bằng cổ phiếu</b>: giá trị hợp lý dịch vụ nhân viên trong kế hoạch quyền chọn cổ phiếu.</li>
+<li><b>Hợp nhất kinh doanh</b>: giá trị khoản phải thu, phải trả, nợ, cam kết nhận về.</li>
+<li><b>Thuyết minh</b>: giá trị dòng tiền tương lai từ trữ lượng dầu khí.</li>
+<li><b>Nợ môi trường</b>: giá trị hợp lý nghĩa vụ thu dọn tài sản trong tương lai.</li>
+</ol>
+<p>Ngoài kế toán, các khái niệm này dùng cho tài chính cá nhân: mua nhà, mua xe, lập kế hoạch nghỉ hưu, chọn phương án đầu tư.</p>
+
+<h3>Bản chất tiền lãi</h3>
+<div class="def"><p><b>Tiền lãi</b> (interest): khoản trả cho việc sử dụng tiền; là phần tiền nhận hoặc trả vượt quá số tiền cho vay hoặc đi vay (<b>tiền gốc</b> – principal).</p></div>
+<ul>
+<li>Corner Bank cho Hillfarm vay 10.000 USD, Hillfarm trả 11.500 USD → 1.500 USD là chi phí lãi vay của Hillfarm, doanh thu tiền lãi của ngân hàng.</li>
+<li>Vay 10.000 USD một năm, trả 10.600 USD → lãi suất 600 ÷ 10.000 = <b>6%/năm</b>. Nhà quản lý ra quyết định theo <b>lãi suất</b>, không theo số tiền lãi.</li>
+<li>Yếu tố quan trọng quyết định lãi suất: <b>rủi ro tín dụng</b> (rủi ro không trả được nợ). Rủi ro càng cao, lãi suất càng cao. Nokia, adidas vay được bằng hoặc thấp hơn lãi suất thị trường; tiệm tạp hóa gần nhà phải trả cao hơn vài điểm phần trăm, nếu ngân hàng chịu cho vay.</li>
+</ul>
+<p><b>3 biến tính tiền lãi</b>: (1) tiền gốc; (2) lãi suất (% trên gốc còn nợ); (3) thời gian (số năm hoặc phần của năm). Gốc lớn hơn, lãi suất cao hơn, thời gian dài hơn → tiền lãi lớn hơn.</p>
+
+<h3>Lãi đơn</h3>
+<div class="def"><p><b>Lãi đơn</b> (simple interest): lãi chỉ tính trên tiền gốc, cho một kỳ.</p></div>
+<div class="fx">$$\text{Tiền lãi} = p \times i \times n$$<p>p = tiền gốc; i = lãi suất một kỳ; n = số kỳ.</p></div>
+<div class="ex"><p><b>Ví dụ trong sách: Barstow Electric</b> vay 10.000 USD, lãi đơn 8%/năm.</p>
+<p>Vay 3 năm: 10.000 × 0,08 × 3 = <mark>2.400 USD</mark>. Vay 3 tháng: 10.000 × 0,08 × 3/12 = <mark>200 USD</mark>.</p></div>
+<p>Lãi đơn thường chỉ dùng cho khoản đầu tư, khoản nợ ngắn hạn từ một năm trở xuống.</p>
+
+<h3>Lãi kép</h3>
+<div class="def"><p><b>Lãi kép</b> (compound interest): lãi tính trên tiền gốc <b>và</b> trên phần lãi đã phát sinh nhưng chưa trả hay rút. Số dư lũy kế cuối mỗi năm trở thành gốc mới để tính lãi năm sau.</p></div>
+<h3>📊 Ví dụ trong sách: Hình 6.1 – Lãi đơn và lãi kép của Vasquez Company (USD)</h3>
+<p>Vasquez gửi 10.000 USD ở Last National Bank (lãi đơn 9%/năm) và 10.000 USD ở First State Bank (lãi kép 9%/năm, ghép lãi hằng năm), không rút lãi trong 3 năm.</p>
+<table class="tb num"><thead><tr><th>Năm</th><th>Lãi đơn</th><th>Số dư (lãi đơn)</th><th>Cách tính lãi kép</th><th>Lãi kép</th><th>Số dư (lãi kép)</th></tr></thead><tbody>
+<tr><td>1</td><td>900,00</td><td>10.900,00</td><td>10.000,00 × 0,09</td><td>900,00</td><td>10.900,00</td></tr>
+<tr><td>2</td><td>900,00</td><td>11.800,00</td><td>10.900,00 × 0,09</td><td>981,00</td><td>11.881,00</td></tr>
+<tr class="hl"><td>3</td><td>900,00</td><td>12.700,00</td><td>11.881,00 × 0,09</td><td>1.069,29</td><td>12.950,29</td></tr>
+<tr><td>Cộng</td><td>2.700,00</td><td></td><td></td><td>2.950,29</td><td></td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ (năm 3)</b></p>
+<p><b>Bước 1 – Lãi đơn:</b> luôn tính trên gốc ban đầu: 10.000 × 0,09 = 900 → số dư 11.800 + 900 = <mark>12.700</mark>.</p>
+<p><b>Bước 2 – Lãi kép:</b> tính trên số dư cuối năm 2: 11.881 × 0,09 = <mark>1.069,29</mark> → số dư 11.881 + 1.069,29 = <mark>12.950,29</mark>.</p>
+<p><b>Bước 3 – Kiểm tra bằng công thức:</b> 10.000 × (1,09)³ = 10.000 × 1,295029 = 12.950,29. Khớp.</p>
+<p><b>Bước 4 – Chênh lệch:</b> 12.950,29 − 12.700 = <mark>250,29 USD</mark> lãi thêm nhờ ghép lãi.</p></div>
+<figure class="fig"><img src="vault/img/kt6-lai-don-lai-kep.svg" alt="Biểu đồ cột số dư cuối năm 1, 2, 3 theo lãi đơn và lãi kép của Vasquez, chênh lệch 250,29 USD"><figcaption>Hình minh hoạ: số dư theo lãi đơn và lãi kép (Hình 6.1)</figcaption></figure>
+<p>Lãi kép là cách tính điển hình trong kinh doanh, nhất là khi công ty dùng và tài trợ tài sản dài hạn trong thời gian dài; nhà quản lý xem mỗi khoản thu định kỳ đều có thể tái đầu tư.</p>
+<div class="event"><p><b>📌 Một khởi đầu khá tốt (What Do the Numbers Mean?)</b></p>
+<ul>
+<li>Đề xuất: chính phủ tặng mỗi công dân 1.000 USD lúc mới sinh, gửi vào tài khoản miễn thuế đến khi nghỉ hưu ở tuổi 65.</li>
+<li>Lãi 5%/năm ghép lãi hằng năm → <b>23.839 USD</b>; ghép lãi hằng tháng → <b>25.617 USD</b>.</li>
+<li>Đợi đến 18 tuổi mới gửi → chỉ còn <b>9.906 USD</b>. Rút ngắn thời gian 1/3 làm số tiền giảm hơn 50%: bắt đầu sớm rất quan trọng.</li>
+</ul></div>
+
+<h3>Năm bảng lãi kép</h3>
+<table class="tb"><thead><tr><th>Bảng</th><th>Cho biết</th></tr></thead><tbody>
+<tr><td>6.1 Giá trị tương lai của 1</td><td>Số tiền mà 1 gửi hôm nay sẽ tích lũy được sau n kỳ ở lãi suất i</td></tr>
+<tr><td>6.2 Giá trị hiện tại của 1</td><td>Số tiền phải gửi hôm nay để có 1 vào cuối n kỳ</td></tr>
+<tr><td>6.3 Giá trị tương lai của niên kim thường của 1</td><td>Số tiền tích lũy khi gửi 1 vào <b>cuối</b> mỗi kỳ trong n kỳ</td></tr>
+<tr><td>6.4 Giá trị hiện tại của niên kim thường của 1</td><td>Số tiền phải gửi hôm nay để rút được 1 vào <b>cuối</b> mỗi kỳ trong n kỳ</td></tr>
+<tr><td>6.5 Giá trị hiện tại của niên kim đầu kỳ của 1</td><td>Số tiền phải gửi hôm nay để rút được 1 vào <b>đầu</b> mỗi kỳ trong n kỳ</td></tr>
+</tbody></table>
+<div class="def"><p><b>Hệ số giá trị tương lai</b> (future value factor – FVF): số tiền mà 1 tích lũy được sau n kỳ ở lãi suất i.</p></div>
+<div class="fx">$$FVF_{n,i} = (1 + i)^n$$<p>n = số kỳ; i = lãi suất một kỳ. Ví dụ 5%: kỳ 1 = 1,05000; kỳ 2 = 1,10250; kỳ 3 = 1,15763 (cột 5% Bảng 6.1).</p></div>
+
+<h3>Kỳ ghép lãi</h3>
+<p>Sách cố ý dùng chữ <b>kỳ</b> chứ không dùng <b>năm</b>. Lãi suất thường công bố theo năm, nhưng có thể ghép lãi nhiều lần trong năm:</p>
+<ul>
+<li><b>Lãi suất mỗi kỳ</b> = lãi suất năm ÷ số lần ghép lãi trong năm.</li>
+<li><b>Số kỳ</b> = số năm × số lần ghép lãi trong năm.</li>
+<li>Ví dụ: 1 USD, 6 năm, 8%/năm ghép lãi hằng quý → tra cột 2% (8% ÷ 4), dòng 24 (6 × 4) Bảng 6.1: 1,60844 ≈ 1,61 USD.</li>
+</ul>
+<h3>📊 Ví dụ trong sách: Hình 6.4 – Lãi suất 12%/năm trong 5 năm</h3>
+<table class="tb num"><thead><tr><th>Ghép lãi</th><th>Lãi suất mỗi kỳ</th><th>Số kỳ</th></tr></thead><tbody>
+<tr><td>Hằng năm (1)</td><td>0,12 ÷ 1 = 0,12</td><td>5 × 1 = 5</td></tr>
+<tr><td>Nửa năm (2)</td><td>0,12 ÷ 2 = 0,06</td><td>5 × 2 = 10</td></tr>
+<tr class="hl"><td>Hằng quý (4)</td><td>0,12 ÷ 4 = 0,03</td><td>5 × 4 = 20</td></tr>
+<tr><td>Hằng tháng (12)</td><td>0,12 ÷ 12 = 0,01</td><td>5 × 12 = 60</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
+<p><b>Bước 1:</b> 4 lần ghép lãi mỗi năm → lãi suất mỗi kỳ = 12% ÷ 4 = <mark>3%</mark>.</p>
+<p><b>Bước 2:</b> số kỳ = 5 năm × 4 = <mark>20 kỳ</mark>. Khi tra bảng, dùng cột 3%, dòng 20.</p></div>
+<div class="def"><p><b>Lãi suất thực</b> (effective yield, effective rate): lãi suất thực tế đạt được trong năm khi có ghép lãi. Còn <b>lãi suất công bố</b> (stated rate), còn gọi là lãi suất danh nghĩa (nominal rate) hay lãi suất ghi trên mặt (face rate), là lãi suất năm được ghi. Ghép lãi nhiều hơn một lần trong năm thì lãi suất thực luôn cao hơn lãi suất công bố.</p></div>
+<div class="fx">$$\text{Lãi suất thực} = (1 + i)^n - 1$$<p>i = lãi suất mỗi kỳ; n = số lần ghép lãi trong năm. Ví dụ 8% ghép lãi hằng quý: (1,02)⁴ − 1 = 0,0824 = 8,24%.</p></div>
+<h3>📊 Ví dụ trong sách: Hình 6.5 – Ảnh hưởng của số lần ghép lãi (đầu tư 10.000 USD trong 1 năm)</h3>
+<table class="tb num"><thead><tr><th>Lãi suất</th><th>Hằng năm</th><th>Nửa năm</th><th>Hằng quý</th><th>Hằng tháng</th><th>Hằng ngày</th></tr></thead><tbody>
+<tr class="hl"><td>8%</td><td>8,00% (800)</td><td>8,16% (816)</td><td>8,24% (824)</td><td>8,30% (830)</td><td>8,33% (833)</td></tr>
+<tr><td>9%</td><td>9,00% (900)</td><td>9,20% (920)</td><td>9,31% (931)</td><td>9,38% (938)</td><td>9,42% (942)</td></tr>
+<tr><td>10%</td><td>10,00% (1.000)</td><td>10,25% (1.025)</td><td>10,38% (1.038)</td><td>10,47% (1.047)</td><td>10,52% (1.052)</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ (8%)</b></p>
+<p><b>Nửa năm:</b> (1 + 0,04)² − 1 = 1,0816 − 1 = <mark>8,16%</mark> → 10.000 × 8,16% = 816 USD.</p>
+<p><b>Hằng quý:</b> (1 + 0,02)⁴ − 1 = 1,0824 − 1 = <mark>8,24%</mark> → 824 USD.</p>
+<p><b>Hằng tháng:</b> (1 + 0,08/12)¹² − 1 ≈ <mark>8,30%</mark> → 830 USD.</p>
+<p>Kết luận: cùng 8% công bố, ghép lãi càng thường xuyên thì lãi suất thực càng cao.</p></div>
+<p class="tip">💡 Về lý thuyết có thể tính lãi ghép liên tục (dùng logarit tự nhiên), nhưng thực tế giao dịch kinh doanh thường ghép lãi không thường xuyên hơn hằng ngày. Nhiều quy định yêu cầu hợp đồng công bố lãi suất năm: “1%/tháng” phải ghi là “12%/năm” nếu là lãi đơn, hoặc “12,68%/năm” nếu ghép lãi hằng tháng.</p>
+
+<h3>Bốn biến cơ bản</h3>
+<ol>
+<li><b>Lãi suất</b>: trừ khi nói khác, là lãi suất năm; phải điều chỉnh theo độ dài kỳ ghép lãi nếu kỳ ngắn hơn một năm.</li>
+<li><b>Số kỳ</b>: số kỳ ghép lãi (một kỳ có thể bằng hoặc ngắn hơn một năm).</li>
+<li><b>Giá trị tương lai</b> (future value): giá trị tại một ngày trong tương lai của một hay nhiều khoản đầu tư, giả định lãi kép.</li>
+<li><b>Giá trị hiện tại</b> (present value): giá trị hôm nay của một hay nhiều khoản tiền tương lai, đã chiết khấu theo lãi kép.</li>
+</ol>
+<p>Thường biết 3 biến, cần tìm biến thứ 4. Sách khuyên luôn vẽ <b>trục thời gian</b> trước khi giải.</p>
+
+<h3>📝 Câu hỏi ôn tập 6.1</h3>
+<details class="q"><summary>Vì sao một đồng hôm nay có giá trị hơn một đồng nhận sau một năm?</summary><div><p>Vì đồng hôm nay có thể đầu tư ngay để nhận lãi; sau một năm nó lớn hơn một đồng.</p></div></details>
+<details class="q"><summary>Phân biệt lãi đơn và lãi kép.</summary><div><p>Lãi đơn chỉ tính trên gốc ban đầu. Lãi kép tính trên gốc cộng lãi đã phát sinh mà chưa rút, nên số dư tăng nhanh hơn.</p></div></details>
+<details class="q"><summary>Vay 5 năm, lãi suất 12%/năm ghép lãi hằng tháng. Tra bảng ở cột nào, dòng nào?</summary><div><p>Cột 1% (12% ÷ 12), dòng 60 (5 × 12).</p></div></details>
+<details class="q"><summary>✏️ Tự luyện: lãi suất 10% ghép lãi nửa năm thì lãi suất thực là bao nhiêu? Đối chiếu Hình 6.5.</summary><div><p>(1,05)² − 1 = 1,1025 − 1 = <b>10,25%</b>, khớp bảng.</p></div></details>
+
+<h2>6.2 Bài toán số tiền đơn</h2>
+<p>Bài toán số tiền đơn chia 2 loại: (1) tìm giá trị tương lai của số tiền đầu tư hôm nay; (2) tìm giá trị hiện tại của số tiền nhận trong tương lai.</p>
+<ul>
+<li>Tìm giá trị tương lai: <b>tích lũy</b> mọi dòng tiền về một điểm tương lai → giá trị tương lai lớn hơn giá trị hiện tại.</li>
+<li>Tìm giá trị hiện tại: <b>chiết khấu</b> (discounting) mọi dòng tiền về hiện tại → giá trị hiện tại nhỏ hơn số tiền tương lai.</li>
+</ul>
+
+<h3>Giá trị tương lai của số tiền đơn</h3>
+<div class="fx">$$FV = PV \times FVF_{n,i}$$<p>FV = giá trị tương lai; PV = giá trị hiện tại (tiền gốc); FVF = hệ số giá trị tương lai (Bảng 6.1).</p></div>
+<div class="ex"><p><b>Ví dụ trong sách: Bruegger AG (Hình 6.7)</b> đầu tư 50.000 € trong 5 năm, lãi 6% ghép lãi hằng năm.</p>
+<p>$$FV = 50.000 \times (1{,}06)^5 = 50.000 \times 1{,}33823 = 66.912\ €$$</p>
+<p>Hệ số 1,33823 tra ở cột 6%, dòng 5 Bảng 6.1.</p></div>
+<div class="ex"><p><b>Ví dụ trong sách: Shanghai Electric Power (Hình 6.8)</b> gửi 250 triệu ¥ vào tài khoản ký quỹ tại ICBC đầu năm 2022 để cam kết xây nhà máy hoàn thành 31/12/2025. Lãi 10%/năm ghép lãi nửa năm.</p>
+<p><b>Bước 1:</b> số kỳ = 4 × 2 = 8; lãi suất mỗi kỳ = 10% ÷ 2 = 5%.</p>
+<p><b>Bước 2:</b> FV = 250.000.000 × (1,05)⁸ = 250.000.000 × 1,47746 = <mark>369.365.000 ¥</mark> vào 31/12/2025.</p></div>
+
+<h3>Giá trị hiện tại của số tiền đơn</h3>
+<p>Ví dụ Bruegger cho thấy 66.912 € nhận sau 5 năm có giá trị 50.000 € hôm nay. Giá trị hiện tại là số tiền cần đầu tư hôm nay để có một giá trị tương lai đã biết; luôn nhỏ hơn giá trị tương lai. Tìm giá trị tương lai là đi tới (tích lũy); tìm giá trị hiện tại là đi lùi (chiết khấu).</p>
+<div class="def"><p><b>Hệ số giá trị hiện tại</b> (present value factor – PVF): số tiền phải có hôm nay để có 1 sau n kỳ ở lãi suất i.</p></div>
+<div class="fx">$$PVF_{n,i} = \dfrac{1}{(1 + i)^n} \qquad PV = FV \times PVF_{n,i}$$<p>Ví dụ 5%: 1 kỳ = 0,95238; 2 kỳ = 0,90703; 3 kỳ = 0,86384 (cột 5% Bảng 6.2).</p></div>
+<div class="ex"><p><b>Ví dụ trong sách (Hình 6.11):</b> nhận hoặc trả 73.466 € sau 5 năm, chiết khấu 8%.</p>
+<p>PV = 73.466 × 1/(1,08)⁵ = 73.466 × 0,68058 = <mark>50.000 €</mark> (làm tròn 0,51 €).</p></div>
+<div class="ex"><p><b>Ví dụ trong sách (Hình 6.12):</b> người họ hàng giàu muốn tặng bạn 2.000 USD đi châu Âu khi tốt nghiệp sau 3 năm, bằng cách đầu tư một khoản hôm nay ở lãi kép 8%.</p>
+<p>PV = 2.000 × 1/(1,08)³ = 2.000 × 0,79383 = <mark>1.587,66 USD</mark> phải đầu tư hôm nay.</p></div>
+
+<h3>Tìm các ẩn số khác</h3>
+<p>Biết 3 trong 4 giá trị (FV, PV, n, i) thì tìm được giá trị còn lại.</p>
+<div class="ex"><p><b>Ví dụ trong sách – tìm số kỳ: Village of Somonauk</b> (Hình 6.13, 6.14) cần 70.000 USD xây đài tưởng niệm cựu chiến binh. Đầu năm gửi 47.811 USD, lãi 10% ghép lãi hằng năm.</p>
+<p><b>Cách 1 – giá trị tương lai:</b> 70.000 = 47.811 × FVF<sub>n;10%</sub> → FVF = 70.000 ÷ 47.811 = 1,46410. Dò cột 10% Bảng 6.1 → dòng <mark>4 kỳ</mark>.</p>
+<p><b>Cách 2 – giá trị hiện tại:</b> 47.811 = 70.000 × PVF<sub>n;10%</sub> → PVF = 47.811 ÷ 70.000 = 0,68301. Dò cột 10% Bảng 6.2 → cũng dòng 4. Mất <b>4 năm</b>.</p></div>
+<div class="ex"><p><b>Ví dụ trong sách – tìm lãi suất: Advanced Design, SA</b> (Hình 6.15, 6.16) cần 1.070.584 € cho nghiên cứu sau 5 năm, hiện có 800.000 €.</p>
+<p><b>Cách 1:</b> FVF<sub>5,i</sub> = 1.070.584 ÷ 800.000 = 1,33823 → dò dòng 5 Bảng 6.1, gặp ở cột <mark>6%</mark>.</p>
+<p><b>Cách 2:</b> PVF<sub>5,i</sub> = 800.000 ÷ 1.070.584 = 0,74726 → dòng 5 Bảng 6.2, cột 6%.</p></div>
+
+<h3>📝 Câu hỏi ôn tập 6.2</h3>
+<details class="q"><summary>Giá trị hiện tại luôn lớn hay nhỏ hơn giá trị tương lai? Vì sao?</summary><div><p>Nhỏ hơn (khi lãi suất dương), vì giá trị tương lai đã cộng thêm lãi tích lũy.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (BE6.1): đầu tư 15.000 USD, lãi 8%. Sau 3 năm được bao nhiêu nếu ghép lãi hằng năm? Nếu ghép lãi nửa năm?</summary><div><p>Hằng năm: 15.000 × 1,25971 = <b>18.896 USD</b>.</p><p>Nửa năm: 4%, 6 kỳ: 15.000 × 1,26532 = <b>18.980 USD</b>.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (BE6.2): cần 25.000 R$ sau 4 năm, lãi 12%. Phải đầu tư bao nhiêu nếu ghép lãi hằng năm? Hằng quý?</summary><div><p>Hằng năm: 25.000 × 0,63552 = <b>15.888 R$</b>.</p><p>Hằng quý: 3%, 16 kỳ: 25.000 × 0,62317 = <b>15.579 R$</b>.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (BE6.4): đầu tư 10.000 USD, lãi 5%/năm. Bao nhiêu năm thì thành 17.100 USD?</summary><div><p>FVF = 17.100 ÷ 10.000 = 1,71 → dò cột 5% Bảng 6.1: 1,71034 ở dòng 11 → <b>11 năm</b>.</p></div></details>
+
+<h2>6.3 Niên kim – giá trị tương lai</h2>
+<div class="def"><p><b>Niên kim</b> (annuity): chuỗi khoản thanh toán hoặc khoản thu định kỳ, đòi hỏi: (1) các khoản bằng nhau (gọi là <b>khoản tiền mỗi kỳ</b> – rents); (2) khoảng cách giữa các khoản bằng nhau; (3) ghép lãi một lần mỗi khoảng.</p></div>
+<div class="def"><p><b>Giá trị tương lai của niên kim</b> (future value of an annuity): tổng các khoản tiền mỗi kỳ cộng lãi kép tích lũy trên chúng.</p></div>
+<div class="def"><p><b>Niên kim thường</b> (ordinary annuity): khoản tiền phát sinh vào <b>cuối</b> mỗi kỳ.</p></div>
+<div class="def"><p><b>Niên kim đầu kỳ</b> (annuity due): khoản tiền phát sinh vào <b>đầu</b> mỗi kỳ.</p></div>
+
+<h3>Giá trị tương lai của niên kim thường</h3>
+<p>Cách 1: tính giá trị tương lai của từng khoản rồi cộng lại. Ví dụ gửi 1 USD cuối mỗi năm trong 5 năm, lãi 5% (Hình 6.17): 1,21551 + 1,15763 + 1,10250 + 1,05000 + 1,00000 = <b>5,52563</b>.</p>
+<ul>
+<li>Khoản gửi cuối kỳ không sinh lãi trong kỳ được gửi: khoản thứ 3 chỉ sinh lãi 2 kỳ (kỳ 4, 5).</li>
+<li>Với niên kim thường, <b>số kỳ ghép lãi luôn ít hơn số khoản tiền một kỳ</b>.</li>
+</ul>
+<p>Cách 2 (gọn hơn khi nhiều kỳ): dùng công thức hoặc Bảng 6.3.</p>
+<div class="fx">$$FVF\text{-}OA_{n,i} = \dfrac{(1 + i)^n - 1}{i} \qquad FV\text{-}OA = R \times FVF\text{-}OA_{n,i}$$<p>R = khoản tiền mỗi kỳ. Kết quả là tổng tích lũy tại ngày của khoản tiền cuối cùng.</p></div>
+<h3>📊 Ví dụ trong sách: Hình 6.18 – Trích Bảng 6.3, giá trị tương lai của niên kim thường của 1</h3>
+<table class="tb num"><thead><tr><th>Kỳ</th><th>4%</th><th>5%</th><th>6%</th></tr></thead><tbody>
+<tr><td>1</td><td>1,00000</td><td>1,00000</td><td>1,00000</td></tr>
+<tr><td>2</td><td>2,04000</td><td>2,05000</td><td>2,06000</td></tr>
+<tr><td>3</td><td>3,12160</td><td>3,15250</td><td>3,18360</td></tr>
+<tr><td>4</td><td>4,24646</td><td>4,31013</td><td>4,37462</td></tr>
+<tr class="hl"><td>5</td><td>5,41632</td><td>5,52563</td><td>5,63709</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ (5 kỳ, 5%)</b></p>
+<p><b>Bước 1 – Theo công thức:</b> $$\dfrac{(1{,}05)^5 - 1}{0{,}05} = \dfrac{1{,}27628 - 1}{0{,}05} = 5{,}52563$$</p>
+<p><b>Bước 2 – Kiểm tra:</b> bằng tổng 5 hệ số giá trị tương lai của 1 ở Hình 6.17 (5,52563). Khớp.</p>
+<p><b>Bước 3 – Đọc bảng:</b> gửi 1 USD cuối mỗi năm trong 4 năm ở 5% → cuối năm 4 có 4,31013 USD.</p></div>
+<div class="ex"><p><b>Ví dụ trong sách (Hình 6.19):</b> gửi 5.000 USD cuối mỗi năm trong 5 năm, lãi 6%.</p>
+<p>FV = 5.000 × [(1,06)⁵ − 1]/0,06 = 5.000 × 5,63709 = <mark>28.185,45 USD</mark>.</p></div>
+<div class="ex"><p><b>Ví dụ trong sách: Hightown Electronics (Hình 6.20)</b> gửi 75.000 USD cuối mỗi 6 tháng trong 3 năm để trả nợ đến hạn, lãi 10%/năm.</p>
+<p><b>Bước 1:</b> 6 kỳ, 5% mỗi kỳ.</p>
+<p><b>Bước 2:</b> FV = 75.000 × 6,80191 = <mark>510.143,25 USD</mark>.</p></div>
+
+<h3>Giá trị tương lai của niên kim đầu kỳ</h3>
+<ul>
+<li>Khoản tiền đầu kỳ sinh lãi ngay trong kỳ đầu tiên → niên kim đầu kỳ có <b>nhiều hơn một kỳ tính lãi</b> so với niên kim thường cùng số khoản tiền.</li>
+<li>Dòng tiền đến sớm hơn đúng một kỳ → hệ số niên kim đầu kỳ cao hơn hệ số niên kim thường đúng i%. Ví dụ 12%: cuối kỳ 1, niên kim thường = 1,00000; niên kim đầu kỳ = 1,12000.</li>
+</ul>
+<div class="fx">$$FVF\text{-}AD_{n,i} = FVF\text{-}OA_{n,i} \times (1 + i)$$<p>Ví dụ 5 kỳ, 12%: 6,35285 × 1,12 = 7,11519.</p></div>
+<figure class="fig"><img src="vault/img/kt6-nien-kim-thuong-dau-ky.svg" alt="Trục thời gian so sánh niên kim thường (tiền cuối kỳ) và niên kim đầu kỳ (tiền đầu kỳ)"><figcaption>Hình minh hoạ: niên kim thường và niên kim đầu kỳ khác nhau ở thời điểm dòng tiền</figcaption></figure>
+<h3>📊 Ví dụ trong sách: Hình 6.23 – Erin Berge gửi tiền cho con học đại học</h3>
+<p>Erin gửi 800 £ vào mỗi sinh nhật con trai Venden, bắt đầu sinh nhật thứ 10, lãi 6%/năm ghép lãi hằng năm; không gửi vào sinh nhật 18. Cần biết số tích lũy vào sinh nhật 18.</p>
+<table class="tb num"><thead><tr><th>Bước</th><th>Giá trị</th></tr></thead><tbody>
+<tr><td>1. Giá trị tương lai niên kim thường của 1, 8 kỳ, 6% (Bảng 6.3)</td><td>9,89747</td></tr>
+<tr><td>2. Nhân (1 + 0,06)</td><td>× 1,06</td></tr>
+<tr><td>3. Giá trị tương lai niên kim đầu kỳ của 1, 8 kỳ, 6%</td><td>10,49132</td></tr>
+<tr><td>4. Khoản gửi mỗi kỳ</td><td>× 800 £</td></tr>
+<tr class="hl"><td><b>5. Tích lũy vào sinh nhật 18</b></td><td><b>8.393,06 £</b></td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
+<p><b>Bước 1 – Nhận dạng:</b> gửi từ sinh nhật 10 đến 17 = <b>8 lần</b>, mỗi lần vào đầu kỳ → niên kim đầu kỳ.</p>
+<p><b>Bước 2 – Đổi hệ số:</b> 9,89747 × 1,06 = 10,49132.</p>
+<p><b>Bước 3:</b> 10,49132 × 800 = <mark>8.393,06 £</mark>. Tùy trường Venden chọn, số tiền này có thể chỉ đủ một phần năm học đầu.</p></div>
+
+<h3>Ví dụ bài toán giá trị tương lai của niên kim</h3>
+<div class="ex"><p><b>Ví dụ trong sách – tìm khoản tiền mỗi kỳ (Hình 6.24):</b> cần 14.000 CHF trả trước mua căn hộ sau 5 năm; lãi 8%/năm ghép lãi nửa năm; gửi cuối mỗi 6 tháng.</p>
+<p><b>Bước 1:</b> 10 kỳ (5 × 2), 4% mỗi kỳ (8% ÷ 2).</p>
+<p><b>Bước 2:</b> 14.000 = R × FVF-OA<sub>10;4%</sub> = R × 12,00611 → R = <mark>1.166,07 CHF</mark>.</p></div>
+<div class="ex"><p><b>Ví dụ trong sách – tìm số lần gửi (Hình 6.25):</b> công ty muốn tích lũy 117.332 USD bằng cách gửi 20.000 USD cuối mỗi năm, lãi 8%.</p>
+<p>FVF-OA<sub>n;8%</sub> = 117.332 ÷ 20.000 = 5,86660 → dò cột 8% Bảng 6.3 → dòng 5 → <mark>5 lần gửi</mark>.</p></div>
+<div class="ex"><p><b>Ví dụ trong sách – tìm giá trị tương lai (Hình 6.26, 6.27): Walter Goodwrench</b>, thợ máy, gửi 2.500 USD hôm nay và mỗi năm trong tổng cộng 30 năm, lãi 9%.</p>
+<p><b>Bước 1:</b> khoản đầu gửi ngay hôm nay → niên kim đầu kỳ.</p>
+<p><b>Bước 2:</b> 136,30754 (Bảng 6.3, 30 kỳ, 9%) × 1,09 = 148,57522.</p>
+<p><b>Bước 3:</b> 148,57522 × 2.500 = <mark>371.438 USD</mark> sau 30 năm.</p></div>
+
+<h3>📝 Câu hỏi ôn tập 6.3</h3>
+<details class="q"><summary>Ba đặc điểm bắt buộc của niên kim là gì?</summary><div><p>Các khoản tiền bằng nhau; khoảng cách giữa các khoản bằng nhau; ghép lãi một lần mỗi khoảng.</p></div></details>
+<details class="q"><summary>Đổi hệ số giá trị tương lai của niên kim thường sang niên kim đầu kỳ thế nào?</summary><div><p>Nhân với (1 + lãi suất), vì mỗi khoản tiền đầu kỳ được tính lãi thêm một kỳ.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (BE6.5): gửi 8.000 € mỗi năm trong 20 năm, lãi 6%. Sau 20 năm có bao nhiêu nếu lần đầu gửi cuối năm? Nếu lần đầu gửi hôm nay?</summary><div><p>Cuối năm: 8.000 × 36,78559 = <b>294.285 €</b>.</p><p>Hôm nay: 8.000 × 36,78559 × 1,06 = <b>311.942 €</b>.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (BE6.6): cần 250.000 USD sau 10 năm, lãi 5%. Mỗi cuối năm phải gửi bao nhiêu?</summary><div><p>R = 250.000 ÷ 12,57789 = <b>19.876 USD</b>.</p></div></details>
+
+<h2>6.4 Niên kim – giá trị hiện tại</h2>
+<div class="def"><p><b>Giá trị hiện tại của niên kim</b> (present value of an annuity): số tiền duy nhất mà nếu đầu tư hôm nay theo lãi kép sẽ đủ cho một chuỗi khoản rút (niên kim) trong một số kỳ tương lai.</p></div>
+
+<h3>Giá trị hiện tại của niên kim thường</h3>
+<p>Cách 1: chiết khấu từng khoản rồi cộng. Ví dụ nhận 1 USD cuối mỗi kỳ trong 5 kỳ, 5% (Hình 6.28): 0,95238 + 0,90703 + 0,86384 + 0,82270 + 0,78353 = <b>4,32948</b>. Nghĩa là đầu tư 4,33 USD hôm nay ở 5% thì rút được 1 USD cuối mỗi kỳ trong 5 kỳ.</p>
+<div class="fx">$$PVF\text{-}OA_{n,i} = \dfrac{1 - \dfrac{1}{(1 + i)^n}}{i} \qquad PV\text{-}OA = R \times PVF\text{-}OA_{n,i}$$</div>
+<h3>📊 Ví dụ trong sách: Hình 6.29 – Trích Bảng 6.4, giá trị hiện tại của niên kim thường của 1</h3>
+<table class="tb num"><thead><tr><th>Kỳ</th><th>4%</th><th>5%</th><th>6%</th></tr></thead><tbody>
+<tr><td>1</td><td>0,96154</td><td>0,95238</td><td>0,94340</td></tr>
+<tr><td>2</td><td>1,88609</td><td>1,85941</td><td>1,83339</td></tr>
+<tr><td>3</td><td>2,77509</td><td>2,72325</td><td>2,67301</td></tr>
+<tr><td>4</td><td>3,62990</td><td>3,54595</td><td>3,46511</td></tr>
+<tr class="hl"><td>5</td><td>4,45182</td><td>4,32948</td><td>4,21236</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ, cột 6% (Hình 6.30):</b> nhận tiền thuê 6.000 USD cuối mỗi năm trong 5 năm, chiết khấu 6%.</p>
+<p><b>Bước 1 – Hệ số:</b> $$\dfrac{1 - 1/(1{,}06)^5}{0{,}06} = \dfrac{1 - 0{,}74726}{0{,}06} = 4{,}21236$$</p>
+<p><b>Bước 2:</b> PV = 6.000 × 4,21236 = <mark>25.274,16 USD</mark>.</p></div>
+<div class="event"><p><b>📌 Tan thành mây khói (What Do the Numbers Mean?)</b></p>
+<ul>
+<li>Một cơ quan chính quyền được nhận 25 năm tiền bồi thường từ các hãng thuốc lá, tổng 5,6 tỷ USD (vụ kiện chi phí y tế do hút thuốc). Ngân hàng đầu tư đề nghị mua lại quyền nhận tiền (chứng khoán hóa) với giá trả ngay 1,26 tỷ USD.</li>
+<li>Giả sử nhận đều: 5,6 tỷ ÷ 25 = 224 triệu USD/năm. Chiết khấu 8%: 224 triệu × 10,67478 = <b>2,39 tỷ USD</b>, gần gấp đôi giá bán.</li>
+<li>Lý do vẫn bán: cần lấp lỗ hổng ngân sách; lo các hãng thuốc lá không trả. Nếu rủi ro này đúng thì phải chiết khấu ở lãi suất cao hơn. Ở 15%: 224 triệu × 6,46415 = <b>1,448 tỷ USD</b>, gần giá 1,26 tỷ hơn nhiều.</li>
+</ul></div>
+
+<h3>Giá trị hiện tại của niên kim đầu kỳ</h3>
+<p>Mỗi dòng tiền đến sớm hơn một kỳ → <b>ít hơn một kỳ chiết khấu</b> → giá trị hiện tại cao hơn niên kim thường đúng i%.</p>
+<div class="fx">$$PVF\text{-}AD_{n,i} = PVF\text{-}OA_{n,i} \times (1 + i)$$<p>Ví dụ 5 kỳ, 12%: 3,60478 × 1,12 = 4,03735. Bảng 6.5 cho sẵn hệ số này.</p></div>
+<h3>📊 Ví dụ trong sách: Hình 6.32 – Space Odyssey thuê vệ tinh</h3>
+<p>Space Odyssey, Inc. thuê vệ tinh viễn thông 4 năm, trả 4,8 triệu USD vào <b>đầu</b> mỗi năm, lãi suất 5%.</p>
+<table class="tb num"><thead><tr><th>Bước</th><th>Giá trị</th></tr></thead><tbody>
+<tr><td>1. Giá trị hiện tại niên kim thường của 1, 4 kỳ, 5% (Bảng 6.4)</td><td>3,54595</td></tr>
+<tr><td>2. Nhân (1 + 0,05)</td><td>× 1,05</td></tr>
+<tr><td>3. Giá trị hiện tại niên kim đầu kỳ của 1, 4 kỳ, 5%</td><td>3,72325</td></tr>
+<tr><td>4. Khoản trả mỗi kỳ</td><td>× 4.800.000 USD</td></tr>
+<tr class="hl"><td><b>5. Giá trị hiện tại nghĩa vụ thuê</b></td><td><b>17.871.600 USD</b></td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
+<p><b>Bước 1:</b> 3,54595 × 1,05 = 3,72325 (trùng giá trị dòng 4, cột 5% Bảng 6.5).</p>
+<p><b>Bước 2:</b> 3,72325 × 4.800.000 = <mark>17.871.600 USD</mark>.</p></div>
+
+<h3>Ví dụ bài toán giá trị hiện tại của niên kim</h3>
+<div class="ex"><p><b>Ví dụ trong sách – tìm giá trị hiện tại (Hình 6.33):</b> trúng xổ số 4.000.000 USD, nhận 200.000 USD cuối mỗi năm trong 20 năm; lãi suất phù hợp 10%.</p>
+<p>PV = 200.000 × 8,51356 = <mark>1.702.712 USD</mark>. Bang chỉ cần gửi 1.702.712 USD hôm nay ở 10% là đủ trả bạn 4.000.000 USD.</p></div>
+<div class="ex"><p><b>Ví dụ trong sách – tìm lãi suất (Hình 6.34):</b> sao kê MasterCard nợ 528,77 €; có thể trả 12 lần mỗi tháng 50 €, lần đầu sau một tháng.</p>
+<p><b>Bước 1:</b> PVF-OA<sub>12,i</sub> = 528,77 ÷ 50 = 10,57540.</p>
+<p><b>Bước 2:</b> dò dòng 12 Bảng 6.4 → 10,57534 ở cột <mark>2%/tháng</mark>.</p>
+<p><b>Bước 3:</b> lãi suất danh nghĩa năm = 12 × 2% = 24%; lãi suất thực năm = (1,02)¹² − 1 = <mark>26,82423%</mark>. Tốt nhất trả hết ngay nếu được.</p></div>
+<div class="ex"><p><b>Ví dụ trong sách – tìm khoản tiền mỗi kỳ (Hình 6.35):</b> vợ chồng Perez để dành 36.000 USD cho con gái Maria học đại học, gửi Santos Bank lãi 4%/năm ghép lãi nửa năm. Maria rút cuối mỗi 6 tháng trong 4 năm.</p>
+<p><b>Bước 1:</b> chia 36.000 cho 8 là <b>sai</b> vì bỏ qua lãi trên phần còn gửi.</p>
+<p><b>Bước 2:</b> 8 kỳ, 2%: 36.000 = R × 7,32548 → R = <mark>4.914,35 USD</mark> mỗi lần rút.</p></div>
+
+<h3>📝 Câu hỏi ôn tập 6.4</h3>
+<details class="q"><summary>Đổi hệ số giá trị hiện tại của niên kim thường sang niên kim đầu kỳ thế nào?</summary><div><p>Nhân với (1 + lãi suất), vì mỗi khoản đến sớm hơn một kỳ nên bớt một kỳ chiết khấu.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (BE6.10): muốn rút 30.000 £ mỗi năm trong 10 năm, quỹ lãi 8%. Phải đầu tư bao nhiêu nếu lần rút đầu vào cuối năm? Nếu rút ngay hôm nay?</summary><div><p>Cuối năm: 30.000 × 6,71008 = <b>201.302 £</b>.</p><p>Ngay hôm nay (niên kim đầu kỳ): 30.000 × 7,24689 = <b>217.407 £</b>.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (BE6.11): dư nợ VISA 793,15 USD, trả 12 lần cuối mỗi tháng, mỗi lần 75 USD. Lãi suất bao nhiêu?</summary><div><p>793,15 ÷ 75 = 10,57533 → dòng 12 Bảng 6.4, cột <b>2%/tháng</b> (24%/năm danh nghĩa).</p></div></details>
+
+<h2>6.5 Các vấn đề khác về giá trị thời gian của tiền</h2>
+<p>Nhiều bài toán cần dùng hơn một bảng, ví dụ vừa giá trị hiện tại của số tiền đơn vừa giá trị hiện tại của niên kim. IFRS còn có thể yêu cầu dùng dòng tiền kỳ vọng.</p>
+
+<h3>Niên kim hoãn lại</h3>
+<div class="def"><p><b>Niên kim hoãn lại</b> (deferred annuity): niên kim bắt đầu phát sinh khoản tiền sau một số kỳ nhất định (từ hai kỳ trở lên).</p></div>
+<ul>
+<li>“Niên kim thường 6 khoản tiền hằng năm, hoãn 4 năm”: 4 năm đầu không có tiền; khoản đầu tiên vào <b>cuối</b> năm 5.</li>
+<li>“Niên kim đầu kỳ 6 khoản, hoãn 4 năm”: khoản đầu tiên vào <b>đầu</b> năm 5.</li>
+</ul>
+<p><b>Giá trị tương lai</b> của niên kim hoãn lại tính như niên kim không hoãn: bỏ qua thời gian hoãn, vì trong thời gian đó chưa có tiền để sinh lãi.</p>
+<div class="ex"><p><b>Ví dụ trong sách: Sutton Corporation (Hình 6.36)</b> định mua đất sau 6 năm; chỉ gửi được 80.000 USD vào cuối kỳ 4, 5, 6; lãi 5%.</p>
+<p>FV = 80.000 × FVF-OA<sub>3;5%</sub> = 80.000 × 3,15250 = <mark>252.200 USD</mark> vào cuối năm 6.</p></div>
+<p><b>Giá trị hiện tại</b> của niên kim hoãn lại phải tính lãi phát sinh trên khoản đầu tư gốc trong thời gian hoãn: tính như thể có tiền suốt cả thời kỳ, rồi trừ giá trị hiện tại của các khoản không nhận trong thời gian hoãn.</p>
+<h3>📊 Ví dụ trong sách: Hình 6.38 – Bob Boyd bán bản quyền phần mềm</h3>
+<p>Bob Boyd bán bản quyền phần mềm hướng dẫn kế toán nâng cao cho Campus Micro Systems, nhận 6 khoản 5.000 USD mỗi năm, khoản đầu sau 5 năm kể từ hôm nay; lãi 8%. Đây là niên kim thường 6 khoản, hoãn 4 kỳ.</p>
+<table class="tb num"><thead><tr><th>Bước</th><th>Giá trị</th></tr></thead><tbody>
+<tr><td>1. Khoản tiền mỗi kỳ</td><td>5.000 USD</td></tr>
+<tr><td>2. PV niên kim thường của 1, tổng số kỳ 10 (6 khoản + 4 kỳ hoãn), 8%</td><td>6,71008</td></tr>
+<tr><td>3. Trừ: PV niên kim thường của 1, 4 kỳ hoãn, 8%</td><td>3,31213</td></tr>
+<tr><td>4. Chênh lệch</td><td>× 3,39795</td></tr>
+<tr class="hl"><td><b>5. PV của 6 khoản 5.000 USD hoãn 4 kỳ</b></td><td><b>16.989,75 USD</b></td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ – hai cách</b></p>
+<p><b>Cách 1 (chỉ dùng Bảng 6.4):</b> 6,71008 − 3,31213 = 3,39795; 5.000 × 3,39795 = <mark>16.989,75 USD</mark>. Phép trừ loại bỏ 4 khoản “không có thật” trong thời gian hoãn.</p>
+<p><b>Cách 2 (hai bước, Bảng 6.4 và 6.2 – Hình 6.39):</b></p>
+<p>Bước 1: PV của 6 khoản tại cuối năm 4: 5.000 × 4,62288 = 23.114,40.</p>
+<p>Bước 2: coi 23.114,40 là số tiền tương lai, chiết khấu thêm 4 kỳ: 23.114,40 × 0,73503 = <mark>16.989,78 USD</mark>.</p>
+<p>Chênh 0,03 USD do làm tròn.</p></div>
+<figure class="fig"><img src="vault/img/kt6-nien-kim-hoan-lai.svg" alt="Trục thời gian 10 năm: 4 năm hoãn, 6 khoản 5.000 USD từ cuối năm 5 đến cuối năm 10, chiết khấu hai bước về hôm nay"><figcaption>Hình minh hoạ: niên kim hoãn lại của Bob Boyd, cách giải hai bước (Hình 6.39)</figcaption></figure>
+
+<h3>Định giá trái phiếu dài hạn</h3>
+<p>Trái phiếu dài hạn tạo 2 dòng tiền: (1) <b>tiền lãi định kỳ</b> trong suốt kỳ hạn → là niên kim; (2) <b>tiền gốc</b> (mệnh giá) trả khi đáo hạn → là số tiền đơn. Giá thị trường hiện tại = tổng giá trị hiện tại của hai dòng tiền, chiết khấu ở <b>lãi suất thị trường</b>.</p>
+<h3>📊 Ví dụ trong sách: Hình 6.40 – Alltech Corporation phát hành trái phiếu</h3>
+<p>1/1/2022, Alltech phát hành 100.000 USD trái phiếu lãi suất 5%, kỳ hạn 5 năm, trả lãi cuối mỗi năm. Lãi suất thị trường của trái phiếu cùng rủi ro là 6%.</p>
+<table class="tb num"><thead><tr><th>Khoản mục</th><th>USD</th></tr></thead><tbody>
+<tr><td>1. PV tiền gốc: 100.000 × PVF<sub>5;6%</sub> = 100.000 × 0,74726</td><td>74.726,00</td></tr>
+<tr><td>2. PV tiền lãi: 5.000 × PVF-OA<sub>5;6%</sub> = 5.000 × 4,21236</td><td>21.061,80</td></tr>
+<tr class="hl"><td><b>3. Giá thị trường (giá trị ghi sổ trái phiếu)</b></td><td><b>95.787,80</b></td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
+<p><b>Bước 1 – Tiền lãi mỗi năm:</b> 100.000 × 5% = 5.000 (theo lãi suất <b>ghi trên trái phiếu</b>).</p>
+<p><b>Bước 2 – Chiết khấu ở lãi suất thị trường 6%:</b> gốc 74.726,00; lãi 21.061,80.</p>
+<p><b>Bước 3:</b> 74.726,00 + 21.061,80 = <mark>95.787,80 USD</mark>. Người mua trả số này thì đạt lợi suất thực 6% trong 5 năm.</p>
+<p><b>Bước 4 – Chiết khấu trái phiếu</b> (Hình 6.41): 100.000 − 95.787,80 = <mark>4.212,20 USD</mark>, phát hành dưới mệnh giá vì lãi suất ghi (5%) thấp hơn lãi suất thị trường (6%).</p></div>
+
+<h3>Phương pháp lãi suất thực</h3>
+<div class="def"><p><b>Phương pháp lãi suất thực</b> (effective-interest method): cách ưu tiên để phân bổ chiết khấu hoặc phụ trội trái phiếu vào chi phí lãi vay qua kỳ hạn. (1) Chi phí lãi vay = giá trị ghi sổ đầu kỳ × lãi suất thực; (2) số phân bổ = chi phí lãi vay − tiền lãi trả (mệnh giá × lãi suất ghi).</p></div>
+<div class="fx">$$\text{Số phân bổ} = \underbrace{\text{GTGS đầu kỳ} \times \text{Lãi suất thực}}_{\text{Chi phí lãi vay}} - \underbrace{\text{Mệnh giá} \times \text{Lãi suất ghi}}_{\text{Tiền lãi trả}}$$</div>
+<p>Phương pháp này cho chi phí lãi vay mỗi kỳ bằng một tỷ lệ cố định trên giá trị ghi sổ; vì tỷ lệ đó là lãi suất thực khi phát hành nên chi phí được ghi nhận phù hợp với doanh thu.</p>
+<h3>📊 Ví dụ trong sách: Hình 6.43 – Bảng phân bổ chiết khấu trái phiếu Alltech (5 năm, lãi 5%, lợi suất 6%, USD)</h3>
+<table class="tb num"><thead><tr><th>Ngày</th><th>Tiền lãi trả</th><th>Chi phí lãi vay</th><th>Phân bổ chiết khấu</th><th>Giá trị ghi sổ</th></tr></thead><tbody>
+<tr><td>1/1/22</td><td></td><td></td><td></td><td>95.787,80</td></tr>
+<tr class="hl"><td>31/12/22</td><td>5.000,00</td><td>5.747,27</td><td>747,27</td><td>96.535,07</td></tr>
+<tr><td>31/12/23</td><td>5.000,00</td><td>5.792,10</td><td>792,10</td><td>97.327,17</td></tr>
+<tr><td>31/12/24</td><td>5.000,00</td><td>5.839,63</td><td>839,63</td><td>98.166,80</td></tr>
+<tr><td>31/12/25</td><td>5.000,00</td><td>5.890,01</td><td>890,01</td><td>99.056,81</td></tr>
+<tr><td>31/12/26</td><td>5.000,00</td><td>5.943,19</td><td>943,19</td><td>100.000,00</td></tr>
+<tr><td>Cộng</td><td>25.000,00</td><td>29.212,20</td><td>4.212,20</td><td></td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ (31/12/2022)</b></p>
+<p><b>Bước 1 – Tiền lãi trả:</b> 100.000 × 0,05 = 5.000.</p>
+<p><b>Bước 2 – Chi phí lãi vay:</b> 95.787,80 × 0,06 = <mark>5.747,27</mark>.</p>
+<p><b>Bước 3 – Phân bổ chiết khấu:</b> 5.747,27 − 5.000 = <mark>747,27</mark>.</p>
+<p><b>Bước 4 – Giá trị ghi sổ mới:</b> 95.787,80 + 747,27 = <mark>96.535,07</mark>. Năm sau lặp lại với số dư mới; giá trị ghi sổ tăng dần về đúng mệnh giá 100.000 khi đáo hạn.</p>
+<p>Năm cuối chênh 0,22 USD do làm tròn (tính đúng 99.056,81 × 0,06 = 5.943,41; sách ghi 5.943,19 để giá trị ghi sổ về đúng 100.000).</p></div>
+
+<h3>Đo lường giá trị hiện tại theo dòng tiền kỳ vọng</h3>
+<div class="def"><p><b>Cách tiếp cận dòng tiền kỳ vọng</b> (expected cash flow approach): dùng một dải dòng tiền có thể xảy ra kèm xác suất của chúng (IFRS 13), thay vì chỉ dùng dòng tiền có khả năng nhất như cách truyền thống.</p></div>
+<div class="ex"><p><b>Ví dụ trong sách:</b> dòng tiền 100 USD (30%), 200 USD (50%), 300 USD (20%).</p>
+<p>Dòng tiền kỳ vọng = 100 × 0,3 + 200 × 0,5 + 300 × 0,2 = <mark>190 USD</mark>. Cách truyền thống dùng 200 USD (khả năng nhất), bỏ qua xác suất các kết quả khác.</p></div>
+<p><b>3 thành phần của lãi suất</b>:</p>
+<ol>
+<li><b>Lãi suất thuần</b> (pure rate of interest) (2%–4%): mức người cho vay đòi nếu không có rủi ro vỡ nợ và không có lạm phát kỳ vọng.</li>
+<li><b>Phần lãi do lạm phát kỳ vọng</b> (expected inflation rate) (0%–?): bù cho việc được trả bằng đồng tiền mất giá; lạm phát kỳ vọng cao thì lãi suất cao.</li>
+<li><b>Phần lãi do rủi ro tín dụng</b> (credit risk rate) (0%–5%): chính phủ gần như không có; doanh nghiệp tùy độ ổn định, khả năng sinh lời.</li>
+</ol>
+<div class="def"><p><b>Lãi suất phi rủi ro</b> (risk-free rate of return): lãi suất thuần cộng lạm phát kỳ vọng. IASB yêu cầu chiết khấu dòng tiền kỳ vọng bằng lãi suất này, vì xác suất trong dòng tiền kỳ vọng đã phản ánh rủi ro tín dụng. Nếu cộng thêm rủi ro tín dụng vào lãi suất thì rủi ro bị tính hai lần.</p></div>
+<h3>📊 Ví dụ trong sách: Hình 6.44, 6.45 – Bảo hành của Juno’s Appliance Outlet (USD)</h3>
+<p>Năm 2022 Juno’s bán 250.000 USD máy sấy quần áo, bảo hành 2 năm, thuê Lorenzo’s Repair làm dịch vụ bảo hành. Không có thị trường cho hợp đồng này nên dùng dòng tiền kỳ vọng để đo giá trị hợp lý nghĩa vụ bảo hành.</p>
+<table class="tb num"><thead><tr><th>Năm</th><th>Ước tính dòng tiền</th><th>Xác suất</th><th>Dòng tiền kỳ vọng</th></tr></thead><tbody>
+<tr><td>2022</td><td>3.800</td><td>20%</td><td>760</td></tr>
+<tr><td></td><td>6.300</td><td>50%</td><td>3.150</td></tr>
+<tr><td></td><td>7.500</td><td>30%</td><td>2.250</td></tr>
+<tr class="hl"><td></td><td><b>Cộng</b></td><td></td><td><b>6.160</b></td></tr>
+<tr><td>2023</td><td>5.400</td><td>30%</td><td>1.620</td></tr>
+<tr><td></td><td>7.200</td><td>50%</td><td>3.600</td></tr>
+<tr><td></td><td>8.400</td><td>20%</td><td>1.680</td></tr>
+<tr class="hl"><td></td><td><b>Cộng</b></td><td></td><td><b>6.900</b></td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ, rồi chiết khấu (lãi suất phi rủi ro 5%, dòng tiền cuối năm)</b></p>
+<p><b>Bước 1 – 2022:</b> 3.800 × 0,2 + 6.300 × 0,5 + 7.500 × 0,3 = 760 + 3.150 + 2.250 = <mark>6.160</mark>.</p>
+<p><b>Bước 2 – 2023:</b> 5.400 × 0,3 + 7.200 × 0,5 + 8.400 × 0,2 = 1.620 + 3.600 + 1.680 = <mark>6.900</mark>.</p>
+<p><b>Bước 3 – Giá trị hiện tại:</b> 6.160 × 0,95238 = 5.866,66; 6.900 × 0,90703 = 6.258,51.</p>
+<p><b>Bước 4:</b> tổng = <mark>12.125,17 USD</mark>.</p></div>
+
+<h3>📝 Câu hỏi ôn tập 6.5</h3>
+<details class="q"><summary>Vì sao giá trị tương lai của niên kim hoãn lại bằng giá trị tương lai của niên kim không hoãn?</summary><div><p>Trong thời gian hoãn chưa có khoản tiền nào được gửi, nên không có gì sinh lãi; chỉ cần tính từ khoản đầu tiên.</p></div></details>
+<details class="q"><summary>Giá trái phiếu gồm những phần nào? Chiết khấu ở lãi suất nào?</summary><div><p>PV tiền gốc (số tiền đơn) + PV tiền lãi định kỳ (niên kim), cùng chiết khấu ở lãi suất thị trường. Tiền lãi tính theo lãi suất ghi trên trái phiếu.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (BE6.15): Wong Ltd. phát hành 2.000.000 HK$ trái phiếu 7%, 10 năm, trả lãi cuối năm; lãi suất thị trường 8%. Wong nhận được bao nhiêu?</summary><div><p>Gốc: 2.000.000 × 0,46319 = 926.380. Lãi: 140.000 × 6,71008 = 939.411. Tổng ≈ <b>1.865.791 HK$</b>.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (BE6.14): Liv Diaz muốn rút 25.000 R$ mỗi năm trong 8 năm, lần đầu sau 5 năm kể từ hôm nay; lãi 8%. Phải đầu tư bao nhiêu hôm nay?</summary><div><p>Niên kim thường 8 khoản hoãn 4 kỳ: (PVF-OA<sub>12</sub> − PVF-OA<sub>4</sub>) = 7,53608 − 3,31213 = 4,22395 → 25.000 × 4,22395 ≈ <b>105.599 R$</b>.</p></div></details>
+<details class="q"><summary>Vì sao IASB chiết khấu dòng tiền kỳ vọng bằng lãi suất phi rủi ro?</summary><div><p>Xác suất thu hay trả tiền đã nằm trong dòng tiền kỳ vọng, tức đã điều chỉnh rủi ro tín dụng. Lãi suất chỉ cần gồm lãi suất thuần và lạm phát; nếu thêm rủi ro tín dụng sẽ tính trùng.</p></div></details>
+
+<h2>Bài thực hành tổng hợp: Vesper Inc.</h2>
+<p>Vesper Inc., nhà sản xuất xe tay ga, có 4 quyết định liên quan giá trị thời gian của tiền (làm tròn đến đô la).</p>
+<ol>
+<li>(a) Thuê văn phòng 10 năm, đặt cọc 12.000 USD, hoàn lại khi hết hạn kèm lãi kép 10%/năm. Nhận về bao nhiêu?</li>
+<li>(b) Phát hành 3.000.000 USD trái phiếu 11% ngày 1/3/2022, đáo hạn 1/3/2037, trả lãi 1/3 và 1/9; lãi suất thị trường 10%. Giá bán?</li>
+<li>(c) Gửi quỹ trả nợ 90.000 USD vào cuối mỗi năm, lãi 10%. Sau 15 năm có đủ trả trái phiếu không? Thiếu bao nhiêu?</li>
+<li>(d) Kế hoạch hưu trí bắt đầu 1/1/2022: trung bình 15 năm nữa nghỉ hưu, sống thêm 10 năm, tổng chi trả 800.000 USD mỗi năm (cuối năm), lãi 8%. Giá trị hiện tại nghĩa vụ?</li>
+</ol>
+<div class="ex"><p><b>🔍 Giải từng bước</b></p>
+<p><b>(a)</b> 12.000 × FVF<sub>10;10%</sub> = 12.000 × 2,59374 = <mark>31.125 USD</mark>.</p>
+<p><b>(b)</b> Nửa năm: 30 kỳ, 5%; lãi mỗi kỳ 3.000.000 × 11% ÷ 2 = 165.000.</p>
+<p>PV tiền lãi = 165.000 × 15,37245 = 2.536.454. PV gốc = 3.000.000 × 0,23138 = 694.140. Giá bán = <mark>3.230.594 USD</mark> (trên mệnh giá vì 11% &gt; 10%).</p>
+<p><b>(c)</b> 90.000 × FVF-OA<sub>15;10%</sub> = 90.000 × 31,77248 = 2.859.523 → thiếu 3.000.000 − 2.859.523 = <mark>140.477 USD</mark>.</p>
+<p><b>(d)</b> Niên kim hoãn lại, giải hai bước:</p>
+<p>Bước 1: PV tại cuối năm 15 của 10 khoản: 800.000 × 6,71008 = 5.368.064.</p>
+<p>Bước 2: chiết khấu 15 năm về đầu năm hiện tại: 5.368.064 × 0,31524 = <mark>1.692.228 USD</mark>.</p></div>
+
+<h2>Câu hỏi ôn tập cuối chương</h2>
+<details class="q"><summary>Giá trị thời gian của tiền là gì? Vì sao kế toán cần hiểu lãi kép, niên kim, giá trị hiện tại?</summary><div><p>Là quan hệ giữa thời gian và tiền: một đồng hôm nay đáng giá hơn một đồng tương lai vì có thể đầu tư sinh lãi. Kế toán cần các khái niệm này vì nhiều khoản đo theo giá trị hiện tại: thương phiếu, thuê tài sản, lương hưu, tài sản dài hạn và suy giảm giá trị, thanh toán bằng cổ phiếu, hợp nhất kinh doanh, thuyết minh, nợ môi trường.</p></div></details>
+<details class="q"><summary>Nêu 3 tình huống đo lường kế toán dựa trên giá trị hiện tại. Chúng dùng số tiền đơn, niên kim hay cả hai?</summary><div><p>Ví dụ: (1) trái phiếu phát hành: cả hai (gốc là số tiền đơn, lãi là niên kim); (2) thương phiếu không lãi suất trả một lần: số tiền đơn; (3) thuê tài sản trả tiền định kỳ: niên kim.</p></div></details>
+<details class="q"><summary>Lãi suất gồm những thành phần nào? Vì sao kế toán cần hiểu?</summary><div><p>Lãi suất thuần, phần lạm phát kỳ vọng, phần rủi ro tín dụng. Cần hiểu để chọn đúng lãi suất chiết khấu: dòng tiền kỳ vọng đã tính rủi ro tín dụng thì chỉ chiết khấu ở lãi suất phi rủi ro, tránh tính trùng.</p></div></details>
+<details class="q"><summary>Các giá trị sau lấy từ bảng lãi kép cùng số kỳ, cùng lãi suất. Mỗi giá trị là gì? (a) 6,71008 (b) 2,15892 (c) 0,46319 (d) 14,48656</summary><div><p>Đều là 10 kỳ, 8%: (a) PV niên kim thường (Bảng 6.4); (b) FV của 1 (Bảng 6.1); (c) PV của 1 (Bảng 6.2); (d) FV niên kim thường (Bảng 6.3).</p></div></details>
+<details class="q"><summary>Jose Oliva có 1.500 R$, chọn giữa hai khoản đầu tư cùng 8%/năm: một ghép lãi hằng quý, một ghép lãi nửa năm. Chọn khoản nào?</summary><div><p>Ghép lãi hằng quý: lãi suất thực 8,24% so với 8,16%.</p></div></details>
+<details class="q"><summary>Regina Henry gửi 20.000 USD, lãi 10% ghép lãi hằng quý, giữ 3 năm. Cuối năm 3 có bao nhiêu?</summary><div><p>2,5%, 12 kỳ: 20.000 × 1,34489 = <b>26.897,80 USD</b>.</p></div></details>
+<details class="q"><summary>Will Smith sẽ nhận 80.000 USD sau 5 năm; lãi suất chiết khấu 12% ghép lãi nửa năm. Giá trị hiện tại?</summary><div><p>6%, 10 kỳ: 80.000 × 0,55839 = <b>44.671,20 USD</b>.</p></div></details>
+<details class="q"><summary>Kehoe AG nợ Ritter 40.000 €, trả 4 lần bằng nhau cuối mỗi năm, lãi 12%. Mỗi lần trả bao nhiêu?</summary><div><p>PVF-OA<sub>4;12%</sub> = 0,89286 + 0,79719 + 0,71178 + 0,63552 = 3,03735 → 40.000 ÷ 3,03735 = <b>13.169,37 €</b>.</p></div></details>
+<details class="q"><summary>Kenji cần 20.000.000 ¥ sau 4 năm, lãi 10%. Gửi cuối mỗi năm bao nhiêu? Nếu gửi đầu mỗi năm?</summary><div><p>Cuối năm: 20.000.000 ÷ 4,64100 = <b>4.309.416,07 ¥</b>.</p><p>Đầu năm: hệ số 4,64100 × 1,10 = 5,10510 → 20.000.000 ÷ 5,10510 = <b>3.917.650,98 ¥</b>.</p></div></details>
+<details class="q"><summary>Nhà xuất bản sách “Treasure” trả giải 25.000 USD/năm trong 20 năm (cuối năm); chi phí mua niên kim là 245.000 USD. Lãi suất dùng là bao nhiêu (làm tròn %)?</summary><div><p>245.000 ÷ 25.000 = 9,8 → dòng 20 Bảng 6.4: 9,81815 ở cột <b>8%</b>.</p></div></details>
+<details class="q"><summary>Alexander nhận 5 khoản 20.000 £ cuối mỗi năm, hoãn 3 năm. Giá trị hiện tại ở 12%?</summary><div><p>PV-OA 5 kỳ 12% = 3,60478 (cho trong sách) → 20.000 × 3,60478 = 72.095,60 tại cuối năm 3; chiết khấu 3 năm × 0,71178 ≈ <b>51.316 £</b>.</p></div></details>
+<details class="q"><summary>Chọn khái niệm phù hợp: (a) bán máy trả góp 5 lần bằng nhau, lần đầu ngay ngày bán; (b) mua máy trả một lần sau 2 năm gồm gốc và lãi 12%; (c) đầu tư 5 lần 35.000 USD, lần đầu ngay hôm nay, muốn biết số tiền sau 5 năm; (d) chứng chỉ tiền gửi 200.000 USD, 3 năm.</summary><div><p>(a) Giá trị hiện tại của niên kim đầu kỳ. (b) Giá trị hiện tại của 1. (c) Giá trị tương lai của niên kim đầu kỳ (Bảng 6.3 × (1 + i)). (d) Giá trị tương lai của 1.</p></div></details>
+<details class="q"><summary>Glenda Estes mua xe: trả ngay 27.600 R$ hoặc 6.900 R$ cuối mỗi năm trong 5 năm. Lãi suất thực khi trả góp?</summary><div><p>27.600 ÷ 6.900 = 4,0 → dòng 5 Bảng 6.4: 3,99271 ở cột <b>8%</b>.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (BE6.12): Maria Alvarez đầu tư 300.000 USD ở 4%, rút đều cuối mỗi năm trong 20 năm. Mỗi lần rút bao nhiêu?</summary><div><p>R = 300.000 ÷ 13,59033 ≈ <b>22.075 USD</b>.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (E6.20a): dòng tiền 4.800 £ (20%), 6.300 £ (50%), 7.500 £ (30%). Dòng tiền kỳ vọng?</summary><div><p>960 + 3.150 + 2.250 = <b>6.360 £</b>.</p></div></details>
