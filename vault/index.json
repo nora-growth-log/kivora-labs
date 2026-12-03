@@ -90,6 +90,16 @@
    "replaces": [
     "kttccb-ch8"
    ]
+  },
+  {
+   "id": "kttccb-ch8",
+   "file": "kttccb-ch8.json",
+   "v": 2
+  },
+  {
+   "id": "kttccb-ch9",
+   "file": "kttccb-ch9.json",
+   "v": 1
   }
  ]
 }
