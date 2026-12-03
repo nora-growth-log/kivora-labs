@@ -1,0 +1,151 @@
+{
+ "date": "2026-12-04",
+ "title": "High rates throw Brazil's economy into reverse",
+ "src": {
+  "name": "Reuters (via Investing.com)",
+  "url": "https://www.investing.com/news/economy-news/brazil-economy-contracts-for-first-time-since-2021-as-high-rates-hit-demand-5061351"
+ },
+ "en": [
+  "Brazil's economy slipped into reverse in the third quarter, shrinking 0.4% from the previous three months in its first contraction since 2021, a slightly sharper drop than the 0.3% decline economists polled by Reuters had braced for.",
+  "Services, the backbone of Latin America's largest economy, bore the brunt of the slowdown with their first quarterly decline since 2020, while household consumption dipped 0.1% and investment fell 0.7%.",
+  "Annual growth cooled to 1.1%, its weakest pace since 2020, as one of the world's highest real interest rates weighed on demand and left consumers grappling with tight credit conditions.",
+  "With the benchmark rate parked at 13.75% after the central bank hit the brakes on its easing cycle in November, some economists argue the weak reading strengthens the case for rate cuts that markets were too quick to price out for 2027."
+ ],
+ "vi": [
+  "Nền kinh tế Brazil đã quay đầu đi xuống trong quý III, thu hẹp 0,4% so với ba tháng trước đó, lần suy giảm đầu tiên kể từ năm 2021, mức giảm sâu hơn một chút so với mức giảm 0,3% mà các nhà kinh tế được Reuters khảo sát đã lường trước.",
+  "Khu vực dịch vụ, trụ cột của nền kinh tế lớn nhất Mỹ Latinh, hứng chịu nặng nề nhất đợt giảm tốc khi ghi nhận lần sụt giảm theo quý đầu tiên kể từ năm 2020, trong khi tiêu dùng hộ gia đình giảm nhẹ 0,1% và đầu tư giảm 0,7%.",
+  "Tăng trưởng so với cùng kỳ năm trước hạ nhiệt xuống 1,1%, tốc độ yếu nhất kể từ năm 2020, do mức lãi suất thực thuộc hàng cao nhất thế giới đè nặng lên nhu cầu và khiến người tiêu dùng chật vật với điều kiện tín dụng thắt chặt.",
+  "Trong bối cảnh lãi suất cơ bản neo ở mức 13,75% sau khi ngân hàng trung ương phanh lại chu kỳ nới lỏng vào tháng 11, một số nhà kinh tế cho rằng số liệu yếu kém này càng củng cố lập luận về việc giảm lãi suất trong năm 2027, điều mà thị trường đã vội loại khỏi kỳ vọng."
+ ],
+ "k": [
+  [
+   "slipped into reverse",
+   "shrinking 0.4%",
+   "its first contraction since 2021",
+   "a slightly sharper drop than",
+   "had braced for"
+  ],
+  [
+   "the backbone of",
+   "bore the brunt of",
+   "the slowdown",
+   "first quarterly decline",
+   "dipped 0.1%"
+  ],
+  [
+   "Annual growth cooled to",
+   "its weakest pace since 2020",
+   "real interest rates",
+   "weighed on demand",
+   "grappling with",
+   "tight credit conditions"
+  ],
+  [
+   "the benchmark rate",
+   "parked at",
+   "hit the brakes on",
+   "easing cycle",
+   "strengthens the case for",
+   "rate cuts",
+   "price out"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "slip into reverse",
+   "k": "Thành ngữ",
+   "vi": "quay đầu đi xuống, chuyển sang suy giảm",
+   "note": "Hình ảnh chiếc xe gài số lùi: dùng khi tăng trưởng, lợi nhuận… từ dương chuyển sang âm. Biến thể: 'go into reverse', 'shift into reverse'.",
+   "ex": "Japan's export growth slipped into reverse in October as shipments to China slumped.",
+   "exVi": "Tăng trưởng xuất khẩu của Nhật Bản quay đầu đi xuống trong tháng 10 khi hàng gửi sang Trung Quốc giảm mạnh."
+  },
+  {
+   "t": "brace for",
+   "k": "Cụm động từ",
+   "vi": "chuẩn bị tinh thần cho, lường trước (điều xấu)",
+   "note": "Luôn hàm ý điều sắp tới là tiêu cực. Hay gặp: 'brace for a slowdown/losses/volatility'; dạng bị động 'be braced for'.",
+   "ex": "Investors are bracing for another bout of volatility ahead of the Fed meeting.",
+   "exVi": "Giới đầu tư đang chuẩn bị tinh thần cho một đợt biến động mới trước cuộc họp của Fed."
+  },
+  {
+   "t": "the backbone of",
+   "k": "Cụm từ",
+   "vi": "xương sống, trụ cột của",
+   "note": "Chỉ bộ phận quan trọng nhất làm nên sức mạnh của một hệ thống. Hay dùng: 'SMEs are the backbone of the economy'.",
+   "ex": "Small and medium-sized enterprises remain the backbone of Vietnam's private sector.",
+   "exVi": "Doanh nghiệp nhỏ và vừa vẫn là xương sống của khu vực tư nhân Việt Nam."
+  },
+  {
+   "t": "bear the brunt of",
+   "k": "Thành ngữ",
+   "vi": "hứng chịu nặng nề nhất",
+   "note": "'Brunt' là phần tác động mạnh nhất. Quá khứ: 'bore the brunt of'. Đi sau là cú sốc: slowdown, tariffs, price hikes…",
+   "ex": "Low-income households bore the brunt of the surge in food prices.",
+   "exVi": "Các hộ thu nhập thấp hứng chịu nặng nề nhất đợt giá lương thực tăng vọt."
+  },
+  {
+   "t": "dip",
+   "k": "Từ",
+   "vi": "giảm nhẹ",
+   "note": "Động từ chỉ mức giảm nhỏ, thường mang tính tạm thời; dùng 'dip (by) 0.1%' hoặc 'dip to …'. Cũng dùng như danh từ: 'a dip in sales'.",
+   "ex": "Retail sales dipped 0.2% in November after three months of gains.",
+   "exVi": "Doanh số bán lẻ giảm nhẹ 0,2% trong tháng 11 sau ba tháng tăng liên tiếp."
+  },
+  {
+   "t": "cool to",
+   "k": "Cụm từ",
+   "vi": "hạ nhiệt xuống mức",
+   "note": "Dùng cho tăng trưởng, lạm phát, thị trường đang 'nóng' rồi chậm lại. Ngược lại: 'heat up', 'pick up'.",
+   "ex": "Inflation cooled to 2.8% in October, giving the central bank room to cut rates.",
+   "exVi": "Lạm phát hạ nhiệt xuống 2,8% trong tháng 10, giúp ngân hàng trung ương có dư địa giảm lãi suất."
+  },
+  {
+   "t": "weigh on",
+   "k": "Cụm động từ",
+   "vi": "đè nặng lên, gây áp lực lên",
+   "note": "Chủ ngữ là yếu tố tiêu cực, tân ngữ là thứ bị ảnh hưởng: 'high rates weigh on demand', 'concerns weighed on shares'.",
+   "ex": "Weak global demand continued to weigh on the country's exports.",
+   "exVi": "Nhu cầu toàn cầu yếu tiếp tục đè nặng lên xuất khẩu của nước này."
+  },
+  {
+   "t": "grapple with",
+   "k": "Cụm động từ",
+   "vi": "vật lộn, chật vật xoay xở với",
+   "note": "Diễn tả việc đối phó khó khăn với một vấn đề kéo dài: 'grapple with high costs/debt/inflation'.",
+   "ex": "Many developers are still grappling with mounting debt and sluggish sales.",
+   "exVi": "Nhiều chủ đầu tư vẫn đang chật vật với nợ nần chồng chất và doanh số ì ạch."
+  },
+  {
+   "t": "tight credit conditions",
+   "k": "Cụm từ",
+   "vi": "điều kiện tín dụng thắt chặt",
+   "note": "Tức là vay vốn khó và đắt. Ngược lại: 'loose/easy credit conditions'. 'Credit crunch' là tình trạng thắt chặt tín dụng nghiêm trọng.",
+   "ex": "Tight credit conditions have forced many small firms to postpone expansion plans.",
+   "exVi": "Điều kiện tín dụng thắt chặt đã buộc nhiều doanh nghiệp nhỏ hoãn kế hoạch mở rộng."
+  },
+  {
+   "t": "hit the brakes on",
+   "k": "Thành ngữ",
+   "vi": "phanh lại, tạm dừng",
+   "note": "Hình ảnh đạp phanh xe: dừng hoặc làm chậm một quá trình (easing cycle, spending, hiring). Biến thể: 'put the brakes on'.",
+   "ex": "The bank hit the brakes on new mortgage lending as property prices wobbled.",
+   "exVi": "Ngân hàng phanh lại việc cho vay mua nhà mới khi giá bất động sản chao đảo."
+  },
+  {
+   "t": "strengthen the case for",
+   "k": "Cụm từ",
+   "vi": "củng cố lập luận ủng hộ (việc gì)",
+   "note": "'The case for X' là các lý lẽ ủng hộ X. Hay gặp: 'strengthen/bolster/weaken the case for a rate cut'.",
+   "ex": "Softer jobs data strengthened the case for a rate cut early next year.",
+   "exVi": "Số liệu việc làm yếu đi đã củng cố lập luận ủng hộ việc giảm lãi suất vào đầu năm tới."
+  },
+  {
+   "t": "price out",
+   "k": "Cụm động từ",
+   "vi": "loại bỏ khỏi giá/kỳ vọng thị trường",
+   "note": "Trong tài chính: thị trường thôi đặt cược vào một kịch bản (ngược với 'price in'). Lưu ý nghĩa khác: 'be priced out of the market' là bị giá cao đẩy ra khỏi thị trường.",
+   "ex": "Traders have priced out a December rate cut after the strong inflation report.",
+   "exVi": "Giới giao dịch đã loại khả năng giảm lãi suất vào tháng 12 sau báo cáo lạm phát mạnh."
+  }
+ ]
+}
