@@ -190,6 +190,15 @@ body.edit .paper{margin-right:44px}
 .doc figure.fig img{cursor:zoom-in}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;z-index:60;max-width:90vw}
 @media print{.appnav,.lbar,.toc,.tbar,#toast{display:none!important}.layout{display:block}.paper{border:0;box-shadow:none;padding:0}body{background:#fff}.doc details.q>div{display:block}}
+.doc td.csel,.doc th.csel{background-image:linear-gradient(rgba(122,88,214,.2),rgba(122,88,214,.2));box-shadow:inset 0 0 0 1.5px #7A58D6}
+.doc .csel::selection,.doc .csel *::selection{background:transparent}
+.doc table:not([style*="fixed"]) td,.doc table:not([style*="fixed"]) th{min-width:56px}
+#tbui{position:absolute;left:0;top:0;width:0;height:0;z-index:15;pointer-events:none}
+#tbui>*{position:absolute;pointer-events:auto;border:0;padding:0;margin:0;cursor:pointer;font-family:Nunito,system-ui,sans-serif}
+#tbui .g{background:#E9E2F7;border-radius:4px}#tbui .g:hover,#tbui .g.on{background:#7A58D6}
+#tbui .pl{width:20px;height:20px;border-radius:50%;background:#7A58D6;color:#fff;font-weight:800;font-size:16px;line-height:20px;text-align:center;box-shadow:0 2px 6px rgba(74,56,86,.3);display:none}
+#tbui .eb{background:#F6F2FD;color:#7A58D6;border:1.5px dashed #CDBFEF;border-radius:6px;font-weight:800;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center}
+#tbui .eb:hover{background:#EDE6FB;border-style:solid}
 </style>
 </head>
 <body>
@@ -358,7 +367,7 @@ function collect(){const l=lessons[cur];if(!l)return false;const doc=$("doc");
   const html=clean(c.innerHTML),title=($("ttl").textContent||"").trim()||"Bài chưa đặt tên",sub=$("subIn")?$("subIn").value.trim():l.subject||"";
   if(html===l.html&&title===l.title&&sub===(l.subject||""))return false;
   l.html=html;l.title=title;l.subject=sub;l.updated=Date.now();l.edited=true;queueSave(cur);return true}
-function finishEdit(){collect();editing=false;if(cur&&lessons[cur])renderLesson();toast("Đã lưu")}
+function finishEdit(){csClear();ut=null;tbui.innerHTML="";collect();editing=false;if(cur&&lessons[cur])renderLesson();toast("Đã lưu")}
 let autoT=0;
 $("doc").addEventListener("input",()=>{if(!editing)return;snapSoon();clearTimeout(autoT);autoT=setTimeout(collect,1500)});
 $("ttl").addEventListener("input",()=>{if(!editing)return;clearTimeout(autoT);autoT=setTimeout(collect,1500)});
@@ -398,7 +407,7 @@ $("tbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b|
     case"note":{const bx=boxAtCaret(".note");if(bx){unwrap(bx);toast("Đã bỏ ô, giữ lại chữ");break}}insertBlock(`<div class="note"><p><b>Cần nhớ:</b> ${esc(selTxt||"…")}</p></div>`);{const s=getSelection(),p=s.anchorNode&&(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentNode).closest(".note p"),t=p&&p.lastChild;if(t&&t.nodeType===3){const r=document.createRange();r.setStart(t,1);r.setEnd(t,t.length);s.removeAllRanges();s.addRange(r)}}toast("Kéo mép phải hoặc mép dưới của ô để đổi kích thước");break;
     case"fx":{const bx=boxAtCaret(".fx");if(bx){unwrap(bx);toast("Đã bỏ ô, giữ lại chữ");break}}insertBlock(`<div class="fx">$$${esc(selTxt||"\\text{Kết quả} = \\dfrac{a}{b}")}$$<p>Giải thích ký hiệu…</p></div>`);toast("Công thức viết giữa hai cặp $$ … $$, hiện đẹp khi bấm Xong");break;
     case"q":insertBlock(`<details class="q" open><summary>${esc(selTxt||"Câu hỏi?")}</summary><div><p>Đáp án…</p></div></details>`);break;
-    case"table":{const td=cellAtCaret();if(td){rowColDlg(td);break}}insertBlock(`<table class="tb"><thead><tr><th>Cột 1</th><th>Cột 2</th><th>Cột 3</th></tr></thead><tbody><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></tbody></table>`);toast("Thêm dòng/cột: đặt con trỏ trong bảng rồi bấm Bảng. Kéo mép ô để đổi độ rộng, độ cao");break;
+    case"table":{const td=cellAtCaret();if(td){rowColDlg(td);break}}insertBlock(`<table class="tb"><tbody>${"<tr><td></td><td></td><td></td></tr>".repeat(3)}</tbody></table>`);toast("Rà chuột tới mép bảng để hiện dấu + thêm dòng, cột. Kéo qua các ô hoặc bấm thanh nhỏ ở mép bảng để chọn khối");break;
     case"unbox":{const bx=boxAtCaret();if(bx){unwrap(bx);toast("Đã bỏ ô, giữ lại chữ")}else toast("Đặt con trỏ vào trong ô muốn bỏ trước");break}
     case"img":pickImage();break;
     case"color":textColorDlg();break;
@@ -415,15 +424,18 @@ function addImage(f,at){const img=new Image();img.onload=()=>{const k=Math.min(1
     const url=c.toDataURL("image/jpeg",.82);URL.revokeObjectURL(img.src);if(url.length>700000){toast("Ảnh quá lớn, thử ảnh nhỏ hơn");return}
     insertBlock(`<figure class="fig"><img src="${url}" alt=""><figcaption>Chú thích ảnh…</figcaption></figure>`,at)};img.src=URL.createObjectURL(f)}
 function cellAtCaret(){const sel=getSelection();if(!sel.rangeCount)return null;let n=sel.anchorNode;while(n&&n.nodeType!==1)n=n.parentNode;const td=n&&n.closest&&n.closest("td,th");return td&&$("doc").contains(td)?td:null}
-async function rowColDlg(td){const k=await choose("Bảng",["Thêm dòng bên dưới","Thêm cột bên phải","Xoá dòng này","Xoá cột này","Tô đỏ dòng này (dòng ví dụ)","Bỏ kích thước đã kéo (bảng về tự động)","Đặt cả bảng sang trái","Đặt cả bảng ở giữa","Đặt cả bảng sang phải","Bảng rộng hết khổ (bỏ căn bảng)"]);if(k==null)return;
+async function rowColDlg(td){const k=await choose("Bảng",["Thêm dòng bên dưới","Thêm cột bên phải","Xoá dòng này (hoặc các dòng đang chọn)","Xoá cột này (hoặc các cột đang chọn)","Tô đỏ dòng này (dòng ví dụ)","Bỏ kích thước đã kéo (bảng về tự động)","Đặt cả bảng sang trái","Đặt cả bảng ở giữa","Đặt cả bảng sang phải","Bảng rộng hết khổ (bỏ căn bảng)"]);if(k==null)return;
   if(k>=6){alignTable(td.closest("table"),["tal-l","tal-c","tal-r",""][k-6]);return}
   const tr=td.parentNode,tbl=td.closest("table"),ci=[...tr.children].indexOf(td),cg=tbl.querySelector(":scope>colgroup"),cx=cellCol(td);
-  if(cg&&cg.children[cx]&&(k===1||k===3)){const col=cg.children[cx],w=parseFloat(col.style.width)||100,tw=parseFloat(tbl.style.width)||0;if(k===1){const nc=document.createElement("col");nc.style.width="100px";col.after(nc);if(tw)tbl.style.width=(tw+100)+"px"}else if(cg.children.length>1){col.remove();if(tw)tbl.style.width=Math.max(60,tw-w)+"px"}}
+  if(cg&&cg.children[cx]&&k===1){const col=cg.children[cx],w=parseFloat(col.style.width)||100,tw=parseFloat(tbl.style.width)||0;if(k===1){const nc=document.createElement("col");nc.style.width="100px";col.after(nc);if(tw)tbl.style.width=(tw+100)+"px"}else if(cg.children.length>1){col.remove();if(tw)tbl.style.width=Math.max(60,tw-w)+"px"}}
   if(k===5){if(cg)cg.remove();tbl.style.width="";tbl.style.tableLayout="";tbl.querySelectorAll("tr").forEach(r=>r.style.height="");if(!tbl.getAttribute("style"))tbl.removeAttribute("style")}
   if(k===0){const nr=document.createElement("tr");for(let i=0;i<tr.children.length;i++)nr.appendChild(document.createElement("td"));tr.after(nr)}
   if(k===1)tbl.querySelectorAll("tr").forEach(r=>{const c=r.children[ci];if(c){const x=document.createElement(c.tagName.toLowerCase());c.after(x)}});
-  if(k===2&&tbl.querySelectorAll("tr").length>1)tr.remove();
-  if(k===3)tbl.querySelectorAll("tr").forEach(r=>{if(r.children.length>1&&r.children[ci])r.children[ci].remove()});
+  const blk=csLive().filter(c=>tbl0(c)===tbl);
+  if(k===2){const rs=blk.length?[...new Set(blk.map(c=>c.parentNode))]:[tr];if(rs.length>=tbl.rows.length){toast("Không thể xoá hết các dòng của bảng");return}csClear();rs.forEach(r=>r.remove())}
+  if(k===3){const cx2=blk.length?[...new Set(blk.map(cellCol))]:[cellCol(td)];if(cx2.length>=tblCols(tbl)){toast("Không thể xoá hết các cột của bảng");return}csClear();
+    cx2.sort((a,b)=>b-a).forEach(ix=>{[...tbl.rows].forEach(r=>{const c=[...r.cells].find(x=>cellCol(x)===ix);if(c&&r.cells.length>1)c.remove()});
+      const col=cg&&cg.children[ix];if(col){const w=parseFloat(col.style.width)||100,tw=parseFloat(tbl.style.width)||0;col.remove();if(tw)tbl.style.width=Math.max(60,tw-w)+"px"}})}
   if(k===4)tr.classList.toggle("hl");
   $("doc").dispatchEvent(new Event("input"))}
 
@@ -467,6 +479,7 @@ $("doc").addEventListener("click",e=>{if(!editing)return;const im=e.target.tagNa
 $("doc").addEventListener("keydown",()=>{if(selImg)selectImg(null)});
 function doAlign(c){const doc=$("doc"),sel=getSelection();
   if(selImg&&doc.contains(selImg)){const f=selImg.closest("figure")||selImg.parentNode;if(f&&f!==doc){setAl(f,c==="al-j"?"al-c":c,f.tagName==="FIGURE");doc.dispatchEvent(new Event("input"))}return}
+  if(csLive().length){CS.forEach(b=>setAl(b,c,true));doc.dispatchEvent(new Event("input"));return}
   if(!sel.rangeCount||!doc.contains(sel.anchorNode)){toast("Đặt con trỏ vào chữ, ô bảng, hoặc bấm vào hình trước");return}
   const r=sel.getRangeAt(0),elOf=n=>n&&(n.nodeType===1?n:n.parentNode);
   const BL="p,h2,h3,h4,li,blockquote,figcaption,summary";
@@ -481,7 +494,7 @@ function doAlign(c){const doc=$("doc"),sel=getSelection();
     if(!set.size){const b=pick(r.startContainer);if(b)set.add(b)}}
   if(!set.size){toast("Đặt con trỏ vào đoạn chữ muốn căn trước");return}
   set.forEach(b=>setAl(b,c,/^(TD|TH|FIGURE|FIGCAPTION)$/.test(b.tagName)));doc.dispatchEvent(new Event("input"))}
-function doVAlign(c){const doc=$("doc"),sel=getSelection();if(!sel.rangeCount||!doc.contains(sel.anchorNode)){toast("Đặt con trỏ vào ô bảng trước");return}
+function doVAlign(c){const doc=$("doc"),sel=getSelection();if(csLive().length){CS.forEach(td=>{td.classList.remove("va-t","va-m","va-b");if(c!=="va-t")td.classList.add(c)});doc.dispatchEvent(new Event("input"));return}if(!sel.rangeCount||!doc.contains(sel.anchorNode)){toast("Đặt con trỏ vào ô bảng trước");return}
   const r=sel.getRangeAt(0),cl=n=>{const el=n&&(n.nodeType===1?n:n.parentNode);const td=el&&el.closest&&el.closest("td,th");return td&&doc.contains(td)?td:null};
   const sc=cl(r.startContainer),ec=cl(r.endContainer),cells=new Set();
   if(sc&&ec&&sc!==ec&&sc.closest("table")===ec.closest("table"))sc.closest("table").querySelectorAll("td,th").forEach(x=>{if(r.intersectsNode(x))cells.add(x)});
@@ -524,7 +537,7 @@ async function textColorDlg(){const saved=saveSel();if(!saved||saved.collapsed){
   else document.execCommand("hiliteColor",false,r.color)||document.execCommand("backColor",false,r.color);
   $("doc").dispatchEvent(new Event("input"))}
 /* ---------- Định dạng bảng: màu nền ô, viền ---------- */
-function selCells(){const doc=$("doc"),sel=getSelection();if(!sel.rangeCount||!doc.contains(sel.anchorNode))return[];
+function selCells(){if(csLive().length)return[...CS];const doc=$("doc"),sel=getSelection();if(!sel.rangeCount||!doc.contains(sel.anchorNode))return[];
   const r=sel.getRangeAt(0),cl=n=>{const el=n&&(n.nodeType===1?n:n.parentNode);const td=el&&el.closest&&el.closest("td,th");return td&&doc.contains(td)?td:null};
   const sc=cl(r.startContainer),ec=cl(r.endContainer);
   if(sc&&ec&&sc!==ec&&sc.closest("table")===ec.closest("table"))return[...sc.closest("table").querySelectorAll("td,th")].filter(x=>r.intersectsNode(x));
@@ -586,6 +599,79 @@ window.addEventListener("pointermove",e=>{if(!rz)return;
 function rzEnd(){if(!rz)return;rz=null;document.body.classList.remove("rzing");document.body.style.cursor="";snapNow();$("doc").dispatchEvent(new Event("input"))}
 window.addEventListener("pointerup",rzEnd);window.addEventListener("pointercancel",rzEnd);
 document.addEventListener("touchmove",e=>{if(rz)e.preventDefault()},{passive:false});
+
+/* ---------- Chọn khối ô (dòng, cột, cả bảng), phím mũi tên lên/xuống, nút + thêm dòng/cột ---------- */
+let CS=[],csA=null,csDrag=false,ut=null;
+const tbl0=td=>td&&td.closest("table");
+function cpos(td){return{r:[...tbl0(td).rows].indexOf(td.parentNode),c0:cellCol(td)-(td.colSpan||1)+1,c1:cellCol(td)}}
+function ownCells(t){return[...t.querySelectorAll("td,th")].filter(x=>x.closest("table")===t)}
+function csLive(){CS=CS.filter(c=>$("doc").contains(c));return CS}
+function csClear(){$("doc").querySelectorAll(".csel").forEach(c=>{c.classList.remove("csel");if(!c.className)c.removeAttribute("class")});CS=[]}
+function caretIn(td,end){const r=document.createRange();r.selectNodeContents(td);r.collapse(!end);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+function csSet(cells){csClear();CS=cells;cells.forEach(c=>c.classList.add("csel"));if(cells.length)caretIn(cells[0])}
+function rectCells(a,b){const t=tbl0(a),A=cpos(a),B=cpos(b),r0=Math.min(A.r,B.r),r1=Math.max(A.r,B.r),c0=Math.min(A.c0,B.c0),c1=Math.max(A.c1,B.c1);
+  return ownCells(t).filter(x=>{const p=cpos(x);return p.r>=r0&&p.r<=r1&&p.c1>=c0&&p.c0<=c1})}
+function selCol(t,ci){csSet(ownCells(t).filter(x=>{const p=cpos(x);return p.c0<=ci&&p.c1>=ci}))}
+function selRow(t,ri){csSet([...t.rows[ri].cells])}
+function selTable(t){csSet(ownCells(t))}
+/* Kéo chuột qua nhiều ô = chọn khối; Shift + bấm = mở rộng khối */
+$("doc").addEventListener("pointerdown",e=>{if(!editing||e.defaultPrevented||e.button)return;const td=e.target.closest&&e.target.closest("td,th");
+  if(e.shiftKey&&td&&$("doc").contains(td)){const a=csA&&$("doc").contains(csA)?csA:cellAtCaret();if(a&&tbl0(a)===tbl0(td)){e.preventDefault();csA=a;const k=rectCells(a,td);csSet(k);return}}
+  csClear();csA=td&&$("doc").contains(td)?td:null;csDrag=!!csA});
+window.addEventListener("pointermove",e=>{if(!csDrag||!csA||!(e.buttons&1))return;const el=document.elementFromPoint(e.clientX,e.clientY),td=el&&el.closest&&el.closest("td,th");
+  if(!td||td===csA&&CS.length<2||tbl0(td)!==tbl0(csA))return;if(td===csA){csClear();return}
+  const k=rectCells(csA,td);if(k.length!==CS.length||k.some((c,i)=>c!==CS[i])){csClear();CS=k;k.forEach(c=>c.classList.add("csel"))}});
+window.addEventListener("pointerup",()=>{if(csDrag&&CS.length>1){const s=getSelection();const r=document.createRange();r.selectNodeContents(csA);r.collapse(true);s.removeAllRanges();s.addRange(r)}csDrag=false});
+/* Phím trong bảng */
+function caretRect(){const s=getSelection();if(!s.rangeCount)return null;const r=s.getRangeAt(0).cloneRange();r.collapse(true);const rs=r.getClientRects();if(rs.length)return rs[0];
+  const n=r.startContainer;if(n.nodeType===1){const c=n.childNodes[r.startOffset]||n.childNodes[r.startOffset-1];if(c&&c.getBoundingClientRect&&c.nodeName!=="BR"){const b=c.getBoundingClientRect();if(b.height)return b}}return null}
+function onEdgeLine(td,down){const cr=caretRect();if(!cr)return true;const cs=getComputedStyle(td),b=td.getBoundingClientRect(),lh=parseFloat(cs.lineHeight)||20;
+  if(down)return cr.bottom+lh*.6>b.bottom-parseFloat(cs.paddingBottom);return cr.top-lh*.6<b.top+parseFloat(cs.paddingTop)}
+$("doc").addEventListener("keydown",e=>{if(!editing)return;
+  if(csLive().length>1){
+    if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();clearTimeout(uT);snapNow();CS.forEach(c=>c.innerHTML="");const f=CS[0];csClear();caretIn(f);$("doc").dispatchEvent(new Event("input"));return}
+    if(e.key==="Escape"){const f=CS[0];csClear();caretIn(f);return}
+    if(!/^(Shift|Control|Meta|Alt)$/.test(e.key)&&!e.ctrlKey&&!e.metaKey)csClear()}
+  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const td=cellAtCaret();if(!td)return;const down=e.key==="ArrowDown";
+    if(!onEdgeLine(td,down))return;const t=tbl0(td),p=cpos(td),row=t.rows[p.r+(down?1:-1)];if(!row)return;
+    const nx=[...row.cells].find(c=>{const q=cpos(c);return q.c0<=p.c0&&q.c1>=p.c0})||row.cells[row.cells.length-1];if(!nx)return;
+    e.preventDefault();caretIn(nx,!down)}});
+/* Nút + và thanh chọn khi rà tới cạnh bảng */
+function addColAt(t,at){const cg=t.querySelector(":scope>colgroup");
+  [...t.rows].forEach(r=>{const ref=[...r.cells].find(c=>cellCol(c)-(c.colSpan||1)+1>=at)||null;r.insertBefore(document.createElement(r.parentNode.tagName==="THEAD"?"th":"td"),ref)});
+  if(cg){const nc=document.createElement("col");nc.style.width="100px";cg.insertBefore(nc,cg.children[at]||null);const tw=parseFloat(t.style.width);if(tw)t.style.width=(tw+100)+"px"}}
+function addRowAt(t,at){const rows=t.rows,n=tblCols(t),nr=document.createElement("tr");for(let i=0;i<n;i++)nr.appendChild(document.createElement("td"));
+  if(at>=rows.length)rows[rows.length-1].after(nr);else if(at>0&&rows[at].parentNode!==rows[at-1].parentNode)rows[at-1].after(nr);else rows[at].before(nr);return nr}
+const tbui=document.createElement("div");tbui.id="tbui";document.body.append(tbui);
+tbui.addEventListener("pointerdown",e=>e.preventDefault());
+function tbBounds(t){const b=t.getBoundingClientRect(),X=scrollX,Y=scrollY;let best=null;for(const r of t.rows){if(!best||r.cells.length>best.cells.length)best=r}
+  const cols=best&&[...best.cells].every(c=>(c.colSpan||1)===1)?[b.left,...[...best.cells].map(c=>c.getBoundingClientRect().right)]:null;
+  return{b,X,Y,cols,rows:[b.top,...[...t.rows].map(r=>r.getBoundingClientRect().bottom)]}}
+function tbRender(){tbui.innerHTML="";if(!ut||!editing||!$("doc").contains(ut)){ut=null;return}const{b,X,Y,cols,rows}=tbBounds(ut),add=(cls,x,y,w,h,txt,fn,title)=>{const d=document.createElement("button");d.className=cls;Object.assign(d.style,{left:x+X+"px",top:y+Y+"px",width:w+"px",height:h+"px"});if(txt)d.textContent=txt;if(title)d.title=title;d.onclick=fn;tbui.append(d);return d};
+  add("g",b.left-17,b.top-17,12,12,"",()=>selTable(ut),"Chọn cả bảng");
+  if(cols)cols.slice(0,-1).forEach((x,i)=>add("g",x+3,b.top-14,cols[i+1]-x-6,9,"",()=>selCol(ut,i),"Chọn cột này"));
+  rows.slice(0,-1).forEach((y,i)=>add("g",b.left-14,y+3,9,rows[i+1]-y-6,"",()=>selRow(ut,i),"Chọn dòng này"));
+  add("eb",b.right+4,b.top,18,b.height,"+",()=>tbAdd("c",tblCols(ut)),"Thêm cột cuối");
+  add("eb",b.left,b.bottom+4,b.width,18,"+",()=>tbAdd("r",ut.rows.length),"Thêm dòng cuối");
+  const pl=add("pl",0,0,20,20,"+",()=>tbAdd(pl.dataset.k,+pl.dataset.at));pl.id="tbPl"}
+function tbAdd(k,at){const t=ut;if(!t)return;clearTimeout(uT);snapNow();csClear();
+  if(k==="c"){addColAt(t,at);const r=t.rows[t.rows.length>1&&t.rows[0].parentNode.tagName==="THEAD"?1:0],c=r&&[...r.cells].find(x=>cellCol(x)>=at);if(c)caretIn(c)}
+  else{const nr=addRowAt(t,at);caretIn(nr.cells[0])}
+  $("doc").focus();$("doc").dispatchEvent(new Event("input"));tbRender()}
+function tbHover(e){if(!editing){if(ut){ut=null;tbui.innerHTML=""}return}if(rz||nz||csDrag)return;const x=e.clientX,y=e.clientY,M=28;let hit=null;
+  for(const t of $("doc").querySelectorAll("table")){const b=t.getBoundingClientRect();if(x>=b.left-M&&x<=b.right+M&&y>=b.top-M&&y<=b.bottom+M){hit=t;break}}
+  if(!hit){const td=cellAtCaret();hit=td?tbl0(td):null}
+  if(hit!==ut){ut=hit;tbRender()}if(!ut)return;
+  const pl=$("tbPl");if(!pl)return;const{b,X,Y,cols,rows}=tbBounds(ut);let show=false;
+  if(y>=b.top-24&&y<b.top-2&&x>=b.left-6&&x<=b.right+6&&cols){let bi=-1,bd=13;cols.forEach((cx,i)=>{const d=Math.abs(cx-x);if(d<bd){bd=d;bi=i}});
+    if(bi>=0){pl.style.left=cols[bi]-10+X+"px";pl.style.top=b.top-28+Y+"px";pl.dataset.k="c";pl.dataset.at=bi;pl.title="Thêm cột tại đây";show=true}}
+  else if(x>=b.left-24&&x<b.left-2&&y>=b.top-6&&y<=b.bottom+6){let bi=-1,bd=13;rows.forEach((ry,i)=>{const d=Math.abs(ry-y);if(d<bd){bd=d;bi=i}});
+    if(bi>=0){pl.style.left=b.left-30+X+"px";pl.style.top=rows[bi]-10+Y+"px";pl.dataset.k="r";pl.dataset.at=bi;pl.title="Thêm dòng tại đây";show=true}}
+  pl.style.display=show?"block":"none"}
+window.addEventListener("pointermove",tbHover);
+document.addEventListener("selectionchange",()=>{if(!editing||csDrag)return;const td=cellAtCaret(),t=td?tbl0(td):null;if(t&&t!==ut){ut=t;tbRender()}});
+$("doc").addEventListener("input",()=>setTimeout(tbRender,0));
+window.addEventListener("scroll",()=>{if(ut)tbRender()},true);window.addEventListener("resize",()=>{if(ut)tbRender()});
 
 /* ---------- Hộp thoại ---------- */
 function modal(inner,onReady){return new Promise(res=>{const d=document.createElement("div");d.className="dlg";d.innerHTML=`<div class="box">${inner}</div>`;document.body.appendChild(d);
