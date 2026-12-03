@@ -195,6 +195,13 @@ body.edit .paper{margin-right:44px}
 .doc td.csel,.doc th.csel{background-image:linear-gradient(rgba(122,88,214,.2),rgba(122,88,214,.2));box-shadow:inset 0 0 0 1.5px #7A58D6}
 .doc .csel::selection,.doc .csel *::selection{background:transparent}
 .doc table:not([style*="fixed"]) td,.doc table:not([style*="fixed"]) th{min-width:56px}
+#pmenu{position:absolute;z-index:40;display:none;flex-wrap:wrap;gap:4px;align-items:center;max-width:min(560px,calc(100vw - 20px));background:#fff;border:1.5px solid #E9E2F7;border-radius:12px;padding:6px;box-shadow:0 6px 20px rgba(74,56,86,.18);font-family:Nunito,system-ui,sans-serif}
+#pmenu.on{display:flex}
+#pmenu b{font-size:12px;color:var(--soft);padding:0 4px}
+#pmenu button{border:1.5px solid #E9E2F7;background:#FBF9FE;border-radius:99px;padding:5px 10px;font:700 13px Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+#pmenu button:hover{background:#F2ECFC}
+#pmenu button.on{background:#7A58D6;border-color:#7A58D6;color:#fff}
+#pmenu .x{border:0;background:none;color:var(--soft);padding:5px 6px}
 #tbui{position:absolute;left:0;top:0;width:0;height:0;z-index:15;pointer-events:none}
 #tbui>*{position:absolute;pointer-events:auto;border:0;padding:0;margin:0;cursor:pointer;font-family:Nunito,system-ui,sans-serif}
 #tbui .g{background:#E9E2F7;border-radius:4px}#tbui .g:hover,#tbui .g.on{background:#7A58D6}
@@ -365,17 +372,19 @@ $("doc").addEventListener("keydown",e=>{if(!editing)return;const k=e.key.toLower
 $("doc").addEventListener("beforeinput",e=>{if(!editing)return;if(e.inputType==="historyUndo"){e.preventDefault();undo()}else if(e.inputType==="historyRedo"){e.preventDefault();redo()}});
 $("editBtn").onclick=()=>{histPush(cur);editing=true;document.body.classList.remove("quiz");renderLesson();ustack=[$("doc").innerHTML];uidx=0;$("doc").focus()};
 function collect(){const l=lessons[cur];if(!l)return false;const doc=$("doc");
-  const c=doc.cloneNode(true);c.querySelectorAll(".tbw").forEach(w=>w.replaceWith(...w.childNodes));c.querySelectorAll("h2[id],h3[id]").forEach(h=>h.removeAttribute("id"));c.querySelectorAll("details").forEach(d=>d.removeAttribute("open"));
+  const c=doc.cloneNode(true);c.querySelectorAll("[data-pm]").forEach(x=>x.remove());c.querySelectorAll(".tbw").forEach(w=>w.replaceWith(...w.childNodes));c.querySelectorAll("h2[id],h3[id]").forEach(h=>h.removeAttribute("id"));c.querySelectorAll("details").forEach(d=>d.removeAttribute("open"));
   const html=clean(c.innerHTML),title=($("ttl").textContent||"").trim()||"Bài chưa đặt tên",sub=$("subIn")?$("subIn").value.trim():l.subject||"";
   if(html===l.html&&title===l.title&&sub===(l.subject||""))return false;
   l.html=html;l.title=title;l.subject=sub;l.updated=Date.now();l.edited=true;queueSave(cur);return true}
-function finishEdit(){csClear();ut=null;tbui.innerHTML="";collect();editing=false;if(cur&&lessons[cur])renderLesson();toast("Đã lưu")}
+function finishEdit(){pmClose();csClear();ut=null;tbui.innerHTML="";collect();editing=false;if(cur&&lessons[cur])renderLesson();toast("Đã lưu")}
 let autoT=0;
 $("doc").addEventListener("input",()=>{if(!editing)return;snapSoon();clearTimeout(autoT);autoT=setTimeout(collect,1500)});
 $("ttl").addEventListener("input",()=>{if(!editing)return;clearTimeout(autoT);autoT=setTimeout(collect,1500)});
 document.addEventListener("change",e=>{if(e.target.id==="subIn")collect()});
 $("ttl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("doc").focus()}});
-$("doc").addEventListener("paste",e=>{if(!editing)return;e.preventDefault();const cd=e.clipboardData||window.clipboardData;const f=[...(cd.files||[])].find(x=>/^image\//.test(x.type));if(f){const s=getSelection();addImage(f,s.rangeCount?s.getRangeAt(0).cloneRange():null);return}const t=cd.getData("text/plain");document.execCommand("insertText",false,t)});
+$("doc").addEventListener("paste",e=>{if(!editing)return;e.preventDefault();const cd=e.clipboardData||window.clipboardData;const f=[...(cd.files||[])].find(x=>/^image\//.test(x.type));const hraw=cd.getData("text/html")||"";
+  if(f&&!/<table/i.test(hraw)){const s=getSelection();addImage(f,s.rangeCount?s.getRangeAt(0).cloneRange():null);return}
+  pasteStart(hraw,cd.getData("text/plain")||"")});
 $("doc").addEventListener("dragover",e=>{if(editing&&[...e.dataTransfer.types].includes("Files"))e.preventDefault()});
 $("doc").addEventListener("drop",e=>{if(!editing)return;const f=[...(e.dataTransfer.files||[])].find(x=>/^image\//.test(x.type));if(!f)return;e.preventDefault();let r=null;if(document.caretRangeFromPoint)r=document.caretRangeFromPoint(e.clientX,e.clientY);else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(e.clientX,e.clientY);if(p){r=document.createRange();r.setStart(p.offsetNode,p.offset)}}addImage(f,r)});
 $("tbar").addEventListener("pointerdown",e=>{if(e.target.closest("button"))e.preventDefault()});
@@ -792,5 +801,75 @@ else FBA.auth.onAuthStateChanged(u=>{user=u;updSync();if(unsub){unsub();unsub=nu
   for(const id of Object.keys(pending)){const l=lessons[id];if(pending[id]==="set"&&l&&!l.edited&&seedInfo[id])delete pending[id]}
   for(const id of Object.keys(pending))flush(id);startSync()});
 updSync();
+
+/* ---------- Dán có tùy chọn (giữ định dạng / kiểu Vault / thành bảng / điền vào ô / chỉ chữ) ---------- */
+let PB=null,plainNext=false;
+const pmenu=document.createElement("div");pmenu.id="pmenu";document.body.append(pmenu);
+pmenu.addEventListener("pointerdown",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="v")plainNext=true},true);
+const escT=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function pasteGrid(html,text){
+  if(html){const t=new DOMParser().parseFromString(html,"text/html").querySelector("table");
+    if(t){const g=[...t.rows].map(r=>[...r.cells].map(c=>{const o=[c.textContent.replace(/\s+/g," ").trim()];for(let i=1;i<(c.colSpan||1);i++)o.push("");return o}).flat());if(g.length&&g.some(r=>r.length))return g}}
+  if(text&&text.includes("\t")){const L=text.replace(/\r/g,"").split("\n");while(L.length&&!L[L.length-1].trim())L.pop();const g=L.map(l=>l.split("\t").map(x=>x.trim()));if(g.length&&g.some(r=>r.length>1)||g.length>1&&g[0].length>1)return g}
+  return null}
+function gridTable(g){const n=Math.max(...g.map(r=>r.length)),isNum=v=>/^[-+(]?[\d.,%\s]+\)?$/.test(v)&&/\d/.test(v);
+  let k=0,num=0;g.forEach(r=>r.slice(1).forEach(v=>{if(v){k++;if(isNum(v))num++}}));
+  return `<table class="tb${k&&num/k>=.5?" num":""}"><tbody>${g.map(r=>"<tr>"+Array.from({length:n},(_,i)=>`<td>${escT(r[i]||"")}</td>`).join("")+"</tr>").join("")}</tbody></table><p><br></p>`}
+function pasteBuild(m){const P=PB;
+  if(m==="keep"){const h=clean(P.body);return /<table/i.test(h)?h.replace(/<table(?![^>]*class=)/gi,'<table class="tb"')+"<p><br></p>":h}
+  if(m==="vault"){const d=document.createElement("div");d.innerHTML=clean(P.body);
+    d.querySelectorAll("[style]").forEach(x=>{const w=x.tagName==="COL"||x.tagName==="TABLE"?x.style.width:"";x.removeAttribute("style");if(w)x.style.width=w});
+    d.querySelectorAll("span").forEach(x=>x.replaceWith(...x.childNodes));
+    d.querySelectorAll("table").forEach(t=>{if(!t.classList.contains("tb"))t.classList.add("tb")});
+    return d.innerHTML+(d.querySelector("table")?"<p><br></p>":"")}
+  if(m==="table")return gridTable(P.grid);
+  return null}
+function fillCells(td,g){const t=td.closest("table"),p=cpos(td);
+  g.forEach((row,i)=>{const r=p.r+i;while(t.rows.length<=r)addRowAt(t,t.rows.length);
+    row.forEach((v,j)=>{const col=p.c0+j;while(tblCols(t)<=col)addColAt(t,tblCols(t));
+      const c=[...t.rows[r].cells].find(x=>{const q=cpos(x);return q.c0<=col&&q.c1>=col});if(c){const k=c.querySelector("[data-pm]");c.textContent=v;if(k)c.prepend(k)}})})}
+function pasteStart(hraw,text){const doc=$("doc");pmClose();clearTimeout(uT);snapNow();
+  const body=hraw?new DOMParser().parseFromString(hraw,"text/html").body.innerHTML.replace(/<!--[\s\S]*?-->/g,""):"";
+  const grid=pasteGrid(hraw,text),sel=getSelection();if(!sel.rangeCount)return;
+  const td0=cellAtCaret(),CSn=csLive().length>1?CS[0]:null;csClear();
+  const r=sel.getRangeAt(0);if(!CSn)r.deleteContents();const mk=document.createElement("span");mk.setAttribute("data-pm","1");
+  if(CSn){CSn.prepend(mk)}else r.insertNode(mk);
+  const inCell=!!mk.closest("td,th"),hasRich=!!body&&/<(table|b|strong|i|em|u|ul|ol|li|p|h\d|span|font|mark|div|br)\b/i.test(body)&&clean(body).replace(/<[^>]+>/g,"").trim()!==""||/<table/i.test(body);
+  const opts=[];
+  if(inCell&&grid)opts.push(["cells","▦ Điền vào các ô"]);
+  if(hasRich){opts.push(["keep","🎨 Giữ định dạng gốc"]);opts.push(["vault","✨ Giữ cấu trúc, theo kiểu Vault"])}
+  if(grid)opts.push(["table","⊞ Dán thành bảng mới"]);
+  opts.push(["text","🔤 Chỉ chữ"]);
+  const def=plainNext?"text":(inCell&&grid?"cells":hasRich?"keep":grid?"table":"text");plainNext=false;
+  PB={body,text,grid,opts,S0:doc.innerHTML,mode:null};pasteApply(def,true)}
+function pasteApply(m,first){const doc=$("doc");if(!PB)return;
+  if(!first){doc.innerHTML=PB.S0}const mk=doc.querySelector("[data-pm]");if(!mk){pmClose();return}
+  const s=getSelection(),r=document.createRange();r.setStartAfter(mk);r.collapse(true);s.removeAllRanges();s.addRange(r);
+  if(m==="cells"){fillCells(mk.closest("td,th"),PB.grid);const r2=document.createRange();r2.setStartAfter(mk);r2.collapse(true);s.removeAllRanges();s.addRange(r2)}
+  else if(m==="text"){if(PB.text)document.execCommand("insertText",false,PB.text)}
+  else{const h=pasteBuild(m);if(h)document.execCommand("insertHTML",false,h)}
+  PB.mode=m;doc.dispatchEvent(new Event("input"));
+  if(PB.opts.length>1)pmShow(mk);else pmClose()}
+function pmShow(mk){pmenu.innerHTML="<b>Kiểu dán:</b>"+PB.opts.map(([k,l])=>`<button data-pm="${k}" class="${k===PB.mode?"on":""}">${l}</button>`).join("")+`<button class="x" data-pm="x" title="Đóng (Esc)">✕</button>`;
+  let b=null;const cr=caretRect&&caretRect();b=cr&&cr.height?cr:mk.getBoundingClientRect();
+  pmenu.classList.add("on");const w=pmenu.offsetWidth,x=Math.max(8,Math.min(b.left,innerWidth-w-8));
+  pmenu.style.left=x+scrollX+"px";pmenu.style.top=b.bottom+8+scrollY+"px"}
+function pmClose(){if(!pmenu.classList.contains("on")&&!PB)return;pmenu.classList.remove("on");PB=null;$("doc").querySelectorAll("[data-pm]").forEach(x=>{const p=x.parentNode;x.remove();if(p&&p.normalize)p.normalize()})}
+pmenu.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.pm;if(k==="x"){pmClose();return}clearTimeout(uT);pasteApply(k)});
+$("doc").addEventListener("keydown",e=>{if(!PB)return;if(e.key==="Escape"){e.preventDefault();pmClose();return}if(!/^(Shift|Control|Meta|Alt)$/.test(e.key))pmClose()},true);
+$("doc").addEventListener("pointerdown",()=>{if(PB)pmClose()},true);
+/* Sao chép / cắt khối ô đã chọn thành bảng (dán được vào chỗ khác, Excel, Word) */
+function csCopy(e,cut){if(!editing||csLive().length<2)return;e.preventDefault();const t=tbl0(CS[0]),rows=[];
+  for(const tr of t.rows){const cs=[...tr.cells].filter(c=>CS.includes(c));if(cs.length)rows.push(cs)}
+  const cl=c=>{const x=c.cloneNode(true);x.classList.remove("csel");if(!x.className)x.removeAttribute("class");return x.outerHTML};
+  const tc=[...t.classList].filter(c=>c!=="csel").join(" ")||"tb",st=t.getAttribute("style");
+  const html=`<table class="${tc}"${st?` style="${st.replace(/"/g,"&quot;")}"`:""}><tbody>${rows.map(r=>"<tr>"+r.map(cl).join("")+"</tr>").join("")}</tbody></table>`;
+  const text=rows.map(r=>r.map(c=>c.textContent.replace(/\s+/g," ").trim()).join("\t")).join("\n");
+  e.clipboardData.setData("text/html",html);e.clipboardData.setData("text/plain",text);
+  if(cut){clearTimeout(uT);snapNow();CS.forEach(c=>c.innerHTML="");$("doc").dispatchEvent(new Event("input"))}
+  toast(cut?"Đã cắt "+CS.length+" ô":"Đã chép "+CS.length+" ô. Bấm vào chỗ khác rồi Ctrl+V để dán")}
+$("doc").addEventListener("copy",e=>csCopy(e,false));
+$("doc").addEventListener("cut",e=>csCopy(e,true));
 </script>
 </body>
