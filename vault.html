@@ -423,7 +423,7 @@ async function applySeeds(){let j=null;try{const r=await fetch("vault/index.json
   for(const it of j.lessons){if(!it||!it.id||!it.file)continue;seedInfo[it.id]=it;const key="seed:"+it.id+"@"+(it.v||1);if(seen[key])continue;
     if(lessons[it.id]&&(lessons[it.id].v||1)>=(it.v||1)){seen[key]=1;continue}
     if(lessons[it.id]&&lessons[it.id].edited){updates[it.id]=it;continue}
-    try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const l=await r.json();if(valid(l)){lessons[it.id]={...l,v:it.v||1,created:l.created||Date.now(),updated:Date.now()};queueSave(it.id);n++;
+    try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const l=await r.json();if(valid(l)){lessons[it.id]={...l,v:it.v||1,created:l.created||Date.now(),updated:0,edited:false};queueSave(it.id);n++;
       for(const old of it.replaces||[]){const o=lessons[old];if(!o)continue;if(o.edited){o.title=o.title.replace(/ \(bản tự chuyển từ sơ đồ\)$/,"")+" (bản tự chuyển từ sơ đồ)";o.updated=Date.now();queueSave(old)}else{delete lessons[old];queueSave(old,true)}}}seen[key]=1}catch(e){}}
   seenSet(seen);if(n){toast("Có "+n+" bài học mới trong Vault");route()}else if(cur&&updates[cur]&&!editing)renderLesson()}
 
@@ -461,7 +461,7 @@ function startSync(){let first=true;
   unsub=col.where("kind","==","vault").onSnapshot(s=>{const remote=new Set();let changed=false;
     for(const ch of s.docChanges()){const d=ch.doc.data(),id=d&&d.lid;if(!id)continue;if(ch.type!=="removed")remote.add(id);if(pending[id])continue;
       if(ch.type==="removed"){if(lessons[id]){delete lessons[id];changed=true}}
-      else{let l=null;try{l=JSON.parse(d.data)}catch(e){}if(valid(l)&&(!lessons[id]||(l.updated||0)>=(lessons[id].updated||0))){if(!(editing&&id===cur)){lessons[id]=l;changed=true}}}}
+      else{let l=null;try{l=JSON.parse(d.data)}catch(e){}if(valid(l)&&(!lessons[id]||(l.updated||0)>=(lessons[id].updated||0)||(l.edited&&!lessons[id].edited))){if(!(editing&&id===cur)){lessons[id]=l;changed=true}}}}
     if(first&&!s.metadata.fromCache){s.docs.forEach(d=>remote.add(d.data().lid));for(const id of Object.keys(lessons))if(!remote.has(id))queueSave(id);first=false;
       migrateFromMindmap().then(()=>applySeeds());setStatus("Đã đồng bộ")}
     lsSave();if(changed){if(cur&&!editing&&lessons[cur])renderLesson();else if(cur&&!lessons[cur])location.hash="";else if(!cur)renderLib()}},
@@ -471,7 +471,10 @@ lsLoad();route();
 if(!FBA){setStatus("Đang lưu trên máy này");let local=null;try{local=JSON.parse(localStorage.getItem("mindbook-maps-v1")||"null")}catch(e){}if(local)convertMaps(local.maps||local);applySeeds()}
 else FBA.auth.onAuthStateChanged(u=>{user=u;updSync();if(unsub){unsub();unsub=null}col=null;
   if(!u){setStatus("Chưa đăng nhập · đang lưu trên máy này");let later=false;try{later=!!sessionStorage.getItem("kivora-vault-later")}catch(x){}if(!later)gate(true);applySeeds();return}
-  gate(false);setStatus("Đang đồng bộ…");col=FBA.db.collection("users").doc(u.uid).collection("lumora");for(const id of Object.keys(pending))flush(id);startSync()});
+  gate(false);setStatus("Đang đồng bộ…");col=FBA.db.collection("users").doc(u.uid).collection("lumora");
+  /* Bài gốc vừa nạp lúc chưa đăng nhập thì không đẩy lên, để bản đã sửa trên tài khoản không bị ghi đè */
+  for(const id of Object.keys(pending)){const l=lessons[id];if(pending[id]==="set"&&l&&!l.edited&&seedInfo[id])delete pending[id]}
+  for(const id of Object.keys(pending))flush(id);startSync()});
 updSync();
 </script>
 </body>
