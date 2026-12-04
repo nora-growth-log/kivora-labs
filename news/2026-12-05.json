@@ -1,0 +1,151 @@
+{
+ "date": "2026-12-05",
+ "title": "Vietnam's fruit exports close in on $10 billion",
+ "src": {
+  "name": "VNA (VietnamPlus)",
+  "url": "https://en.vietnamplus.vn/vietnams-fruit-vegetable-exports-approach-10-billion-usd-milestone-post356548.vnp"
+ },
+ "en": [
+  "Vietnam's fruit and vegetable exports are within striking distance of the 10-billion-USD mark for the first time, after shipments topped $9.2 billion in the first 11 months of 2026, up 18.6% year on year, according to the Vietnam Fruit and Vegetable Association (Vinafruit).",
+  "November receipts came in at an estimated $913 million, down nearly 10% month on month but up 30.2% from a year earlier, while imports of almost $3.3 billion left the sector with a trade surplus of more than $5.9 billion.",
+  "China continues to account for the lion's share of the trade, snapping up more than $5.4 billion worth of Vietnamese produce in the first ten months, while durian alone raked in over $3.45 billion in the first nine months.",
+  "Industry leaders caution, however, that the sector still faces stiff headwinds, from a heavy reliance on a handful of markets and stringent quarantine and traceability rules to export prices that have failed to keep pace with rising input costs, squeezing both businesses and farmers."
+ ],
+ "vi": [
+  "Xuất khẩu rau quả của Việt Nam lần đầu tiên chỉ còn cách mốc 10 tỷ USD trong gang tấc, sau khi kim ngạch vượt 9,2 tỷ USD trong 11 tháng đầu năm 2026, tăng 18,6% so với cùng kỳ năm trước, theo Hiệp hội Rau quả Việt Nam (Vinafruit).",
+  "Kim ngạch tháng 11 ước đạt 913 triệu USD, giảm gần 10% so với tháng trước nhưng tăng 30,2% so với cùng kỳ năm ngoái, trong khi nhập khẩu gần 3,3 tỷ USD giúp ngành xuất siêu hơn 5,9 tỷ USD.",
+  "Trung Quốc tiếp tục chiếm phần lớn kim ngạch, thu mua hơn 5,4 tỷ USD nông sản Việt Nam trong 10 tháng đầu năm, còn riêng sầu riêng đã mang về hơn 3,45 tỷ USD trong 9 tháng.",
+  "Tuy nhiên, giới doanh nghiệp trong ngành cảnh báo rằng lĩnh vực này vẫn đối mặt với nhiều cơn gió ngược, từ việc phụ thuộc nặng nề vào một số ít thị trường, các quy định khắt khe về kiểm dịch và truy xuất nguồn gốc, cho đến giá xuất khẩu không theo kịp đà tăng của chi phí đầu vào, khiến cả doanh nghiệp lẫn nông dân bị bóp nghẹt lợi nhuận."
+ ],
+ "k": [
+  [
+   "fruit and vegetable exports",
+   "within striking distance of",
+   "for the first time",
+   "shipments topped",
+   "year on year"
+  ],
+  [
+   "receipts came in at",
+   "an estimated",
+   "month on month",
+   "from a year earlier",
+   "trade surplus"
+  ],
+  [
+   "account for the lion's share of",
+   "snapping up",
+   "worth of",
+   "produce",
+   "raked in"
+  ],
+  [
+   "stiff headwinds",
+   "heavy reliance on",
+   "a handful of",
+   "stringent",
+   "traceability",
+   "keep pace with",
+   "input costs",
+   "squeezing"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "within striking distance of …",
+   "k": "Thành ngữ",
+   "vi": "chỉ còn cách … trong gang tấc, sắp chạm tới",
+   "note": "Dùng khi một chỉ tiêu, kỷ lục hay mốc số liệu sắp đạt được; theo sau là danh từ chỉ mốc (mark, target, record).",
+   "ex": "The VN-Index is within striking distance of its all-time high after a three-week rally.",
+   "exVi": "VN-Index chỉ còn cách đỉnh lịch sử trong gang tấc sau đợt tăng ba tuần."
+  },
+  {
+   "t": "top",
+   "k": "Từ",
+   "vi": "vượt quá, vượt mức (động từ)",
+   "note": "Động từ hay gặp trong tin số liệu, nghĩa như 'exceed' nhưng ngắn gọn, đậm chất báo chí: 'sales topped $1 billion'.",
+   "ex": "Registered FDI topped $30 billion for the first time this year.",
+   "exVi": "Vốn FDI đăng ký lần đầu tiên vượt 30 tỷ USD trong năm nay."
+  },
+  {
+   "t": "year on year / month on month",
+   "k": "Cụm từ",
+   "vi": "so với cùng kỳ năm trước / so với tháng trước",
+   "note": "Dùng như trạng từ đặt sau số liệu thay đổi; viết tắt y/y, m/m. Khi đứng trước danh từ thì có gạch nối: 'year-on-year growth'.",
+   "ex": "Retail sales rose 9% year on year but slipped 1.2% month on month.",
+   "exVi": "Doanh số bán lẻ tăng 9% so với cùng kỳ nhưng giảm 1,2% so với tháng trước."
+  },
+  {
+   "t": "come in at …",
+   "k": "Cụm động từ",
+   "vi": "đạt mức, ở mức (khi công bố số liệu)",
+   "note": "Dùng để báo con số thực tế được công bố, thường so với dự báo: 'came in at 3.1%, above forecasts'.",
+   "ex": "Core inflation came in at 2.9%, slightly below economists' expectations.",
+   "exVi": "Lạm phát cơ bản ở mức 2,9%, thấp hơn một chút so với kỳ vọng của các nhà kinh tế."
+  },
+  {
+   "t": "trade surplus",
+   "k": "Cụm từ",
+   "vi": "thặng dư thương mại, xuất siêu",
+   "note": "Ngược với 'trade deficit' (nhập siêu). Thường đi với 'run/post/record a trade surplus'.",
+   "ex": "Vietnam posted a trade surplus of $2 billion in October.",
+   "exVi": "Việt Nam xuất siêu 2 tỷ USD trong tháng 10."
+  },
+  {
+   "t": "account for the lion's share of …",
+   "k": "Thành ngữ",
+   "vi": "chiếm phần lớn, chiếm phần áp đảo",
+   "note": "'The lion's share' là phần lớn nhất; hay đi với 'account for', 'take', 'get'.",
+   "ex": "Electronics account for the lion's share of the country's exports to the US.",
+   "exVi": "Hàng điện tử chiếm phần lớn kim ngạch xuất khẩu của nước này sang Mỹ."
+  },
+  {
+   "t": "snap up",
+   "k": "Cụm động từ",
+   "vi": "mua gom, mua nhanh, vồ lấy",
+   "note": "Diễn tả việc mua nhanh và nhiều vì hàng hấp dẫn hoặc giá tốt; tân ngữ có thể đứng giữa hoặc sau.",
+   "ex": "Foreign investors snapped up bank shares after the sell-off.",
+   "exVi": "Nhà đầu tư nước ngoài gom mạnh cổ phiếu ngân hàng sau đợt bán tháo."
+  },
+  {
+   "t": "rake in",
+   "k": "Cụm động từ",
+   "vi": "thu về (rất nhiều tiền), hốt bạc",
+   "note": "Mang sắc thái thu được nhiều tiền một cách dễ dàng hoặc ấn tượng; thường đi với doanh thu, lợi nhuận.",
+   "ex": "The airline raked in record profits during the summer travel season.",
+   "exVi": "Hãng bay thu về lợi nhuận kỷ lục trong mùa du lịch hè."
+  },
+  {
+   "t": "headwinds",
+   "k": "Từ",
+   "vi": "khó khăn, cơn gió ngược (yếu tố cản trở tăng trưởng)",
+   "note": "Thường dùng số nhiều; hay đi với 'face', 'stiff', 'strong'. Ngược lại là 'tailwinds' (yếu tố thuận lợi).",
+   "ex": "Exporters face stiff headwinds as global demand cools.",
+   "exVi": "Các nhà xuất khẩu đối mặt nhiều khó khăn khi nhu cầu toàn cầu hạ nhiệt."
+  },
+  {
+   "t": "heavy reliance on …",
+   "k": "Cụm từ",
+   "vi": "sự phụ thuộc nặng nề vào …",
+   "note": "Dạng danh từ của 'rely heavily on'; dùng để chỉ rủi ro tập trung vào một thị trường, nguồn vốn hay mặt hàng.",
+   "ex": "The economy's heavy reliance on oil revenue leaves it exposed to price swings.",
+   "exVi": "Sự phụ thuộc nặng nề vào nguồn thu dầu mỏ khiến nền kinh tế dễ tổn thương trước biến động giá."
+  },
+  {
+   "t": "keep pace with …",
+   "k": "Cụm từ",
+   "vi": "theo kịp, bắt kịp",
+   "note": "Dùng khi so sánh tốc độ tăng của hai đại lượng, thường ở dạng phủ định: 'wages have failed to keep pace with inflation'.",
+   "ex": "Wage growth has failed to keep pace with rising living costs.",
+   "exVi": "Tăng trưởng tiền lương không theo kịp chi phí sinh hoạt ngày càng tăng."
+  },
+  {
+   "t": "squeeze",
+   "k": "Từ",
+   "vi": "bóp nghẹt, ép (lợi nhuận, biên lợi nhuận)",
+   "note": "Động từ hoặc danh từ ('a margin squeeze'); diễn tả chi phí tăng hoặc giá giảm làm co hẹp lợi nhuận.",
+   "ex": "Higher freight rates are squeezing exporters' margins.",
+   "exVi": "Cước vận tải tăng đang bóp nghẹt biên lợi nhuận của các nhà xuất khẩu."
+  }
+ ]
+}
