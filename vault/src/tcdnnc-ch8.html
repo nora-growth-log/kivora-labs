@@ -1,0 +1,395 @@
+<p class="intro">Chương này áp dụng kỹ thuật chiết khấu dòng tiền để <b>định giá trái phiếu</b>: tính giá khi biết lợi suất, tìm lợi suất đến hạn khi biết giá, hiểu vì sao giá và lãi suất đi ngược chiều và rủi ro lãi suất phụ thuộc vào gì. Sau đó so sánh trái phiếu chính phủ với trái phiếu doanh nghiệp (lợi suất hứa hẹn, xếp hạng tín nhiệm), quan hệ giữa lạm phát và lãi suất (phương trình Fisher, trái phiếu chống lạm phát) và sáu yếu tố quyết định lợi suất trái phiếu. Phạm vi: mục 8.1, 8.2, 8.4, 8.5 (bỏ 8.3 Thị trường trái phiếu).</p>
+
+<div class="event"><p><b>📌 Lợi suất âm năm 2019–2020: cho vay mà nhận về ít hơn</b></p>
+<ul>
+<li>Tháng 5/2020, Anh bán <b>3,75 tỷ</b> trái phiếu 3 năm với lợi suất <b>−0,003%</b>.</li>
+<li>Tháng 8/2019, Đức bán trái phiếu 30 năm lợi suất <b>−0,11%</b>: nhà đầu tư mua <b>824 triệu euro</b> nhưng đến năm 2050 chỉ nhận lại <b>795 triệu euro</b>.</li>
+<li>Lúc đó hơn <b>16.000 tỷ USD</b> nợ chính phủ và hơn <b>1.000 tỷ USD</b> trái phiếu doanh nghiệp có lợi suất âm, ví dụ Siemens bán 1,5 tỷ euro trái phiếu 2 năm lợi suất −0,315%.</li>
+</ul>
+<p>→ Giá trái phiếu phụ thuộc phần lớn vào lãi suất, nên chương này vừa học cách định giá, vừa học lãi suất hình thành từ đâu.</p></div>
+
+<h2>Tổng quan</h2>
+<table class="tb"><thead><tr><th>Mục</th><th>Nội dung chính</th><th>Công thức / khái niệm cần nhớ</th></tr></thead><tbody>
+<tr><td>8.1 Trái phiếu và định giá trái phiếu</td><td>Đặc điểm trái phiếu, giá và lợi suất, rủi ro lãi suất, tìm YTM, trái phiếu zero coupon</td><td>Giá = PV coupon + PV mệnh giá; lợi suất hiện hành; YTM</td></tr>
+<tr><td>8.2 Trái phiếu chính phủ và doanh nghiệp</td><td>Trái phiếu kho bạc, trái phiếu địa phương, lợi suất hứa hẹn và lợi nhuận kỳ vọng, xếp hạng tín nhiệm</td><td>Lợi suất sau thuế; thuế suất hoà vốn</td></tr>
+<tr><td>8.4 Lạm phát và lãi suất</td><td>Lãi suất thực và danh nghĩa, rủi ro lạm phát, TIPS, hiệu ứng Fisher</td><td>1 + R = (1 + r)(1 + h)</td></tr>
+<tr><td>8.5 Các yếu tố quyết định lợi suất</td><td>Cấu trúc kỳ hạn, đường cong lợi suất, các phần bù rủi ro</td><td>Lãi suất thực + 5 phần bù</td></tr>
+</tbody></table>
+<p class="tip">💡 Mục 8.3 (Thị trường trái phiếu: mua bán OTC, báo giá TRACE, giá sạch – giá bẩn) không nằm trong phạm vi bài này.</p>
+
+<h2>8.1 Trái phiếu và định giá trái phiếu</h2>
+<h3>Đặc điểm trái phiếu</h3>
+<div class="def"><p><b>Trái phiếu</b> (bond): chứng khoán nợ mà doanh nghiệp hoặc chính phủ phát hành để vay tiền. Thông thường là khoản vay <b>chỉ trả lãi</b> (interest-only loan): trả lãi mỗi kỳ, gốc trả một lần cuối kỳ.</p></div>
+<div class="def"><p><b>Trái phiếu doanh nghiệp</b> (corporate bond): quyền đòi nợ do công ty phát hành. Được ưu tiên hơn cổ phiếu vì phải trả lãi trái chủ trước khi trả cổ tức → nợ là <b>quyền đòi ưu tiên</b> (senior claim), cổ phiếu là quyền đòi thấp nhất (most junior claim).</p></div>
+<div class="def"><p><b>Coupon</b> (coupon): khoản lãi trả định kỳ. Coupon cố định và trả mỗi năm thì gọi là <b>trái phiếu coupon đều</b> (level coupon bond).</p></div>
+<div class="def"><p><b>Mệnh giá</b> (face value, par value): số tiền trả lại khi đáo hạn, thường 1.000 USD (gần đây 2.000 USD cũng phổ biến). Trái phiếu bán đúng mệnh giá gọi là <b>trái phiếu ngang giá</b> (par value bond).</p></div>
+<div class="def"><p><b>Lãi suất coupon</b> (coupon rate): coupon năm chia mệnh giá.</p></div>
+<div class="def"><p><b>Thời gian đáo hạn</b> (time to maturity): số năm đến khi trả mệnh giá; thường 30 năm khi phát hành và giảm dần theo thời gian.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ Beck Corporation</b>: vay 1.000 USD trong 30 năm, lãi suất các khoản nợ tương tự là 12%.</p>
+<p>Coupon = 0,12 × 1.000 = <mark>120 USD/năm</mark> trong 30 năm; năm 30 trả lại 1.000 USD. Lãi suất coupon = 120/1.000 = <mark>12%</mark>.</p></div>
+
+<h3>Giá trị và lợi suất trái phiếu</h3>
+<div class="def"><p><b>Lợi suất đến hạn</b> (yield to maturity, YTM): lãi suất thị trường yêu cầu đối với trái phiếu, gọi tắt là <b>lợi suất</b> (yield).</p></div>
+<p>Dòng tiền của trái phiếu không đổi nhưng lãi suất thị trường thay đổi, nên giá trái phiếu biến động: <b>lãi suất tăng → giá giảm; lãi suất giảm → giá tăng</b>. Để định giá cần 4 thông tin: số kỳ còn lại, mệnh giá, coupon và lãi suất thị trường của trái phiếu tương tự.</p>
+<figure class="fig"><img src="vault/img/tcdnnc8-dong-tien-xanth.svg" alt="Dòng thời gian 10 năm: mỗi năm nhận coupon 80 USD, năm 10 nhận thêm mệnh giá 1.000 USD"><figcaption>Hình minh hoạ: dòng tiền trái phiếu gồm một niên kim (coupon) và một khoản tiền một lần (mệnh giá) – Hình 8.1</figcaption></figure>
+<div class="fx">$$\text{Giá trái phiếu} = C \times \dfrac{1 - \dfrac{1}{(1+R)^t}}{R} + \dfrac{F}{(1+R)^t}$$<p>C = coupon mỗi kỳ; F = mệnh giá; t = số kỳ đến đáo hạn; R = lợi suất mỗi kỳ. Vế đầu là PV các khoản coupon, vế sau là PV mệnh giá (công thức 8.1).</p></div>
+<div class="def"><p><b>Trái phiếu chiết khấu</b> (discount bond): bán <b>thấp hơn</b> mệnh giá vì lãi suất coupon &lt; lãi suất thị trường.</p></div>
+<div class="def"><p><b>Trái phiếu thặng giá</b> (premium bond): bán <b>cao hơn</b> mệnh giá vì lãi suất coupon &gt; lãi suất thị trường.</p></div>
+
+<h3>📊 Ví dụ trong sách: Trái phiếu Xanth Co. (coupon 80 USD, mệnh giá 1.000 USD)</h3>
+<table class="tb num"><thead><tr><th>Tình huống</th><th>Số năm còn lại</th><th>Lãi suất thị trường</th><th>PV mệnh giá</th><th>PV coupon</th><th>Giá trái phiếu</th><th>Loại</th></tr></thead><tbody>
+<tr><td>Lúc phát hành</td><td>10</td><td>8%</td><td>463,19</td><td>536,81</td><td>1.000,00</td><td>Ngang giá</td></tr>
+<tr class="hl"><td>1 năm sau, lãi suất tăng</td><td>9</td><td>10%</td><td>424,10</td><td>460,72</td><td>884,82</td><td>Chiết khấu</td></tr>
+<tr><td>1 năm sau, lãi suất giảm</td><td>9</td><td>6%</td><td>591,90</td><td>544,14</td><td>1.136,03</td><td>Thặng giá</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ: còn 9 năm, lãi suất thị trường 10%</b></p>
+<p><b>Bước 1 – PV mệnh giá:</b></p>
+<p>$$PV = \dfrac{1.000}{1{,}10^9} = \dfrac{1.000}{2{,}3579}$$</p><p>= <mark>424,10 USD</mark></p>
+<p><b>Bước 2 – PV 9 khoản coupon 80 USD:</b></p>
+<p>$$PV = 80 \times \dfrac{1 - 1/1{,}10^9}{0{,}10}$$</p><p>= 80 × 5,7590 = <mark>460,72 USD</mark></p>
+<p><b>Bước 3 – Giá trái phiếu:</b> 424,10 + 460,72 = <mark>884,82 USD</mark> ≈ 885 USD. Ta nói trái phiếu coupon 8% này “được định giá để có lợi suất 10%” ở mức 885 USD.</p>
+<p><b>Bước 4 – Vì sao thấp hơn mệnh giá?</b> Coupon 80 USD thấp hơn 20 USD so với trái phiếu mới phát hành ngang giá (100 USD). Người mua “mất” 20 USD/năm trong 9 năm, trị giá:</p>
+<p>20 × 5,7590 = <mark>115,18 USD</mark> = đúng phần chiết khấu (1.000 − 884,82). Người mua giữ đến hạn nhận 80 USD/năm và lãi 115 USD khi đáo hạn, bù cho coupon thấp hơn thị trường.</p></div>
+<details class="q"><summary>✏️ Tự luyện: dòng cuối – còn 9 năm, lãi suất giảm còn 6%. Tính giá và kiểm tra phần thặng giá.</summary><div><p>PV mệnh giá = 1.000/1,06<sup>9</sup> = 1.000/1,6895 = <b>591,90</b></p><p>PV coupon = 80 × (1 − 1/1,06<sup>9</sup>)/0,06 = 80 × 6,8017 = <b>544,14</b></p><p>Giá = <b>1.136,03 USD</b>, cao hơn mệnh giá khoảng 136 USD.</p><p>Kiểm tra: coupon cao hơn thị trường 20 USD/năm → 20 × 6,8017 = <b>136,03 USD</b>, đúng phần thặng giá.</p></div></details>
+
+<h3>📊 Ví dụ 8.1 trong sách: Coupon trả nửa năm</h3>
+<p>Trái phiếu ở Mỹ thường trả coupon <b>hai lần mỗi năm</b>. Lợi suất niêm yết là lãi suất năm danh nghĩa (APR) = lãi suất mỗi kỳ × số kỳ.</p>
+<div class="ex"><p><b>🔍 Đề:</b> lãi suất coupon 14% (trả 70 USD mỗi 6 tháng), YTM niêm yết 16%, đáo hạn sau 7 năm. Tính giá và lợi suất năm hiệu dụng.</p>
+<p><b>Bước 1 – Quy về kỳ 6 tháng:</b> lãi suất mỗi kỳ = 16%/2 = 8%; số kỳ = 7 × 2 = 14. Coupon 7%/kỳ &lt; 8%/kỳ → phải là trái phiếu chiết khấu (giá &lt; 1.000).</p>
+<p><b>Bước 2 – PV mệnh giá:</b> 1.000/1,08<sup>14</sup> = 1.000/2,9372 = <mark>340,46 USD</mark></p>
+<p><b>Bước 3 – PV coupon:</b> 70 × (1 − 1/1,08<sup>14</sup>)/0,08 = 70 × 8,2442 = <mark>577,10 USD</mark></p>
+<p><b>Bước 4 – Giá:</b> 340,46 + 577,10 = <mark>917,56 USD</mark></p>
+<p><b>Bước 5 – Lợi suất hiệu dụng năm:</b> (1 + 0,08)<sup>2</sup> − 1 = <mark>16,64%</mark></p></div>
+
+<h3>Rủi ro lãi suất</h3>
+<div class="def"><p><b>Rủi ro lãi suất</b> (interest rate risk): rủi ro người nắm giữ trái phiếu gánh chịu do lãi suất biến động. Mức độ phụ thuộc độ nhạy của giá trước thay đổi lãi suất.</p></div>
+<p>Nếu các yếu tố khác như nhau:</p>
+<ol>
+<li><b>Kỳ hạn càng dài → rủi ro lãi suất càng lớn.</b> Mệnh giá nhận càng xa thì PV càng nhạy với lãi suất (ảnh hưởng nhỏ của lãi suất được nhân lên qua nhiều năm ghép lãi).</li>
+<li><b>Lãi suất coupon càng thấp → rủi ro lãi suất càng lớn.</b> Trái phiếu coupon thấp phụ thuộc nhiều hơn vào mệnh giá nhận lúc đáo hạn; coupon cao có dòng tiền lớn hơn ở đầu kỳ nên ít nhạy hơn.</li>
+</ol>
+<p>Rủi ro lãi suất <b>tăng với tốc độ giảm dần</b>: trái phiếu 10 năm rủi ro hơn nhiều so với 1 năm, nhưng 30 năm chỉ rủi ro hơn 10 năm một chút.</p>
+
+<h3>📊 Hình 8.2 – Giá trái phiếu coupon 10% theo lãi suất và kỳ hạn</h3>
+<table class="tb num"><thead><tr><th>Lãi suất</th><th>Kỳ hạn 1 năm</th><th>Kỳ hạn 30 năm</th></tr></thead><tbody>
+<tr><td>5%</td><td>1.047,62</td><td>1.768,62</td></tr>
+<tr><td>10%</td><td>1.000,00</td><td>1.000,00</td></tr>
+<tr><td>15%</td><td>956,52</td><td>671,70</td></tr>
+<tr class="hl"><td>20%</td><td>916,67</td><td>502,11</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ: lãi suất 20%</b></p>
+<p><b>Bước 1 – Trái phiếu 1 năm:</b> nhận 1.100 USD (coupon 100 + mệnh giá 1.000) sau 1 năm: 1.100/1,20 = <mark>916,67 USD</mark> (giảm 8,3% so với mệnh giá).</p>
+<p><b>Bước 2 – Trái phiếu 30 năm:</b></p>
+<p>$$100 \times \dfrac{1 - 1/1{,}20^{30}}{0{,}20} + \dfrac{1.000}{1{,}20^{30}}$$</p><p>= 100 × 4,9789 + 1.000/237,38 = 497,89 + 4,21 = <mark>502,11 USD</mark> (giảm gần 50%).</p>
+<p>→ Cùng lãi suất tăng từ 10% lên 20%, trái phiếu 30 năm mất gần một nửa giá trị, trái phiếu 1 năm chỉ mất hơn 8%.</p></div>
+<figure class="fig"><img src="vault/img/tcdnnc8-gia-lai-suat.svg" alt="Hai đường giá trái phiếu: đường 30 năm dốc mạnh, đường 1 năm gần nằm ngang, cắt nhau tại lãi suất 10% giá 1.000 USD"><figcaption>Hình minh hoạ: kỳ hạn càng dài, giá càng nhạy với lãi suất (Hình 8.2)</figcaption></figure>
+<details class="q"><summary>✏️ Tự luyện: dòng lãi suất 5%. Tính giá hai trái phiếu.</summary><div><p>1 năm: 1.100/1,05 = <b>1.047,62 USD</b>.</p><p>30 năm: 100 × (1 − 1/1,05<sup>30</sup>)/0,05 + 1.000/1,05<sup>30</sup> = 100 × 15,3725 + 231,38 = <b>1.768,62 USD</b>.</p></div></details>
+
+<div class="event"><p><b>📌 Trái phiếu 100 năm và rủi ro lãi suất: BellSouth</b></p>
+<ul>
+<li>Thập niên 1990, Walt Disney phát hành trái phiếu “Người đẹp ngủ trong rừng” kỳ hạn 100 năm; BellSouth, Coca-Cola, ABN AMRO cũng phát hành trái phiếu 100 năm.</li>
+<li>Tháng 7/2017 SoftBank phát hành 4,5 tỷ USD trái phiếu vĩnh viễn; năm 2019 Rutgers phát hành 330 triệu USD trái phiếu 100 năm; tháng 9/2020 Áo phát hành 2 tỷ euro trái phiếu 100 năm với YTM chỉ 0,88%.</li>
+</ul>
+<table class="tb num"><thead><tr><th>Đáo hạn</th><th>Coupon</th><th>Giá 31/12/1995</th><th>Giá 6/3/2009</th><th>Thay đổi 1995–2009</th><th>Giá 21/8/2020</th><th>Thay đổi 2009–2020</th></tr></thead><tbody>
+<tr><td>2095</td><td>7,00%</td><td>1.000</td><td>803,43</td><td>−19,66%</td><td>1.529,36</td><td>+90,35%</td></tr>
+</tbody></table>
+<p>→ Lãi suất tăng giai đoạn 1995–2009 (giá giảm) rồi giảm mạnh đến 2020 (giá tăng 90%). Kỳ hạn rất dài nên giá rất nhạy.</p></div>
+
+<h3>Tìm lợi suất đến hạn: thử và sai</h3>
+<p>Khi biết giá, coupon, kỳ hạn mà cần tìm YTM, không giải trực tiếp được (trừ khi dùng máy tính tài chính hoặc bảng tính) nên phải <b>thử và sai</b>. Mẹo: trái phiếu chiết khấu thì YTM &gt; lãi suất coupon; thặng giá thì YTM &lt; lãi suất coupon; tăng lãi suất thử thì giá tính ra giảm.</p>
+<div class="ex"><p><b>🔍 Ví dụ trong sách:</b> trái phiếu 6 năm, coupon 8% (80 USD/năm), giá 955,14 USD. Tìm YTM.</p>
+<p><b>Bước 1 – Định hướng:</b> giá &lt; 1.000 → chiết khấu → YTM &gt; 8%.</p>
+<p><b>Bước 2 – Thử 10%:</b> 80 × 4,3553 + 1.000/1,7716 = <mark>912,89 USD</mark> &lt; 955,14 → 10% quá cao, YTM nằm giữa 8% và 10%.</p>
+<p><b>Bước 3 – Thử 9%:</b> 80 × 4,4859 + 1.000/1,6771 = 358,87 + 596,27 = <mark>955,14 USD</mark> ✔ → YTM = <mark>9%</mark>.</p></div>
+<div class="def"><p><b>Lợi suất hiện hành</b> (current yield): coupon năm chia giá trái phiếu. Chỉ tính phần coupon, bỏ qua lãi hoặc lỗ do chênh lệch giá khi đáo hạn.</p></div>
+<div class="fx">$$\text{Lợi suất hiện hành} = \dfrac{\text{Coupon năm}}{\text{Giá trái phiếu}}$$<p>Ví dụ trên: 80/955,14 = 8,38% &lt; YTM 9%. Trái phiếu chiết khấu: lợi suất hiện hành &lt; YTM (bỏ qua lãi có sẵn); thặng giá: lợi suất hiện hành &gt; YTM (bỏ qua lỗ có sẵn).</p></div>
+<table class="tb"><thead><tr><th colspan="2">Bảng 8.1 – Tóm tắt định giá trái phiếu</th></tr></thead><tbody>
+<tr><td>Tìm giá trái phiếu</td><td>Giá = C × [1 − 1/(1 + R)<sup>t</sup>]/R + F/(1 + R)<sup>t</sup></td></tr>
+<tr><td>Tìm lợi suất</td><td>Biết giá, coupon, kỳ hạn, mệnh giá → thử các lãi suất đến khi giá tính ra bằng giá cho trước (hoặc dùng bảng tính). Tăng lãi suất thì giá giảm.</td></tr>
+</tbody></table>
+<p class="tip">💡 Bảng tính: <b>=PRICE(ngày thanh toán, ngày đáo hạn, lãi suất coupon, YTM, 100, số kỳ/năm)</b> cho giá theo % mệnh giá; <b>=YIELD(…, giá, 100, số kỳ/năm)</b> cho YTM. Ví dụ sách: 22 năm, coupon 8%, YTM 9%, trả nửa năm → giá 90,49% mệnh giá; giá 96,017% → YTM 8,4%. Ngày tự chọn sao cho cách nhau đúng số năm (ví dụ 1/1/2020 và 1/1/2042).</p>
+
+<h3>📊 Ví dụ 8.2 và 8.3 trong sách</h3>
+<div class="ex"><p><b>🔍 Ví dụ 8.2 – Lợi suất hiện hành và YTM:</b> giá 1.080,42 USD, mệnh giá 1.000, coupon 30 USD mỗi 6 tháng, còn 5 năm.</p>
+<p><b>Bước 1 – Lợi suất hiện hành:</b> coupon năm 60 USD → 60/1.080,42 = <mark>5,55%</mark></p>
+<p><b>Bước 2 – YTM:</b> 10 kỳ nửa năm, tìm R sao cho 1.080,42 = 30 × [1 − 1/(1 + R)<sup>10</sup>]/R + 1.000/(1 + R)<sup>10</sup> → R = <mark>2,1%</mark> mỗi 6 tháng.</p>
+<p><b>Bước 3 – Quy năm:</b> YTM = 2 × 2,1% = <mark>4,2%</mark> &lt; lợi suất hiện hành, vì lợi suất hiện hành bỏ qua khoản lỗ thặng giá tích tụ đến đáo hạn.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ 8.3 – Định giá theo trái phiếu tương tự:</b> hai trái phiếu giống nhau, còn 12 năm (trả năm). Trái phiếu 1 coupon 10% giá 935,08 USD; trái phiếu 2 coupon 12%. Giá trái phiếu 2?</p>
+<p><b>Bước 1 – Tìm YTM trái phiếu 1:</b> chiết khấu nên YTM &gt; 10%; thử 11%: 100 × 6,4924 + 1.000/3,4985 = 649,24 + 285,84 = <mark>935,08</mark> ✔ → YTM = 11%.</p>
+<p><b>Bước 2 – Định giá trái phiếu 2 ở 11%:</b> 120 × 6,4924 + 285,84 = 779,08 + 285,84 = <mark>1.064,92 USD</mark> (thặng giá vì coupon 12% &gt; 11%).</p></div>
+
+<h3>Trái phiếu zero coupon</h3>
+<div class="def"><p><b>Trái phiếu zero coupon</b> (zero coupon bond, zero): không trả coupon nên phải bán với giá thấp hơn nhiều so với mệnh giá. Trái phiếu có lãi suất coupon rất thấp (không phải bằng 0) gọi là <b>trái phiếu chiết khấu phát hành ban đầu</b> (original-issue discount bond, OID).</p></div>
+<div class="fx">$$\text{Giá zero} = \dfrac{F}{(1+R)^t}$$<p>Thực tế vẫn dùng kỳ nửa năm (t = số năm × 2) để nhất quán với trái phiếu có coupon; YTM niêm yết = R × 2.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ 8.4 – Ghép lãi năm (Geneva Electronics):</b> zero mệnh giá 1.000 USD, 8 năm, giá 627 USD.</p>
+<p>1.000/(1 + R)<sup>8</sup> = 627 → (1 + R)<sup>8</sup> = 1,5949 → R ≈ <mark>6%</mark> (lợi suất hiệu dụng năm).</p></div>
+<div class="ex"><p><b>🔍 Ví dụ 8.5 – Quy ước thực tế, ghép lãi nửa năm (Eight-Inch Nails):</b> zero 1.000 USD, 5 năm, giá 508,35 USD.</p>
+<p><b>Bước 1:</b> 5 năm = 10 kỳ: 1.000/(1 + R)<sup>10</sup> = 508,35 → (1 + R)<sup>10</sup> = 1,9672 → R = <mark>7%</mark> mỗi 6 tháng.</p>
+<p><b>Bước 2:</b> YTM (APR) = 2 × 7% = <mark>14%</mark>.</p></div>
+
+<h3>📝 Câu hỏi kiểm tra 8.1</h3>
+<details class="q"><summary>Trái phiếu có coupon 60 USD/năm, mệnh giá 1.000 USD. Lãi suất coupon là bao nhiêu? Nếu lãi suất thị trường là 7% thì trái phiếu bán ngang giá, chiết khấu hay thặng giá?</summary><div><p>Lãi suất coupon = 60/1.000 = 6%. Thị trường đòi 7% &gt; 6% → bán <b>chiết khấu</b> (dưới 1.000 USD).</p></div></details>
+<details class="q"><summary>Vì sao giá trái phiếu và lãi suất luôn đi ngược chiều?</summary><div><p>Dòng tiền trái phiếu cố định; giá là PV của dòng tiền đó. Lãi suất chiết khấu tăng thì PV giảm và ngược lại.</p></div></details>
+<details class="q"><summary>Hai yếu tố nào quyết định mức rủi ro lãi suất của trái phiếu? Theo chiều nào?</summary><div><p>Kỳ hạn (càng dài càng rủi ro) và lãi suất coupon (càng thấp càng rủi ro), các yếu tố khác như nhau. Rủi ro tăng theo kỳ hạn nhưng với tốc độ giảm dần.</p></div></details>
+<details class="q"><summary>Trái phiếu 10 năm, coupon 7% trả nửa năm, YTM niêm yết 8%. Tính giá.</summary><div><p>R = 4%/kỳ, 20 kỳ, coupon 35 USD: 35 × (1 − 1/1,04<sup>20</sup>)/0,04 + 1.000/1,04<sup>20</sup> = 35 × 13,5903 + 456,39 = <b>932,05 USD</b>.</p></div></details>
+<details class="q"><summary>Phân biệt lợi suất hiện hành và YTM. Với trái phiếu thặng giá, số nào lớn hơn?</summary><div><p>Lợi suất hiện hành = coupon năm/giá, chỉ tính phần coupon. YTM là lãi suất làm PV toàn bộ dòng tiền (coupon và mệnh giá) bằng giá. Trái phiếu thặng giá: lợi suất hiện hành &gt; YTM vì bỏ qua khoản lỗ khi giá hội tụ về mệnh giá.</p></div></details>
+<details class="q"><summary>Zero coupon 1.000 USD, 10 năm, YTM 6% (ghép lãi nửa năm). Giá bao nhiêu?</summary><div><p>1.000/1,03<sup>20</sup> = 1.000/1,8061 = <b>553,68 USD</b>.</p></div></details>
+
+<h2>8.2 Trái phiếu chính phủ và trái phiếu doanh nghiệp</h2>
+<h3>Trái phiếu chính phủ</h3>
+<div class="def"><p><b>Tín phiếu trung hạn và trái phiếu kho bạc</b> (Treasury notes and bonds): công cụ chính phủ Mỹ bán để vay trên 1 năm, kỳ hạn gốc từ 2 đến 30 năm.</p></div>
+<p>Hai điểm quan trọng của trái phiếu kho bạc:</p>
+<ol>
+<li>Gần như <b>không có rủi ro vỡ nợ</b>.</li>
+<li><b>Miễn thuế thu nhập tiểu bang</b> (nhưng vẫn chịu thuế liên bang).</li>
+</ol>
+<div class="def"><p><b>Trái phiếu chính quyền địa phương</b> (municipal notes and bonds, munis): do tiểu bang và địa phương phát hành; có rủi ro vỡ nợ ở mức khác nhau; coupon <b>miễn thuế thu nhập liên bang</b> nên hấp dẫn nhà đầu tư thu nhập cao, vì vậy lợi suất thấp hơn nhiều so với trái phiếu chịu thuế.</p></div>
+<div class="event"><p><b>📌 Nợ chính phủ Mỹ giữa năm 2020</b></p>
+<ul><li>Tổng nợ khoảng <b>26.700 tỷ USD</b>, tức hơn <b>80.000 USD mỗi người dân</b> và vẫn đang tăng. Chính phủ Mỹ là người đi vay lớn nhất thế giới.</li></ul></div>
+<div class="fx">$$\text{Lợi suất sau thuế} = \text{Lợi suất trước thuế} \times (1 - T)$$<p>Thuế suất hoà vốn T* là thuế suất khiến nhà đầu tư bàng quan giữa trái phiếu chịu thuế và miễn thuế: R<sub>chịu thuế</sub> × (1 − T*) = R<sub>muni</sub>.</p></div>
+
+<h3>📊 Ví dụ 8.6 và 8.7 trong sách</h3>
+<table class="tb num"><thead><tr><th>Ví dụ</th><th>Lợi suất muni</th><th>Lợi suất chịu thuế</th><th>Thuế suất</th><th>Lợi suất chịu thuế sau thuế</th><th>Chọn</th></tr></thead><tbody>
+<tr><td>8.6</td><td>4,21%</td><td>6,07% (kho bạc)</td><td>24%</td><td>4,61%</td><td>Kho bạc</td></tr>
+<tr class="hl"><td>8.7</td><td>6%</td><td>8%</td><td>35%</td><td>5,2%</td><td>Muni</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ (Ví dụ 8.7)</b></p>
+<p><b>Bước 1 – Lợi suất sau thuế của trái phiếu chịu thuế:</b> 0,08 × (1 − 0,35) = <mark>5,2%</mark> &lt; 6% → muni hấp dẫn hơn.</p>
+<p><b>Bước 2 – Thuế suất hoà vốn:</b></p>
+<p>$$0{,}08 \times (1 - T^*) = 0{,}06 \Rightarrow 1 - T^* = 0{,}75$$</p><p>T* = <mark>25%</mark>. Nhà đầu tư thuế suất 25% nhận 6% sau thuế từ cả hai; thuế suất cao hơn 25% thì chọn muni.</p></div>
+<details class="q"><summary>✏️ Tự luyện: dòng Ví dụ 8.6. Kiểm tra lựa chọn (bỏ qua thuế tiểu bang, giả định cả hai bán ngang giá).</summary><div><p>Kho bạc sau thuế = 0,0607 × (1 − 0,24) = <b>4,61%</b> &gt; 4,21% của muni → chọn <b>kho bạc</b>. (Giả định ngang giá để tránh lãi vốn, vì lãi vốn trên muni vẫn bị đánh thuế.)</p></div></details>
+
+<h3>Trái phiếu doanh nghiệp: lợi suất hứa hẹn và lợi nhuận kỳ vọng</h3>
+<p>Trái phiếu doanh nghiệp có thể vỡ nợ, tạo khoảng cách giữa <b>lợi suất hứa hẹn</b> và <b>lợi nhuận kỳ vọng</b>.</p>
+<div class="def"><p><b>Lợi suất hứa hẹn</b> (promised yield): lợi suất tính theo dòng tiền đã hứa, giả định nhận đủ, bỏ qua khả năng vỡ nợ. Chính là YTM.</p></div>
+<div class="def"><p><b>Lợi nhuận kỳ vọng</b> (expected return): lợi nhuận tính có xét xác suất vỡ nợ; cho biết trái chủ thực sự kỳ vọng nhận được bao nhiêu.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ trong sách:</b> trái phiếu doanh nghiệp 1 năm, mệnh giá 1.000, coupon 80 USD; xác suất vỡ nợ 10%, nếu vỡ nợ nhận 800 USD; lãi suất chiết khấu cho trái phiếu rủi ro này 9%.</p>
+<p><b>Bước 1 – Khoản nhận kỳ vọng:</b> 0,90 × 1.080 + 0,10 × 800 = <mark>1.052 USD</mark></p>
+<p><b>Bước 2 – Giá:</b> 1.052/1,09 = <mark>965,14 USD</mark> → lợi nhuận kỳ vọng = <mark>9%</mark>.</p>
+<p><b>Bước 3 – Lợi suất hứa hẹn</b> (công thức 8.2):</p>
+<p>$$965{,}14 = \dfrac{1.080}{1 + R}$$</p><p>R = <mark>11,9%</mark> &gt; 9% vì giả định nhận đủ 1.080 USD. Với chứng khoán phi rủi ro, hai số này bằng nhau.</p></div>
+<div class="event"><p><b>📌 Lợi suất quỹ trái phiếu Vanguard (8/2020)</b></p>
+<ul><li>Quỹ trái phiếu kho bạc trung hạn: lợi suất <b>0,27%</b>; quỹ trái phiếu doanh nghiệp lợi suất cao: <b>4,00%</b>, gấp <b>14,8 lần</b>.</li>
+<li>Không có nghĩa nhà đầu tư quỹ lợi suất cao kỳ vọng gấp 14,8 lần: đó là lợi suất hứa hẹn. Do xác suất vỡ nợ cao, lợi nhuận kỳ vọng thực tế có thể còn thấp hơn quỹ kho bạc.</li></ul></div>
+
+<h3>📊 Ví dụ 8.8 trong sách: Lợi suất trái phiếu chính phủ và doanh nghiệp</h3>
+<table class="tb num"><thead><tr><th>Trái phiếu</th><th>Kỳ hạn</th><th>Coupon</th><th>Giá</th><th>Lợi suất</th></tr></thead><tbody>
+<tr><td>Chính phủ (không rủi ro vỡ nợ)</td><td>2 năm</td><td>7%</td><td>1.000,00</td><td>7%</td></tr>
+<tr class="hl"><td>Doanh nghiệp</td><td>2 năm</td><td>7%</td><td>982,16</td><td>8%</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
+<p><b>Bước 1 – Lập phương trình:</b></p>
+<p>$$982{,}16 = \dfrac{70}{1+R} + \dfrac{1.070}{(1+R)^2}$$</p>
+<p><b>Bước 2 – Thử R = 8%:</b> 70/1,08 + 1.070/1,1664 = 64,81 + 917,35 = <mark>982,16</mark> ✔ → lợi suất <mark>8%</mark>.</p>
+<p><b>Bước 3 – Giải thích:</b> lợi suất doanh nghiệp cao hơn vì có rủi ro vỡ nợ. Cả hai là lợi suất hứa hẹn; với trái phiếu chính phủ lợi suất hứa hẹn = lợi nhuận kỳ vọng, với trái phiếu doanh nghiệp lợi suất hứa hẹn &gt; lợi nhuận kỳ vọng.</p></div>
+<details class="q"><summary>✏️ Tự luyện: dòng trái phiếu chính phủ. Chứng minh lợi suất là 7%.</summary><div><p>70/1,07 + 1.070/1,07<sup>2</sup> = 65,42 + 934,58 = <b>1.000</b>. Bán ngang giá nên lợi suất = lãi suất coupon = <b>7%</b>.</p></div></details>
+
+<h3>Xếp hạng tín nhiệm trái phiếu</h3>
+<p>Ước lượng xác suất vỡ nợ rất khó; xếp hạng tín nhiệm cho cái nhìn định tính về rủi ro vỡ nợ. Hai tổ chức lớn: <b>Moody’s</b> và <b>Standard &amp; Poor’s (S&amp;P)</b>; doanh nghiệp thường trả phí để được xếp hạng.</p>
+<div class="def"><p><b>Xếp hạng tín nhiệm</b> (bond rating): đánh giá khả năng trả nợ của tổ chức phát hành, dựa trên khả năng vỡ nợ và mức bảo vệ chủ nợ khi vỡ nợ. <b>Chỉ</b> phản ánh rủi ro vỡ nợ, không phản ánh rủi ro lãi suất → trái phiếu hạng cao vẫn có thể biến động giá mạnh.</p></div>
+<table class="tb"><thead><tr><th>Nhóm</th><th>S&amp;P</th><th>Moody’s</th><th>Ý nghĩa</th></tr></thead><tbody>
+<tr><td rowspan="2">Đầu tư – hạng cao (high grade)</td><td>AAA</td><td>Aaa</td><td>Hạng cao nhất; khả năng trả lãi và gốc cực kỳ mạnh</td></tr>
+<tr><td>AA</td><td>Aa</td><td>Khả năng trả nợ rất mạnh</td></tr>
+<tr><td rowspan="2">Đầu tư – hạng trung (medium grade)</td><td>A</td><td>A</td><td>Khả năng mạnh nhưng dễ bị ảnh hưởng hơn khi điều kiện kinh tế xấu</td></tr>
+<tr><td>BBB</td><td>Baa</td><td>Khả năng đủ; điều kiện bất lợi dễ làm suy yếu khả năng trả nợ</td></tr>
+<tr><td>Đầu cơ / “rác” (junk)</td><td>BB; B; CCC; CC; C</td><td>Ba; B; Caa; Ca; C</td><td>Chủ yếu mang tính đầu cơ; BB/Ba đầu cơ thấp nhất, CC/Ca/C cao nhất. Moody’s hạng C thường đã vỡ nợ</td></tr>
+<tr><td>Vỡ nợ</td><td>D</td><td>—</td><td>Đang vỡ nợ, chậm trả lãi hoặc gốc</td></tr>
+</tbody></table>
+<p class="tip">💡 Điều chỉnh bậc (notches): S&amp;P dùng dấu + và − (A+ mạnh nhất trong hạng A); Moody’s dùng số 1, 2, 3 (1 cao nhất).</p>
+<div class="def"><p><b>Trái phiếu hạng đầu tư</b> (investment-grade bonds): xếp hạng ít nhất <b>BBB</b> (S&amp;P) hoặc <b>Baa</b> (Moody’s).</p></div>
+<div class="def"><p><b>Trái phiếu rác</b> (junk bonds, low-grade bonds): xếp hạng dưới mức đầu tư hoặc không được xếp hạng.</p></div>
+<div class="def"><p><b>Trái phiếu “giao cắt”</b> (crossover, “5B” bonds): một tổ chức xếp BBB (Baa), tổ chức kia xếp BB (Ba) – xếp hạng phân tách (split rating).</p></div>
+<div class="def"><p><b>Thiên thần sa ngã</b> (fallen angels): trái phiếu bị hạ từ hạng đầu tư xuống hạng rác.</p></div>
+<div class="event"><p><b>📌 Xếp hạng tín nhiệm năm 2020</b></p>
+<ul>
+<li>Tháng 8/2020, Microsoft và Johnson &amp; Johnson là hai công ty phi tài chính duy nhất của Mỹ được xếp <b>AAA</b>.</li>
+<li>Tháng 2/2020, S&amp;P hạ Kraft Heinz từ <b>BBB−</b> xuống <b>BB+</b> (từ hạng đầu tư xuống hạng rác) do lợi nhuận và dòng tiền giảm, trước cả phong toả COVID-19. Đến tháng 5/2020 có 24 “thiên thần sa ngã” ở Mỹ và 111 trên thế giới.</li>
+<li>Hình 8.3 (tỷ lệ vỡ nợ theo hạng): khoảng <b>30%</b> trái phiếu CCC/C vỡ nợ trong 1 năm và khoảng <b>50%</b> trong 9 năm; trái phiếu AAA, AA chỉ khoảng 1–2% vỡ nợ trong 20 năm; sau 10 năm, tỷ lệ vỡ nợ hạng BB cao hơn gấp đôi hạng BBB.</li>
+</ul></div>
+<p>Xếp hạng gắn với <b>từng trái phiếu</b>, không phải cả công ty. Nợ ưu tiên (senior debt) được trả trước nợ thứ cấp (junior, subordinated) nên rủi ro thấp hơn, lợi suất thấp hơn, xếp hạng cao hơn. Giữa các khoản nợ cùng thứ tự ưu tiên, kỳ hạn ngắn hơn thay thế được cho ưu tiên cao hơn (nợ ngắn hạn phải trả trước nên an toàn hơn).</p>
+
+<h3>📝 Câu hỏi kiểm tra 8.2</h3>
+<details class="q"><summary>Trái phiếu kho bạc Mỹ khác hầu hết trái phiếu khác ở hai điểm nào?</summary><div><p>Gần như không có rủi ro vỡ nợ, và được miễn thuế thu nhập tiểu bang (vẫn chịu thuế liên bang).</p></div></details>
+<details class="q"><summary>Vì sao lợi suất trái phiếu địa phương (muni) thấp hơn trái phiếu chịu thuế?</summary><div><p>Coupon muni miễn thuế thu nhập liên bang, rất hấp dẫn với nhà đầu tư thuế suất cao, nên họ chấp nhận lợi suất trước thuế thấp hơn.</p></div></details>
+<details class="q"><summary>Trái phiếu chịu thuế lợi suất 7%, muni cùng rủi ro lợi suất 5%. Thuế suất hoà vốn là bao nhiêu?</summary><div><p>0,07 × (1 − T*) = 0,05 → T* = 1 − 5/7 = <b>28,57%</b>.</p></div></details>
+<details class="q"><summary>Vì sao lợi suất hứa hẹn của trái phiếu doanh nghiệp lớn hơn lợi nhuận kỳ vọng?</summary><div><p>Lợi suất hứa hẹn giả định nhận đủ mọi khoản đã hứa, bỏ qua xác suất vỡ nợ; lợi nhuận kỳ vọng tính cả khả năng chỉ nhận được một phần khi vỡ nợ.</p></div></details>
+<details class="q"><summary>Trái phiếu hạng AAA có thể giảm giá mạnh không? Vì sao?</summary><div><p>Có. Xếp hạng chỉ phản ánh rủi ro vỡ nợ, không phản ánh rủi ro lãi suất; lãi suất tăng thì giá trái phiếu AAA kỳ hạn dài vẫn giảm mạnh.</p></div></details>
+<details class="q"><summary>Ngưỡng hạng đầu tư là gì? “Thiên thần sa ngã” là gì?</summary><div><p>Hạng đầu tư: từ BBB (S&amp;P) hoặc Baa (Moody’s) trở lên. Thiên thần sa ngã: trái phiếu bị hạ từ hạng đầu tư xuống hạng rác, như Kraft Heinz năm 2020.</p></div></details>
+
+<h2>8.4 Lạm phát và lãi suất</h2>
+<h3>Lãi suất thực và lãi suất danh nghĩa</h3>
+<div class="def"><p><b>Lãi suất danh nghĩa</b> (nominal rate): phần trăm thay đổi <b>số tiền</b> bạn có.</p></div>
+<div class="def"><p><b>Lãi suất thực</b> (real rate): phần trăm thay đổi <b>lượng hàng hoá</b> mua được, tức sức mua.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ pizza trong sách:</b> lãi suất 1 năm 15,5%; pizza giá 5 USD; lạm phát 5%.</p>
+<p><b>Bước 1 – Hôm nay:</b> 100 USD mua được 100/5 = 20 chiếc pizza.</p>
+<p><b>Bước 2 – Năm sau:</b> có 115,50 USD, pizza giá 5,25 USD → mua được 115,50/5,25 = <mark>22 chiếc</mark>.</p>
+<p><b>Bước 3:</b> sức mua tăng 22/20 − 1 = <mark>10%</mark> = lãi suất thực; lãi suất danh nghĩa 15,5%.</p></div>
+<div class="fx">$$1 + R = (1 + r) \times (1 + h)$$<p>R = lãi suất danh nghĩa; r = lãi suất thực; h = tỷ lệ lạm phát. Ví dụ trên: 1 + r = 1,155/1,05 = 1,10 → r = 10%.</p></div>
+<div class="fx">$$R = r + h + r \times h \approx r + h$$<p>Ba thành phần: lãi suất thực r; bù đắp lạm phát làm giảm giá trị gốc h; bù đắp lạm phát làm giảm giá trị tiền lãi r × h (thường nhỏ, bỏ qua được) – công thức 8.3 và 8.4.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ 8.10 trong sách:</b> nhà đầu tư đòi lãi suất thực 10%, lạm phát 8%.</p>
+<p><b>Xấp xỉ:</b> R ≈ 10% + 8% = <mark>18%</mark></p>
+<p><b>Chính xác:</b> 1 + R = 1,10 × 1,08 = 1,1880 → R = <mark>18,8%</mark>, gần 19%.</p></div>
+<p>Lãi suất tài chính (lãi suất, suất chiết khấu, tỷ suất lợi nhuận) hầu như luôn được niêm yết theo <b>danh nghĩa</b>.</p>
+
+<h3>Rủi ro lạm phát và trái phiếu chống lạm phát</h3>
+<div class="def"><p><b>Rủi ro lạm phát</b> (inflation risk): rủi ro lạm phát bất định làm giảm giá trị thực (sức mua) của các khoản thanh toán danh nghĩa đã biết trước.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ trong sách:</b> trái phiếu kho bạc 20 năm, coupon 8%, mệnh giá 1.000 → năm 20 nhận 1.080 USD. Pizza giá 5 USD.</p>
+<p><b>Không lạm phát:</b> 1.080/5 = <mark>216 chiếc pizza</mark>.</p>
+<p><b>Lạm phát 10%/năm:</b> pizza năm 20 giá 5 × 1,10<sup>20</sup> = 33,64 USD → 1.080/33,64 = <mark>32,1 chiếc</mark>. Giá trị thực của 1.080 USD = 1.080/1,10<sup>20</sup> = <mark>160,54 USD</mark>.</p>
+<p>→ Không có rủi ro vỡ nợ nhưng vẫn có rủi ro lạm phát; trái chủ quan tâm giá trị thực.</p></div>
+<div class="def"><p><b>Chứng khoán kho bạc chống lạm phát</b> (Treasury inflation-protected securities, TIPS) và các <b>trái phiếu chỉ số hoá theo lạm phát</b> (inflation-linked bonds): khoản thanh toán được hứa theo giá trị <b>thực</b> nên loại bỏ rủi ro lạm phát; được niêm yết theo <b>lợi suất thực</b>.</p></div>
+
+<h3>📊 Ví dụ trong sách: Trái phiếu chống lạm phát 2 năm, mệnh giá 1.000, coupon thực 2%</h3>
+<table class="tb num"><thead><tr><th></th><th>Cuối năm 1</th><th>Cuối năm 2</th></tr></thead><tbody>
+<tr><td>Thanh toán thực</td><td>20</td><td>1.020</td></tr>
+<tr><td>Lạm phát</td><td>3%</td><td>5%</td></tr>
+<tr class="hl"><td>Thanh toán danh nghĩa</td><td>20,60</td><td>1.103,13</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
+<p><b>Bước 1 – Năm 1:</b> 20 × 1,03 = <mark>20,60 USD</mark></p>
+<p><b>Bước 2 – Năm 2:</b> 1.020 × 1,03 × 1,05 = <mark>1.103,13 USD</mark> (điều chỉnh theo lạm phát luỹ kế cả hai năm).</p>
+<p><b>Bước 3 – Lợi suất thực khi giá 971,50 USD:</b></p>
+<p>$$971{,}50 = \dfrac{20}{1+y} + \dfrac{1.020}{(1+y)^2}$$</p><p>y = <mark>3,5%</mark> (lợi suất thực). Người mua biết trước thanh toán thực, chỉ biết thanh toán danh nghĩa khi lạm phát được công bố.</p></div>
+<details class="q"><summary>✏️ Tự luyện: nếu lạm phát năm 1 là 2% và năm 2 là 4%, thanh toán danh nghĩa mỗi năm là bao nhiêu?</summary><div><p>Năm 1: 20 × 1,02 = <b>20,40 USD</b>. Năm 2: 1.020 × 1,02 × 1,04 = <b>1.082,02 USD</b>.</p></div></details>
+<div class="event"><p><b>📌 TIPS và lạm phát kỳ vọng (8/2020)</b></p>
+<ul><li>Lợi suất thực TIPS 20 năm khoảng <b>−0,52%</b>, lợi suất danh nghĩa trái phiếu kho bạc 20 năm khoảng <b>1,08%</b>.</li>
+<li>Chênh lệch 1,08 − (−0,52) = <b>1,60%</b> → ước lượng sơ bộ thị trường kỳ vọng lạm phát khoảng 1,60%/năm trong 20 năm (chỉ là ước lượng ban đầu vì hai loại trái phiếu có rủi ro khác nhau).</li>
+<li>Nhà đầu tư chấp nhận lợi suất thực âm dù lạm phát không âm, vì giữ lượng tiền mặt khổng lồ vừa tốn kém vừa khó → lợi suất thực hơi âm giống như một “chi phí lưu kho”.</li></ul></div>
+
+<h3>Hiệu ứng Fisher</h3>
+<div class="def"><p><b>Hiệu ứng Fisher</b> (Fisher effect): lạm phát tăng làm lãi suất danh nghĩa tăng vừa đủ để lãi suất thực không đổi; lãi suất thực không phụ thuộc lạm phát.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ trong sách:</b> ban đầu không lạm phát, lãi suất danh nghĩa 2%; bất ngờ lạm phát lên 5%.</p>
+<p>Nếu lãi suất giữ 2%: 100 USD → 102 USD, hamburger 1 USD lên 1,05 USD → chỉ mua được 102/1,05 ≈ <mark>97 chiếc</mark> thay vì 100 → sức mua giảm.</p>
+<p>Theo Fisher, lãi suất danh nghĩa mới ≈ 2% + 5% = <mark>7%</mark> để giữ lãi suất thực 2%.</p></div>
+<p>Đây chỉ là <b>giả thuyết</b>: nhà đầu tư có thể không phản ứng đủ, hoặc có lực cản khiến lãi suất không tăng hết. Hình 8.6 cho thấy lợi suất tín phiếu kho bạc 1 tháng và lạm phát ở Mỹ đi cùng nhau: cùng tăng từ thập niên 1950 đến đầu 1980 rồi cùng giảm → lạm phát là yếu tố quan trọng quyết định lãi suất danh nghĩa.</p>
+
+<h3>📝 Câu hỏi kiểm tra 8.4</h3>
+<details class="q"><summary>Lãi suất danh nghĩa 9%, lạm phát 3%. Tính lãi suất thực xấp xỉ và chính xác.</summary><div><p>Xấp xỉ: 9% − 3% = 6%. Chính xác: 1,09/1,03 − 1 = <b>5,83%</b>.</p></div></details>
+<details class="q"><summary>Vì sao trái phiếu kho bạc không có rủi ro vỡ nợ vẫn chưa hẳn là phi rủi ro?</summary><div><p>Vẫn có rủi ro lạm phát: số tiền danh nghĩa nhận được chắc chắn nhưng sức mua của nó không chắc chắn (và còn rủi ro lãi suất nếu bán trước hạn).</p></div></details>
+<details class="q"><summary>TIPS loại bỏ rủi ro nào? Lợi suất TIPS được niêm yết theo dạng gì?</summary><div><p>Loại bỏ rủi ro lạm phát vì thanh toán được hứa theo giá trị thực; niêm yết theo lợi suất thực.</p></div></details>
+<details class="q"><summary>Phát biểu hiệu ứng Fisher. Nếu lãi suất thực 3% và lạm phát tăng từ 2% lên 6%, lãi suất danh nghĩa (xấp xỉ) đổi thế nào?</summary><div><p>Lạm phát tăng làm lãi suất danh nghĩa tăng đủ để lãi suất thực không đổi. Danh nghĩa từ khoảng 5% lên khoảng 9%.</p></div></details>
+
+<h2>8.5 Các yếu tố quyết định lợi suất trái phiếu</h2>
+<h3>Cấu trúc kỳ hạn của lãi suất</h3>
+<div class="def"><p><b>Cấu trúc kỳ hạn của lãi suất</b> (term structure of interest rates): quan hệ giữa lãi suất ngắn hạn và dài hạn; chính xác hơn là lãi suất danh nghĩa của các trái phiếu <b>chiết khấu thuần, không rủi ro vỡ nợ</b> ở mọi kỳ hạn – giá trị thời gian “thuần” của tiền.</p></div>
+<ul>
+<li><b>Dốc lên</b> (upward sloping): lãi suất dài hạn &gt; ngắn hạn – dạng phổ biến nhất.</li>
+<li><b>Dốc xuống</b> (downward sloping, đảo ngược): ngắn hạn &gt; dài hạn.</li>
+<li><b>Hình bướu</b> (humped): tăng lúc đầu rồi giảm ở kỳ hạn dài.</li>
+</ul>
+<p>Ba thành phần quyết định hình dạng:</p>
+<ol>
+<li><b>Lãi suất thực</b>: bù đắp cho việc từ bỏ sử dụng tiền; phụ thuộc kỳ vọng tăng trưởng kinh tế; có thể khác nhau theo kỳ hạn nhưng chỉ ảnh hưởng nhỏ đến hình dạng.</li>
+<li><b>Phần bù lạm phát</b> (inflation premium): khoản bù cho lạm phát tương lai. Ảnh hưởng mạnh nhất: kỳ vọng lạm phát tăng → đường dốc lên; kỳ vọng lạm phát giảm → đường dốc xuống.</li>
+<li><b>Phần bù rủi ro lãi suất</b> (interest rate risk premium): khoản bù cho rủi ro lãi suất; tăng theo kỳ hạn nhưng với tốc độ giảm dần. (Trước đây gọi là phần bù thanh khoản; còn gọi là phần bù rủi ro kỳ hạn – maturity risk premium.)</li>
+</ol>
+<figure class="fig"><img src="vault/img/tcdnnc8-cau-truc-ky-han.svg" alt="Hai biểu đồ xếp chồng lãi suất thực, phần bù lạm phát, phần bù rủi ro lãi suất tạo đường lãi suất danh nghĩa dốc lên và dốc xuống"><figcaption>Hình minh hoạ: lạm phát kỳ vọng tăng tạo đường dốc lên; giảm đủ mạnh thì lấn át phần bù rủi ro lãi suất, tạo đường dốc xuống (Hình 8.8)</figcaption></figure>
+<p>Nếu lạm phát kỳ vọng chỉ giảm nhẹ, đường vẫn có thể dốc lên nhờ phần bù rủi ro lãi suất. Lạm phát kỳ vọng tăng rồi giảm có thể tạo đường hình bướu.</p>
+
+<h3>Đường cong lợi suất và các phần bù khác</h3>
+<div class="def"><p><b>Đường cong lợi suất kho bạc</b> (Treasury yield curve): đồ thị lợi suất trái phiếu kho bạc theo kỳ hạn. Gần như giống cấu trúc kỳ hạn, chỉ khác: cấu trúc kỳ hạn dựa trên trái phiếu chiết khấu thuần, đường cong lợi suất dựa trên lợi suất trái phiếu <b>có coupon</b>.</p></div>
+<div class="event"><p><b>📌 Đường cong lợi suất đảo ngược tháng 3/2019</b></p>
+<ul><li>Lợi suất trái phiếu kho bạc 10 năm giảm xuống thấp hơn tín phiếu 3 tháng, đường cong lợi suất đảo ngược một phần.</li></ul></div>
+<p>Trái phiếu kho bạc không rủi ro vỡ nợ, chịu thuế và thanh khoản cao. Với trái phiếu khác cần cộng thêm:</p>
+<div class="def"><p><b>Phần bù rủi ro vỡ nợ</b> (default risk premium): khoản bù cho rủi ro tín dụng (credit risk); xếp hạng càng thấp, lợi suất càng cao. Trái phiếu rác được gọi khéo là “trái phiếu lợi suất cao” (high-yield bonds) nhưng thực chất là lợi suất <b>hứa hẹn</b> cao.</p></div>
+<div class="def"><p><b>Phần bù tính chịu thuế</b> (taxability premium): lợi suất thêm của trái phiếu chịu thuế để bù cho đối xử thuế bất lợi so với muni.</p></div>
+<div class="def"><p><b>Phần bù thanh khoản</b> (liquidity premium): phần bù cho trái phiếu kém thanh khoản (khó bán nhanh với giá tốt); trái phiếu kém thanh khoản có lợi suất cao hơn.</p></div>
+<div class="fx">$$\text{Lợi suất} = \text{Lãi suất thực} + \text{PB lạm phát} + \text{PB rủi ro lãi suất} + \text{PB vỡ nợ} + \text{PB thuế} + \text{PB thanh khoản}$$<p>Kết luận chương: lợi suất trái phiếu chịu tác động của ít nhất <b>sáu yếu tố</b>.</p></div>
+
+<h3>📝 Câu hỏi kiểm tra 8.5</h3>
+<details class="q"><summary>Cấu trúc kỳ hạn của lãi suất là gì? Ba thành phần nào quyết định hình dạng của nó?</summary><div><p>Là lãi suất danh nghĩa của trái phiếu chiết khấu thuần không rủi ro vỡ nợ ở mọi kỳ hạn. Ba thành phần: lãi suất thực, phần bù lạm phát, phần bù rủi ro lãi suất.</p></div></details>
+<details class="q"><summary>Thành phần nào ảnh hưởng mạnh nhất đến hình dạng cấu trúc kỳ hạn? Đường dốc xuống thường phản ánh điều gì?</summary><div><p>Lạm phát kỳ vọng. Đường dốc xuống thường phản ánh kỳ vọng lạm phát sẽ giảm trong tương lai.</p></div></details>
+<details class="q"><summary>Vì sao phần bù rủi ro lãi suất tăng theo kỳ hạn nhưng chậm dần?</summary><div><p>Kỳ hạn dài hơn thì rủi ro lãi suất lớn hơn, nhưng rủi ro này tăng với tốc độ giảm dần nên phần bù cũng vậy.</p></div></details>
+<details class="q"><summary>Liệt kê sáu yếu tố tạo nên lợi suất của một trái phiếu doanh nghiệp.</summary><div><p>Lãi suất thực + phần bù lạm phát kỳ vọng, rủi ro lãi suất, rủi ro vỡ nợ, tính chịu thuế, thiếu thanh khoản.</p></div></details>
+
+<h2>Tóm tắt chương</h2>
+<ol>
+<li>Định giá và tìm lợi suất trái phiếu là ứng dụng của nguyên tắc chiết khấu dòng tiền.</li>
+<li>Giá trái phiếu đi ngược chiều lãi suất, tạo lãi hoặc lỗ tiềm năng cho nhà đầu tư. Kỳ hạn càng dài, coupon càng thấp thì rủi ro lãi suất càng lớn.</li>
+<li>Trái phiếu được xếp hạng theo rủi ro vỡ nợ: trái phiếu kho bạc không rủi ro vỡ nợ, trái phiếu rác có rủi ro vỡ nợ lớn. Lợi suất trái phiếu doanh nghiệp là lợi suất hứa hẹn, cao hơn lợi nhuận kỳ vọng.</li>
+<li>Lãi suất danh nghĩa gồm lãi suất thực và phần bù lạm phát; TIPS loại bỏ rủi ro lạm phát.</li>
+<li>Lợi suất trái phiếu phản ánh sáu yếu tố: lãi suất thực và năm phần bù (lạm phát, rủi ro lãi suất, rủi ro vỡ nợ, tính chịu thuế, thiếu thanh khoản).</li>
+</ol>
+<table class="tb"><thead><tr><th>Công thức</th><th>Biểu thức</th></tr></thead><tbody>
+<tr><td>Giá trái phiếu</td><td>C × [1 − 1/(1 + R)<sup>t</sup>]/R + F/(1 + R)<sup>t</sup></td></tr>
+<tr><td>Trả nửa năm</td><td>C = coupon năm/2; R = YTM/2; t = số năm × 2</td></tr>
+<tr><td>Lợi suất hiệu dụng năm (nửa năm)</td><td>(1 + YTM/2)<sup>2</sup> − 1</td></tr>
+<tr><td>Lợi suất hiện hành</td><td>Coupon năm/Giá</td></tr>
+<tr><td>Trái phiếu zero coupon</td><td>F/(1 + R)<sup>t</sup></td></tr>
+<tr><td>Phần chiết khấu (thặng giá)</td><td>PV của (coupon thị trường − coupon trái phiếu) trong số kỳ còn lại</td></tr>
+<tr><td>Lợi suất sau thuế</td><td>R × (1 − T)</td></tr>
+<tr><td>Thuế suất hoà vốn</td><td>T* = 1 − R<sub>muni</sub>/R<sub>chịu thuế</sub></td></tr>
+<tr><td>Lợi suất hứa hẹn (1 năm)</td><td>Giá = Khoản hứa trả/(1 + R)</td></tr>
+<tr><td>Phương trình Fisher</td><td>1 + R = (1 + r)(1 + h); R = r + h + rh ≈ r + h</td></tr>
+<tr><td>Giá trị thực của khoản nhận sau t năm</td><td>Khoản danh nghĩa/(1 + h)<sup>t</sup></td></tr>
+<tr><td>Thanh toán danh nghĩa của trái phiếu chống lạm phát</td><td>Thanh toán thực × (1 + h<sub>1</sub>) × … × (1 + h<sub>t</sub>)</td></tr>
+</tbody></table>
+
+<h2>Câu hỏi ôn tập cuối chương</h2>
+<p class="tip">💡 Đã bỏ các câu chỉ dùng kiến thức mục 8.3: câu lý thuyết 3, 4, 12, 13 và bài tập 14, 15, 22, 23, 32. Không soạn Excel Master It! và Mini Case.</p>
+<h3>Câu hỏi lý thuyết</h3>
+<details class="q"><summary>1. Trái phiếu kho bạc Mỹ có phải phi rủi ro không?</summary><div><p>Không hoàn toàn. Nó gần như không có rủi ro vỡ nợ, nhưng vẫn chịu rủi ro lãi suất (giá biến động khi lãi suất đổi) và rủi ro lạm phát (sức mua của khoản thanh toán danh nghĩa không chắc chắn).</p></div></details>
+<details class="q"><summary>2. Cái nào có rủi ro lãi suất lớn hơn: trái phiếu kho bạc 30 năm hay trái phiếu doanh nghiệp hạng BB 30 năm?</summary><div><p>Cùng kỳ hạn, trái phiếu BB có lợi suất (và thường coupon) cao hơn do rủi ro vỡ nợ. Coupon càng thấp rủi ro lãi suất càng lớn → trái phiếu <b>kho bạc</b> có rủi ro lãi suất lớn hơn.</p></div></details>
+<details class="q"><summary>5. Tổ chức phát hành chọn lãi suất coupon thế nào? Phân biệt lãi suất coupon và lợi nhuận yêu cầu.</summary><div><p>Thường đặt coupon bằng lợi suất thị trường của trái phiếu tương tự (cùng kỳ hạn, rủi ro) lúc phát hành để trái phiếu bán ngang giá. Lãi suất coupon cố định suốt đời trái phiếu (quyết định dòng tiền); lợi nhuận yêu cầu (YTM) do thị trường quyết định và thay đổi theo lãi suất.</p></div></details>
+<details class="q"><summary>6. Có khi nào nhà đầu tư quan tâm lợi nhuận danh nghĩa hơn lợi nhuận thực?</summary><div><p>Có, khi nghĩa vụ của họ được ghi bằng tiền danh nghĩa, ví dụ cần một số tiền cố định để trả một khoản nợ hay khoản chi đã ấn định. Khi đó điều quan trọng là có đủ số tiền đó, không phải sức mua.</p></div></details>
+<details class="q"><summary>7. Xếp hạng tín nhiệm là tự nguyện và tốn kém. Vì sao công ty vẫn làm?</summary><div><p>Vì xếp hạng cung cấp đánh giá độc lập về rủi ro vỡ nợ; trái phiếu không được xếp hạng khó bán hơn và nhà đầu tư đòi lợi suất cao hơn. Chi phí xếp hạng thường thấp hơn khoản tiết kiệm lãi vay.</p></div></details>
+<details class="q"><summary>8. Vì sao trái phiếu kho bạc không được xếp hạng? Vì sao trái phiếu rác thường không được xếp hạng?</summary><div><p>Trái phiếu kho bạc gần như không có rủi ro vỡ nợ nên không cần xếp hạng. Trái phiếu rác thường không được xếp hạng vì công ty phát hành không muốn trả phí cho một xếp hạng chắc chắn sẽ thấp.</p></div></details>
+<details class="q"><summary>9. Cấu trúc kỳ hạn của lãi suất khác đường cong lợi suất ở điểm nào?</summary><div><p>Cấu trúc kỳ hạn dựa trên lợi suất của trái phiếu chiết khấu thuần (zero coupon); đường cong lợi suất dựa trên lợi suất của trái phiếu kho bạc có coupon.</p></div></details>
+<details class="q"><summary>10. Vì sao lại có xếp hạng phân tách như trái phiếu “giao cắt”?</summary><div><p>Xếp hạng là đánh giá mang tính chủ quan; hai tổ chức có thể đánh giá khác nhau về cùng một trái phiếu, nhất là khi trái phiếu nằm sát ranh giới giữa BBB và BB.</p></div></details>
+<details class="q"><summary>11. Vì sao muni không bị đánh thuế liên bang nhưng bị đánh thuế giữa các bang? Vì sao trái phiếu kho bạc không bị đánh thuế tiểu bang?</summary><div><p>PDF không giải thích lý do lịch sử. Theo nguyên tắc chung của hệ thống liên bang Mỹ: chính quyền liên bang và tiểu bang không đánh thuế lên khoản vay của nhau, nên liên bang miễn thuế coupon muni và tiểu bang miễn thuế coupon kho bạc. Mỗi bang chỉ miễn thuế cho muni của chính bang mình, nên muni của bang khác vẫn chịu thuế bang.</p></div></details>
+<details class="q"><summary>14. Vì sao việc tổ chức xếp hạng tự đưa ra xếp hạng không được yêu cầu gây tranh cãi?</summary><div><p>Công ty không yêu cầu và không trả phí nên không cung cấp thông tin nội bộ → xếp hạng có thể kém chính xác. Có lo ngại tổ chức xếp hạng đưa ra xếp hạng thấp để gây áp lực buộc công ty trả phí cho xếp hạng chính thức.</p></div></details>
+<details class="q"><summary>15. Trái phiếu 100 năm và trái phiếu rác bị chỉ trích là “cổ phiếu trá hình”. Vấn đề là gì? Vì sao công ty muốn bán “cổ phiếu trá hình”?</summary><div><p>Kỳ hạn cực dài (gốc gần như không bao giờ trả) hoặc rủi ro vỡ nợ rất cao khiến các trái phiếu này mang tính chất giống vốn chủ sở hữu. Nhưng về pháp lý vẫn là nợ nên lãi vay được khấu trừ thuế, còn cổ tức thì không. Công ty muốn có lợi ích thuế của nợ trong khi về bản chất đang huy động vốn giống vốn chủ sở hữu.</p></div></details>
+<details class="q"><summary>16. a) Quan hệ giữa giá trái phiếu và YTM? b) Vì sao có trái phiếu thặng giá, chiết khấu? Quan hệ coupon và YTM? c) Quan hệ lợi suất hiện hành và YTM?</summary><div><p>a) Ngược chiều: YTM tăng thì giá giảm.</p><p>b) Thặng giá khi lãi suất coupon &gt; YTM; chiết khấu khi lãi suất coupon &lt; YTM; ngang giá khi lãi suất coupon = YTM.</p><p>c) Thặng giá: lợi suất hiện hành &gt; YTM; chiết khấu: lợi suất hiện hành &lt; YTM; ngang giá: bằng nhau.</p></div></details>
+<details class="q"><summary>17. Cái nào rủi ro lãi suất lớn hơn: dài hạn hay ngắn hạn? Coupon thấp hay cao? Dài hạn coupon cao so với ngắn hạn coupon thấp?</summary><div><p>Dài hạn rủi ro hơn ngắn hạn; coupon thấp rủi ro hơn coupon cao. Trường hợp cuối không chắc chắn vì hai tác động ngược nhau: kỳ hạn dài làm tăng rủi ro, coupon cao làm giảm. Phải tính cụ thể; thường tác động của kỳ hạn mạnh hơn nên trái phiếu dài hạn coupon cao vẫn rủi ro hơn.</p></div></details>
+
+<h3>Bài tập cơ bản (1–16)</h3>
+<details class="q"><summary>1. Zero coupon 25 năm, mệnh giá 1.000 USD, ghép lãi nửa năm. Giá nếu YTM là a) 6%; b) 8%; c) 10%?</summary><div><p>t = 50 kỳ. a) 1.000/1,03<sup>50</sup> = <b>228,11 USD</b>. b) 1.000/1,04<sup>50</sup> = <b>140,71 USD</b>. c) 1.000/1,05<sup>50</sup> = <b>87,20 USD</b>.</p></div></details>
+<details class="q"><summary>2. Microhard: mệnh giá 1.000, 18 năm, coupon 7% trả nửa năm. Giá nếu YTM a) 7%; b) 9%; c) 5%?</summary><div><p>C = 35, t = 36. a) YTM = coupon → <b>1.000 USD</b>. b) R = 4,5%: 35 × 17,6660 + 1.000/4,8774 = <b>823,34 USD</b>. c) R = 2,5%: <b>1.235,56 USD</b>.</p></div></details>
+<details class="q"><summary>3. Ashburn phát hành trái phiếu 25 năm cách đây 2 năm, coupon 5,6% trả nửa năm, giá 97% mệnh giá. YTM?</summary><div><p>Còn 23 năm = 46 kỳ, C = 28, giá 970: tìm R sao cho 28 × [1 − 1/(1 + R)<sup>46</sup>]/R + 1.000/(1 + R)<sup>46</sup> = 970 → R = 2,919% → YTM = <b>5,84%</b>.</p></div></details>
+<details class="q"><summary>4. Draiman: 14,5 năm, YTM 5,3%, mệnh giá 1.000, giá 987, trả nửa năm. Lãi suất coupon?</summary><div><p>29 kỳ, R = 2,65%: 987 = C × 20,0615 + 1.000/2,1351 = C × 20,0615 + 468,37 → C = 518,63/20,0615 = 25,85 USD/kỳ → coupon năm 51,70 → lãi suất coupon = <b>5,17%</b>.</p></div></details>
+<details class="q"><summary>5. Công ty Đức: mệnh giá 1.000 euro, 27 năm, coupon 3,6% trả năm, YTM 3,2%. Giá?</summary><div><p>36 × (1 − 1/1,032<sup>27</sup>)/0,032 + 1.000/1,032<sup>27</sup> = <b>1.071,60 euro</b>.</p></div></details>
+<details class="q"><summary>6. Công ty Nhật: giá 96,318% mệnh giá 100.000 yên, coupon 3,4% trả năm, 16 năm. YTM?</summary><div><p>Tìm R: 3.400 × [1 − 1/(1 + R)<sup>16</sup>]/R + 100.000/(1 + R)<sup>16</sup> = 96.318 → YTM = <b>3,71%</b>.</p></div></details>
+<details class="q"><summary>7. Zero mệnh giá 10.000 USD, 24 năm, YTM 4,2% (ghép nửa năm). Giá?</summary><div><p>10.000/1,021<sup>48</sup> = <b>3.687,77 USD</b>.</p></div></details>
+<details class="q"><summary>8. Yan Yan: mệnh giá 2.000 USD, coupon 4,7% trả nửa năm, 13 năm, YTM 5,05%. Giá?</summary><div><p>C = 47, R = 2,525%, t = 26: <b>1.933,87 USD</b>.</p></div></details>
+<details class="q"><summary>9. Union Local School District: coupon 2,9% trả nửa năm, 16 năm, YTM 2,7%, mệnh giá 5.000 USD. Giá?</summary><div><p>C = 72,50, R = 1,35%, t = 32: <b>5.129,23 USD</b>.</p></div></details>
+<details class="q"><summary>10. Tín phiếu trả 4,6%, lạm phát 1,9%. Lãi suất thực xấp xỉ? Chính xác?</summary><div><p>Xấp xỉ: 4,6 − 1,9 = <b>2,7%</b>. Chính xác: 1,046/1,019 − 1 = <b>2,65%</b>.</p></div></details>
+<details class="q"><summary>11. Lãi suất thực 1,8%, lạm phát 2,7%. Lãi suất tín phiếu kỳ vọng?</summary><div><p>1,018 × 1,027 − 1 = <b>4,55%</b> (xấp xỉ 4,5%).</p></div></details>
+<details class="q"><summary>12. Lợi nhuận danh nghĩa 11,7%, Janice cho rằng lợi nhuận thực chỉ 9%. Cô kỳ vọng lạm phát bao nhiêu?</summary><div><p>1 + h = 1,117/1,09 → h = <b>2,48%</b>.</p></div></details>
+<details class="q"><summary>13. Tổng lợi nhuận năm qua 14,1%, lạm phát 2,83%. Lợi nhuận thực?</summary><div><p>1,141/1,0283 − 1 = <b>10,96%</b>.</p></div></details>
+<details class="q"><summary>16. Mua zero đầu năm: mệnh giá 1.000, YTM 5,3%, 25 năm (ghép nửa năm). Giữ cả năm, phải khai thu nhập lãi bao nhiêu?</summary><div><p>Giá đầu năm = 1.000/1,0265<sup>50</sup> = 270,43; giá cuối năm (còn 24 năm) = 1.000/1,0265<sup>48</sup> = 284,95. Thu nhập lãi ngầm = 284,95 − 270,43 = <b>14,52 USD</b>.</p></div></details>
+
+<h3>Bài tập trung bình (17–28)</h3>
+<details class="q"><summary>17. Bond X (thặng giá): coupon 6,8%, YTM 6,2%, 13 năm. Bond Y (chiết khấu): coupon 6,2%, YTM 6,8%, 13 năm. Trả nửa năm, mệnh giá 1.000. Giá hôm nay và sau 1, 3, 8, 12, 13 năm nếu lãi suất không đổi?</summary><div>
+<table class="tb num"><thead><tr><th>Còn lại (năm)</th><th>13</th><th>12</th><th>10</th><th>5</th><th>1</th><th>0</th></tr></thead><tbody>
+<tr><td>Bond X</td><td>1.053,02</td><td>1.050,26</td><td>1.044,22</td><td>1.025,46</td><td>1.005,73</td><td>1.000</td></tr>
+<tr><td>Bond Y</td><td>948,76</td><td>951,31</td><td>956,97</td><td>974,92</td><td>994,29</td><td>1.000</td></tr>
+</tbody></table>
+<p>Lãi suất không đổi thì giá cả hai <b>hội tụ về mệnh giá</b> khi đến hạn: trái phiếu thặng giá giảm dần, trái phiếu chiết khấu tăng dần (đồ thị giá theo thời gian đến đáo hạn là hai đường gặp nhau ở 1.000).</p></div></details>
+<details class="q"><summary>18. Sam (3 năm) và Dave (20 năm): coupon 7,1% trả nửa năm, đang bán ngang giá. Lãi suất tăng hoặc giảm 2% thì giá đổi bao nhiêu %?</summary><div>
+<table class="tb num"><thead><tr><th></th><th>YTM 9,1%</th><th>YTM 5,1%</th></tr></thead><tbody>
+<tr><td>Sam</td><td>948,50 (−5,15%)</td><td>1.054,99 (+5,50%)</td></tr>
+<tr><td>Dave</td><td>817,29 (−18,27%)</td><td>1.248,93 (+24,89%)</td></tr>
+</tbody></table>
+<p>Trái phiếu dài hạn nhạy hơn nhiều với lãi suất → rủi ro lãi suất lớn hơn.</p></div></details>
+<details class="q"><summary>19. Bond J coupon 3%, Bond K coupon 9%; 18 năm, trả nửa năm, YTM 6%. Lãi suất tăng/giảm 2% thì giá đổi bao nhiêu %?</summary><div>
+<p>Giá hiện tại: J = 672,52; K = 1.327,48.</p>
+<table class="tb num"><thead><tr><th></th><th>YTM 8%</th><th>YTM 4%</th></tr></thead><tbody>
+<tr><td>J</td><td>527,29 (−21,59%)</td><td>872,56 (+29,74%)</td></tr>
+<tr><td>K</td><td>1.094,54 (−17,55%)</td><td>1.637,22 (+23,33%)</td></tr>
+</tbody></table>
+<p>Trái phiếu coupon thấp có rủi ro lãi suất lớn hơn.</p></div></details>
+<details class="q"><summary>20. Williams Software: coupon 6,4%, 18 năm, trả nửa năm, giá 106,32% mệnh giá. Lợi suất hiện hành? YTM? Lợi suất hiệu dụng?</summary><div><p>Lợi suất hiện hành = 64/1.063,20 = <b>6,02%</b>.</p><p>YTM: 36 kỳ, C = 32, giá 1.063,20 → R = 2,914% → YTM = <b>5,83%</b>.</p><p>Hiệu dụng = 1,02914<sup>2</sup> − 1 = <b>5,91%</b>.</p></div></details>
+<details class="q"><summary>21. Uliana: trái phiếu hiện có coupon 6%, giá 967, trả nửa năm, 20 năm. Muốn phát hành trái phiếu 20 năm mới bán ngang giá thì đặt coupon bao nhiêu?</summary><div><p>YTM của trái phiếu hiện có: 40 kỳ, C = 30, giá 967 → R = 3,146% → YTM = 6,29%. Coupon mới = YTM = <b>6,29%</b>.</p></div></details>
+<details class="q"><summary>24. Milton: coupon 8% trả năm, YTM 7,2%, lợi suất hiện hành 7,55%. Còn bao nhiêu năm?</summary><div><p>Giá = 80/0,0755 = 1.059,60 USD. Tìm t: 80 × [1 − 1/1,072<sup>t</sup>]/0,072 + 1.000/1,072<sup>t</sup> = 1.059,60 → t ≈ <b>11 năm</b> (11,06).</p></div></details>
+<details class="q"><summary>25. IOU Corp.: coupon 6,18%, đáo hạn 15/4/2031, giá 96,412, mệnh giá 1.000, trả nửa năm, ngày hiện tại 15/4/2022. YTM? Lợi suất hiện hành?</summary><div><p>Còn 9 năm = 18 kỳ, C = 30,90, giá 964,12 → R = 3,359% → YTM = <b>6,72%</b>.</p><p>Lợi suất hiện hành = 61,80/964,12 = <b>6,41%</b>.</p></div></details>
+<details class="q"><summary>26. Trái phiếu coupon 10% bán đúng mệnh giá. Kỳ hạn bao nhiêu?</summary><div><p>Không xác định được: trái phiếu bán ngang giá khi lãi suất coupon = YTM, với <b>mọi</b> kỳ hạn.</p></div></details>
+<details class="q"><summary>27. Imagination Dragons: zero 25 năm, mệnh giá 1.000, lợi nhuận yêu cầu 5,3% (ghép nửa năm). a) Giá phát hành? b) Khấu trừ lãi năm đầu, năm cuối theo quy tắc khấu hao của IRS? c) Theo đường thẳng? d) Công ty thích cách nào?</summary><div><p>a) 1.000/1,0265<sup>50</sup> = <b>270,43 USD</b>.</p><p>b) Quy tắc IRS = thay đổi giá trị theo lợi suất không đổi. Năm đầu: 284,95 − 270,43 = <b>14,52 USD</b>. Năm cuối: 1.000 − 1.000/1,0265<sup>2</sup> = 1.000 − 949,03 = <b>50,97 USD</b>.</p><p>c) Đường thẳng: (1.000 − 270,43)/25 = <b>29,18 USD</b> mỗi năm.</p><p>d) Đường thẳng: khấu trừ lớn hơn ở các năm đầu → tiết kiệm thuế sớm hơn, PV lớn hơn.</p></div></details>
+<details class="q"><summary>28. Cần huy động 65 triệu USD bằng trái phiếu 20 năm, lợi nhuận yêu cầu 4,9%, thuế 21%. Lựa chọn: coupon 4,9% trả nửa năm hoặc zero. a) Số trái phiếu? b) Khoản trả sau 20 năm? c) Dòng tiền sau thuế năm đầu?</summary><div><p>a) Coupon bán ngang giá: 65.000.000/1.000 = <b>65.000 trái phiếu</b>. Zero giá 1.000/1,0245<sup>40</sup> = 379,77 → 65.000.000/379,77 = <b>171.156 trái phiếu</b>.</p><p>b) Coupon: trả <b>65 triệu USD</b> gốc (cộng coupon cuối). Zero: 171.156 × 1.000 = <b>171,16 triệu USD</b>.</p><p>c) Coupon: lãi 65 tr × 4,9% = 3,185 tr; sau thuế chi ra 3,185 × (1 − 0,21) = <b>2,516 triệu USD</b>. Zero: không trả tiền mặt; khấu trừ lãi ngầm năm đầu theo IRS = 171.156 × (1.000/1,0245<sup>38</sup> − 379,77) = 3,224 tr → tiết kiệm thuế 0,21 × 3,224 = <b>dòng tiền vào 0,677 triệu USD</b>.</p><p>Lý do chọn zero: những năm đầu dòng tiền dương nhờ lá chắn thuế, không phải trả tiền lãi; đổi lại khoản trả cuối kỳ rất lớn.</p></div></details>
+
+<h3>Bài tập nâng cao (29–35)</h3>
+<details class="q"><summary>29. Bond P coupon 9% (thặng giá), Bond D coupon 5% (chiết khấu); trả năm, mệnh giá 1.000, YTM 7%, 15 năm. Lợi suất hiện hành? Tỷ suất lãi vốn kỳ vọng năm tới?</summary><div><p>Bond P: giá 1.182,16; lợi suất hiện hành 90/1.182,16 = <b>7,61%</b>; giá năm sau 1.174,91 → lãi vốn <b>−0,61%</b>.</p><p>Bond D: giá 817,84; lợi suất hiện hành 50/817,84 = <b>6,11%</b>; giá năm sau 825,09 → lãi vốn <b>+0,89%</b>.</p><p>Cả hai: lợi suất hiện hành + tỷ suất lãi vốn = <b>7%</b> = YTM. Trái phiếu thặng giá có lợi suất hiện hành cao nhưng lỗ vốn; chiết khấu thì ngược lại.</p></div></details>
+<details class="q"><summary>30. a) Mua trái phiếu coupon 7% (trả năm) giá 1.050, còn 17 năm. Lợi nhuận kỳ vọng? b) 2 năm sau YTM giảm 1% và bạn bán. Giá bán? HPY? So với YTM ban đầu?</summary><div><p>a) YTM: 70 × [1 − 1/(1 + R)<sup>17</sup>]/R + 1.000/(1 + R)<sup>17</sup> = 1.050 → <b>6,51%</b>.</p><p>b) YTM mới 5,51%, còn 15 năm: giá = <b>1.149,98 USD</b>. HPY: 1.050 = 70/(1 + h) + (70 + 1.149,98)/(1 + h)<sup>2</sup> → h = <b>11,18%</b>. Cao hơn YTM ban đầu vì lãi suất giảm làm giá tăng, tạo lãi vốn.</p></div></details>
+<details class="q"><summary>31. Cookie Dough: Bond M mệnh giá 20.000, 20 năm; 6 năm đầu không trả, 8 năm sau trả 900 mỗi 6 tháng, 6 năm cuối trả 1.300 mỗi 6 tháng. Bond N zero mệnh giá 20.000, 20 năm. Lợi nhuận yêu cầu 4,7% ghép nửa năm. Giá?</summary><div><p>R = 2,35%/kỳ. Bond M = Σ<sub>t=13..28</sub> 900/1,0235<sup>t</sup> + Σ<sub>t=29..40</sub> 1.300/1,0235<sup>t</sup> + 20.000/1,0235<sup>40</sup> = <b>23.916,42 USD</b>.</p><p>Bond N = 20.000/1,0235<sup>40</sup> = <b>7.897,98 USD</b>.</p></div></details>
+<details class="q"><summary>33. Joe DiMaggio đặt hoa mỗi Chủ nhật trong 30 năm; hoa giá 7 USD tuần đầu, tăng 3,5%/năm (EAR); EAR 6,8%; năm 52 tuần. PV của cam kết?</summary><div><p>Lãi suất thực năm = 1,068/1,035 − 1 = 3,188%; theo tuần = 1,03188<sup>1/52</sup> − 1 = 0,06038%.</p><p>Trong giá trị thực, mỗi tuần chi 7 USD trong 30 × 52 = 1.560 tuần: PV = 7 × [1 − 1/1,0006038<sup>1.560</sup>]/0,0006038 = <b>7.072,20 USD</b>.</p></div></details>
+<details class="q"><summary>34. Tiết kiệm 30 năm: 700 USD/tháng vào cổ phiếu và 300 USD/tháng vào trái phiếu (giá trị thực); EAR danh nghĩa 11% và 7%; nghỉ hưu gộp vào tài khoản 9%; lạm phát 4%; rút 25 năm. Rút mỗi tháng bao nhiêu (thực)? Khoản rút cuối danh nghĩa?</summary><div><p>Lãi suất thực tháng: cổ phiếu (1,11/1,04)<sup>1/12</sup> − 1 = 0,5443%; trái phiếu (1,07/1,04)<sup>1/12</sup> − 1 = 0,2373%; nghỉ hưu (1,09/1,04)<sup>1/12</sup> − 1 = 0,3921%.</p><p>Giá trị thực khi nghỉ hưu = FV niên kim 700 (360 tháng) + FV niên kim 300 = <b>949.419,93 USD</b>.</p><p>Rút thực mỗi tháng (300 tháng) = <b>5.388,21 USD</b>.</p><p>Khoản rút cuối (sau 55 năm) danh nghĩa = 5.388,21 × 1,04<sup>55</sup> = <b>46.588,42 USD</b>.</p></div></details>
+<details class="q"><summary>35. Paul Adams: phí 500 USD/năm, 720 khách; phí tăng 5%/năm, khách tăng 3%/năm trong 5 năm; chi phí 145.000 USD tăng 2%/năm; sau 5 năm mua du thuyền 500.000 USD, sống thêm 25 năm, lãi 9%. Chi tiêu mỗi năm bao nhiêu?</summary><div><p>Doanh thu tăng (1,05 × 1,03) − 1 = 8,15%/năm; giả định năm 1 doanh thu = 500 × 720 = 360.000 USD, chi phí 145.000 USD.</p><p>PV doanh thu = 360.000/(0,09 − 0,0815) × [1 − (1,0815/1,09)<sup>5</sup>] = 1.625.820,80. PV chi phí = 145.000/(0,09 − 0,02) × [1 − (1,02/1,09)<sup>5</sup>] = 585.019,55.</p><p>Giá trị năm 5 = (1.625.820,80 − 585.019,55) × 1,09<sup>5</sup> = 1.601.401,73; trừ du thuyền còn 1.101.401,73.</p><p>Chi tiêu đều 25 năm: 1.101.401,73/[(1 − 1/1,09<sup>25</sup>)/0,09] = <b>112.129,58 USD/năm</b>.</p></div></details>
