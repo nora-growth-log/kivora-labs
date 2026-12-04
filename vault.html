@@ -334,14 +334,16 @@ function renderLesson(){const l=lessons[cur];if(!l)return;
     :`<span>📚 ${esc(l.subject||"Chưa xếp môn")}</span><span>· Sửa lần cuối ${new Date(l.updated||Date.now()).toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"})}</span>`;
   $("updBar").hidden=!(updates[cur]&&!editing);
   const OLDC={"#1f6fb2":"#3B7DD6","#c0392b":"#C0392B","#1e8449":"#2A9A6E","#d35400":"#CC6830","#b7950b":"#A87900","#7d3c98":"#7A58D6","#3b3342":"#4A3856"};
-  const doc=$("doc");doc.innerHTML=l.html.replace(/#(1f6fb2|c0392b|1e8449|d35400|b7950b|7d3c98|3b3342)\b/gi,m=>OLDC[m.toLowerCase()]||m);doc.contentEditable=editing?"true":"false";
+  const doc=$("doc");try{window.MathJax&&MathJax.typesetClear&&MathJax.typesetClear([doc])}catch(e){}doc.innerHTML=l.html.replace(/#(1f6fb2|c0392b|1e8449|d35400|b7950b|7d3c98|3b3342)\b/gi,m=>OLDC[m.toLowerCase()]||m);doc.contentEditable=editing?"true":"false";
   doc.querySelectorAll("table").forEach(t=>{if(!t.parentElement.classList.contains("tbw")){const w=document.createElement("div");w.className="tbw";t.replaceWith(w);w.append(t)}});
   let i=0;doc.querySelectorAll("h2,h3").forEach(h=>h.id="s"+(++i));
   $("toc").innerHTML=`<b>MỤC LỤC</b>`+[...doc.querySelectorAll("h2,h3")].map(h=>`<a href="#${h.id}" class="${h.tagName.toLowerCase()}" data-toc="${h.id}">${esc(h.textContent)}</a>`).join("");
   $("tbar").hidden=!editing;$("editBtn").hidden=editing;$("quizBtn").hidden=editing;$("qaBtn").hidden=editing;
   document.body.classList.toggle("edit",editing);
   if(editing){doc.querySelectorAll("details.q").forEach(d=>d.open=true)}else typeset(doc)}
-let mjTries=0;function typeset(el){if(window.MathJax&&MathJax.typesetPromise){const go=()=>MathJax.typesetPromise([el]).catch(()=>{});document.fonts&&document.fonts.load?Promise.all([document.fonts.load("600 16px Nunito"),document.fonts.load("italic 600 16px Nunito")]).then(()=>document.fonts.ready).then(go,go):go()}else if(mjTries++<40)setTimeout(()=>typeset(el),250)}
+let mjTries=0;function typeset(el){if(editing)return;if(window.MathJax&&MathJax.typesetPromise){const go=()=>{if(editing)return;MathJax.typesetPromise([el]).catch(()=>{})};document.fonts&&document.fonts.load?Promise.all([document.fonts.load("600 16px Nunito"),document.fonts.load("italic 600 16px Nunito")]).then(()=>document.fonts.ready).then(go,go):go()}else if(mjTries++<40)setTimeout(()=>typeset(el),250)}
+/* Đưa công thức đã hiển thị về lại dạng $$…$$ để không bị xoá khi lưu */
+function untypeset(el){const cs=el.querySelectorAll("mjx-container");if(!cs.length)return;const map=new Map();try{for(const it of MathJax.startup.document.getMathItemsWithin(el)){const a=(it.start&&it.start.delim)||(it.display?"$$":"$"),b=(it.end&&it.end.delim)||a;map.set(it.typesetRoot,a+it.math+b)}}catch(e){}cs.forEach(c=>{const t=map.get(c);if(t!=null)c.replaceWith(document.createTextNode(t))});try{MathJax.typesetClear([el])}catch(e){}}
 $("toc").addEventListener("click",e=>{const a=e.target.closest("[data-toc]");if(!a)return;e.preventDefault();const h=$(a.dataset.toc);if(h)h.scrollIntoView({behavior:"smooth",block:"start"});$("toc").classList.remove("open")});
 $("tocBtn").onclick=e=>{e.stopPropagation();$("toc").classList.toggle("open")};
 document.querySelector(".tocpeek").addEventListener("click",e=>{e.stopPropagation();$("toc").classList.toggle("open")});
@@ -371,7 +373,7 @@ function redo(){if(uidx>=ustack.length-1){toast("Không còn gì để làm lạ
 $("doc").addEventListener("keydown",e=>{if(!editing)return;const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&k==="z"){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&k==="y"){e.preventDefault();redo()}else if(e.key==="Tab"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();clearTimeout(uT);snapNow();doIndent(e.shiftKey)}});
 $("doc").addEventListener("beforeinput",e=>{if(!editing)return;if(e.inputType==="historyUndo"){e.preventDefault();undo()}else if(e.inputType==="historyRedo"){e.preventDefault();redo()}});
 $("editBtn").onclick=()=>{histPush(cur);editing=true;document.body.classList.remove("quiz");renderLesson();ustack=[$("doc").innerHTML];uidx=0;$("doc").focus()};
-function collect(){const l=lessons[cur];if(!l)return false;const doc=$("doc");
+function collect(){const l=lessons[cur];if(!l)return false;const doc=$("doc");untypeset(doc);
   const c=doc.cloneNode(true);c.querySelectorAll("[data-pm]").forEach(x=>x.remove());c.querySelectorAll(".tbw").forEach(w=>w.replaceWith(...w.childNodes));c.querySelectorAll("h2[id],h3[id]").forEach(h=>h.removeAttribute("id"));c.querySelectorAll("details").forEach(d=>d.removeAttribute("open"));
   const html=clean(c.innerHTML),title=($("ttl").textContent||"").trim()||"Bài chưa đặt tên",sub=$("subIn")?$("subIn").value.trim():l.subject||"";
   if(html===l.html&&title===l.title&&sub===(l.subject||""))return false;
