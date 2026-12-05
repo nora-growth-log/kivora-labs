@@ -1,0 +1,140 @@
+{
+ "date": "2026-12-06",
+ "title": "U.S. hiring grinds to a halt in November",
+ "src": {
+  "name": "U.S. Bureau of Labor Statistics (BLS)",
+  "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+ },
+ "en": [
+  "The U.S. jobs market ground to a halt in November, as nonfarm payrolls slipped by 6,000, falling well short of the modest gain economists had been banking on, the Bureau of Labor Statistics reported on Friday.",
+  "Adding to the gloom, job gains for September and October were revised down by a combined 78,000, painting a far bleaker picture of hiring than previously thought.",
+  "The unemployment rate nevertheless edged down to 4.0% from 4.1%, a dip helped along by some 178,000 people dropping out of the labor force.",
+  "Health care and manufacturing were among the few bright spots, adding 17,000 and 13,000 jobs respectively, while transportation and warehousing shed 13,000 positions and average hourly earnings rose a modest 0.2% on the month, leaving them up 3.0% from a year earlier."
+ ],
+ "vi": [
+  "Thị trường việc làm Mỹ khựng lại hoàn toàn trong tháng 11, khi số việc làm phi nông nghiệp giảm 6.000, thấp hơn nhiều so với mức tăng khiêm tốn mà các nhà kinh tế trông đợi, Cục Thống kê Lao động Mỹ cho biết hôm thứ Sáu.",
+  "Bức tranh càng thêm ảm đạm khi số việc làm tăng thêm của tháng 9 và tháng 10 bị điều chỉnh giảm tổng cộng 78.000, cho thấy tình hình tuyển dụng tệ hơn nhiều so với nhận định trước đó.",
+  "Dù vậy, tỷ lệ thất nghiệp vẫn nhích xuống 4,0% từ mức 4,1%, một phần nhờ khoảng 178.000 người rời khỏi lực lượng lao động.",
+  "Y tế và sản xuất là số ít điểm sáng, lần lượt có thêm 17.000 và 13.000 việc làm, trong khi ngành vận tải và kho bãi cắt giảm 13.000 vị trí, còn thu nhập bình quân theo giờ chỉ tăng nhẹ 0,2% so với tháng trước, nâng mức tăng so với cùng kỳ năm ngoái lên 3,0%."
+ ],
+ "k": [
+  [
+   "ground to a halt",
+   "nonfarm payrolls",
+   "slipped by",
+   "falling well short of",
+   "had been banking on"
+  ],
+  [
+   "Adding to the gloom",
+   "were revised down by",
+   "a combined",
+   "painting a far bleaker picture of",
+   "than previously thought"
+  ],
+  [
+   "nevertheless",
+   "edged down to",
+   "helped along by",
+   "dropping out of the labor force"
+  ],
+  [
+   "among the few bright spots",
+   "respectively",
+   "shed",
+   "average hourly earnings",
+   "on the month",
+   "from a year earlier"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "grind to a halt",
+   "k": "Thành ngữ",
+   "vi": "chững lại hoàn toàn, đình trệ",
+   "note": "Dùng khi một hoạt động (sản xuất, tuyển dụng, đàm phán) chậm dần rồi dừng hẳn. Quá khứ: ground to a halt.",
+   "ex": "Factory output ground to a halt after the region was hit by severe power shortages.",
+   "exVi": "Sản lượng nhà máy đình trệ hoàn toàn sau khi khu vực này bị thiếu điện nghiêm trọng."
+  },
+  {
+   "t": "fall (well) short of",
+   "k": "Cụm từ",
+   "vi": "thấp hơn (nhiều) so với, không đạt",
+   "note": "Đi với kỳ vọng, dự báo, mục tiêu; thêm 'well' hoặc 'far' để nhấn mạnh mức hụt lớn.",
+   "ex": "Quarterly revenue fell well short of analysts' forecasts, sending the shares down 8%.",
+   "exVi": "Doanh thu quý thấp hơn nhiều so với dự báo của giới phân tích, khiến cổ phiếu giảm 8%."
+  },
+  {
+   "t": "bank on",
+   "k": "Cụm động từ",
+   "vi": "trông chờ, đặt cược vào",
+   "note": "Diễn tả việc tin chắc điều gì sẽ xảy ra và dựa vào đó để tính toán; thường dùng với kỳ vọng của thị trường.",
+   "ex": "Investors are banking on a rebound in consumer spending during the holiday season.",
+   "exVi": "Nhà đầu tư đang trông chờ chi tiêu tiêu dùng phục hồi trong mùa lễ."
+  },
+  {
+   "t": "add to the gloom",
+   "k": "Thành ngữ",
+   "vi": "khiến tình hình càng thêm ảm đạm",
+   "note": "Thường đứng đầu câu dạng 'Adding to the gloom, …' để nối thêm một tin xấu nữa.",
+   "ex": "Adding to the gloom, the central bank cut its growth forecast for next year.",
+   "exVi": "Càng thêm ảm đạm, ngân hàng trung ương hạ dự báo tăng trưởng cho năm tới."
+  },
+  {
+   "t": "be revised down by",
+   "k": "Cụm động từ",
+   "vi": "bị điều chỉnh giảm (một lượng)",
+   "note": "Dùng cho số liệu thống kê được sửa lại sau khi có dữ liệu đầy đủ; ngược lại là 'be revised up'.",
+   "ex": "Second-quarter GDP growth was revised down by 0.3 percentage points.",
+   "exVi": "Tăng trưởng GDP quý hai bị điều chỉnh giảm 0,3 điểm phần trăm."
+  },
+  {
+   "t": "paint a … picture of",
+   "k": "Cụm từ",
+   "vi": "vẽ nên/cho thấy bức tranh … về",
+   "note": "Chèn tính từ vào giữa: a bleak/rosy/mixed picture; dùng khi số liệu cho thấy một tình hình tổng thể.",
+   "ex": "The latest surveys paint a mixed picture of the property market.",
+   "exVi": "Các khảo sát mới nhất cho thấy bức tranh trái chiều về thị trường bất động sản."
+  },
+  {
+   "t": "edge down",
+   "k": "Cụm động từ",
+   "vi": "nhích xuống, giảm nhẹ",
+   "note": "Chỉ mức giảm nhỏ của chỉ số, giá, tỷ lệ; đi với 'to' (mức mới) và 'from' (mức cũ). Ngược lại: edge up.",
+   "ex": "Headline inflation edged down to 2.8% in October from 3.0% a month earlier.",
+   "exVi": "Lạm phát chung nhích xuống 2,8% trong tháng 10 từ mức 3,0% của tháng trước."
+  },
+  {
+   "t": "drop out of the labor force",
+   "k": "Cụm từ",
+   "vi": "rời khỏi lực lượng lao động",
+   "note": "Chỉ người không còn đi làm cũng không tìm việc nên không bị tính là thất nghiệp; hay dùng để giải thích tỷ lệ thất nghiệp giảm 'không thực chất'.",
+   "ex": "Many older workers dropped out of the labor force during the downturn.",
+   "exVi": "Nhiều lao động lớn tuổi đã rời khỏi lực lượng lao động trong thời kỳ suy thoái."
+  },
+  {
+   "t": "bright spot",
+   "k": "Cụm từ",
+   "vi": "điểm sáng",
+   "note": "Một mảng tích cực hiếm hoi giữa bức tranh chung kém; hay đi với 'one of the few' hoặc 'among the few'.",
+   "ex": "Exports remained a bright spot for the economy despite weak domestic demand.",
+   "exVi": "Xuất khẩu vẫn là điểm sáng của nền kinh tế dù cầu trong nước yếu."
+  },
+  {
+   "t": "shed",
+   "k": "Từ",
+   "vi": "cắt giảm (việc làm, nhân sự); bán tháo",
+   "note": "Động từ bất quy tắc (shed – shed – shed); trong tin kinh tế hay đi với jobs, workers, positions, hoặc giá trị cổ phiếu (shed 2%).",
+   "ex": "The carmaker plans to shed 5,000 jobs as it shifts production to electric vehicles.",
+   "exVi": "Hãng xe dự định cắt giảm 5.000 việc làm khi chuyển sang sản xuất xe điện."
+  },
+  {
+   "t": "on the month",
+   "k": "Cụm từ",
+   "vi": "so với tháng trước",
+   "note": "Cách nói ngắn gọn của báo chí cho mức thay đổi theo tháng; tương tự 'on the year', 'on the week'.",
+   "ex": "Retail sales rose 0.5% on the month, beating expectations.",
+   "exVi": "Doanh số bán lẻ tăng 0,5% so với tháng trước, vượt kỳ vọng."
+  }
+ ]
+}
