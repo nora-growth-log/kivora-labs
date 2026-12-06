@@ -1,0 +1,148 @@
+{
+ "date": "2026-12-07",
+ "title": "ECB hawks line up another rate hike",
+ "src": {
+  "name": "Reuters (via Investing.com)",
+  "url": "https://www.investing.com/news/economy-news/ecb-will-likely-need-to-hike-rates-at-upcoming-meeting-saysmoulin-5069763"
+ },
+ "en": [
+  "The European Central Bank looks set to raise interest rates again this month, after Bank of France Governor Emmanuel Moulin said on Sunday that a further increase would probably be necessary, adding his voice to a growing chorus of hawks on the Governing Council.",
+  "Writing on LinkedIn, Moulin stopped short of pre-committing to a move but insisted that the direction was clear, while stressing that any tightening would be measured.",
+  "Bundesbank President Joachim Nagel had already called for a hike on Friday, echoing the ECB's chief economist, as the bank gears up for its December 17 meeting after raising rates twice this year.",
+  "Euro zone inflation stands at 3.7%, well above the ECB's 2% target and driven largely by energy costs, though Moulin said a pullback in oil prices and a de-escalation of the Middle East war could take the heat out of prices quickly."
+ ],
+ "vi": [
+  "Ngân hàng Trung ương châu Âu (ECB) nhiều khả năng sẽ lại tăng lãi suất trong tháng này, sau khi Thống đốc Ngân hàng Trung ương Pháp Emmanuel Moulin hôm Chủ nhật cho biết việc tăng thêm có lẽ là cần thiết, góp tiếng vào nhóm ngày càng đông các thành viên theo đường lối cứng rắn trong Hội đồng Thống đốc.",
+  "Trong bài viết trên LinkedIn, ông Moulin chưa đi đến mức cam kết trước một động thái cụ thể nhưng khẳng định định hướng đã rõ ràng, đồng thời nhấn mạnh rằng mọi bước thắt chặt sẽ ở mức chừng mực.",
+  "Trước đó hôm thứ Sáu, Chủ tịch Bundesbank Joachim Nagel đã kêu gọi tăng lãi suất, lặp lại quan điểm của kinh tế trưởng ECB, trong lúc ngân hàng này chuẩn bị cho cuộc họp ngày 17/12 sau hai lần tăng lãi suất từ đầu năm.",
+  "Lạm phát khu vực đồng euro đang ở mức 3,7%, cao hơn nhiều so với mục tiêu 2% của ECB và chủ yếu do chi phí năng lượng, dù ông Moulin cho rằng giá dầu giảm trở lại và chiến sự Trung Đông hạ nhiệt có thể nhanh chóng làm dịu đà tăng giá."
+ ],
+ "k": [
+  [
+   "looks set to",
+   "raise interest rates",
+   "probably be necessary",
+   "adding his voice to",
+   "a growing chorus of hawks"
+  ],
+  [
+   "stopped short of",
+   "pre-committing to",
+   "the direction was clear",
+   "any tightening",
+   "measured"
+  ],
+  [
+   "had already called for",
+   "echoing",
+   "gears up for",
+   "raising rates twice"
+  ],
+  [
+   "stands at",
+   "well above",
+   "driven largely by",
+   "a pullback in",
+   "a de-escalation of",
+   "take the heat out of"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "look set to",
+   "k": "Cụm từ",
+   "vi": "nhiều khả năng sẽ, có vẻ sắp",
+   "note": "Dùng để dự báo điều gần như chắc chắn xảy ra; theo sau là động từ nguyên mẫu.",
+   "ex": "Oil prices look set to post their biggest weekly gain since March.",
+   "exVi": "Giá dầu nhiều khả năng sẽ ghi nhận mức tăng theo tuần lớn nhất kể từ tháng Ba."
+  },
+  {
+   "t": "add … voice to",
+   "k": "Thành ngữ",
+   "vi": "góp tiếng vào, lên tiếng ủng hộ thêm",
+   "note": "Diễn tả một người nữa đứng về một quan điểm/lời kêu gọi đã có; phần giữa là tính từ sở hữu (his, her, its…).",
+   "ex": "The IMF added its voice to calls for tighter fiscal policy in the region.",
+   "exVi": "IMF góp tiếng vào những lời kêu gọi thắt chặt chính sách tài khóa trong khu vực."
+  },
+  {
+   "t": "a growing chorus of",
+   "k": "Cụm từ",
+   "vi": "ngày càng nhiều tiếng nói/người cùng quan điểm",
+   "note": "'Chorus' nghĩa bóng là nhiều người cùng nói một điều; hay đi với critics, calls, voices.",
+   "ex": "A growing chorus of investors is urging the company to cut costs.",
+   "exVi": "Ngày càng nhiều nhà đầu tư thúc giục công ty cắt giảm chi phí."
+  },
+  {
+   "t": "hawk",
+   "k": "Từ",
+   "vi": "người theo phái diều hâu (ủng hộ thắt chặt tiền tệ)",
+   "note": "Trong ngân hàng trung ương, 'hawks' muốn lãi suất cao để chống lạm phát; ngược lại là 'doves' (bồ câu).",
+   "ex": "The hawks on the committee argued that inflation was still too sticky to ease policy.",
+   "exVi": "Phe diều hâu trong ủy ban lập luận rằng lạm phát vẫn còn quá dai dẳng để nới lỏng chính sách."
+  },
+  {
+   "t": "stop short of",
+   "k": "Cụm động từ",
+   "vi": "chưa đi đến mức, dừng lại trước khi",
+   "note": "Theo sau là danh từ hoặc V-ing; dùng khi ai đó gần làm một việc nhưng không làm hẳn.",
+   "ex": "The minister stopped short of promising new tax cuts.",
+   "exVi": "Bộ trưởng chưa đi đến mức hứa hẹn cắt giảm thuế mới."
+  },
+  {
+   "t": "pre-commit to",
+   "k": "Cụm động từ",
+   "vi": "cam kết trước",
+   "note": "Ngân hàng trung ương thường nói 'not pre-committing' để giữ linh hoạt, quyết định dựa trên dữ liệu.",
+   "ex": "The Fed has refused to pre-commit to any particular path for rates.",
+   "exVi": "Fed từ chối cam kết trước bất kỳ lộ trình lãi suất cụ thể nào."
+  },
+  {
+   "t": "tightening",
+   "k": "Từ",
+   "vi": "(việc) thắt chặt (chính sách tiền tệ)",
+   "note": "Danh từ chỉ việc tăng lãi suất/giảm cung tiền; trái nghĩa là 'easing'.",
+   "ex": "Further monetary tightening could push the economy into recession.",
+   "exVi": "Thắt chặt tiền tệ thêm nữa có thể đẩy nền kinh tế vào suy thoái."
+  },
+  {
+   "t": "echo",
+   "k": "Từ",
+   "vi": "lặp lại, đồng quan điểm với",
+   "note": "Động từ dùng khi một người nói điều giống người khác đã nói trước đó.",
+   "ex": "Analysts echoed the central bank's warning about rising household debt.",
+   "exVi": "Các nhà phân tích lặp lại cảnh báo của ngân hàng trung ương về nợ hộ gia đình gia tăng."
+  },
+  {
+   "t": "gear up for",
+   "k": "Cụm động từ",
+   "vi": "chuẩn bị (sẵn sàng) cho",
+   "note": "Dùng cho sự kiện sắp tới cần chuẩn bị; thường ở thì tiếp diễn.",
+   "ex": "Retailers are gearing up for the busy Lunar New Year shopping season.",
+   "exVi": "Các nhà bán lẻ đang chuẩn bị cho mùa mua sắm Tết Nguyên đán sôi động."
+  },
+  {
+   "t": "well above",
+   "k": "Cụm từ",
+   "vi": "cao hơn nhiều so với",
+   "note": "'Well' nhấn mạnh mức chênh lệch lớn; tương tự 'well below', 'well short of'.",
+   "ex": "Core inflation remains well above the central bank's comfort zone.",
+   "exVi": "Lạm phát lõi vẫn cao hơn nhiều so với vùng an toàn của ngân hàng trung ương."
+  },
+  {
+   "t": "pullback",
+   "k": "Từ",
+   "vi": "sự giảm trở lại, đợt điều chỉnh giảm",
+   "note": "Danh từ chỉ mức giảm sau một đợt tăng (giá, chi tiêu, thị trường); động từ là 'pull back'.",
+   "ex": "A pullback in consumer spending weighed on third-quarter growth.",
+   "exVi": "Chi tiêu tiêu dùng giảm trở lại đã kéo lùi tăng trưởng quý ba."
+  },
+  {
+   "t": "take the heat out of",
+   "k": "Thành ngữ",
+   "vi": "hạ nhiệt, làm dịu",
+   "note": "Dùng khi muốn giảm áp lực của giá cả, thị trường nóng hoặc căng thẳng.",
+   "ex": "Higher mortgage rates have taken the heat out of the housing market.",
+   "exVi": "Lãi suất vay mua nhà cao hơn đã làm thị trường nhà ở hạ nhiệt."
+  }
+ ]
+}
