@@ -418,7 +418,16 @@ function insertBlock(html,at){const doc=$("doc");const sel=getSelection();const 
   if(b)b.after(frag);else doc.append(frag);
   if(first){const r=document.createRange();const target=first.querySelector("p,summary,td,th")||first;r.selectNodeContents(target);sel.removeAllRanges();sel.addRange(r)}
   doc.dispatchEvent(new Event("input"))}
-$("tbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!editing)return;const c=b.dataset.c,col=b.dataset.color;if(c!=="undo"&&c!=="redo"&&c!=="done"){clearTimeout(uT);snapNow();setTimeout(snapNow,0)}
+/* Giữ vùng chữ đang chọn khi bấm nút trên thanh công cụ (điện thoại / iPad hay làm mất vùng chọn khi chạm nút) */
+let lastRg=null,lostAt=0;
+document.addEventListener("selectionchange",()=>{if(!editing)return;const s=getSelection(),inDoc=s.rangeCount&&$("doc").contains(s.anchorNode);
+  if(inDoc&&!s.isCollapsed){lastRg=s.getRangeAt(0).cloneRange();lostAt=0}
+  else if(inDoc){if(lastRg&&!lostAt)lostAt=Date.now();else if(!lastRg)lastRg=s.getRangeAt(0).cloneRange()}
+  else if(lastRg&&!lostAt)lostAt=Date.now()});
+$("tbar").addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()});
+$("tbar").addEventListener("pointerdown",e=>{if(e.target.closest("button"))e.preventDefault()});
+$("tbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!editing)return;const c=b.dataset.c,col=b.dataset.color;
+  {const s=getSelection(),inDoc=s.rangeCount&&$("doc").contains(s.anchorNode),justLost=lostAt&&Date.now()-lostAt<900;if(lastRg&&$("doc").contains(lastRg.startContainer)&&(!inDoc||(s.isCollapsed&&justLost&&!lastRg.collapsed))){$("doc").focus({preventScroll:true});s.removeAllRanges();s.addRange(lastRg.cloneRange())}}if(c!=="undo"&&c!=="redo"&&c!=="done"){clearTimeout(uT);snapNow();setTimeout(snapNow,0)}
   try{document.execCommand("styleWithCSS",false,true)}catch(x){}
   if(col){document.execCommand("foreColor",false,col);return}
   const selTxt=String(getSelection()||"");
