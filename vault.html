@@ -427,16 +427,16 @@ document.addEventListener("selectionchange",()=>{if(!editing)return;const s=getS
 $("tbar").addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault()});
 $("tbar").addEventListener("pointerdown",e=>{if(e.target.closest("button"))e.preventDefault()});
 $("tbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!editing)return;const c=b.dataset.c,col=b.dataset.color;
-  {const s=getSelection(),inDoc=s.rangeCount&&$("doc").contains(s.anchorNode),justLost=lostAt&&Date.now()-lostAt<900;if(lastRg&&$("doc").contains(lastRg.startContainer)&&(!inDoc||(s.isCollapsed&&justLost&&!lastRg.collapsed))){$("doc").focus({preventScroll:true});s.removeAllRanges();s.addRange(lastRg.cloneRange())}}if(c!=="undo"&&c!=="redo"&&c!=="done"){clearTimeout(uT);snapNow();setTimeout(snapNow,0)}
+  {const s=getSelection(),inDoc=s.rangeCount&&$("doc").contains(s.anchorNode),justLost=lostAt&&Date.now()-lostAt<900;if(csLive().length<2&&lastRg&&$("doc").contains(lastRg.startContainer)&&(!inDoc||(s.isCollapsed&&justLost&&!lastRg.collapsed))){$("doc").focus({preventScroll:true});s.removeAllRanges();s.addRange(lastRg.cloneRange())}}if(c!=="undo"&&c!=="redo"&&c!=="done"){clearTimeout(uT);snapNow();setTimeout(snapNow,0)}
   try{document.execCommand("styleWithCSS",false,true)}catch(x){}
-  if(col){document.execCommand("foreColor",false,col);return}
+  if(col){if(!csInline("foreColor",col))document.execCommand("foreColor",false,col);return}
   const selTxt=String(getSelection()||"");
   switch(c){
     case"h2":case"h3":case"p":document.execCommand("formatBlock",false,"<"+c+">");break;
-    case"bold":document.execCommand("bold");break;
-    case"italic":document.execCommand("italic");break;
-    case"hl":document.execCommand("hiliteColor",false,"#FFF1A8")||document.execCommand("backColor",false,"#FFF1A8");break;
-    case"clear":document.execCommand("removeFormat");break;
+    case"bold":if(!csInline("bold"))document.execCommand("bold");break;
+    case"italic":if(!csInline("italic"))document.execCommand("italic");break;
+    case"hl":if(!csInline("hl"))document.execCommand("hiliteColor",false,"#FFF1A8")||document.execCommand("backColor",false,"#FFF1A8");break;
+    case"clear":if(!csInline("removeFormat"))document.execCommand("removeFormat");break;
     case"ul":document.execCommand("insertUnorderedList");break;
     case"ol":document.execCommand("insertOrderedList");break;
     case"indent":doIndent(false);break;
@@ -717,6 +717,13 @@ const tbl0=td=>td&&td.closest("table");
 function cpos(td){return{r:[...tbl0(td).rows].indexOf(td.parentNode),c0:cellCol(td)-(td.colSpan||1)+1,c1:cellCol(td)}}
 function ownCells(t){return[...t.querySelectorAll("td,th")].filter(x=>x.closest("table")===t)}
 function csLive(){CS=CS.filter(c=>$("doc").contains(c));return CS}
+/* Định dạng chữ (đậm, nghiêng, tô nền, màu, bỏ định dạng) cho cả khối ô đang chọn trong bảng */
+function csInline(cmd,val){const cells=csLive();if(cells.length<2)return false;const s=getSelection(),has=td=>td.textContent.trim()!=="";
+  const pick=td=>{const r=document.createRange();r.selectNodeContents(td);s.removeAllRanges();s.addRange(r)};
+  const run=()=>cmd==="hl"?(document.execCommand("hiliteColor",false,"#FFF1A8")||document.execCommand("backColor",false,"#FFF1A8")):document.execCommand(cmd,false,val);
+  let on=null;if(cmd==="bold"||cmd==="italic")on=!cells.filter(has).every(td=>{pick(td);return document.queryCommandState(cmd)});
+  cells.filter(has).forEach(td=>{pick(td);if(on===null||document.queryCommandState(cmd)!==on)run()});
+  caretIn(cells[0]);$("doc").dispatchEvent(new Event("input"));return true}
 function csClear(){$("doc").querySelectorAll(".csel").forEach(c=>{c.classList.remove("csel");if(!c.className)c.removeAttribute("class")});CS=[]}
 function caretIn(td,end){const r=document.createRange();r.selectNodeContents(td);r.collapse(!end);const s=getSelection();s.removeAllRanges();s.addRange(r)}
 function csSet(cells){csClear();CS=cells;cells.forEach(c=>c.classList.add("csel"));if(cells.length)caretIn(cells[0])}
@@ -742,6 +749,7 @@ $("doc").addEventListener("keydown",e=>{if(!editing)return;
   if(csLive().length>1){
     if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();clearTimeout(uT);snapNow();CS.forEach(c=>c.innerHTML="");const f=CS[0];csClear();caretIn(f);$("doc").dispatchEvent(new Event("input"));return}
     if(e.key==="Escape"){const f=CS[0];csClear();caretIn(f);return}
+    if((e.ctrlKey||e.metaKey)&&!e.altKey&&/^[bi]$/i.test(e.key)){e.preventDefault();clearTimeout(uT);snapNow();try{document.execCommand("styleWithCSS",false,true)}catch(x){}csInline(/b/i.test(e.key)?"bold":"italic");return}
     if(!/^(Shift|Control|Meta|Alt)$/.test(e.key)&&!e.ctrlKey&&!e.metaKey)csClear()}
   if((e.key==="ArrowDown"||e.key==="ArrowUp")&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const td=cellAtCaret();if(!td)return;const down=e.key==="ArrowDown";
     if(!onEdgeLine(td,down))return;const t=tbl0(td),p=cpos(td),row=t.rows[p.r+(down?1:-1)];if(!row)return;
