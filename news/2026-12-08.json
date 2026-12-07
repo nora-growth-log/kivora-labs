@@ -1,0 +1,148 @@
+{
+ "date": "2026-12-08",
+ "title": "Vietnam, Czech Republic eye $5 billion trade goal",
+ "src": {
+  "name": "VNA (VietnamPlus)",
+  "url": "https://en.vietnamplus.vn/vietnam-czech-republic-seek-to-lift-bilateral-trade-to-5-billion-usd-post356706.vnp"
+ },
+ "en": [
+  "Vietnam and the Czech Republic have set their sights on lifting two-way trade to 5 billion USD in the near future, after Prime Minister Le Minh Hung held talks in Hanoi on December 7 with his Czech counterpart Andrej Babis, who is on an official visit through December 9.",
+  "The two leaders adopted a joint statement and an action plan for their Strategic Partnership covering 2027–2029, pledging to work towards a more balanced trade structure and to open more doors for Czech businesses in Vietnam.",
+  "Czech firms already have 46 projects in the country, with the Škoda Auto factory held up as a success story, and the two sides are looking to channel fresh investment into fields ranging from AI and clean energy to pharmaceuticals and strategic infrastructure.",
+  "Prague, for its part, pitched locomotives and rail control systems, while Babis said the talks also touched on cooperation in civilian nuclear power."
+ ],
+ "vi": [
+  "Việt Nam và Cộng hòa Séc đặt mục tiêu nâng kim ngạch thương mại hai chiều lên 5 tỷ USD trong thời gian tới, sau cuộc hội đàm tại Hà Nội ngày 7/12 giữa Thủ tướng Lê Minh Hưng và người đồng cấp Séc Andrej Babiš, người đang có chuyến thăm chính thức kéo dài đến ngày 9/12.",
+  "Hai nhà lãnh đạo đã thông qua tuyên bố chung và kế hoạch hành động giai đoạn 2027–2029 cho quan hệ Đối tác chiến lược, cam kết hướng tới một cơ cấu thương mại cân bằng hơn và mở thêm cơ hội cho doanh nghiệp Séc tại Việt Nam.",
+  "Các doanh nghiệp Séc hiện đã có 46 dự án tại Việt Nam, trong đó nhà máy Škoda Auto được nêu như một điển hình thành công, và hai bên đang tìm cách thu hút dòng vốn đầu tư mới vào các lĩnh vực từ AI, năng lượng sạch đến dược phẩm và hạ tầng chiến lược.",
+  "Về phần mình, phía Séc giới thiệu đầu máy xe lửa và hệ thống điều khiển đường sắt, trong khi ông Babiš cho biết cuộc hội đàm cũng đề cập đến hợp tác điện hạt nhân dân sự."
+ ],
+ "k": [
+  [
+   "set their sights on",
+   "two-way trade",
+   "held talks",
+   "counterpart",
+   "official visit"
+  ],
+  [
+   "joint statement",
+   "action plan",
+   "pledging to",
+   "work towards",
+   "balanced trade structure",
+   "open more doors for"
+  ],
+  [
+   "held up as",
+   "success story",
+   "channel fresh investment into",
+   "ranging from",
+   "strategic infrastructure"
+  ],
+  [
+   "for its part",
+   "pitched",
+   "touched on",
+   "civilian nuclear power"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "set one's sights on …",
+   "k": "Thành ngữ",
+   "vi": "đặt mục tiêu, nhắm tới",
+   "note": "Dùng khi một bên quyết tâm theo đuổi mục tiêu lớn; theo sau là danh từ hoặc V-ing.",
+   "ex": "The airline has set its sights on becoming the region's leading low-cost carrier.",
+   "exVi": "Hãng hàng không đặt mục tiêu trở thành hãng giá rẻ hàng đầu khu vực."
+  },
+  {
+   "t": "two-way trade",
+   "k": "Cụm từ",
+   "vi": "thương mại hai chiều, kim ngạch song phương",
+   "note": "Tổng giá trị xuất và nhập khẩu giữa hai nước; đồng nghĩa với bilateral trade.",
+   "ex": "Two-way trade between the two countries jumped 15% in the first ten months.",
+   "exVi": "Thương mại hai chiều giữa hai nước tăng vọt 15% trong mười tháng đầu năm."
+  },
+  {
+   "t": "counterpart",
+   "k": "Từ",
+   "vi": "người đồng cấp, bên tương ứng",
+   "note": "Chỉ người giữ vị trí tương đương ở tổ chức/quốc gia khác: his Czech counterpart = thủ tướng Séc.",
+   "ex": "The finance minister will meet his Japanese counterpart to discuss currency stability.",
+   "exVi": "Bộ trưởng Tài chính sẽ gặp người đồng cấp Nhật Bản để bàn về ổn định tiền tệ."
+  },
+  {
+   "t": "joint statement",
+   "k": "Cụm từ",
+   "vi": "tuyên bố chung",
+   "note": "Văn bản do hai hay nhiều bên cùng ra sau cuộc gặp; động từ hay đi kèm: adopt, issue, sign.",
+   "ex": "The central banks issued a joint statement pledging to curb excessive currency swings.",
+   "exVi": "Các ngân hàng trung ương ra tuyên bố chung cam kết hạn chế biến động tỷ giá quá mức."
+  },
+  {
+   "t": "pledge to …",
+   "k": "Từ",
+   "vi": "cam kết, hứa sẽ",
+   "note": "Trang trọng hơn promise, hay dùng trong tin chính sách; pledge to + V hoặc pledge + danh từ.",
+   "ex": "The government pledged to cut red tape for foreign investors.",
+   "exVi": "Chính phủ cam kết cắt giảm thủ tục hành chính rườm rà cho nhà đầu tư nước ngoài."
+  },
+  {
+   "t": "work towards …",
+   "k": "Cụm động từ",
+   "vi": "hướng tới, nỗ lực đạt được",
+   "note": "Nhấn mạnh quá trình dần dần tiến tới một mục tiêu; theo sau là danh từ.",
+   "ex": "Both sides are working towards a free trade agreement by 2028.",
+   "exVi": "Hai bên đang nỗ lực hướng tới một hiệp định thương mại tự do vào năm 2028."
+  },
+  {
+   "t": "open doors for …",
+   "k": "Thành ngữ",
+   "vi": "mở ra cơ hội cho",
+   "note": "Nghĩa bóng: tạo điều kiện tiếp cận thị trường/cơ hội; có thể chèn more, new: open new doors for.",
+   "ex": "The deal could open doors for Vietnamese seafood exporters in Europe.",
+   "exVi": "Thỏa thuận có thể mở ra cơ hội cho các nhà xuất khẩu thủy sản Việt Nam tại châu Âu."
+  },
+  {
+   "t": "hold … up as …",
+   "k": "Cụm động từ",
+   "vi": "nêu làm điển hình, coi như hình mẫu",
+   "note": "Thường ở bị động: be held up as a model/example/success story.",
+   "ex": "The industrial park is often held up as a model for green manufacturing.",
+   "exVi": "Khu công nghiệp này thường được nêu làm hình mẫu cho sản xuất xanh."
+  },
+  {
+   "t": "success story",
+   "k": "Cụm từ",
+   "vi": "điển hình thành công, câu chuyện thành công",
+   "note": "Chỉ doanh nghiệp, dự án hay quốc gia làm ăn hiệu quả, đáng noi theo.",
+   "ex": "Vietnam's electronics sector is widely seen as an export success story.",
+   "exVi": "Ngành điện tử Việt Nam được nhiều người coi là một điển hình thành công về xuất khẩu."
+  },
+  {
+   "t": "channel … into …",
+   "k": "Cụm động từ",
+   "vi": "dồn, hướng (vốn, nguồn lực) vào",
+   "note": "Dùng với tiền, vốn, nguồn lực; hàm ý điều hướng có chủ đích.",
+   "ex": "The fund plans to channel $2 billion into renewable energy projects.",
+   "exVi": "Quỹ dự định rót 2 tỷ USD vào các dự án năng lượng tái tạo."
+  },
+  {
+   "t": "range from … to …",
+   "k": "Cụm từ",
+   "vi": "trải từ … đến …",
+   "note": "Liệt kê phạm vi rộng; trong câu hay dùng dạng rút gọn ranging from … to … sau danh từ.",
+   "ex": "Price increases ranged from 3% for food to 12% for housing.",
+   "exVi": "Mức tăng giá trải từ 3% với thực phẩm đến 12% với nhà ở."
+  },
+  {
+   "t": "for its part",
+   "k": "Cụm từ",
+   "vi": "về phần mình",
+   "note": "Đưa ra hành động/quan điểm của một bên khác trong cùng sự việc; với người dùng for his/her part.",
+   "ex": "The central bank, for its part, kept interest rates unchanged.",
+   "exVi": "Về phần mình, ngân hàng trung ương giữ nguyên lãi suất."
+  }
+ ]
+}
