@@ -540,7 +540,10 @@ const isSolid=n=>n&&n.nodeType===1&&!isGap(n)&&(/^(DIV|FIGURE|DETAILS|TABLE|HR)$
 let gapT=0;
 function mkGap(){const g=document.createElement("div");g.setAttribute("data-gap","1");g.contentEditable="false";g.innerHTML='<button type="button" tabindex="-1" title="Chèn một dòng trống vào đây (hoặc đặt con trỏ trong khối rồi bấm Ctrl+Enter)"><span>＋ Chèn dòng</span></button>';return g}
 function syncGaps(){const doc=$("doc");if(!editing){doc.querySelectorAll("[data-gap]").forEach(x=>x.remove());return}
-  doc.querySelectorAll("[data-gap]").forEach(g=>{const P=g.parentElement;if(!(P===doc||P.matches(GAP_BOX)||P.matches(".fx"))||isGap(g.previousElementSibling))g.remove()});
+  doc.querySelectorAll("[data-gap]").forEach(g=>{const P=g.parentElement;const chipN=x=>x&&x.matches&&x.matches("span.mchip.mdisp");
+    if(P.matches("p,li")?!(chipN(g.previousElementSibling)||chipN(g.nextElementSibling)):!(P===doc||P.matches(GAP_BOX)||P.matches(".fx"))||isGap(g.previousElementSibling))g.remove()});
+  /* Công thức nằm trong một đoạn chữ (vd ô ghi nhớ): có nút chèn dòng trên/giữa/dưới mỗi công thức */
+  doc.querySelectorAll("p>span.mchip.mdisp,li>span.mchip.mdisp").forEach(c=>{if(!isGap(c.previousElementSibling))c.before(mkGap());if(!isGap(c.nextElementSibling))c.after(mkGap())});
   /* Giữa 2 công thức trong cùng 1 khung công thức: cũng có nút chèn dòng (bấm sẽ tách khung ra) */
   doc.querySelectorAll(".fx").forEach(F=>{const els=[...F.children].filter(k=>!isGap(k));
     els.forEach((k,i)=>{const b=k.previousElementSibling,has=isGap(b),need=i>0&&isSolid(k)&&isSolid(els[i-1]);if(need&&!has)k.before(mkGap());else if(!need&&has)b.remove()});
@@ -565,7 +568,12 @@ function gapNear(){const doc=$("doc");doc.querySelectorAll("[data-gap].near").fo
   for(let x=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement;x&&x!==doc;x=x.parentElement){
     if(isGap(x.previousElementSibling))x.previousElementSibling.classList.add("near");if(isGap(x.nextElementSibling))x.nextElementSibling.classList.add("near")}}
 document.addEventListener("selectionchange",()=>{if(editing)gapNear()});
-$("doc").addEventListener("click",e=>{if(!editing)return;const bt=e.target.closest("[data-gap] button");if(!bt)return;e.preventDefault();const g=bt.parentElement;if(g.parentElement.matches(".fx")){fxGapLine(g);return}newLine(g,true);g.remove()});
+$("doc").addEventListener("click",e=>{if(!editing)return;const bt=e.target.closest("[data-gap] button");if(!bt)return;e.preventDefault();const g=bt.parentElement;if(g.parentElement.matches(".fx")){fxGapLine(g);return}if(g.parentElement.matches("p,li")){paraGapLine(g);return}newLine(g,true);g.remove()});
+function paraGapLine(g){const P=g.parentElement,tag=P.tagName,doc=$("doc");clearTimeout(uT);snapNow();
+  const has=x=>[...x.childNodes].some(k=>k.nodeType===3?k.textContent.replace(/[\s\u00a0\u200b]/g,""):k.nodeType===1&&!isGap(k)&&k.tagName!=="BR");
+  const aft=document.createElement(tag);for(let n=g.nextSibling;n;){const nx=n.nextSibling;aft.append(n);n=nx}g.remove();
+  const line=document.createElement(tag);line.append(document.createElement("br"));P.after(line);if(has(aft))line.after(aft);if(!has(P))P.remove();
+  doc.focus();const r=document.createRange();r.setStart(line,0);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);syncGaps();doc.dispatchEvent(new Event("input"))}
 function fxGapLine(g){const b=g.parentElement,cap=fxCap(b),nb=document.createElement("div");nb.className="fx";clearTimeout(uT);snapNow();
   for(let n=g.nextSibling;n;){const nx=n.nextSibling;if(n!==cap)nb.append(n);n=nx}g.remove();nb.append(cap||document.createElement("p"));b.append(document.createElement("p"));b.after(nb);newLine(nb,true);syncGaps()}
 /* Giữ vùng chữ đang chọn khi bấm nút trên thanh công cụ (điện thoại / iPad hay làm mất vùng chọn khi chạm nút) */
