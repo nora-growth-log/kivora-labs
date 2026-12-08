@@ -123,11 +123,9 @@ body.rzing,body.rzing *{user-select:none;-webkit-user-select:none}
 .doc .def>p:first-child>b:first-child{color:var(--lavD)}
 .doc .ex{background:#F8FDFA;border-left:5px solid var(--mintD);border-radius:10px;padding:10px 16px;margin:12px 0}
 .doc .ex.bl{background:#fff;border:2px solid var(--line);border-radius:12px;margin:8px 0;padding:0 0 8px}.doc .ex.bl.fold{padding:0}
-.doc .ex.bl .blh{cursor:pointer;user-select:none;margin:0;padding:10px 14px 10px 40px;font-weight:800;position:relative;border-bottom:2px dashed var(--line);margin-bottom:8px}
-.doc .ex.bl .blh::before{content:"❓";position:absolute;left:12px;top:10px}
+.doc .ex.bl .blh{cursor:pointer;user-select:none;margin:0;padding:10px 14px;font-weight:800;position:relative;border-bottom:2px dashed var(--line);margin-bottom:8px}
 .doc .ex.bl.fold .blh{border-bottom:0;margin-bottom:0}.doc .ex.bl.fold>:not(.blh){display:none}
 .doc .ex.bl>:not(.blh){margin-left:14px;margin-right:14px}
-.doc .ex.bl.done .blh::after{content:" ✓ đã làm";font-size:12px;font-weight:700;color:var(--mintD)}
 .doc .event{background:#FFFBF7;border-left:5px solid var(--peachD);border-radius:10px;padding:10px 16px;margin:12px 0}
 .doc .fx{background:#FAFCFF;border:1.5px solid #E6F0FD;border-radius:12px;padding:10px 14px;margin:12px 0;overflow-x:auto}
 .doc .fx p{font-size:14px;color:var(--soft);margin:4px 0 0}
@@ -445,7 +443,7 @@ function abcify(doc){const RX=/^(\s*)(\(?(?:[a-zđ]|\d{1,2}|[ivx]{1,4})\)|\d{1,2
 /* Ô ✍️ Bài làm: khi xem chỉ hiện dòng tiêu đề, bấm vào mới mở đầy đủ (không lưu vào bài) */
 function foldWork(doc){doc.querySelectorAll(".ex").forEach(x=>{const h=x.firstElementChild;if(!h||!/^\s*(✍️\s*)?Bài làm/i.test(h.textContent))return;
   const has=[...x.children].slice(1).some(cellHas)||h.textContent.replace(/^\s*(✍️\s*)?Bài làm\s*:?/i,"").replace(/\u00a0/g," ").trim()!=="";
-  x.classList.add("bl","fold");x.classList.toggle("done",has);h.classList.add("blh");h.tabIndex=0;h.setAttribute("role","button");h.setAttribute("aria-expanded","false")})}
+  {const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());)if(/Bài làm\s*:/i.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(/(Bài làm)\s*:/i,"$1");break}}x.classList.add("bl","fold");x.classList.toggle("done",has);h.classList.add("blh");h.tabIndex=0;h.setAttribute("role","button");h.setAttribute("aria-expanded","false")})}
 function renderLesson(){const l=lessons[cur];if(!l)return;
   $("ttl").textContent=l.title;$("ttl").contentEditable=editing?"plaintext-only":"false";
   if(editing&&$("ttl").contentEditable!=="plaintext-only")$("ttl").contentEditable="true";
