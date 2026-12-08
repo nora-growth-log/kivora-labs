@@ -50,6 +50,9 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.2}
 .card:hover{border-color:#d9c6f0}
 .card b{font:700 19px/1.25 "Baloo 2",Nunito,sans-serif}
 .card small{color:var(--soft);font-size:13px}
+.chcard{min-height:0;gap:4px;padding:14px 18px}
+.chcard .chl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.chcard b{font-size:18px}
 .subjcard{min-height:110px;background:linear-gradient(135deg,#fff 60%,#F7F2FD)}
 .subjcard b{font-size:22px;color:var(--lavD)}
 .subjhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
@@ -329,8 +332,10 @@ function renderLib(){const q=$("q").value.trim().toLowerCase();const norm=s=>s.n
   const by={};for(const [id,l] of arr)(by[l.subject||NOSUB]||(by[l.subject||NOSUB]=[])).push([id,l]);
   const subs=Object.keys(by).sort((a,b)=>a===NOSUB?1:b===NOSUB?-1:a.localeCompare(b,"vi"));
   const cmp=(a,b)=>a[1].title.localeCompare(b[1].title,"vi",{numeric:true});
-  const card=([id,l])=>{const n=(l.html.match(/<h2/g)||[]).length,qn=(l.html.match(/<details/g)||[]).length;
-    return `<button class="card" data-open="${esc(id)}"><b>${esc(l.title)}</b><small>${n?n+" phần":""}${n&&qn?" · ":""}${qn?qn+" câu hỏi ôn tập":""}</small><small>Sửa lần cuối ${new Date(l.updated||l.created||Date.now()).toLocaleDateString("vi-VN")}</small></button>`};
+  const card=([id,l])=>{
+    const m=String(l.title||"").match(/^\s*(chương|chapter|ch\.?)\s*(\d+[a-z]?)\s*[–—\-:.]?\s*(.*)$/i);
+    const lab=m?"Chương "+m[2]:"",name=m&&m[3]?m[3]:l.title;
+    return `<button class="card chcard" data-open="${esc(id)}">${lab?`<span class="chl">${esc(lab)}</span>`:""}<b>${esc(name)}</b></button>`};
   const empty=`<div class="empty">${q?"Không tìm thấy bài nào.":"Vault chưa có bài nào. Bấm <b>+ Bài mới</b>, hoặc ⋯ → <b>Nhập từ sổ sơ đồ tư duy cũ</b>."}</div>`;
   /* cấp 2: các chương của một môn */
   if(curSub){const list=(by[curSub]||[]).sort(cmp);
