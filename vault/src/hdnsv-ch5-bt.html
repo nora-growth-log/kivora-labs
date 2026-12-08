@@ -1,0 +1,172 @@
+<p class="intro">Phần này dùng để luyện tập: <b>30 bài tập cuối chương 5</b> (Net Present Value and Other Investment Rules), chia theo mức <b>cơ bản (1–8)</b>, <b>trung bình (9–21)</b> và <b>nâng cao (22–30)</b>. Mỗi bài có đề đã dịch, ô <b>✍️ Bài làm</b> để trống cho bạn tự giải, mục <b>💡 Gợi ý</b> chỉ ra công thức và mục cần xem lại, và mục <b>✅ Lời giải</b> để đối chiếu. Không gồm bài Excel Master It! và tình huống Bullock Gold Mining (yêu cầu lập bảng tính).</p>
+
+<h2>Tổng quan</h2>
+<table class="tb"><thead><tr><th>Nhóm</th><th>Bài</th><th>Xem lại</th></tr></thead><tbody>
+<tr><td>Thời gian thu hồi vốn, có chiết khấu</td><td>1 – 4, 23</td><td>Mục 5.2, 5.3</td></tr>
+<tr><td>IRR và các vấn đề của IRR</td><td>5, 6, 10, 13, 22, 24, 26, 28, 30</td><td>Mục 5.4, 5.5</td></tr>
+<tr><td>PI và vốn giới hạn</td><td>7, 8, 12, 15, 17</td><td>Mục 5.6</td></tr>
+<tr><td>So sánh tiêu chí, IRR tăng thêm</td><td>9, 11, 14, 16, 18, 19, 29</td><td>Mục 5.5 (quy mô, thời điểm)</td></tr>
+<tr><td>MIRR</td><td>20, 21, 27</td><td>Mục 5.5 (MIRR)</td></tr>
+<tr><td>Dòng tiền vô hạn tăng trưởng</td><td>25, 28</td><td>Chương 4</td></tr>
+</tbody></table>
+
+<h2>A. Cơ bản (bài 1 – 8)</h2>
+<h3>Bài 1 – Thời gian thu hồi vốn và NPV (Janina)</h3>
+<p>Janina có hai dự án loại trừ lẫn nhau:</p><table class="tb num"><thead><tr><th>Năm</th><th>Dự án A</th><th>Dự án B</th></tr></thead><tbody><tr><td>0</td><td>−20.000</td><td>−23.000</td></tr><tr><td>1</td><td>15.200</td><td>14.300</td></tr><tr><td>2</td><td>5.900</td><td>8.100</td></tr><tr><td>3</td><td>2.100</td><td>7.100</td></tr></tbody></table><p>a. Mốc thu hồi vốn chuẩn là 2 năm. Chọn dự án nào?<br>b. Dùng NPV với suất chiết khấu 15%. Chọn dự án nào?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Cộng dồn dòng tiền đến khi bằng vốn, nội suy phần lẻ (mục 5.2). NPV = −C₀ + Σ Cₜ/1,15ᵗ (mục 5.1).</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> A: sau năm 1 còn thiếu 4.800; PP = 1 + 4.800/5.900 = <b>1,81 năm</b>. B: sau năm 2 cộng dồn = −600; PP = 2 + 600/7.100 = <b>2,08 năm</b>. Theo mốc 2 năm → <b>chọn A</b>.</p><p><b>b.</b> NPVₐ = −20.000 + 15.200/1,15 + 5.900/1,15² + 2.100/1,15³ = <b>−940,58</b>. NPV_b = −23.000 + 14.300/1,15 + 8.100/1,15² + 7.100/1,15³ = <b>227,91</b> → <b>chọn B</b>. Hai tiêu chí cho kết luận khác nhau vì PP bỏ qua dòng tiền năm 3 lớn của B.</p></div></details>
+<h3>Bài 2 – Thời gian thu hồi vốn với dòng tiền đều</h3>
+<p>Dự án thu 835 USD/năm trong 8 năm. Tính PP nếu chi phí ban đầu là 1.900; 3.600; 7.400 USD.</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Dòng tiền đều: PP = Vốn / dòng tiền năm. Kiểm tra xem có vượt 8 năm không.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><ul><li>1.900/835 = <b>2,28 năm</b></li><li>3.600/835 = <b>4,31 năm</b></li><li>7.400/835 = <b>8,86 năm</b> &gt; 8 năm → dự án <b>không bao giờ hoàn vốn</b> (tổng thu chỉ 6.680).</li></ul></div></details>
+<h3>Bài 3 – Thời gian thu hồi vốn có chiết khấu</h3>
+<p>Dòng tiền vào 4 năm: 2.800; 3.700; 5.100; 4.300 USD; suất chiết khấu 9%. Tính DPP nếu chi phí ban đầu là 5.200; 6.400; 10.400 USD.</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Chiết khấu từng dòng tiền, cộng dồn, nội suy (mục 5.3).</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><table class="tb num"><thead><tr><th>Năm</th><th>Dòng tiền</th><th>PV @9%</th><th>PV cộng dồn</th></tr></thead><tbody><tr><td>1</td><td>2.800</td><td>2.568,81</td><td>2.568,81</td></tr><tr><td>2</td><td>3.700</td><td>3.114,21</td><td>5.683,02</td></tr><tr><td>3</td><td>5.100</td><td>3.938,13</td><td>9.621,15</td></tr><tr><td>4</td><td>4.300</td><td>3.046,22</td><td>12.667,37</td></tr></tbody></table><ul><li>5.200: DPP = 1 + (5.200 − 2.568,81)/3.114,21 = <b>1,84 năm</b></li><li>6.400: DPP = 2 + (6.400 − 5.683,02)/3.938,13 = <b>2,18 năm</b></li><li>10.400: DPP = 3 + (10.400 − 9.621,15)/3.046,22 = <b>3,26 năm</b></li></ul></div></details>
+<h3>Bài 4 – DPP với các suất chiết khấu khác nhau</h3>
+<p>Dự án chi 19.000 USD, thu 5.100 USD/năm trong 6 năm. Tính DPP khi suất chiết khấu là 0%, 5%, 19%.</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>r = 0 thì DPP = PP. Với r = 19%, kiểm tra tổng PV cả 6 năm có đủ 19.000 không.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><ul><li><b>0%:</b> 19.000/5.100 = <b>3,73 năm</b>.</li><li><b>5%:</b> PV cộng dồn đến năm 4 = 18.084,35; năm 5 có PV 3.995,99 → DPP = 4 + (19.000 − 18.084,35)/3.995,99 = <b>4,23 năm</b>.</li><li><b>19%:</b> PV cả 6 năm = 5.100 × PVIFA(19%, 6) = 5.100 × 3,4098 = 17.389,86 &lt; 19.000 → <b>không bao giờ hoàn vốn</b> có chiết khấu.</li></ul></div></details>
+<h3>Bài 5 – Tính IRR</h3>
+<p>Doanh nghiệp dùng quy tắc IRR, lợi suất yêu cầu 14%. Có nên nhận dự án sau?</p><table class="tb num"><thead><tr><th>Năm</th><th>Dòng tiền</th></tr></thead><tbody><tr><td>0</td><td>−41.000</td></tr><tr><td>1</td><td>20.000</td></tr><tr><td>2</td><td>23.000</td></tr><tr><td>3</td><td>14.000</td></tr></tbody></table>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Dòng tiền quy ước (âm rồi dương) → 1 IRR, nhận nếu IRR &gt; r (mục 5.4).</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p>Giải 0 = −41.000 + 20.000/(1+IRR) + 23.000/(1+IRR)² + 14.000/(1+IRR)³ → <b>IRR ≈ 19,58%</b> &gt; 14% → <b>nhận</b>. Kiểm tra: NPV@14% = 3.691,21 &gt; 0.</p></div></details>
+<h3>Bài 6 – Tính IRR của hai dự án</h3>
+<p>Tính IRR của hai dự án:</p><table class="tb num"><thead><tr><th>Năm</th><th>Dự án A</th><th>Dự án B</th></tr></thead><tbody><tr><td>0</td><td>−8.500</td><td>−4.870</td></tr><tr><td>1</td><td>4.250</td><td>2.360</td></tr><tr><td>2</td><td>3.860</td><td>2.530</td></tr><tr><td>3</td><td>2.890</td><td>1.920</td></tr></tbody></table>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Thử – sai hoặc dùng máy tính tài chính để tìm r làm NPV = 0.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p>IRRₐ ≈ <b>15,11%</b>; IRR_b ≈ <b>19,52%</b>.</p></div></details>
+<h3>Bài 7 – Chỉ số khả năng sinh lời (Vince)</h3>
+<p>Vince mở tiệm tự phục vụ chăm sóc thú cưng: thiết bị 365.000 USD trả ngay; dòng tiền sau thuế 79.000 USD/năm trong 7 năm (dòng đầu ở cuối năm 1). Lợi suất yêu cầu 13%. Tính PI. Có nên nhận?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>PI = PV dòng tiền sau đầu tư / vốn ban đầu (mục 5.6). Dòng tiền đều → dùng PVIFA.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p>PV = 79.000 × PVIFA(13%, 7) = 79.000 × 4,4226 = 349.386,23.</p><p>PI = 349.386,23/365.000 = <b>0,957</b> &lt; 1 → <b>không nhận</b> (NPV = −15.613,78).</p></div></details>
+<h3>Bài 8 – PI của hai dự án độc lập</h3>
+<p>Hai dự án độc lập, suất chiết khấu 8,5%:</p><table class="tb num"><thead><tr><th>Năm</th><th>Alpha</th><th>Beta</th></tr></thead><tbody><tr><td>0</td><td>−3.700</td><td>−4.300</td></tr><tr><td>1</td><td>1.900</td><td>1.500</td></tr><tr><td>2</td><td>1.800</td><td>3.100</td></tr><tr><td>3</td><td>1.400</td><td>2.400</td></tr></tbody></table><p>a. Tính PI mỗi dự án. b. Theo quy tắc PI, nhận dự án nào?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Dự án độc lập: nhận mọi dự án có PI &gt; 1.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> PV Alpha = 4.376,24 → PI = 4.376,24/3.700 = <b>1,183</b>. PV Beta = 5.894,78 → PI = 5.894,78/4.300 = <b>1,371</b>.</p><p><b>b.</b> Cả hai PI &gt; 1 và độc lập → <b>nhận cả hai</b>.</p></div></details>
+<h2>B. Trung bình (bài 9 – 21)</h2>
+<h3>Bài 9 – Trực giác về dòng tiền</h3>
+<p>Dự án có chi phí ban đầu I, lợi suất yêu cầu R, trả C mỗi năm trong N năm.</p><p>a. Tìm C theo I và N để PP đúng bằng đời dự án.<br>b. Tìm C theo I, N, R để dự án có lãi theo quy tắc NPV.<br>c. Tìm C theo I, N, R để tỷ số lợi ích/chi phí bằng 2.</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Viết NPV = −I + C × PVIFA(R, N); PI = C × PVIFA / I.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> C × N = I → <b>C = I/N</b>.</p><p><b>b.</b> NPV &gt; 0 ⇔ C × PVIFA(R, N) &gt; I ⇔ <b>C &gt; I × R / [1 − (1+R)⁻ᴺ]</b>.</p><p><b>c.</b> C × PVIFA(R, N) = 2I ⇔ <b>C = 2I × R / [1 − (1+R)⁻ᴺ]</b>.</p></div></details>
+<h3>Bài 10 – Vấn đề của IRR – dòng tiền vào trước</h3>
+<p>Dự án có dòng tiền:</p><table class="tb num"><thead><tr><th>Năm</th><th>Dòng tiền</th></tr></thead><tbody><tr><td>0</td><td>9.800</td></tr><tr><td>1</td><td>−4.300</td></tr><tr><td>2</td><td>−3.300</td></tr><tr><td>3</td><td>−2.500</td></tr><tr><td>4</td><td>−2.300</td></tr></tbody></table><p>a. IRR? b. r = 10% có nhận không? c. r = 20% có nhận không? d. NPV ở 10% và 20%? e. Quyết định theo NPV có khớp IRR không?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Dòng đầu dương, sau âm → dự án dạng tài trợ, quy tắc IRR đảo ngược (mục 5.5).</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> IRR ≈ <b>11,51%</b>.</p><p><b>b.</b> Dự án tài trợ: nhận khi IRR &lt; r. 11,51% &gt; 10% → <b>không nhận</b>.</p><p><b>c.</b> 11,51% &lt; 20% → <b>nhận</b>.</p><p><b>d.</b> NPV@10% = <b>−285,58</b>; NPV@20% = <b>1.369,06</b>.</p><p><b>e.</b> Có: NPV âm ở 10% (bỏ), dương ở 20% (nhận) – khớp quy tắc IRR đảo ngược.</p></div></details>
+<h3>Bài 11 – NPV và IRR (Bahamas Recreation)</h3>
+<p>Hai dự án loại trừ lẫn nhau, lợi suất yêu cầu 14%:</p><table class="tb num"><thead><tr><th>Năm</th><th>Câu cá biển sâu</th><th>Tàu ngầm mới</th></tr></thead><tbody><tr><td>0</td><td>−875.000</td><td>−1.650.000</td></tr><tr><td>1</td><td>330.000</td><td>890.000</td></tr><tr><td>2</td><td>480.000</td><td>730.000</td></tr><tr><td>3</td><td>440.000</td><td>590.000</td></tr></tbody></table><p>a. Chọn theo IRR cao hơn? b. Chọn theo IRR tăng thêm? c. Chọn theo NPV, có khớp IRR tăng thêm không?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>IRR tăng thêm: lấy dự án lớn trừ dự án nhỏ (mục 5.5, vấn đề quy mô).</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> IRR câu cá = 19,16%; IRR tàu ngầm = 17,50% → theo IRR chọn <b>câu cá</b>.</p><p><b>b.</b> Tàu ngầm − câu cá = (−775.000; 560.000; 250.000; 150.000) → IRR tăng thêm ≈ 14,96% &gt; 14% → <b>chọn tàu ngầm</b>.</p><p><b>c.</b> NPV câu cá = 80.805,57; NPV tàu ngầm = 90.646,24 → <b>chọn tàu ngầm</b>, khớp IRR tăng thêm (NPV tăng thêm = 9.840,68 &gt; 0).</p></div></details>
+<h3>Bài 12 – Vấn đề của PI (Symon’s Sausage)</h3>
+<p>Hai dự án thiết kế loại trừ lẫn nhau, r = 10%:</p><table class="tb num"><thead><tr><th>Năm</th><th>Dự án I</th><th>Dự án II</th></tr></thead><tbody><tr><td>0</td><td>−65.000</td><td>−49.800</td></tr><tr><td>1</td><td>31.500</td><td>24.900</td></tr><tr><td>2</td><td>31.500</td><td>24.900</td></tr><tr><td>3</td><td>31.500</td><td>24.900</td></tr></tbody></table><p>a. Theo PI chọn dự án nào? b. Theo NPV? c. Vì sao khác nhau?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>PVIFA(10%, 3) = 2,48685. Nhớ vấn đề quy mô của PI (mục 5.6).</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> PI I = 31.500 × 2,48685/65.000 = <b>1,205</b>; PI II = 24.900 × 2,48685/49.800 = <b>1,243</b> → chọn <b>II</b>.</p><p><b>b.</b> NPV I = <b>13.335,84</b>; NPV II = <b>12.122,61</b> → chọn <b>I</b>.</p><p><b>c.</b> PI là tỷ số nên bỏ qua quy mô: II nhỏ hơn nên PI cao hơn dù NPV thấp hơn. PI tăng thêm (I − II) = 6.600 × 2,48685/15.200 = 1,08 &gt; 1 → chọn I, khớp NPV.</p></div></details>
+<h3>Bài 13 – Vấn đề của IRR (Howell Petroleum)</h3>
+<p>Dự án phát điện: năm 0: −52.000.000; năm 1: 74.000.000; năm 2: −12.000.000.</p><p>a. Lợi suất yêu cầu 12%, có nên nhận? b. Tính IRR. Có bao nhiêu IRR? Theo quy tắc IRR có nên nhận? Chuyện gì đang xảy ra?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Dòng tiền đổi dấu 2 lần → có thể có 2 IRR; khi đó dùng NPV.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> NPV@12% = −52 + 74/1,12 − 12/1,12² = <b>4,505 triệu USD</b> &gt; 0 → <b>nhận</b>.</p><p><b>b.</b> Đặt x = 1 + IRR: −52x² + 74x − 12 = 0 → x = 1,2364 hoặc 0,1866 → IRR = <b>23,64%</b> và <b>−81,34%</b>. Dòng tiền đổi dấu 2 lần nên có 2 IRR; quy tắc IRR không dùng được. Nghiệm âm vô nghĩa về kinh tế; dựa vào NPV để nhận dự án.</p></div></details>
+<h3>Bài 14 – So sánh các tiêu chí (Wii Brothers)</h3>
+<p>Trò chơi dạng bàn cờ hoặc DVD (chỉ chọn một), r = 10%:</p><table class="tb num"><thead><tr><th>Năm</th><th>Bàn cờ</th><th>DVD</th></tr></thead><tbody><tr><td>0</td><td>−750</td><td>−1.500</td></tr><tr><td>1</td><td>640</td><td>1.180</td></tr><tr><td>2</td><td>480</td><td>670</td></tr><tr><td>3</td><td>80</td><td>320</td></tr></tbody></table><p>Chọn dự án theo: a. PP; b. NPV; c. IRR; d. IRR tăng thêm.</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Dự án loại trừ có quy mô khác nhau → IRR trực tiếp dễ sai (mục 5.5).</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> PP bàn cờ = 1 + 110/480 = 1,23 năm; DVD = 1 + 320/670 = 1,48 năm → <b>bàn cờ</b>.</p><p><b>b.</b> NPV bàn cờ = 288,62; DVD = 366,87 → <b>DVD</b>.</p><p><b>c.</b> IRR bàn cờ = 37,51%; DVD = 27,04% → <b>bàn cờ</b>.</p><p><b>d.</b> DVD − bàn cờ = (−750; 540; 190; 240) → IRR tăng thêm = 17,02% &gt; 10% → <b>DVD</b>, khớp NPV.</p></div></details>
+<h3>Bài 15 – PI và NPV với vốn giới hạn (Hanmi)</h3>
+<p>Ba dự án độc lập (triệu USD), r = 10%, chỉ có 43 triệu để đầu tư năm nay:</p><table class="tb num"><thead><tr><th>Năm</th><th>CDMA</th><th>G4</th><th>Wi-Fi</th></tr></thead><tbody><tr><td>0</td><td>−18</td><td>−25</td><td>−43</td></tr><tr><td>1</td><td>23</td><td>21</td><td>39</td></tr><tr><td>2</td><td>16</td><td>51</td><td>66</td></tr><tr><td>3</td><td>6</td><td>41</td><td>42</td></tr></tbody></table><p>a. Xếp hạng theo PI. b. Xếp hạng theo NPV. c. Khuyến nghị gì cho CEO?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Vốn giới hạn → liệt kê tổ hợp trong 43 triệu, so tổng NPV (mục 5.6).</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> PI: G4 3,68 &gt; Wi-Fi 2,83 &gt; CDMA 2,15.</p><p><b>b.</b> NPV: Wi-Fi 78,56 &gt; G4 67,04 &gt; CDMA 20,64.</p><p><b>c.</b> Tổ hợp vừa 43 triệu: “CDMA + G4” (18 + 25) có NPV 87,68 &gt; “Wi-Fi” 78,56 → <b>chọn CDMA và G4</b>.</p></div></details>
+<h3>Bài 16 – So sánh các tiêu chí (AZ-Motorcars)</h3>
+<p>Hai dự án loại trừ, r = 10%:</p><table class="tb num"><thead><tr><th>Năm</th><th>AZM Mini-SUV</th><th>AZF Full-SUV</th></tr></thead><tbody><tr><td>0</td><td>−675.000</td><td>−930.000</td></tr><tr><td>1</td><td>403.000</td><td>415.000</td></tr><tr><td>2</td><td>274.000</td><td>467.000</td></tr><tr><td>3</td><td>238.000</td><td>319.000</td></tr></tbody></table><p>Chọn theo: a. PP; b. NPV; c. IRR. d. Có cần IRR tăng thêm không? Nếu cần thì tính.</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Nếu NPV và IRR cùng chọn một dự án thì không cần IRR tăng thêm.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> PP Mini = 1 + 272.000/274.000 = 1,99 năm; Full = 2 + 48.000/319.000 = 2,15 năm → <b>Mini</b>.</p><p><b>b.</b> NPV Mini = 96.622,84; Full = 72.892,56 → <b>Mini</b>.</p><p><b>c.</b> IRR Mini = 18,83%; Full = 14,58% → <b>Mini</b>.</p><p><b>d.</b> Không cần vì NPV và IRR đã cùng kết luận. Kiểm tra: Full − Mini = (−255.000; 12.000; 193.000; 81.000), IRR tăng thêm = 5,27% &lt; 10% → vẫn chọn Mini.</p></div></details>
+<h3>Bài 17 – So sánh các tiêu chí (Amaro Canned Fruits)</h3>
+<p>r = 12%/năm:</p><table class="tb num"><thead><tr><th>Năm</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><td>0</td><td>−405.000</td><td>−810.000</td><td>−405.000</td></tr><tr><td>1</td><td>297.000</td><td>540.000</td><td>324.000</td></tr><tr><td>2</td><td>297.000</td><td>540.000</td><td>243.000</td></tr></tbody></table><p>a. Tính PI. b. Tính NPV. c. Ba dự án độc lập, theo PI nhận dự án nào? d. Loại trừ lẫn nhau, theo PI chọn gì? e. Ngân sách 810.000, dự án không chia nhỏ được, chọn gì?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Loại trừ → dùng PI tăng thêm; ngân sách → so tổ hợp.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> PI A = 1,239; B = 1,127; C = 1,193.</p><p><b>b.</b> NPV A = 96.945,15; B = 102.627,55; C = 78.003,83.</p><p><b>c.</b> Cả ba PI &gt; 1 → <b>nhận cả ba</b>.</p><p><b>d.</b> Không so trực tiếp PI. So A với C (cùng vốn): NPV A lớn hơn. B − A = (−405.000; 243.000; 243.000): PI tăng thêm = 410.682,40/405.000 = 1,014 &gt; 1 → <b>chọn B</b> (khớp NPV lớn nhất).</p><p><b>e.</b> Tổ hợp A + C (810.000) có NPV 174.948,98 &gt; B 102.627,55 → <b>chọn A và C</b>.</p></div></details>
+<h3>Bài 18 – So sánh các tiêu chí (Tokyo Rubber)</h3>
+<p>Hai dự án loại trừ, r = 8%:</p><table class="tb num"><thead><tr><th>Năm</th><th>Dry Prepreg</th><th>Solvent Prepreg</th></tr></thead><tbody><tr><td>0</td><td>−1.800.000</td><td>−715.000</td></tr><tr><td>1</td><td>1.080.000</td><td>380.000</td></tr><tr><td>2</td><td>840.000</td><td>627.000</td></tr><tr><td>3</td><td>870.000</td><td>396.000</td></tr></tbody></table><p>Chọn theo: a. PP; b. NPV; c. IRR. d. Cần IRR tăng thêm không? Nếu cần thì tính.</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>NPV và IRR mâu thuẫn → cần IRR tăng thêm.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> PP Dry = 1 + 720.000/840.000 = 1,86 năm; Solvent = 1 + 335.000/627.000 = 1,53 năm → <b>Solvent</b>.</p><p><b>b.</b> NPV Dry = 610.798,66; Solvent = 488.760,86 → <b>Dry</b>.</p><p><b>c.</b> IRR Dry = 26,84%; Solvent = 42,20% → <b>Solvent</b>.</p><p><b>d.</b> Cần, vì NPV và IRR mâu thuẫn. Dry − Solvent = (−1.085.000; 700.000; 213.000; 474.000) → IRR tăng thêm = 14,78% &gt; 8% → <b>chọn Dry</b>, khớp NPV.</p></div></details>
+<h3>Bài 19 – So sánh các tiêu chí (Nagano Golf)</h3>
+<p>Hai dự án loại trừ, r = 15%. NP-30: đầu tư 675.000, thu đều 224.000/năm năm 1–5. NX-20: đầu tư 430.000, năm 1 thu 125.000, tăng 10%/năm đến năm 5.</p><table class="tb num"><thead><tr><th>Năm</th><th>NP-30</th><th>NX-20</th></tr></thead><tbody><tr><td>0</td><td>−675.000</td><td>−430.000</td></tr><tr><td>1</td><td>224.000</td><td>125.000</td></tr><tr><td>2</td><td>224.000</td><td>137.500</td></tr><tr><td>3</td><td>224.000</td><td>151.250</td></tr><tr><td>4</td><td>224.000</td><td>166.375</td></tr><tr><td>5</td><td>224.000</td><td>183.013</td></tr></tbody></table><p>Điền bảng PP, IRR, PI, NPV và hàm ý.</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>IRR và PI có thể chọn dự án nhỏ hơn; quyết định cuối cùng theo NPV.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><table class="tb num"><thead><tr><th>Tiêu chí</th><th>NP-30</th><th>NX-20</th><th>Hàm ý</th></tr></thead><tbody><tr><td>PP</td><td>3,01 năm</td><td>3,10 năm</td><td>NP-30</td></tr><tr><td>IRR</td><td>19,66%</td><td>21,08%</td><td>NX-20</td></tr><tr><td>PI</td><td>1,112</td><td>1,159</td><td>NX-20</td></tr><tr><td>NPV</td><td>75.882,74</td><td>68.229,74</td><td>NP-30</td></tr></tbody></table><p>IRR tăng thêm (NP-30 − NX-20) = 16,52% &gt; 15% và NPV tăng thêm = 7.653 &gt; 0 → <b>chọn NP-30</b>. IRR và PI chọn sai do vấn đề quy mô.</p></div></details>
+<h3>Bài 20 – MIRR (Duo Corp.)</h3>
+<p>Dự án: (−53.000; 16.700; 21.900; 27.300; 20.400; −8.600). Suất chiết khấu 10%. Tính MIRR theo cả ba cách.</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Cách 1: chiết khấu dòng âm về năm 0. Cách 2: gộp lãi mọi dòng (trừ năm 0) về năm 5. Cách 3: dòng âm về năm 0, dòng dương về năm 5 (mục 5.5).</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>Chiết khấu:</b> năm 0 = −53.000 − 8.600/1,1⁵ = −58.339,92; dòng năm 1–4 giữ nguyên, năm 5 = 0 → MIRR = <b>16,89%</b>.</p><p><b>Tái đầu tư:</b> FV năm 5 = 16.700 × 1,1⁴ + 21.900 × 1,1³ + 27.300 × 1,1² + 20.400 × 1,1 − 8.600 = 100.472,37 → 53.000 × (1 + MIRR)⁵ = 100.472,37 → MIRR = <b>13,65%</b>.</p><p><b>Kết hợp:</b> năm 0 = −58.339,92; năm 5 = 109.072,37 → MIRR = <b>13,33%</b>.</p></div></details>
+<h3>Bài 21 – MIRR với hai mức lãi suất</h3>
+<p>Như bài 20 nhưng suất chiết khấu 11% và suất tái đầu tư 8%. Tính MIRR theo ba cách.</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Dòng âm chiết khấu ở 11%; gộp lãi dòng tiền ở 8%.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>Chiết khấu:</b> năm 0 = −53.000 − 8.600/1,11⁵ = −58.103,68 → MIRR = <b>17,08%</b>.</p><p><b>Tái đầu tư:</b> FV năm 5 (8%) = 95.582,58 → (95.582,58/53.000)^(1/5) − 1 = <b>12,52%</b>.</p><p><b>Kết hợp:</b> năm 0 = −58.103,68; FV dòng dương (8%) = 104.182,58 → MIRR = <b>12,39%</b>.</p></div></details>
+<h2>C. Nâng cao (bài 22 – 30)</h2>
+<h3>Bài 22 – NPV và IRR đa trị</h3>
+<p>Dự án chi 75.000 hôm nay, thu 155.000 sau 1 năm, chi 65.000 sau 2 năm. IRR là bao nhiêu? Suất chiết khấu nào cho NPV lớn nhất? Làm sao biết đó là lớn nhất?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Đặt x = 1 + r, giải phương trình bậc 2. NPV lớn nhất khi đạo hàm theo r bằng 0.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p>−75.000x² + 155.000x − 65.000 = 0 → IRR = <b>48,18%</b> và <b>−41,51%</b>.</p><p>dNPV/dr = −155.000/(1+r)² + 130.000/(1+r)³ = 0 → 1 + r = 130.000/155.000 → <b>r = −16,13%</b>, NPV tối đa = 17.403,85.</p><p>Đạo hàm bậc hai tại điểm này âm, nên đó là cực đại (NPV tăng trước rồi giảm).</p></div></details>
+<h3>Bài 23 – Thời gian thu hồi vốn và NPV</h3>
+<p>Khoản đầu tư có PP 7 năm, chi phí 745.000. Lợi suất yêu cầu 11%, dòng tiền quy ước. NPV xấu nhất và tốt nhất là bao nhiêu?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Xấu nhất: tiền về dồn hết vào năm 7 và sau đó không có gì. Tốt nhất: dòng tiền đều 745.000/7 kéo dài mãi.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>Xấu nhất:</b> NPV = −745.000 + 745.000/1,11⁷ = <b>−386.164,48</b>.</p><p><b>Tốt nhất:</b> C = 745.000/7 = 106.428,57 vô hạn → NPV = −745.000 + 106.428,57/0,11 = <b>222.532,47</b>.</p></div></details>
+<h3>Bài 24 – IRR đa trị</h3>
+<p>Dòng tiền: (−3.024; 17.172; −36.420; 34.200; −12.000). Có bao nhiêu IRR (gợi ý: tìm trong khoảng 20%–70%)? Khi nào nên nhận dự án?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Dòng tiền đổi dấu 4 lần → tối đa 4 IRR. Tính NPV giữa các IRR để biết khoảng dương.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p>Có <b>4 IRR: 25%; 33,33%; 42,86%; 66,67%</b>.</p><p>NPV dương khi <b>25% &lt; r &lt; 33,33%</b> hoặc <b>42,86% &lt; r &lt; 66,67%</b> → chỉ nhận khi suất chiết khấu nằm trong hai khoảng này (vd NPV@30% = 0,083; NPV@40% = −0,060; NPV@50% = 0,296).</p></div></details>
+<h3>Bài 25 – Định giá NPV (Yurdone – nghĩa trang)</h3>
+<p>Dự án thu 180.000 năm đầu, tăng 4%/năm mãi mãi; đầu tư ban đầu 2,2 triệu. a. Lợi suất yêu cầu 11%, có nên làm? b. Tăng trưởng bao nhiêu thì hòa vốn?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Dòng tiền vô hạn tăng trưởng: PV = C₁/(r − g) (chương 4).</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> PV = 180.000/(0,11 − 0,04) = 2.571.428,57 → NPV = <b>371.428,57</b> &gt; 0 → nên làm.</p><p><b>b.</b> 2.200.000 = 180.000/(0,11 − g) → g = 0,11 − 0,0818 = <b>2,82%</b>.</p></div></details>
+<h3>Bài 26 – Tính IRR (Utah Mining)</h3>
+<p>Mỏ vàng chi 3,8 triệu, hoạt động 11 năm; năm 1 thu 625.000, tăng 8%/năm trong 10 năm sau; chi phí đóng mỏ 750.000 ở cuối năm 11. a. IRR? b. Lợi suất yêu cầu 13%, có nên mở mỏ?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Lập dòng tiền 11 năm; năm 11 = 625.000 × 1,08¹⁰ − 750.000.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p>Năm 11 = 1.349.328,12 − 750.000 = 599.328,12 (vẫn dương) → dòng tiền chỉ đổi dấu một lần.</p><p><b>a.</b> IRR ≈ <b>17,80%</b>.</p><p><b>b.</b> 17,80% &gt; 13% → <b>nên mở</b> (NPV@13% = 906.316,58).</p></div></details>
+<h3>Bài 27 – NPV và IRR với vốn bị phong tỏa (Erewhon)</h3>
+<p>Dự án: (−1.785.000; 610.000; 707.000; 580.000; 483.000). Chính phủ Erewhon buộc mọi dòng tiền phải gửi lại 1 năm với lãi 4%. Lợi suất yêu cầu 11%. Tính NPV và IRR. IRR đó có phải MIRR không?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Mỗi dòng tiền dời sang năm sau và nhân 1,04.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><table class="tb num"><thead><tr><th>Năm</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>Dòng tiền</td><td>−1.785.000</td><td>0</td><td>634.400</td><td>735.280</td><td>603.200</td><td>502.320</td></tr></tbody></table><p>NPV@11% = <b>−37.027,33</b>; IRR = <b>10,29%</b> &lt; 11% → không nhận.</p><p>Đây <b>không hẳn là MIRR</b>: các dòng tiền chỉ được tái đầu tư 1 năm ở 4% chứ không gộp lãi về cuối dự án; nó là IRR của dòng tiền thực tế công ty nhận được.</p></div></details>
+<h3>Bài 28 – Tính IRR của hai dòng tiền vô hạn</h3>
+<p>Dòng A: 11.600 nhận sau 3 năm, tăng 4%/năm mãi mãi. Dòng B: −13.000 từ năm 2, mãi mãi. Suất chiết khấu 12%. a. PV mỗi dòng? b. Gộp thành dự án C, IRR? c. Quy tắc IRR cho C?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Công thức vô hạn cho PV ở năm trước dòng tiền đầu tiên, rồi chiết khấu về năm 0.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p><b>a.</b> PV A = 11.600/(0,12 − 0,04)/1,12² = <b>115.593,11</b>; PV B = −13.000/0,12/1,12 = <b>−96.726,19</b>.</p><p><b>b.</b> Đặt PV A = PV B ở R: 11.600/[(R − 0,04)(1+R)²] = 13.000/[R(1+R)] → 13.000R² + 880R − 520 = 0 → <b>R = 16,90%</b>.</p><p><b>c.</b> Dòng tiền C: năm 2 = −13.000, năm 3 = −1.400, sau đó dương → âm trước, dương sau (dự án dạng đầu tư) → <b>nhận nếu IRR &gt; r</b>. 16,90% &gt; 12% → nhận (NPV = 18.866,92).</p></div></details>
+<h3>Bài 29 – Dòng tiền tăng thêm (MakeMoney.com)</h3>
+<p>Lợi suất kỳ vọng 12%:</p><table class="tb num"><thead><tr><th>Năm</th><th>Project Million</th><th>Project Billion</th></tr></thead><tbody><tr><td>0</td><td>−1.200</td><td>−I₀</td></tr><tr><td>1</td><td>I₀ + 160</td><td>I₀ + 400</td></tr><tr><td>2</td><td>960</td><td>1.200</td></tr><tr><td>3</td><td>1.200</td><td>1.600</td></tr></tbody></table><p>Với khoảng I₀ nào thì Billion hấp dẫn hơn?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Lập NPV(Billion) − NPV(Million) &gt; 0; phần I₀/1,12 ở năm 1 triệt tiêu.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p>Chênh lệch = −I₀ + 1.200 + 240/1,12 + 240/1,12² + 400/1,12³ = −I₀ + 1.200 + 214,29 + 191,33 + 284,71 &gt; 0 → <b>I₀ &lt; 1.890,32</b> (với I₀ &gt; 0).</p></div></details>
+<h3>Bài 30 – Vấn đề của IRR (Mako Corp.)</h3>
+<p>Dự án: (25.000; −11.000; 7.000). IRR là bao nhiêu? Chuyện gì xảy ra?</p>
+<div class="ex"><p><b>✍️ Bài làm:</b></p><p>&nbsp;</p></div>
+<details class="q"><summary>💡 Gợi ý</summary><div><p>Đặt x = 1/(1+r), giải 7.000x² − 11.000x + 25.000 = 0.</p></div></details>
+<details class="q"><summary>✅ Lời giải</summary><div><p>Biệt thức 11.000² − 4 × 7.000 × 25.000 &lt; 0 → <b>không có IRR</b> (nghiệm phức).</p><p>NPV luôn dương ở mọi suất chiết khấu (vd 21.000 ở 0%; 20.785 ở 10%) → luôn <b>nhận</b> dự án. Đây là trường hợp quy tắc IRR không áp dụng được.</p></div></details>
+
+<h2>⚠️ Lưu ý khi làm bài</h2>
+<ul>
+<li>Bài 17 câu d: sách không nói rõ cách xử lý; lời giải so PI tăng thêm giữa B và A (dự án có NPV lớn nhất trong nhóm cùng vốn).</li>
+<li>Bài 23: giả định “tốt nhất” là dòng tiền đều 745.000/7 kéo dài vô hạn – cách giải thường dùng cho dạng bài này.</li>
+<li>Số liệu được làm tròn 2 chữ số thập phân; IRR tìm bằng thử – sai nên có thể lệch nhẹ ở chữ số cuối.</li>
+</ul>
