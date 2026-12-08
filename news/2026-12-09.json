@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-09",
+ "title": "China's surplus closes in on a record as exports roar",
+ "src": {
+  "name": "AP (via ABC News)",
+  "url": "https://abcnews.com/Business/wireStory/chinas-trade-surplus-edges-closer-years-record-november-138743614"
+ },
+ "en": [
+  "China's export machine kept firing on all cylinders in November, with outbound shipments jumping 30.2% from a year earlier, although the figure came in slightly below analysts' forecasts and cooled from October's 35.2% surge.",
+  "Imports rose even faster, by 41.8%, yet the monthly trade surplus still widened to $117.5 billion from $105.3 billion in October, putting the country on course to eclipse last year's record of nearly $1.2 trillion with roughly $1.16 trillion already banked in the first eleven months.",
+  "Shipments of high-tech goods such as semiconductors and electric vehicles have been doing the heavy lifting, while domestic demand remains in the doldrums, weighed down by a protracted property slump.",
+  "The swelling surplus risks stoking a backlash from trading partners, notably the European Union, and Goldman Sachs chief China economist Hui Shan warned that the pushback is likely to intensify as China's global market share grows, although such measures are more likely to slow export growth than reverse it."
+ ],
+ "vi": [
+  "Cỗ máy xuất khẩu của Trung Quốc tiếp tục chạy hết công suất trong tháng 11, với lượng hàng xuất khẩu tăng vọt 30,2% so với cùng kỳ năm trước, dù con số này thấp hơn đôi chút so với dự báo của giới phân tích và đã hạ nhiệt so với mức tăng vọt 35,2% của tháng 10.",
+  "Nhập khẩu thậm chí còn tăng nhanh hơn, ở mức 41,8%, nhưng thặng dư thương mại trong tháng vẫn nới rộng lên 117,5 tỷ USD từ mức 105,3 tỷ USD của tháng 10, đưa nước này tiến gần tới việc vượt qua kỷ lục gần 1.200 tỷ USD của năm ngoái khi đã thu về khoảng 1.160 tỷ USD trong 11 tháng đầu năm.",
+  "Hàng công nghệ cao như chất bán dẫn và xe điện đang gánh vác phần lớn đà tăng trưởng, trong khi nhu cầu trong nước vẫn ảm đạm, bị kéo lùi bởi cuộc suy thoái bất động sản kéo dài.",
+  "Khoản thặng dư ngày càng phình to có nguy cơ khơi dậy làn sóng phản ứng từ các đối tác thương mại, đặc biệt là Liên minh châu Âu, và bà Hui Shan, kinh tế gia trưởng về Trung Quốc của Goldman Sachs, cảnh báo rằng sự phản kháng nhiều khả năng sẽ gia tăng khi thị phần toàn cầu của Trung Quốc mở rộng, dù các biện pháp như vậy có lẽ chỉ làm chậm đà tăng xuất khẩu chứ khó đảo ngược nó."
+ ],
+ "k": [
+  ["firing on all cylinders", "outbound shipments", "from a year earlier", "came in slightly below analysts' forecasts", "surge"],
+  ["widened", "on course to", "eclipse last year's record", "banked"],
+  ["doing the heavy lifting", "in the doldrums", "weighed down by", "protracted property slump"],
+  ["stoking a backlash", "trading partners", "pushback", "market share"]
+ ],
+ "vocab": [
+  {"t": "fire on all cylinders", "k": "Thành ngữ", "vi": "hoạt động hết công suất, vận hành trơn tru", "note": "Ẩn dụ từ động cơ xe: mọi xi-lanh đều nổ. Hay dùng với nền kinh tế, doanh nghiệp, nhà máy đang chạy rất tốt; thường ở dạng tiếp diễn (be firing on all cylinders).", "ex": "With orders pouring in, the carmaker's factories are firing on all cylinders ahead of the holiday season.", "exVi": "Với đơn hàng đổ về dồn dập, các nhà máy của hãng xe đang chạy hết công suất trước mùa lễ."},
+  {"t": "outbound shipments", "k": "Cụm từ", "vi": "hàng xuất đi, lượng hàng xuất khẩu", "note": "Cách nói khác của exports trong tin thương mại, giúp tránh lặp từ; ngược lại là inbound shipments (hàng nhập về).", "ex": "Outbound shipments of rice fell sharply after the government tightened export rules.", "exVi": "Lượng gạo xuất khẩu giảm mạnh sau khi chính phủ siết quy định xuất khẩu."},
+  {"t": "come in … below forecasts", "k": "Cụm động từ", "vi": "(số liệu) công bố thấp hơn dự báo", "note": "Come in dùng cho số liệu được công bố; đi với above/below/in line with forecasts (cao hơn/thấp hơn/khớp dự báo). Có thể chen trạng từ: came in slightly/well below.", "ex": "Quarterly profit came in well below forecasts, sending the company's shares sharply lower.", "exVi": "Lợi nhuận quý thấp hơn nhiều so với dự báo, khiến cổ phiếu công ty giảm mạnh."},
+  {"t": "widen", "k": "Từ", "vi": "nới rộng, tăng lên (khoảng chênh lệch)", "note": "Dùng cho surplus, deficit, gap, spread khi khoảng cách tăng; ngược lại là narrow (thu hẹp).", "ex": "The current account deficit widened in the third quarter as energy imports rose.", "exVi": "Thâm hụt tài khoản vãng lai nới rộng trong quý 3 khi nhập khẩu năng lượng tăng."},
+  {"t": "on course to …", "k": "Cụm từ", "vi": "đang trên đà, có khả năng đạt tới", "note": "Diễn tả xu hướng hiện tại sẽ dẫn đến kết quả nào đó; tương tự on track to. Theo sau là động từ nguyên mẫu.", "ex": "The economy is on course to grow by more than 7% this year.", "exVi": "Nền kinh tế đang trên đà tăng trưởng hơn 7% trong năm nay."},
+  {"t": "eclipse … record", "k": "Cụm từ", "vi": "vượt qua, xô đổ kỷ lục", "note": "Eclipse nghĩa gốc là 'che khuất' (nhật thực); trong báo chí nghĩa là vượt trội, lấn át. Đồng nghĩa: break/surpass a record.", "ex": "Tourist arrivals are expected to eclipse the pre-pandemic record by the end of the year.", "exVi": "Lượng khách du lịch dự kiến sẽ vượt kỷ lục trước đại dịch vào cuối năm."},
+  {"t": "bank", "k": "Từ", "vi": "thu về, tích lũy được (con số, lợi nhuận)", "note": "Động từ không trang trọng trong báo chí: 'cất vào két', tức đã chắc chắn có được. Hay dùng với profit, gains, surplus.", "ex": "Investors who sold early banked handsome profits before the market turned.", "exVi": "Nhà đầu tư bán sớm đã chốt được khoản lời đậm trước khi thị trường đảo chiều."},
+  {"t": "do the heavy lifting", "k": "Thành ngữ", "vi": "gánh vác phần việc nặng nhất, đóng góp chính", "note": "Chỉ yếu tố/bộ phận đóng góp nhiều nhất cho một kết quả, ví dụ ngành nào kéo tăng trưởng.", "ex": "Consumer spending has been doing the heavy lifting for the economy this year.", "exVi": "Chi tiêu tiêu dùng đã gánh vác phần lớn đà tăng của nền kinh tế năm nay."},
+  {"t": "in the doldrums", "k": "Thành ngữ", "vi": "ảm đạm, trì trệ", "note": "Nguồn gốc từ vùng biển lặng gió khiến tàu buồm đứng yên. Dùng cho thị trường, nhu cầu, ngành kinh doanh kém sôi động kéo dài.", "ex": "The housing market has been in the doldrums since mortgage rates climbed.", "exVi": "Thị trường nhà ở trì trệ kể từ khi lãi suất vay mua nhà tăng."},
+  {"t": "weigh down", "k": "Cụm động từ", "vi": "đè nặng, kéo lùi", "note": "Hay dùng ở bị động: be weighed down by + nguyên nhân. Gần nghĩa với weigh on.", "ex": "Stocks were weighed down by fears of another rate hike.", "exVi": "Cổ phiếu bị kéo lùi bởi lo ngại về một đợt tăng lãi suất nữa."},
+  {"t": "protracted", "k": "Từ", "vi": "kéo dài (lâu hơn mong đợi)", "note": "Tính từ mang sắc thái tiêu cực, thường đi với slump, downturn, negotiations, dispute.", "ex": "A protracted trade dispute could hurt exporters on both sides.", "exVi": "Một cuộc tranh chấp thương mại kéo dài có thể gây thiệt hại cho doanh nghiệp xuất khẩu cả hai phía."},
+  {"t": "stoke a backlash", "k": "Cụm từ", "vi": "khơi dậy làn sóng phản ứng", "note": "Stoke nghĩa gốc là cời lửa; đi với backlash, fears, inflation, tensions để chỉ làm tăng điều tiêu cực. Pushback là từ gần nghĩa với backlash.", "ex": "Plans to raise fuel prices could stoke a backlash from consumers.", "exVi": "Kế hoạch tăng giá nhiên liệu có thể khơi dậy làn sóng phản ứng từ người tiêu dùng."}
+ ]
+}
