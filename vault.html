@@ -54,8 +54,15 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.2}
 .chcard{min-height:0;padding:18px 14px 16px;align-items:center;justify-content:flex-start;text-align:center;gap:6px}
 .chcard .ci{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:27px;margin-bottom:2px;flex:none}
 .chcard .chl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
-.chcard b{font-size:17px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chcard b{font-size:17px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .chcard:hover .ci{transform:scale(1.06)}.chcard .ci{transition:transform .15s}
+.card{position:relative}
+.cedit{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:17px;color:var(--soft);background:#fff;border:1.5px solid var(--line);opacity:0;transition:opacity .15s}
+.card:hover .cedit,.pin:hover .cedit,.cedit:focus-visible{opacity:1}.cedit:hover{color:var(--lavD);border-color:var(--lavD)}
+@media(hover:none){.cedit{opacity:.7}}
+.pin{position:relative;padding-right:52px!important}.pin .cedit{top:50%;transform:translateY(-50%);right:10px}
+.cprev{margin-top:12px;background:var(--bg);border-radius:16px;padding:14px;display:grid;place-items:center}
+.cprev .card{width:250px;pointer-events:none}
 .pins{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .pin{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--mint);border:2px solid #BDEBD5;border-radius:18px;padding:12px 18px;color:var(--mintD);box-shadow:0 4px 0 rgba(42,154,110,.08)}
 .pin:hover{border-color:var(--mintD)}
@@ -341,14 +348,15 @@ function renderLib(){const q=$("q").value.trim().toLowerCase();const norm=s=>s.n
   const by={};for(const [id,l] of arr)(by[l.subject||NOSUB]||(by[l.subject||NOSUB]=[])).push([id,l]);
   const subs=Object.keys(by).sort((a,b)=>a===NOSUB?1:b===NOSUB?-1:a.localeCompare(b,"vi"));
   const cmp=(a,b)=>a[1].title.localeCompare(b[1].title,"vi",{numeric:true});
+  const ED=id=>`<span class="cedit" role="button" tabindex="0" data-cedit="${esc(id)}" title="Sửa cách hiện tên trên thẻ" aria-label="Sửa cách hiện tên trên thẻ"><i class="ti ti-pencil" aria-hidden="true"></i></span>`;
   const CHRE=/^\s*(chương|chapter|ch\.?)\s*(\d+[a-z]?)\s*[–—\-:.]?\s*(.*)$/i;
-  const ICONS=[[/lai suat/,"percentage"],[/trai phieu/,"certificate"],[/co phieu/,"chart-line"],[/quyen chon|phai sinh|tuong lai|ky han|hoan doi/,"arrows-split"],[/danh muc/,"chart-pie"],[/rui ro/,"shield-check"],[/ty gia|ngoai hoi|quoc te/,"world"],[/dong tien|tien te|tien mat/,"cash"],[/thue/,"receipt-tax"],[/ngan hang|thi truong/,"building-bank"],[/von|nguon tai tro|co tuc/,"coins"],[/chi phi|gia thanh/,"receipt"],[/doanh thu|loi nhuan|tang truong/,"trending-up"],[/ke toan|so sach|bao cao|tai khoan|kiem ke/,"calculator"],[/dinh gia|gia tri/,"scale"],[/dau tu/,"target-arrow"],[/quan tri|quan ly|ke hoach|du toan/,"clipboard-list"]];
+  const ICONS=[[/lai suat/,"percentage"],[/trai phieu/,"certificate"],[/co phieu/,"chart-line"],[/quyen chon|phai sinh|tuong lai|ky han|hoan doi/,"arrows-split"],[/danh muc/,"chart-pie"],[/ky quy|ban khong|giao dich|mua ban|lenh/,"arrows-exchange"],[/rui ro/,"shield-check"],[/ty gia|ngoai hoi|quoc te/,"world"],[/dong tien|tien te|tien mat/,"cash"],[/thue/,"receipt-tax"],[/ngan hang|thi truong/,"building-bank"],[/von|nguon tai tro|co tuc/,"coins"],[/chi phi|gia thanh/,"receipt"],[/doanh thu|loi nhuan|tang truong/,"trending-up"],[/ke toan|so sach|bao cao|tai khoan|kiem ke/,"calculator"],[/dinh gia|gia tri/,"scale"],[/dau tu/,"target-arrow"],[/quan tri|quan ly|ke hoach|du toan/,"clipboard-list"]];
   const PAL=[["var(--lav)","var(--lavD)"],["var(--sky)","var(--skyD)"],["var(--peach)","var(--peachD)"],["var(--mint)","var(--mintD)"],["var(--butter)","var(--butterD)"],["var(--pink)","var(--brand)"]];
   const card=([id,l])=>{const m=String(l.title||"").match(CHRE);
-    const name=m&&m[3]?m[3]:l.title,nn=norm(name),ic=(ICONS.find(([r])=>r.test(nn))||[0,"book"])[1],c=PAL[(parseInt(m?m[2]:0,10)||0)%PAL.length];
-    return `<button class="card chcard" data-open="${esc(id)}" title="${esc(l.title)}"><span class="ci" style="background:${c[0]};color:${c[1]}"><i class="ti ti-${ic}" aria-hidden="true"></i></span><span class="chl">Chương ${esc(m[2])}</span><b>${esc(name)}</b></button>`};
+    const name=m&&m[3]?m[3]:l.title,nn=norm(name),shown=l.card?esc(l.card).replace(/\n/g,"<br>"):esc(name),ic=(ICONS.find(([r])=>r.test(nn))||[0,"book"])[1],c=PAL[(parseInt(m?m[2]:0,10)||0)%PAL.length];
+    return `<button class="card chcard" data-open="${esc(id)}" title="${esc(l.title)}"><span class="ci" style="background:${c[0]};color:${c[1]}"><i class="ti ti-${ic}" aria-hidden="true"></i></span><span class="chl">Chương ${esc(m[2])}</span><b>${shown}</b>${ED(id)}</button>`};
   const pin=([id,l])=>{const nt=norm(l.title||""),tag=/bai tap/.test(nt)?"Bài tập":/on tap|de thi|de on|kiem tra/.test(nt)?"Ôn tập":"Tài liệu";
-    return `<button class="pin" data-open="${esc(id)}" title="${esc(l.title)}"><i class="ti ti-${tag==="Tài liệu"?"file-text":"pencil"}" aria-hidden="true"></i><b>${esc(l.title)}</b>${nt===norm(tag)?"":`<small>${tag}</small>`}</button>`};
+    return `<button class="pin" data-open="${esc(id)}" title="${esc(l.title)}"><i class="ti ti-${tag==="Tài liệu"?"file-text":"pencil"}" aria-hidden="true"></i><b>${l.card?esc(l.card).replace(/\n/g,"<br>"):esc(l.title)}</b>${nt===norm(tag)?"":`<small>${tag}</small>`}${ED(id)}</button>`};
   const block=list=>{const ch=list.filter(([,l])=>CHRE.test(String(l.title||""))),ot=list.filter(([,l])=>!CHRE.test(String(l.title||"")));
     return (ot.length?`<div class="pins">${ot.map(pin).join("")}</div>`:"")+(ch.length?`<div class="grid">${ch.map(card).join("")}</div>`:"")};
   const empty=`<div class="empty">${q?"Không tìm thấy bài nào.":"Vault chưa có bài nào. Bấm <b>+ Bài mới</b>, hoặc ⋯ → <b>Nhập từ sổ sơ đồ tư duy cũ</b>."}</div>`;
@@ -362,6 +370,15 @@ function renderLib(){const q=$("q").value.trim().toLowerCase();const norm=s=>s.n
     return `<button class="card subjcard" data-sub="${esc(s)}"><b>📚 ${esc(s)}</b><small>${L.length} chương</small><small>${last?"Sửa lần cuối "+new Date(last).toLocaleDateString("vi-VN"):""}</small></button>`}).join("")}</div>`:empty}
 const subHash=s=>"#m/"+encodeURIComponent(s||NOSUB);
 $("libList").addEventListener("click",e=>{const a=e.target.closest("[data-allsub]");if(a){location.hash="";return}const sb=e.target.closest("[data-sub]");if(sb){location.hash=subHash(sb.dataset.sub)}});
+/* Sửa cách hiện tên trên thẻ (xuống dòng bằng Enter); không đổi tên bài */
+async function editCard(id){const l=lessons[id];if(!l)return;const m=String(l.title||"").match(/^\s*(chương|chapter|ch\.?)\s*(\d+[a-z]?)\s*[–—\-:.]?\s*(.*)$/i);const def=m&&m[3]?m[3]:l.title;let val=null;
+  const r=await modal(`<h3>Tên hiện trên thẻ</h3><p style="margin:0;color:var(--soft);font-size:14px">Nhấn Enter để xuống dòng. Chỉ đổi cách hiện trên thẻ, tên bài giữ nguyên.</p><label for="cT">Nội dung</label><textarea id="cT" style="min-height:90px"></textarea><div class="cprev"><div class="card chcard" style="min-height:0"><span class="chl">${m?"Chương "+esc(m[2]):""}</span><b id="cP"></b></div></div><div class="row"><button class="btn" data-r="0">Huỷ</button><button class="btn" id="cD">Về mặc định</button><button class="btn pri" id="cOk">Lưu</button></div>`,(d,done)=>{
+    const t=d.querySelector("#cT"),pv=d.querySelector("#cP"),up=()=>{pv.innerHTML=esc(t.value.trim()||def).replace(/\n/g,"<br>")};t.value=l.card||def;up();t.addEventListener("input",up);setTimeout(()=>{t.focus();t.setSelectionRange(t.value.length,t.value.length)},30);
+    t.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();d.querySelector("#cOk").click()}});
+    d.querySelector("#cD").onclick=()=>{val="";done(1)};d.querySelector("#cOk").onclick=()=>{const v=t.value.replace(/\r/g,"").split("\n").map(x=>x.trim()).filter(Boolean).join("\n");val=v===def?"":v;done(1)}});
+  if(r!==1||val===null||val===(l.card||""))return;if(val)l.card=val;else delete l.card;l.updated=Date.now();queueSave(id);renderLib();toast("Đã lưu cách hiện tên trên thẻ")}
+$("libList").addEventListener("click",e=>{const c=e.target.closest("[data-cedit]");if(c){e.preventDefault();e.stopImmediatePropagation();editCard(c.dataset.cedit)}},true);
+$("libList").addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest("[data-cedit]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();editCard(c.dataset.cedit)}},true);
 $("libList").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash="#/"+encodeURIComponent(b.dataset.open)});
 $("q").addEventListener("input",renderLib);
 
@@ -880,14 +897,14 @@ const SKIP_MAPS={ch1:"dautu-ch1",ch2:"dautu-ch2"};
 const updates={};
 async function applyUpdate(id){const it=updates[id];if(!it)return;try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const l=await r.json();if(!valid(l))throw 0;
   histPush(id);const old=lessons[id],bid="l"+uid();lessons[bid]={...old,title:old.title+" (bản cũ của bạn)",created:Date.now(),updated:Date.now()};queueSave(bid);
-  lessons[id]={...l,v:it.v||1,created:old.created||Date.now(),updated:Date.now()};queueSave(id);delete updates[id];const sn=seenGet();sn["seed:"+id+"@"+(it.v||1)]=1;seenSet(sn);renderLesson();toast("Đã cập nhật. Bản cũ được giữ trong Vault")}catch(e){toast("Chưa tải được bản mới")}}
+  lessons[id]={...l,v:it.v||1,created:old.created||Date.now(),updated:Date.now(),...(old.card?{card:old.card}:{})};queueSave(id);delete updates[id];const sn=seenGet();sn["seed:"+id+"@"+(it.v||1)]=1;seenSet(sn);renderLesson();toast("Đã cập nhật. Bản cũ được giữ trong Vault")}catch(e){toast("Chưa tải được bản mới")}}
 const seedInfo={};
 async function applySeeds(){let j=null;try{const r=await fetch("vault/index.json?t="+Date.now());if(r.ok)j=await r.json()}catch(e){}
   if(!j||!Array.isArray(j.lessons))return;const seen=seenGet();let n=0;
   for(const it of j.lessons){if(!it||!it.id||!it.file)continue;seedInfo[it.id]=it;const key="seed:"+it.id+"@"+(it.v||1);if(seen[key])continue;
     if(lessons[it.id]&&(lessons[it.id].v||1)>=(it.v||1)){seen[key]=1;continue}
     if(lessons[it.id]&&lessons[it.id].edited){updates[it.id]=it;continue}
-    try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const l=await r.json();if(valid(l)){lessons[it.id]={...l,v:it.v||1,created:l.created||Date.now(),updated:0,edited:false};queueSave(it.id);n++;
+    try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const l=await r.json();if(valid(l)){const oc=lessons[it.id]&&lessons[it.id].card;lessons[it.id]={...l,v:it.v||1,created:l.created||Date.now(),updated:oc?Date.now():0,edited:false,...(oc?{card:oc}:{})};queueSave(it.id);n++;
       for(const old of it.replaces||[]){const o=lessons[old];if(!o)continue;if(o.edited){o.title=o.title.replace(/ \(bản tự chuyển từ sơ đồ\)$/,"")+" (bản tự chuyển từ sơ đồ)";o.updated=Date.now();queueSave(old)}else{delete lessons[old];queueSave(old,true)}}}seen[key]=1}catch(e){}}
   seenSet(seen);if(n){toast("Có "+n+" bài học mới trong Vault");route()}else if(cur&&updates[cur]&&!editing)renderLesson()}
 
