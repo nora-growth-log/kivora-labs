@@ -114,8 +114,8 @@ body.reading.hidebar .lbar{transform:translateY(-110%)}
 .doc ul{list-style:disc}.doc ul ul{list-style:circle}.doc ul ul ul{list-style:square}.doc ul ul ul ul{list-style:"◆  "}.doc ul ul ul ul ul{list-style:"➤  "}.doc ul ul ul ul ul ul{list-style:"–  "}.doc ul ul ul ul ul ul ul{list-style:"◇  "}.doc ul ul ul ul ul ul ul ul{list-style:"›  "}
 .doc ul ul ul ul li::marker{color:var(--lavD);font-size:.8em}.doc ul ul ul ul ul li::marker{color:var(--peachD)}.doc ul ul ul ul ul ul li::marker{color:var(--mintD)}.doc ul ul ul ul ul ul ul li::marker{color:var(--skyD)}
 .doc ol ol{list-style:lower-alpha}.doc ol ol ol{list-style:lower-roman}.doc ol ol ol ol{list-style:upper-alpha}.doc ol ol ol ol ol{list-style:decimal}.doc ol ol ol ol ol ol{list-style:lower-alpha}
-.doc .abc{padding-left:1.9em;text-indent:-1.9em}.doc .abcm{display:inline-block;min-width:1.9em;text-indent:0;font-weight:700}
-.doc li.abc{padding-left:1.9em}
+.doc .abc{padding-left:1em;text-indent:-1em}.doc .abcm{display:inline-block;min-width:1em;text-indent:0;font-weight:inherit}
+.doc li.abc{padding-left:1em}
 .doc table[style*="fixed"] td,.doc table[style*="fixed"] th{overflow-wrap:anywhere}
 body.rzing,body.rzing *{user-select:none;-webkit-user-select:none}
 .doc .intro{font-size:17px;background:#F9F7FF;border-radius:14px;padding:14px 18px}
@@ -423,10 +423,10 @@ function route(){const m=location.hash.match(/^#\/(.+)$/);const id=m&&decodeURIC
 window.addEventListener("hashchange",route);
 $("backBtn").onclick=()=>{const l=lessons[cur];location.hash=l?subHash(l.subject):""};
 function subjects(){return [...new Set(Object.values(lessons).filter(valid).map(l=>l.subject||"").filter(Boolean))].sort((a,b)=>a.localeCompare(b,"vi"))}
-/* a) b) c): thụt treo như Word (chỉ khi xem, không lưu vào bài) */
-function abcify(doc){const RX=/^(\s*)(\(?(?:[a-zđ]|\d{1,2}|[ivx]{1,4})\))[ \u00a0]+/i;
+/* a) b) c), 1. 2. 3.: thụt treo như Word (chỉ khi xem, không lưu vào bài) */
+function abcify(doc){const RX=/^(\s*)(\(?(?:[a-zđ]|\d{1,2}|[ivx]{1,4})\)|\d{1,2}\.)[ \u00a0]+/i;
   doc.querySelectorAll("p,li").forEach(el=>{if(el.closest("summary,table,.fx"))return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t=w.nextNode();while(t&&!t.nodeValue.trim())t=w.nextNode();if(!t)return;
-    if(t.parentNode.closest("li")!==el.closest("li")&&el.tagName==="LI")return;if(t.parentNode.closest(".abcm"))return;if(el.tagName==="LI"){const pp=t.parentNode.closest("p");if(pp&&el.contains(pp))return}const m=t.nodeValue.match(RX);if(!m){const m2=t.nodeValue.match(/^\s*\(?(?:[a-zđ]|\d{1,2}|[ivx]{1,4})\)\s*$/i),pe=t.parentNode;
+    if(t.parentNode.closest("li")!==el.closest("li")&&el.tagName==="LI")return;if(t.parentNode.closest(".abcm"))return;if(el.tagName==="LI"){const pp=t.parentNode.closest("p");if(pp&&el.contains(pp))return}const m=t.nodeValue.match(RX);if(!m){const m2=t.nodeValue.match(/^\s*(?:\(?(?:[a-zđ]|\d{1,2}|[ivx]{1,4})\)|\d{1,2}\.)\s*$/i),pe=t.parentNode;
       if(m2&&pe!==el&&/^(B|STRONG|I|EM|SPAN)$/.test(pe.tagName)&&pe.parentNode===el&&pe.textContent===t.nodeValue){const nx=pe.nextSibling;if(nx&&nx.nodeType===3)nx.nodeValue=nx.nodeValue.replace(/^[ \u00a0]+/,"");pe.classList.add("abcm");pe.append(" ");el.classList.add("abc")}return}
     const rest=t.splitText(m[0].length);t.nodeValue=m[1];const sp=document.createElement("span");sp.className="abcm";sp.textContent=m[2]+" ";rest.before(sp);el.classList.add("abc")})}
 function renderLesson(){const l=lessons[cur];if(!l)return;
