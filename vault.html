@@ -122,10 +122,12 @@ body.rzing,body.rzing *{user-select:none;-webkit-user-select:none}
 .doc .def{background:#FBFAFF;border-left:5px solid var(--lavD);border-radius:10px;padding:8px 14px;margin:10px 0}
 .doc .def>p:first-child>b:first-child{color:var(--lavD)}
 .doc .ex{background:#F8FDFA;border-left:5px solid var(--mintD);border-radius:10px;padding:10px 16px;margin:12px 0}
-.doc .ex.bl .blh{cursor:pointer;user-select:none}.doc .ex.bl.fold{cursor:pointer;padding-top:6px;padding-bottom:6px}
-.doc .ex.bl.fold>:not(.blh){display:none}.doc .ex.bl .blh{margin:0}
-.doc .ex.bl .blh::after{content:" ▴ thu gọn";font-size:12px;font-weight:700;color:var(--soft)}
-.doc .ex.bl.fold .blh::after{content:" ▸ bấm để mở";color:var(--mintD)}.doc .ex.bl.fold.done .blh::after{content:" ✓ đã làm · bấm để xem"}
+.doc .ex.bl{background:#fff;border:2px solid var(--line);border-radius:12px;margin:8px 0;padding:0 0 8px}.doc .ex.bl.fold{padding:0}
+.doc .ex.bl .blh{cursor:pointer;user-select:none;margin:0;padding:10px 14px 10px 40px;font-weight:800;position:relative;border-bottom:2px dashed var(--line);margin-bottom:8px}
+.doc .ex.bl .blh::before{content:"❓";position:absolute;left:12px;top:10px}
+.doc .ex.bl.fold .blh{border-bottom:0;margin-bottom:0}.doc .ex.bl.fold>:not(.blh){display:none}
+.doc .ex.bl>:not(.blh){margin-left:14px;margin-right:14px}
+.doc .ex.bl.done .blh::after{content:" ✓ đã làm";font-size:12px;font-weight:700;color:var(--mintD)}
 .doc .event{background:#FFFBF7;border-left:5px solid var(--peachD);border-radius:10px;padding:10px 16px;margin:12px 0}
 .doc .fx{background:#FAFCFF;border:1.5px solid #E6F0FD;border-radius:12px;padding:10px 14px;margin:12px 0;overflow-x:auto}
 .doc .fx p{font-size:14px;color:var(--soft);margin:4px 0 0}
