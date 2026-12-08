@@ -70,14 +70,14 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.2}
 .pin b{font:700 18px/1.25 "Baloo 2",Nunito,sans-serif;color:var(--ink);flex:1}
 .pin small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;flex:none}
 .subjgrid{padding-top:12px;row-gap:24px}
-.subjcard{min-height:128px;background:#fff;border:2px solid var(--sc,var(--lav));padding:24px 18px 16px;gap:4px;color:var(--sd,var(--lavD));transition:transform .15s}
+.subjcard{min-height:170px;background:#fff;border:2px solid var(--sc,var(--lav));padding:26px 18px 18px;gap:8px;align-items:center;justify-content:center;text-align:center;color:var(--sd,var(--lavD));transition:transform .15s}
 .subjcard:hover{transform:translateY(-2px) rotate(-.4deg);border-color:var(--sd,var(--lavD))}
 .subjcard .tape{position:absolute;top:-11px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-3deg);background:var(--sc,var(--lav));border-radius:3px;opacity:.95;box-shadow:0 1px 0 rgba(74,56,86,.06)}
 .subjcard .tape::before,.subjcard .tape::after{content:"";position:absolute;top:0;bottom:0;width:6px;background:repeating-linear-gradient(180deg,transparent 0 3px,#fff 3px 5px)}
 .subjcard .tape::before{left:-3px}.subjcard .tape::after{right:-3px}
-.subjcard .sic{font-size:30px;line-height:1;margin-bottom:4px}
-.subjcard b{font-size:22px;color:var(--sd,var(--lavD))}
-.subjcard small{color:var(--soft);font-size:13px;font-weight:700}
+.subjcard .sic{width:56px;height:56px;border-radius:50%;background:var(--sc,var(--lav));display:grid;place-items:center;font-size:28px;line-height:1;flex:none}
+.subjcard b{font-size:21px;line-height:1.2;color:var(--sd,var(--lavD));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.subjcard small{color:var(--sd,var(--lavD));background:var(--sc,var(--lav));font-size:12px;font-weight:800;padding:3px 12px;border-radius:99px}
 .subjhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
 .subjhead h2{margin:0;font-size:clamp(24px,5vw,32px);color:var(--lavD)}
 .empty{background:#fff;border:2px dashed var(--line);border-radius:20px;padding:28px;text-align:center;color:var(--soft)}
@@ -384,7 +384,7 @@ function renderLib(){const q=$("q").value.trim().toLowerCase();const norm=s=>s.n
   /* đang tìm: hiện thẳng kết quả theo môn */
   if(nq){$("libList").innerHTML=subs.length?subs.map(s=>`<h2 class="subj">${esc(s)}</h2>${block(by[s].sort(cmp))}`).join(""):empty;return}
   /* cấp 1: danh sách môn */
-  used=new Set();const SICONS=[[/dau tu/,"chart-candle"],[/ke toan quan tri|quan tri/,"clipboard-list"],[/ke toan/,"calculator"],[/doanh nghiep|tcdn/,"building-skyscraper"],[/quoc te|tcqt/,"world"],[/thong ke|xac suat/,"chart-bar"],[/tieng anh|english|toeic/,"language"],[/ben vung|ptbv/,"leaf"],[/rui ro|qtrr/,"shield-check"],[/phan tich/,"report-analytics"],[/ngan hang/,"building-bank"],[/kinh te|vi mo/,"chart-area-line"],[/thue/,"receipt-tax"],[/marketing/,"speakerphone"],[/luat|phap/,"gavel"],[/tai chinh|ttcdn/,"coins"],[/quan ly|kinh doanh/,"briefcase"]];
+  used=new Set();const SICONS=[[/dau tu/,"chart-line"],[/ke toan quan tri|quan tri/,"clipboard-list"],[/ke toan/,"calculator"],[/doanh nghiep|tcdn/,"building-skyscraper"],[/quoc te|tcqt/,"world"],[/thong ke|xac suat/,"chart-bar"],[/tieng anh|english|toeic/,"language"],[/ben vung|ptbv/,"leaf"],[/rui ro|qtrr/,"shield-check"],[/phan tich/,"report-analytics"],[/ngan hang/,"building-bank"],[/kinh te|vi mo/,"chart-area-line"],[/thue/,"receipt-tax"],[/marketing/,"speakerphone"],[/luat|phap/,"gavel"],[/tai chinh|ttcdn/,"coins"],[/quan ly|kinh doanh/,"briefcase"]];
   const sIcon=n=>{n=norm(n).replace(/đ/g,"d");for(const [r,x] of SICONS)if(r.test(n)&&!used.has(x)){used.add(x);return x}const x=SPARE.find(y=>!used.has(y))||"school";used.add(x);return x};
   const SPAL=[["#E9DEFF","#7A58D6"],["#D3F4E4","#2A9A6E"],["#FFE3D1","#CC6830"],["#D7EAFF","#3B7DD6"],["#FFDDEA","#E0588C"],["#FFF2C4","#A87900"]];
   $("libList").innerHTML=subs.length?`<div class="grid subjgrid">${subs.map((s,k)=>{const L=by[s],c=SPAL[k%SPAL.length];
