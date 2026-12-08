@@ -125,6 +125,13 @@ body.rzing,body.rzing *{user-select:none;-webkit-user-select:none}
 .doc .event{background:#FFFBF7;border-left:5px solid var(--peachD);border-radius:10px;padding:10px 16px;margin:12px 0}
 .doc .fx{background:#FAFCFF;border:1.5px solid #E6F0FD;border-radius:12px;padding:10px 14px;margin:12px 0;overflow-x:auto}
 .doc .fx p{font-size:14px;color:var(--soft);margin:4px 0 0}
+.doc [data-gap]{height:0;position:relative;user-select:none;-webkit-user-select:none}
+.doc [data-gap] button{position:absolute;left:0;right:0;top:-10px;height:20px;border:0;background:none;padding:0;margin:0;cursor:pointer;opacity:0;transition:opacity .15s;z-index:3}
+.doc [data-gap] button::before{content:"";position:absolute;left:6px;right:6px;top:9px;border-top:2px dashed #CDBBF2}
+.doc [data-gap] button span{position:absolute;right:10px;top:0;font:700 12px/18px Nunito,sans-serif;color:#7A58D6;background:#F6F1FF;border:1.5px solid #CDBBF2;border-radius:999px;padding:0 10px;white-space:nowrap}
+.doc [data-gap] button:hover,.doc [data-gap].near button,.doc [data-gap] button:focus-visible{opacity:1}
+.doc [data-gap] button:hover span{background:#7A58D6;color:#fff;border-color:#7A58D6}
+@media print{.doc [data-gap]{display:none}}
 .doc .note{background:#fff;border:3px solid #C0392B;border-radius:14px;padding:12px 18px;margin:16px auto;width:80%;max-width:100%;position:relative}
 .doc .note>:first-child{margin-top:0}.doc .note>:last-child{margin-bottom:0}
 body.edit .doc .note::after{content:"";position:absolute;right:3px;bottom:3px;width:10px;height:10px;border-right:2.5px solid #C0392B;border-bottom:2.5px solid #C0392B;border-radius:0 0 4px 0;opacity:.6;pointer-events:none}
@@ -443,7 +450,7 @@ function renderLesson(){const l=lessons[cur];if(!l)return;
   $("toc").innerHTML=`<b>MỤC LỤC</b>`+[...doc.querySelectorAll("h2,h3")].map(h=>`<a href="#${h.id}" class="${h.tagName.toLowerCase()}" data-toc="${h.id}">${esc(h.textContent)}</a>`).join("");
   $("tbar").hidden=!editing;$("editBtn").hidden=editing;$("quizBtn").hidden=editing;$("qaBtn").hidden=editing;
   document.body.classList.toggle("edit",editing);
-  if(editing){doc.querySelectorAll("details.q").forEach(d=>d.open=true);chipify(doc)}else typeset(doc)}
+  if(editing){doc.querySelectorAll("details.q").forEach(d=>d.open=true);chipify(doc);syncGaps()}else typeset(doc)}
 let mjTries=0;function typeset(el){if(editing)return;if(window.MathJax&&MathJax.typesetPromise){const go=()=>{if(editing)return;MathJax.typesetPromise([el]).catch(()=>{})};document.fonts&&document.fonts.load?Promise.all([document.fonts.load("600 16px Nunito"),document.fonts.load("italic 600 16px Nunito")]).then(()=>document.fonts.ready).then(go,go):go()}else if(mjTries++<40)setTimeout(()=>typeset(el),250)}
 /* Đưa công thức đã hiển thị về lại dạng $$…$$ để không bị xoá khi lưu */
 function untypeset(el){const cs=el.querySelectorAll("mjx-container");if(!cs.length)return;const map=new Map();try{for(const it of MathJax.startup.document.getMathItemsWithin(el)){const a=(it.start&&it.start.delim)||(it.display?"$$":"$"),b=(it.end&&it.end.delim)||a;map.set(it.typesetRoot,a+it.math+b)}}catch(e){}cs.forEach(c=>{const t=map.get(c);if(t!=null)c.replaceWith(document.createTextNode(t))});try{MathJax.typesetClear([el])}catch(e){}}
@@ -470,10 +477,10 @@ function restoreTo(v){const id=cur,l=lessons[id];histPush(id);l.html=v.html;l.ti
 let ustack=[],uidx=-1,uT=0;
 function snapNow(){const h=$("doc").innerHTML;if(ustack[uidx]===h)return;ustack=ustack.slice(0,uidx+1);ustack.push(h);if(ustack.length>80)ustack.shift();uidx=ustack.length-1}
 function snapSoon(){clearTimeout(uT);uT=setTimeout(snapNow,450)}
-function setDoc(h){const d=$("doc");d.innerHTML=h;const r=document.createRange();r.selectNodeContents(d);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);clearTimeout(autoT);autoT=setTimeout(collect,1500)}
+function setDoc(h){const d=$("doc");d.innerHTML=h;syncGaps();const r=document.createRange();r.selectNodeContents(d);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);clearTimeout(autoT);autoT=setTimeout(collect,1500)}
 function undo(){clearTimeout(uT);snapNow();if(uidx<=0){toast("Không còn gì để hoàn tác");return}uidx--;setDoc(ustack[uidx])}
 function redo(){if(uidx>=ustack.length-1){toast("Không còn gì để làm lại");return}uidx++;setDoc(ustack[uidx])}
-$("doc").addEventListener("keydown",e=>{if(!editing)return;const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&k==="z"){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&k==="y"){e.preventDefault();redo()}else if(e.key==="Tab"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();clearTimeout(uT);snapNow();doIndent(e.shiftKey)}});
+$("doc").addEventListener("keydown",e=>{if(!editing)return;const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&k==="z"){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&k==="y"){e.preventDefault();redo()}else if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();lineOut(e.shiftKey)}else if(e.key==="Tab"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();clearTimeout(uT);snapNow();doIndent(e.shiftKey)}});
 $("doc").addEventListener("beforeinput",e=>{if(!editing)return;if(e.inputType==="historyUndo"){e.preventDefault();undo()}else if(e.inputType==="historyRedo"){e.preventDefault();redo()}});
 $("editBtn").onclick=()=>{histPush(cur);editing=true;document.body.classList.remove("quiz");renderLesson();ustack=[$("doc").innerHTML];uidx=0;$("doc").focus()};
 const CAP_PH=/^(Chú thích ảnh…|Giải thích ký hiệu…)$/;
@@ -483,13 +490,13 @@ function prepCaps(doc){capNodes(doc).forEach(x=>{if(capEmpty(x)){if(editing)x.in
   if(editing){doc.querySelectorAll("figure.fig").forEach(f=>{if(!f.querySelector(":scope>figcaption"))f.appendChild(document.createElement("figcaption"))});
     doc.querySelectorAll(".fx").forEach(b=>{if(!b.querySelector(":scope>p"))b.appendChild(document.createElement("p"))})}}
 function collect(){const l=lessons[cur];if(!l)return false;const doc=$("doc");untypeset(doc);
-  const c=doc.cloneNode(true);c.querySelectorAll("[data-pm]").forEach(x=>x.remove());c.querySelectorAll(".tbw").forEach(w=>w.replaceWith(...w.childNodes));c.querySelectorAll("h2[id],h3[id]").forEach(h=>h.removeAttribute("id"));c.querySelectorAll("details").forEach(d=>d.removeAttribute("open"));capNodes(c).forEach(x=>{if(capEmpty(x))x.remove()});
+  const c=doc.cloneNode(true);c.querySelectorAll("[data-pm],[data-gap]").forEach(x=>x.remove());c.querySelectorAll(".tbw").forEach(w=>w.replaceWith(...w.childNodes));c.querySelectorAll("h2[id],h3[id]").forEach(h=>h.removeAttribute("id"));c.querySelectorAll("details").forEach(d=>d.removeAttribute("open"));capNodes(c).forEach(x=>{if(capEmpty(x))x.remove()});
   const html=clean(c.innerHTML),title=($("ttl").textContent||"").trim()||"Bài chưa đặt tên",sub=$("subIn")?$("subIn").value.trim():l.subject||"";
   if(html===l.html&&title===l.title&&sub===(l.subject||""))return false;
   l.html=html;l.title=title;l.subject=sub;l.updated=Date.now();l.edited=true;queueSave(cur);return true}
 function finishEdit(){clearTimeout(autoT);pmClose();csClear();ut=null;tbui.innerHTML="";collect();editing=false;if(cur&&lessons[cur])renderLesson();toast("Đã lưu")}
 let autoT=0;
-$("doc").addEventListener("input",()=>{if(!editing)return;snapSoon();clearTimeout(autoT);autoT=setTimeout(collect,1500)});
+$("doc").addEventListener("input",e=>{if(!editing)return;if(!e.isComposing){clearTimeout(gapT);gapT=setTimeout(syncGaps,250)}snapSoon();clearTimeout(autoT);autoT=setTimeout(collect,1500)});
 $("ttl").addEventListener("input",()=>{if(!editing)return;clearTimeout(autoT);autoT=setTimeout(collect,1500)});
 document.addEventListener("change",e=>{if(e.target.id==="subIn")collect()});
 $("ttl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("doc").focus()}});
@@ -507,6 +514,36 @@ function insertBlock(html,at){const doc=$("doc");const sel=getSelection();const 
   if(b)b.after(frag);else doc.append(frag);
   if(first){const r=document.createRange();const target=first.querySelector("p,summary,td,th")||first;r.selectNodeContents(target);sel.removeAllRanges();sel.addRange(r)}
   doc.dispatchEvent(new Event("input"))}
+
+/* ---------- Chèn dòng giữa 2 khối liền nhau (công thức, bảng, hình, hộp, câu hỏi) ---------- */
+const GAP_BOX=".def,.ex,.event,.note,.tip,.intro,details>div";
+const isGap=n=>n&&n.nodeType===1&&n.hasAttribute("data-gap");
+const isSolid=n=>n&&n.nodeType===1&&!isGap(n)&&/^(DIV|FIGURE|DETAILS|TABLE|HR)$/.test(n.tagName);
+let gapT=0;
+function mkGap(){const g=document.createElement("div");g.setAttribute("data-gap","1");g.contentEditable="false";g.innerHTML='<button type="button" tabindex="-1" title="Chèn một dòng trống vào đây (hoặc đặt con trỏ trong khối rồi bấm Ctrl+Enter)"><span>＋ Chèn dòng</span></button>';return g}
+function syncGaps(){const doc=$("doc");if(!editing){doc.querySelectorAll("[data-gap]").forEach(x=>x.remove());return}
+  doc.querySelectorAll("[data-gap]").forEach(g=>{const P=g.parentElement;if(!(P===doc||P.matches(GAP_BOX))||isGap(g.previousElementSibling))g.remove()});
+  [doc,...doc.querySelectorAll(GAP_BOX)].forEach(C=>{const els=[...C.children].filter(k=>!isGap(k)),n=els.length;
+    if(!n){[...C.children].forEach(k=>k.remove());return}
+    for(let i=0;i<=n;i++){const need=i===0?isSolid(els[0]):i===n?isSolid(els[n-1]):isSolid(els[i-1])&&isSolid(els[i]);
+      const b=i<n?els[i].previousElementSibling:C.lastElementChild,has=isGap(b);
+      if(need&&!has){i<n?els[i].before(mkGap()):C.append(mkGap())}else if(!need&&has)b.remove()}});gapNear()}
+function newLine(ref,before){const doc=$("doc");clearTimeout(uT);snapNow();const p=document.createElement("p");p.append(document.createElement("br"));
+  before?ref.before(p):ref.after(p);doc.focus();const r=document.createRange();r.setStart(p,0);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);
+  doc.dispatchEvent(new Event("input"));p.scrollIntoView({block:"nearest"})}
+/* Ctrl+Enter: thêm dòng mới ngay dưới khối đang đứng (Ctrl+Shift+Enter: ngay trên) */
+function lineOut(before){const doc=$("doc"),s=getSelection();if(!s.rangeCount||!doc.contains(s.anchorNode))return;
+  let x=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement,b=null;
+  for(;x&&x!==doc;x=x.parentElement){const P=x.parentElement;if(isSolid(x)&&P&&(P===doc||P.matches(GAP_BOX))){b=x;break}}
+  if(!b)b=blockOf(s.anchorNode);if(!b)return;newLine(b,before)}
+$("doc").addEventListener("pointerdown",e=>{if(editing&&e.target.closest("[data-gap] button"))e.preventDefault()});
+/* Hiện sẵn nút chèn dòng ngay trên/dưới khối đang đặt con trỏ (để dùng được cả trên điện thoại, không cần rê chuột) */
+function gapNear(){const doc=$("doc");doc.querySelectorAll("[data-gap].near").forEach(g=>g.classList.remove("near"));if(!editing)return;
+  const s=getSelection();if(!s.rangeCount||!doc.contains(s.anchorNode))return;
+  for(let x=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement;x&&x!==doc;x=x.parentElement){
+    if(isGap(x.previousElementSibling))x.previousElementSibling.classList.add("near");if(isGap(x.nextElementSibling))x.nextElementSibling.classList.add("near")}}
+document.addEventListener("selectionchange",()=>{if(editing)gapNear()});
+$("doc").addEventListener("click",e=>{if(!editing)return;const bt=e.target.closest("[data-gap] button");if(!bt)return;e.preventDefault();const g=bt.parentElement;newLine(g,true);g.remove()});
 /* Giữ vùng chữ đang chọn khi bấm nút trên thanh công cụ (điện thoại / iPad hay làm mất vùng chọn khi chạm nút) */
 let lastRg=null,lostAt=0;
 document.addEventListener("selectionchange",()=>{if(!editing)return;const s=getSelection(),inDoc=s.rangeCount&&$("doc").contains(s.anchorNode);
