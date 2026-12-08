@@ -11,6 +11,7 @@
 <meta property="og:site_name" content="Kivora Labs">
 <meta property="og:image" content="https://kivoralabs.vercel.app/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.56.0/dist/tabler-icons.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -50,9 +51,17 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.2}
 .card:hover{border-color:#d9c6f0}
 .card b{font:700 19px/1.25 "Baloo 2",Nunito,sans-serif}
 .card small{color:var(--soft);font-size:13px}
-.chcard{min-height:0;gap:4px;padding:14px 18px;justify-content:center}
+.chcard{min-height:0;padding:18px 14px 16px;align-items:center;justify-content:flex-start;text-align:center;gap:6px}
+.chcard .ci{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:27px;margin-bottom:2px;flex:none}
 .chcard .chl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
-.chcard b{font-size:18px}
+.chcard b{font-size:17px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chcard:hover .ci{transform:scale(1.06)}.chcard .ci{transition:transform .15s}
+.pins{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.pin{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--mint);border:2px solid #BDEBD5;border-radius:18px;padding:12px 18px;color:var(--mintD);box-shadow:0 4px 0 rgba(42,154,110,.08)}
+.pin:hover{border-color:var(--mintD)}
+.pin .ti{font-size:22px;flex:none}
+.pin b{font:700 18px/1.25 "Baloo 2",Nunito,sans-serif;color:var(--ink);flex:1}
+.pin small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;flex:none}
 .subjcard{min-height:110px;background:linear-gradient(135deg,#fff 60%,#F7F2FD)}
 .subjcard b{font-size:22px;color:var(--lavD)}
 .subjhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
@@ -332,16 +341,22 @@ function renderLib(){const q=$("q").value.trim().toLowerCase();const norm=s=>s.n
   const by={};for(const [id,l] of arr)(by[l.subject||NOSUB]||(by[l.subject||NOSUB]=[])).push([id,l]);
   const subs=Object.keys(by).sort((a,b)=>a===NOSUB?1:b===NOSUB?-1:a.localeCompare(b,"vi"));
   const cmp=(a,b)=>a[1].title.localeCompare(b[1].title,"vi",{numeric:true});
-  const card=([id,l])=>{
-    const m=String(l.title||"").match(/^\s*(chương|chapter|ch\.?)\s*(\d+[a-z]?)\s*[–—\-:.]?\s*(.*)$/i);
-    const lab=m?"Chương "+m[2]:"",name=m&&m[3]?m[3]:l.title;
-    return `<button class="card chcard" data-open="${esc(id)}">${lab?`<span class="chl">${esc(lab)}</span>`:""}<b>${esc(name)}</b></button>`};
+  const CHRE=/^\s*(chương|chapter|ch\.?)\s*(\d+[a-z]?)\s*[–—\-:.]?\s*(.*)$/i;
+  const ICONS=[[/lai suat/,"percentage"],[/trai phieu/,"certificate"],[/co phieu/,"chart-line"],[/quyen chon|phai sinh|tuong lai|ky han|hoan doi/,"arrows-split"],[/danh muc/,"chart-pie"],[/rui ro/,"shield-check"],[/ty gia|ngoai hoi|quoc te/,"world"],[/dong tien|tien te|tien mat/,"cash"],[/thue/,"receipt-tax"],[/ngan hang|thi truong/,"building-bank"],[/von|nguon tai tro|co tuc/,"coins"],[/chi phi|gia thanh/,"receipt"],[/doanh thu|loi nhuan|tang truong/,"trending-up"],[/ke toan|so sach|bao cao|tai khoan|kiem ke/,"calculator"],[/dinh gia|gia tri/,"scale"],[/dau tu/,"target-arrow"],[/quan tri|quan ly|ke hoach|du toan/,"clipboard-list"]];
+  const PAL=[["var(--lav)","var(--lavD)"],["var(--sky)","var(--skyD)"],["var(--peach)","var(--peachD)"],["var(--mint)","var(--mintD)"],["var(--butter)","var(--butterD)"],["var(--pink)","var(--brand)"]];
+  const card=([id,l])=>{const m=String(l.title||"").match(CHRE);
+    const name=m&&m[3]?m[3]:l.title,nn=norm(name),ic=(ICONS.find(([r])=>r.test(nn))||[0,"book"])[1],c=PAL[(parseInt(m?m[2]:0,10)||0)%PAL.length];
+    return `<button class="card chcard" data-open="${esc(id)}" title="${esc(l.title)}"><span class="ci" style="background:${c[0]};color:${c[1]}"><i class="ti ti-${ic}" aria-hidden="true"></i></span><span class="chl">Chương ${esc(m[2])}</span><b>${esc(name)}</b></button>`};
+  const pin=([id,l])=>{const nt=norm(l.title||""),tag=/bai tap/.test(nt)?"Bài tập":/on tap|de thi|de on|kiem tra/.test(nt)?"Ôn tập":"Tài liệu";
+    return `<button class="pin" data-open="${esc(id)}" title="${esc(l.title)}"><i class="ti ti-${tag==="Tài liệu"?"file-text":"pencil"}" aria-hidden="true"></i><b>${esc(l.title)}</b>${nt===norm(tag)?"":`<small>${tag}</small>`}</button>`};
+  const block=list=>{const ch=list.filter(([,l])=>CHRE.test(String(l.title||""))),ot=list.filter(([,l])=>!CHRE.test(String(l.title||"")));
+    return (ot.length?`<div class="pins">${ot.map(pin).join("")}</div>`:"")+(ch.length?`<div class="grid">${ch.map(card).join("")}</div>`:"")};
   const empty=`<div class="empty">${q?"Không tìm thấy bài nào.":"Vault chưa có bài nào. Bấm <b>+ Bài mới</b>, hoặc ⋯ → <b>Nhập từ sổ sơ đồ tư duy cũ</b>."}</div>`;
   /* cấp 2: các chương của một môn */
   if(curSub){const list=(by[curSub]||[]).sort(cmp);
-    $("libList").innerHTML=`<div class="subjhead"><button class="btn" data-allsub="1">← Tất cả môn</button><h2>${esc(curSub)}</h2></div>`+(list.length?`<div class="grid">${list.map(card).join("")}</div>`:`<div class="empty">${q?"Không có chương nào khớp trong môn này.":"Môn này chưa có chương nào."}</div>`);return}
+    $("libList").innerHTML=`<div class="subjhead"><button class="btn" data-allsub="1">← Tất cả môn</button><h2>${esc(curSub)}</h2></div>`+(list.length?block(list):`<div class="empty">${q?"Không có chương nào khớp trong môn này.":"Môn này chưa có chương nào."}</div>`);return}
   /* đang tìm: hiện thẳng kết quả theo môn */
-  if(nq){$("libList").innerHTML=subs.length?subs.map(s=>`<h2 class="subj">${esc(s)}</h2><div class="grid">${by[s].sort(cmp).map(card).join("")}</div>`).join(""):empty;return}
+  if(nq){$("libList").innerHTML=subs.length?subs.map(s=>`<h2 class="subj">${esc(s)}</h2>${block(by[s].sort(cmp))}`).join(""):empty;return}
   /* cấp 1: danh sách môn */
   $("libList").innerHTML=subs.length?`<div class="grid">${subs.map(s=>{const L=by[s],last=Math.max(...L.map(([,l])=>l.updated||l.created||0));
     return `<button class="card subjcard" data-sub="${esc(s)}"><b>📚 ${esc(s)}</b><small>${L.length} chương</small><small>${last?"Sửa lần cuối "+new Date(last).toLocaleDateString("vi-VN"):""}</small></button>`}).join("")}</div>`:empty}
