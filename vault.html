@@ -122,9 +122,9 @@ body.rzing,body.rzing *{user-select:none;-webkit-user-select:none}
 .doc .def{background:#FBFAFF;border-left:5px solid var(--lavD);border-radius:10px;padding:8px 14px;margin:10px 0}
 .doc .def>p:first-child>b:first-child{color:var(--lavD)}
 .doc .ex{background:#F8FDFA;border-left:5px solid var(--mintD);border-radius:10px;padding:10px 16px;margin:12px 0}
-.doc .ex.bl{background:#fff;border:2px solid var(--line);border-radius:12px;margin:8px 0;padding:0 0 8px}.doc .ex.bl.fold{padding:0}
-.doc .ex.bl .blh{cursor:pointer;user-select:none;margin:0;padding:10px 14px;font-weight:800;position:relative;border-bottom:2px dashed var(--line);margin-bottom:8px}
-.doc .ex.bl.fold .blh{border-bottom:0;margin-bottom:0}.doc .ex.bl.fold>:not(.blh){display:none}
+.doc .ex.bl{background:#FCFEFD;border:2px solid var(--line);border-radius:12px;margin:8px 0;padding:0 0 8px}.doc .ex.bl.fold{padding:0}
+.doc .ex.bl .blh{background:#fff;border-radius:10px 10px 0 0;cursor:pointer;user-select:none;margin:0;padding:10px 14px;font-weight:800;position:relative;border-bottom:2px dashed var(--line);margin-bottom:8px}
+.doc .ex.bl.fold .blh{border-bottom:0;margin-bottom:0;border-radius:10px}.doc .ex.bl.fold>:not(.blh){display:none}
 .doc .ex.bl>:not(.blh){margin-left:14px;margin-right:14px}
 .doc .event{background:#FFFBF7;border-left:5px solid var(--peachD);border-radius:10px;padding:10px 16px;margin:12px 0}
 .doc .fx{background:#FAFCFF;border:1.5px solid #E6F0FD;border-radius:12px;padding:10px 14px;margin:12px 0;overflow-x:auto}
@@ -667,6 +667,7 @@ let mlP=null;
 function loadML(){if(window.MathfieldElement)return Promise.resolve();if(mlP)return mlP;
   mlP=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js";sc.onload=()=>{try{MathfieldElement.fontsDirectory="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/fonts/";MathfieldElement.soundsDirectory=null}catch(e){}ok()};sc.onerror=()=>{mlP=null;no()};document.head.appendChild(sc)});return mlP}
 const FXPAL=[["Cấu trúc",[["a⁄b","\\frac{#0}{#?}","Phân số (hoặc gõ /)"],["xⁿ","#@^{#?}","Số mũ (hoặc gõ ^)"],["xᵢ","#@_{#?}","Chỉ số dưới (hoặc gõ _)"],["√","\\sqrt{#0}","Căn bậc hai"],["ⁿ√","\\sqrt[#?]{#0}","Căn bậc n"],["( )","\\left(#0\\right)","Ngoặc tròn tự co giãn"],["[ ]","\\left[#0\\right]","Ngoặc vuông"],["|x|","\\left|#0\\right|","Trị tuyệt đối"],["x̄","\\overline{#0}","Gạch trên (trung bình)"],["x̂","\\hat{#0}","Mũ (ước lượng)"]]],
+  ["Hệ phương trình",[["{ 2 PT","\\begin{cases}#0\\\\#?\\end{cases}","Hệ 2 phương trình (Tab để nhảy sang dòng dưới)"],["{ 3 PT","\\begin{cases}#0\\\\#?\\\\#?\\end{cases}","Hệ 3 phương trình"],["+ dòng","!addRowAfter","Thêm 1 dòng dưới dòng đang gõ trong hệ"],["− dòng","!removeRow","Xoá dòng đang gõ trong hệ"],["x′","'","Dấu phẩy trên: a′, b′ (hoặc gõ ')"]]],
   ["Tổng, tích",[["Σ","\\sum_{#?}^{#?}#0","Tổng Σ"],["Σᵢ₌₁ⁿ","\\sum_{i=1}^{n}#0","Tổng từ i = 1 đến n"],["Π","\\prod_{#?}^{#?}#0","Tích Π"],["∫","\\int_{#?}^{#?}#0\\,dx","Tích phân"],["lim","\\lim_{#?\\to#?}#0","Giới hạn"]]],
   ["Dấu",[["×","\\times"],["÷","\\div"],["·","\\cdot"],["±","\\pm"],["≤","\\le"],["≥","\\ge"],["≠","\\ne"],["≈","\\approx"],["→","\\rightarrow"],["⇒","\\Rightarrow"],["∞","\\infty"],["%","\\%"],["Δ","\\Delta"]]],
   ["Chữ Hy Lạp",[["α","\\alpha"],["β","\\beta"],["γ","\\gamma"],["δ","\\delta"],["ε","\\varepsilon"],["θ","\\theta"],["λ","\\lambda"],["μ","\\mu"],["π","\\pi"],["ρ","\\rho"],["σ","\\sigma"],["ω","\\omega"]]],
@@ -689,7 +690,7 @@ ${chip?"":`<label class="fxin"><input type="checkbox" id="fxInl"> Nằm cùng d�
   const esck=e=>{if(e.key==="Escape"){e.preventDefault();close()}};document.addEventListener("keydown",esck,true);
   d.addEventListener("click",e=>{if(e.target===d)close()});
   d.querySelector(".fxpal").addEventListener("pointerdown",e=>{if(e.target.closest("button"))e.preventDefault()});
-  d.querySelector(".fxpal").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;mf.insert(b.dataset.t,{selectionMode:"placeholder",focus:true,mode:"math"})});
+  d.querySelector(".fxpal").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;const t=b.dataset.t;if(t[0]==="!"){mf.focus();mf.executeCommand(t.slice(1));return}mf.insert(t,{selectionMode:"placeholder",focus:true,mode:"math"})});
   const addTxt=()=>{const v=d.querySelector("#fxT").value.trim();if(!v)return;mf.insert("\\text{"+v.replace(/[\\{}]/g,"").replace(/[$%&#_]/g,c=>"\\"+c)+"}",{focus:true,mode:"math"});d.querySelector("#fxT").value=""};
   d.querySelector("#fxTB").onclick=addTxt;d.querySelector("#fxT").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();addTxt()}});
   d.querySelector("#fxNo").onclick=close;
