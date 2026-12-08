@@ -380,7 +380,7 @@ function renderLib(){const q=$("q").value.trim().toLowerCase();const norm=s=>s.n
   const empty=`<div class="empty">${q?"Không tìm thấy bài nào.":"Vault chưa có bài nào. Bấm <b>+ Bài mới</b>, hoặc ⋯ → <b>Nhập từ sổ sơ đồ tư duy cũ</b>."}</div>`;
   /* cấp 2: các chương của một môn */
   if(curSub){const list=(by[curSub]||[]).sort(cmp);
-    $("libList").innerHTML=`<div class="subjhead"><button class="btn" data-allsub="1">← Tất cả môn</button><h2>${esc(curSub)}</h2></div>`+(list.length?block(list):`<div class="empty">${q?"Không có chương nào khớp trong môn này.":"Môn này chưa có chương nào."}</div>`);return}
+    $("libList").innerHTML=`<div class="subjhead"><button class="btn" data-allsub="1">← Tất cả môn</button><h2>${esc(curSub)}</h2>${curSub===NOSUB?"":`<button class="iconbtn" data-sedit="${esc(curSub)}" title="Sửa thẻ môn" aria-label="Sửa thẻ môn"><i class="ti ti-pencil" aria-hidden="true"></i></button>`}</div>`+(list.length?block(list):`<div class="empty">${q?"Không có chương nào khớp trong môn này.":"Môn này chưa có chương nào."}</div>`);return}
   /* đang tìm: hiện thẳng kết quả theo môn */
   if(nq){$("libList").innerHTML=subs.length?subs.map(s=>`<h2 class="subj">${esc(s)}</h2>${block(by[s].sort(cmp))}`).join(""):empty;return}
   /* cấp 1: danh sách môn */
@@ -388,7 +388,7 @@ function renderLib(){const q=$("q").value.trim().toLowerCase();const norm=s=>s.n
   const sIcon=n=>{n=norm(n).replace(/đ/g,"d");for(const [r,x] of SICONS)if(r.test(n)&&!used.has(x)){used.add(x);return x}const x=SPARE.find(y=>!used.has(y))||"school";used.add(x);return x};
   const SPAL=[["#E9DEFF","#7A58D6"],["#D3F4E4","#2A9A6E"],["#FFE3D1","#CC6830"],["#D7EAFF","#3B7DD6"],["#FFDDEA","#E0588C"],["#FFF2C4","#A87900"]];
   $("libList").innerHTML=subs.length?`<div class="grid subjgrid">${subs.map((s,k)=>{const L=by[s],c=SPAL[k%SPAL.length];
-    return `<button class="card subjcard" data-sub="${esc(s)}" style="--sc:${c[0]};--sd:${c[1]}"><span class="tape" aria-hidden="true"></span><i class="ti ti-${sIcon(s)} sic" aria-hidden="true"></i><b>${esc(s)}</b><small>${L.length} chương</small></button>`}).join("")}</div>`:empty}
+    return `<button class="card subjcard" data-sub="${esc(s)}" style="--sc:${c[0]};--sd:${c[1]}"><span class="tape" aria-hidden="true"></span><i class="ti ti-${sIcon(s)} sic" aria-hidden="true"></i><b>${(()=>{const sc=(L.find(([,l])=>l.subjCard)||[])[1];return sc?esc(sc.subjCard).replace(/\n/g,"<br>"):esc(s)})()}</b><small>${L.length} chương</small>${s===NOSUB?"":`<span class="cedit" role="button" tabindex="0" data-sedit="${esc(s)}" title="Sửa thẻ môn" aria-label="Sửa thẻ môn"><i class="ti ti-pencil" aria-hidden="true"></i></span>`}</button>`}).join("")}</div>`:empty}
 const subHash=s=>"#m/"+encodeURIComponent(s||NOSUB);
 $("libList").addEventListener("click",e=>{const a=e.target.closest("[data-allsub]");if(a){location.hash="";return}const sb=e.target.closest("[data-sub]");if(sb){location.hash=subHash(sb.dataset.sub)}});
 /* Sửa cách hiện tên trên thẻ (xuống dòng bằng Enter); không đổi tên bài */
@@ -399,6 +399,18 @@ async function editCard(id){const l=lessons[id];if(!l)return;const m=String(l.ti
     d.querySelector("#cD").onclick=()=>{val="";done(1)};d.querySelector("#cX").onclick=()=>done("del");d.querySelector("#cOk").onclick=()=>{const v=t.value.replace(/\r/g,"").split("\n").map(x=>x.trim()).filter(Boolean).join("\n");val=v===def?"":v;done(1)}});
   if(r==="del"){if(await confirmBox("Xoá chương?",`Xoá “${l.title}” khỏi Vault trên mọi thiết bị. Không hoàn tác được.`,"Xoá")){histPush(id);delete lessons[id];queueSave(id,true);renderLib();toast("Đã xoá")}return}
   if(r!==1||val===null||val===(l.card||""))return;if(val)l.card=val;else delete l.card;l.updated=Date.now();queueSave(id);renderLib();toast("Đã lưu cách hiện tên trên thẻ")}
+/* Sửa thẻ môn: đổi tên môn, cách hiện trên thẻ, xoá môn */
+async function editSubj(sub){const ids=Object.keys(lessons).filter(id=>valid(lessons[id])&&(lessons[id].subject||NOSUB)===sub);if(!ids.length)return;const cur0=(ids.map(id=>lessons[id].subjCard).find(Boolean))||"";let out=null;
+  const r=await modal(`<h3>Sửa thẻ môn</h3><label for="sN">Tên môn</label><input id="sN"><label for="sT">Cách hiện trên thẻ (Enter để xuống dòng)</label><textarea id="sT" style="min-height:80px"></textarea><div class="row"><button class="btn danger" id="sX" style="margin-right:auto"><i class="ti ti-trash" aria-hidden="true"></i> Xoá môn</button><button class="btn" data-r="0">Huỷ</button><button class="btn" id="sD">Về mặc định</button><button class="btn pri" id="sOk">Lưu</button></div>`,(d,done)=>{
+    const n=d.querySelector("#sN"),t=d.querySelector("#sT");n.value=sub;t.value=cur0||sub;n.addEventListener("input",()=>{if(!cur0&&(t.dataset.touched!=="1"))t.value=n.value});t.addEventListener("input",()=>t.dataset.touched="1");
+    t.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();d.querySelector("#sOk").click()}});
+    d.querySelector("#sD").onclick=()=>{out={name:n.value.trim()||sub,card:""};done(1)};d.querySelector("#sX").onclick=()=>done("del");
+    d.querySelector("#sOk").onclick=()=>{const nm=n.value.trim()||sub,cd=t.value.replace(/\r/g,"").split("\n").map(x=>x.trim()).filter(Boolean).join("\n");out={name:nm,card:cd===nm?"":cd};done(1)}});
+  if(r==="del"){if(await confirmBox("Xoá môn?",`Xoá môn “${sub}” cùng ${ids.length} chương trong đó khỏi Vault trên mọi thiết bị. Không hoàn tác được.`,"Xoá cả môn")){ids.forEach(id=>{histPush(id);delete lessons[id];queueSave(id,true)});if(curSub===sub)location.hash="";renderLib();toast("Đã xoá môn")}return}
+  if(r!==1||!out)return;const now=Date.now();ids.forEach(id=>{const l=lessons[id];l.subject=out.name===NOSUB?"":out.name;if(out.card)l.subjCard=out.card;else delete l.subjCard;l.updated=now;queueSave(id)});
+  if(curSub===sub&&out.name!==sub)location.hash=subHash(out.name);renderLib();toast("Đã lưu thẻ môn")}
+$("libList").addEventListener("click",e=>{const c=e.target.closest("[data-sedit]");if(c){e.preventDefault();e.stopImmediatePropagation();editSubj(c.dataset.sedit)}},true);
+$("libList").addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest("[data-sedit]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();editSubj(c.dataset.sedit)}},true);
 $("libList").addEventListener("click",e=>{const c=e.target.closest("[data-cedit]");if(c){e.preventDefault();e.stopImmediatePropagation();editCard(c.dataset.cedit)}},true);
 $("libList").addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest("[data-cedit]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();editCard(c.dataset.cedit)}},true);
 $("libList").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)location.hash="#/"+encodeURIComponent(b.dataset.open)});
