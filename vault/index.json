@@ -229,7 +229,17 @@
   {
    "id": "hdnsv-bt",
    "file": "hdnsv-bt.json",
-   "v": 2
+   "v": 3
+  },
+  {
+   "id": "hdnsv-ch7",
+   "file": "hdnsv-ch7.json",
+   "v": 1
+  },
+  {
+   "id": "hdnsv-ch13",
+   "file": "hdnsv-ch13.json",
+   "v": 1
   }
  ]
 }

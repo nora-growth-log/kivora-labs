@@ -1,0 +1,304 @@
+<p class="intro">Chương 6 cho ra một con số NPV; chương này hỏi tiếp: <b>con số đó đáng tin đến đâu?</b> NPV dương trên giấy vẫn có thể thành dự án lỗ (như phim <i>Dark Phoenix</i> lỗ khoảng 120 triệu USD). Chương gồm bốn nhóm công cụ: <b>phân tích độ nhạy và phân tích kịch bản</b>, <b>phân tích hòa vốn</b> (kế toán và tài chính), <b>mô phỏng Monte Carlo</b>, và <b>quyền chọn thực</b> (mở rộng, từ bỏ, thời điểm) được định giá bằng <b>cây quyết định</b>.</p>
+
+<h2>Tổng quan</h2>
+<table class="tb"><thead><tr><th>Mục</th><th>Trả lời câu hỏi</th><th>Ý chính</th></tr></thead><tbody>
+<tr><td>7.1 Độ nhạy, kịch bản, hòa vốn</td><td>NPV thay đổi thế nào khi giả định sai?</td><td>Đổi 1 biến (độ nhạy), đổi nhiều biến cùng lúc (kịch bản), tìm sản lượng NPV = 0 (hòa vốn)</td></tr>
+<tr><td>7.2 Mô phỏng Monte Carlo</td><td>Có mô hình hóa được toàn bộ bất định không?</td><td>Rút ngẫu nhiên hàng nghìn lần → phân phối dòng tiền</td></tr>
+<tr><td>7.3 Quyền chọn thực</td><td>NPV truyền thống bỏ sót gì?</td><td>Quyền mở rộng, từ bỏ, chờ thời điểm làm tăng giá trị dự án</td></tr>
+<tr><td>7.4 Cây quyết định</td><td>Định giá dự án có nhiều giai đoạn ra sao?</td><td>Giải ngược từ quyết định cuối về hiện tại</td></tr>
+</tbody></table>
+
+<h2>7.1 Phân tích độ nhạy, phân tích kịch bản và phân tích hòa vốn</h2>
+<ul>
+<li>NPV về lý thuyết là kỹ thuật tốt nhất: dùng dòng tiền, dùng hết dòng tiền, chiết khấu đúng.</li>
+<li>Nhưng người làm thực tế hay nói đến <b>“cảm giác an toàn giả tạo”</b> (false sense of security): hồ sơ dự án chi tiết đến từng nghìn đô, NPV dương ở cuối → dễ gật đầu ngay, trong khi dòng tiền dự báo thường không đạt.</li>
+</ul>
+
+<h3>📊 Ví dụ trong sách – Solar Electronics Corporation (SEC)</h3>
+<ul>
+<li>SEC phát triển <b>động cơ phản lực chạy năng lượng mặt trời</b>, muốn sản xuất đại trà.</li>
+<li>Đầu tư ban đầu 1.500 triệu USD ở <b>năm 1</b> (sách gọi “hiện tại” là năm 1 vì sau này sẽ xét thêm một quyết định ở năm 0), sau đó sản xuất – bán trong 5 năm, r = 15%.</li>
+</ul>
+<table class="tb num"><thead><tr><th>Khoản mục (triệu USD)</th><th>Năm 1</th><th>Năm 2 – 6</th></tr></thead><tbody>
+<tr><td>Doanh thu</td><td></td><td>6.000</td></tr>
+<tr><td>Biến phí</td><td></td><td>3.000</td></tr>
+<tr><td>Định phí</td><td></td><td>1.940</td></tr>
+<tr><td>Khấu hao (1.500/5)</td><td></td><td>300</td></tr>
+<tr><td>Lợi nhuận trước thuế</td><td></td><td>760</td></tr>
+<tr><td>Thuế 21%</td><td></td><td>160</td></tr>
+<tr><td>Lợi nhuận ròng</td><td></td><td>600</td></tr>
+<tr class="hl"><td>Dòng tiền (= LNR + khấu hao)</td><td>−1.500</td><td>900</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
+<p><b>Bước 1 – Dòng tiền năm:</b> 600 + 300 = <span style="color:#1f6fb2">900</span>.</p>
+<p><b>Bước 2 – NPV tại năm 1:</b> $$NPV = -1.500 + 900 \times PVIFA_{15\%,5} = -1.500 + 900 \times 3{,}3522 = 1.518$$</p>
+<p>NPV = <mark>1.518 triệu USD</mark> &gt; 0 → lý thuyết bảo nhận. Nhưng trước khi rót tiền cần kiểm tra lại các giả định doanh thu và chi phí.</p></div>
+
+<h3>Doanh thu và chi phí được ghép từ đâu?</h3>
+<div class="fx">$$\text{Số động cơ bán} = \text{Thị phần} \times \text{Quy mô thị trường} = 0{,}30 \times 10.000 = 3.000$$
+$$\text{Doanh thu} = 3.000 \times 2 \text{ triệu} = 6.000 \text{ triệu}$$
+<p>Doanh thu phụ thuộc 3 giả định: thị phần, quy mô thị trường, giá mỗi động cơ.</p></div>
+<div class="def"><p><b>Biến phí</b> (variable costs): thay đổi theo sản lượng, bằng 0 khi không sản xuất (lao động trực tiếp, nguyên liệu). Thường giả định biến phí đơn vị không đổi → tổng biến phí tỷ lệ với sản lượng.</p></div>
+<div class="def"><p><b>Định phí</b> (fixed costs): không phụ thuộc sản lượng trong kỳ (tiền thuê, lương năm). Định phí chỉ “cố định” trong một khoảng thời gian nhất định, không cố định mãi.</p></div>
+<div class="fx">$$\text{Tổng chi phí trước thuế} = 1 \text{ triệu} \times 3.000 + 1.940 = 4.940 \text{ triệu}$$</div>
+
+<h3>Phân tích độ nhạy</h3>
+<div class="def"><p><b>Phân tích độ nhạy</b> (sensitivity analysis, còn gọi what-if analysis hay bop analysis – best, optimistic, pessimistic): xem NPV nhạy đến đâu khi <b>thay đổi một giả định</b>, các giả định còn lại giữ ở mức kỳ vọng.</p></div>
+<p class="tip">💡 “Ước tính tốt nhất” (best estimate) nghĩa là <b>giá trị kỳ vọng</b> của biến, không phải kịch bản tốt nhất.</p>
+<table class="tb num"><thead><tr><th>Biến</th><th>Bi quan</th><th>Kỳ vọng</th><th>Lạc quan</th></tr></thead><tbody>
+<tr><td>Quy mô thị trường (chiếc/năm)</td><td>5.000</td><td>10.000</td><td>20.000</td></tr>
+<tr><td>Thị phần</td><td>20%</td><td>30%</td><td>50%</td></tr>
+<tr><td>Giá (triệu USD)</td><td>1,9</td><td>2</td><td>2,2</td></tr>
+<tr><td>Biến phí/chiếc (triệu USD)</td><td>1,2</td><td>1</td><td>0,8</td></tr>
+<tr><td>Định phí/năm</td><td>2.000</td><td>1.940</td><td>1.740</td></tr>
+<tr><td>Đầu tư</td><td>1.900</td><td>1.500</td><td>1.000</td></tr>
+</tbody></table>
+<p>Bảng 7.3 – NPV (triệu USD) khi chỉ đổi một biến:</p>
+<table class="tb num"><thead><tr><th>Biến</th><th>Bi quan</th><th>Kỳ vọng</th><th>Lạc quan</th></tr></thead><tbody>
+<tr><td>Quy mô thị trường</td><td>−2.454</td><td>1.518</td><td>9.463</td></tr>
+<tr><td>Thị phần</td><td>−1.130</td><td>1.518</td><td>6.815</td></tr>
+<tr><td>Giá</td><td>724</td><td>1.518</td><td>3.107</td></tr>
+<tr class="hl"><td>Biến phí</td><td>−71</td><td>1.518</td><td>3.106</td></tr>
+<tr><td>Định phí</td><td>1.359</td><td>1.518</td><td>2.048</td></tr>
+<tr><td>Đầu tư</td><td>1.175</td><td>1.518</td><td>1.948</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ (biến phí bi quan 1,2 triệu/chiếc)</b></p>
+<p><b>Bước 1 – Biến phí tăng:</b> 3.000 × 0,2 = <span style="color:#c0392b">600</span> triệu/năm.</p>
+<p><b>Bước 2 – Dòng tiền giảm sau thuế:</b> 600 × (1 − 0,21) = 474 triệu/năm (giả định lỗ được bù bằng thu nhập bộ phận khác).</p>
+<p><b>Bước 3 – NPV giảm:</b> 474 × 3,3522 = 1.589 → NPV = 1.518 − 1.589 = <mark>−71 triệu USD</mark>.</p></div>
+<p><b>Bảng độ nhạy dùng để làm gì?</b></p>
+<ol>
+<li><b>Xem NPV có đáng tin không:</b> nếu cột bi quan âm nặng và cột lạc quan dương lớn → một dự báo sai làm NPV đổi hẳn → nên dè dặt. Ở SEC chỉ 3 ô âm → NPV khá hữu ích.</li>
+<li><b>Chỉ ra chỗ cần thêm thông tin:</b> sai số về đầu tư ít quan trọng (bi quan vẫn +1.175), nhưng sai số về quy mô thị trường (−2.454) và thị phần (−1.130) rất nguy hiểm → cần nghiên cứu thêm các yếu tố quyết định <b>doanh thu</b>.</li>
+</ol>
+<div class="event"><p><b>📌 Khảo sát của Graham và Harvey</b></p><ul><li>Hơn 50% trong 392 doanh nghiệp có phân tích độ nhạy cho tính toán ngân sách vốn.</li><li>Con số này lớn vì chỉ khoảng 75% doanh nghiệp trong mẫu dùng NPV.</li></ul></div>
+<p><b>Nhược điểm của phân tích độ nhạy</b></p>
+<ul>
+<li>Có thể <b>tăng</b> cảm giác an toàn giả: nếu mọi dự báo bi quan đều cho NPV dương, quản lý nghĩ không thể lỗ, trong khi người dự báo có thể đã “lạc quan về dự báo bi quan”.</li>
+<li>Cách chữa “bi quan = kỳ vọng − 20%” có thể tệ hơn bệnh: bỏ qua việc có biến dễ dự báo hơn biến khác.</li>
+<li>Xét <b>từng biến riêng lẻ</b>, trong khi thực tế các biến liên quan nhau: quản lý kém thì biến phí, định phí, đầu tư cùng vượt; thị trường không đón nhận thì thị phần và giá cùng giảm.</li>
+</ul>
+
+<h3>Phân tích kịch bản</h3>
+<div class="def"><p><b>Phân tích kịch bản</b> (scenario analysis): biến thể của phân tích độ nhạy, xét một số tình huống có thể xảy ra, mỗi tình huống là <b>một tổ hợp nhiều yếu tố thay đổi cùng lúc</b>.</p></div>
+<h3>📊 Bảng 7.4 trong sách – Kịch bản tai nạn máy bay</h3>
+<p>Vài vụ rơi máy bay → nhu cầu bay giảm (quy mô thị trường 7.000 = 70% kỳ vọng) và công chúng e ngại công nghệ mới (thị phần 20% = 2/3 kỳ vọng). Các biến khác giữ kỳ vọng.</p>
+<table class="tb num"><thead><tr><th>Khoản mục (triệu USD)</th><th>Năm 2 – 6</th></tr></thead><tbody>
+<tr><td>Doanh thu (1.400 chiếc × 2)</td><td>2.800</td></tr>
+<tr><td>Biến phí</td><td>1.400</td></tr>
+<tr><td>Định phí</td><td>1.940</td></tr>
+<tr><td>Khấu hao</td><td>300</td></tr>
+<tr><td>Lợi nhuận trước thuế</td><td>−840</td></tr>
+<tr><td>Thuế 21% (khoản lỗ bù trừ thu nhập nơi khác)</td><td>−176</td></tr>
+<tr><td>Lợi nhuận ròng</td><td>−664</td></tr>
+<tr class="hl"><td>Dòng tiền</td><td>−364</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
+<p><b>Bước 1 – Số chiếc:</b> 7.000 × 20% = 1.400.</p>
+<p><b>Bước 2 – Dòng tiền:</b> −664 + 300 = <span style="color:#c0392b">−364</span>.</p>
+<p><b>Bước 3 – NPV:</b> −1.500 − 364 × 3,3522 = <mark>−2.719 triệu USD</mark>.</p></div>
+<div class="event"><p><b>📌 Kịch bản xấu nhất vẫn có thể quá lạc quan</b></p>
+<ul>
+<li><b>Sân bay Berlin Brandenburg:</b> lên kế hoạch từ 1996, dự kiến mở 2006, ngân sách 2,86 tỷ euro. Khởi công 2006, hẹn mở cuối 2011; kiểm tra phát hiện đèn không tắt được, thang cuốn quá ngắn, phòng đánh số sai, hệ thống chữa cháy không hoạt động. Lùi lịch nhiều lần (2012 – vé phải hủy, 2014, 2016 – kiểm toán thấy chỉ 57% dùng được). Mở cửa 31/10/2020, sau 24 năm, chi phí khoảng 10,3 tỷ euro, gấp hơn 3,5 lần ngân sách; lại gặp lượng khách giảm do COVID-19.</li>
+<li><b>Boeing 737 MAX:</b> hai vụ rơi trong 5 tháng, cả đội 387 máy bay (8.600 chuyến/tuần, 59 hãng) bị cấm bay. Quý 2/2019 Boeing ghi nhận khoản 4,9 tỷ USD bồi thường; Southwest mất khoảng 175 triệu USD thu nhập trong quý.</li>
+</ul></div>
+
+<h3>Phân tích hòa vốn</h3>
+<div class="def"><p><b>Phân tích hòa vốn</b> (break-even analysis): tìm mức doanh số để dự án không lời không lỗ. Bổ sung cho phân tích độ nhạy vì cũng cho thấy dự báo sai đến mức nào thì nguy hiểm. Tính theo <b>lợi nhuận kế toán</b> và theo <b>giá trị hiện tại</b>.</p></div>
+<h3>📊 Bảng 7.5 trong sách – Doanh thu và chi phí theo sản lượng (triệu USD)</h3>
+<table class="tb num"><thead><tr><th>Sản lượng/năm</th><th>Doanh thu</th><th>Biến phí</th><th>Định phí</th><th>Khấu hao</th><th>Thuế 21%</th><th>LN ròng</th><th>Dòng tiền HĐ</th><th>NPV (năm 1)</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>1.940</td><td>300</td><td>−470</td><td>−1.770</td><td>−1.470</td><td>−6.425</td></tr>
+<tr><td>1.000</td><td>2.000</td><td>1.000</td><td>1.940</td><td>300</td><td>−260</td><td>−980</td><td>−680</td><td>−3.778</td></tr>
+<tr><td>3.000</td><td>6.000</td><td>3.000</td><td>1.940</td><td>300</td><td>160</td><td>600</td><td>900</td><td>1.518</td></tr>
+<tr><td>10.000</td><td>20.000</td><td>10.000</td><td>1.940</td><td>300</td><td>1.630</td><td>6.130</td><td>6.430</td><td>20.065</td></tr>
+</tbody></table>
+<p>Hai dòng đầu bị lỗ; khoản lỗ được bù trừ với thu nhập nơi khác của doanh nghiệp nên thuế âm.</p>
+
+<p><b>Hòa vốn kế toán</b></p>
+<div class="def"><p><b>Số dư đảm phí trước thuế</b> (pretax contribution margin): giá bán − biến phí đơn vị = 2 − 1 = 1 triệu USD/chiếc; mỗi chiếc bán thêm đóng góp chừng ấy vào lợi nhuận trước thuế.</p></div>
+<div class="fx">$$\text{Hòa vốn kế toán} = \frac{\text{Định phí} + \text{Khấu hao}}{\text{Giá bán} - \text{Biến phí đơn vị}} = \frac{1.940 + 300}{1} = 2.240 \text{ chiếc}$$
+<p>Không cần tính thuế: lợi nhuận trước thuế bằng 0 thì sau thuế cũng bằng 0, nên số chiếc hòa vốn trước thuế = sau thuế.</p></div>
+
+<p><b>Hòa vốn tài chính</b></p>
+<ul><li>Ta quan tâm giá trị hiện tại hơn lợi nhuận → tính <b>hòa vốn tài chính</b> (financial break-even): sản lượng làm NPV = 0.</li>
+<li>Từ bảng 7.5, NPV = 0 nằm giữa 1.000 và 3.000 chiếc; tính trực tiếp như sau.</li></ul>
+<div class="def"><p><b>Chi phí đều hằng năm tương đương</b> (equivalent annual cost, EAC): khoản đầu tư ban đầu quy thành một dòng chi đều mỗi năm, bằng đầu tư chia hệ số niên kim.</p></div>
+<div class="fx">$$EAC = \frac{\text{Đầu tư ban đầu}}{PVIFA_{15\%,5}} = \frac{1.500}{3{,}3522} = 447{,}5$$
+$$\text{Hòa vốn tài chính} = \frac{EAC + \text{Định phí}\times(1-T_C) - \text{Khấu hao}\times T_C}{(\text{Giá} - \text{Biến phí đơn vị})\times(1-T_C)}$$
+<p>T<sub>C</sub>: thuế suất doanh nghiệp. Khấu hao × T<sub>C</sub> là lá chắn thuế, mang dấu trừ vì làm giảm chi phí.</p></div>
+<div class="ex"><p><b>🔍 Tính hòa vốn tài chính của SEC</b></p>
+<p><b>Bước 1 – Chi phí sau thuế mỗi năm (không phụ thuộc sản lượng):</b> 447,5 + 1.940 × 0,79 − 300 × 0,21 = <span style="color:#c0392b">1.917,1</span> triệu.</p>
+<p><b>Bước 2 – Đóng góp sau thuế mỗi chiếc:</b> 1 × 0,79 = <span style="color:#1f6fb2">0,79</span> triệu.</p>
+<p><b>Bước 3:</b> 1.917,1 / 0,79 = 2.426,68 → <mark>khoảng 2.427 chiếc</mark>.</p></div>
+<figure class="fig"><img src="vault/img/hdnsv7-hoa-von.svg" alt="So sánh hòa vốn kế toán, hòa vốn tài chính và sản lượng kỳ vọng"><figcaption>Hình minh hoạ: hòa vốn kế toán 2.240, hòa vốn tài chính 2.427, dự báo 3.000 chiếc</figcaption></figure>
+<p><b>Vì sao hai mức hòa vốn khác nhau?</b></p>
+<ul>
+<li>Hòa vốn kế toán trừ khấu hao 300/năm – chỉ thu hồi đúng số vốn bỏ ra.</li>
+<li>Nhưng 1.500 triệu có thể đầu tư ở 15% → chi phí thật của vốn là <b>447,5/năm</b>, không phải 300. Khấu hao đánh giá thấp chi phí thu hồi vốn.</li>
+<li>Doanh nghiệp hòa vốn kế toán thực ra <b>đang lỗ</b> chi phí cơ hội của khoản đầu tư.</li>
+<li>Hình 7.2 (theo giá trị hiện tại) có số tiền trên trục đứng lớn hơn hình 7.1 vì cộng giá trị hiện tại của 5 năm – điểm này ít quan trọng hơn.</li>
+</ul>
+<p class="tip">💡 Hòa vốn quan trọng vì mọi lãnh đạo đều sợ lỗ: nó cho biết doanh số được phép giảm đến đâu trước khi dự án lỗ, theo nghĩa kế toán hoặc nghĩa NPV.</p>
+
+<h3>📝 Câu hỏi ôn tập 7.1</h3>
+<details class="q"><summary>✏️ Tự luyện: Phân tích độ nhạy khác phân tích kịch bản ở điểm nào?</summary><div><p>Độ nhạy đổi <b>một biến</b>, giữ các biến khác ở kỳ vọng. Kịch bản đổi <b>nhiều biến cùng lúc</b> theo một tình huống có thật (vd tai nạn máy bay làm cả quy mô thị trường và thị phần cùng giảm).</p></div></details>
+<details class="q"><summary>✏️ Tự luyện: Ở SEC, nếu định phí là 2.000 thay vì 1.940, hòa vốn kế toán bằng bao nhiêu?</summary><div><p>(2.000 + 300) / (2 − 1) = <b>2.300 chiếc</b>.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (số giả định): Dự án đầu tư 1.000, 4 năm, r = 10%, định phí 500/năm, giá 10, biến phí 6, thuế 20%. Tính hòa vốn kế toán và tài chính.</summary><div><p>Khấu hao = 250. Hòa vốn kế toán = (500 + 250)/4 = <b>187,5 sản phẩm</b>.</p><p>EAC = 1.000/3,1699 = 315,47. Hòa vốn tài chính = (315,47 + 500 × 0,8 − 250 × 0,2)/(4 × 0,8) = 665,47/3,2 = <b>208 sản phẩm</b>.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện: Vì sao hòa vốn tài chính thường cao hơn hòa vốn kế toán?</summary><div><p>Vì EAC (có tính chi phí cơ hội của vốn) lớn hơn khấu hao. Hòa vốn kế toán chỉ thu hồi gốc, không trả được lợi suất đòi hỏi trên vốn đầu tư.</p></div></details>
+
+<h2>7.2 Mô phỏng Monte Carlo</h2>
+<ul>
+<li>Độ nhạy chỉ cho đổi một biến; kịch bản chỉ xét vài tình huống cụ thể, không bao hết các nguồn biến động.</li>
+<li><b>Mô phỏng Monte Carlo</b> (Monte Carlo simulation) là bước tiếp theo để mô hình hóa bất định thực tế. Tên lấy từ sòng bạc nổi tiếng: giống người chơi blackjack muốn biết có nên rút lá thứ ba khi hai lá đầu tổng 16 – thay vì chơi hàng nghìn ván thật (tốn tiền), cho máy tính mô phỏng.</li>
+</ul>
+<h3>📊 Ví dụ trong sách – Backyard Barbeques (BBI), lò nướng dùng hydro nén</h3>
+<p>Giám đốc tài chính Margarita Tsoutsoura nhờ chuyên gia Lester Mauney làm mô phỏng theo 5 bước.</p>
+<p><b>Bước 1 – Xác định mô hình cơ bản</b></p>
+<div class="fx">$$\text{Doanh thu} = \text{Số lò cả ngành bán} \times \text{Thị phần của BBI} \times \text{Giá mỗi lò}$$
+$$\text{Chi phí} = \text{Định phí sản xuất} + \text{Biến phí sản xuất} + \text{Chi phí marketing} + \text{Chi phí bán hàng}$$
+$$\text{Đầu tư ban đầu} = \text{Bằng sáng chế} + \text{Thử nghiệm thị trường} + \text{Nhà xưởng}$$</div>
+<p><b>Bước 2 – Gán phân phối xác suất cho từng biến (phần khó nhất)</b></p>
+<table class="tb num"><thead><tr><th>Doanh số cả ngành năm tới</th><th>10 triệu</th><th>10,5 triệu</th><th>11 triệu</th></tr></thead><tbody><tr><td>Xác suất</td><td>20%</td><td>60%</td><td>20%</td></tr></tbody></table>
+<p>Phân phối hẹp, đối xứng vì thị trường lò nướng tăng chậm và đều (tạp chí <i>Outdoor Food</i>: năm ngoái bán 10 triệu, dự báo năm tới 10,5 triệu).</p>
+<table class="tb num"><thead><tr><th>Thị phần BBI</th><th>1%</th><th>2%</th><th>3%</th><th>4%</th><th>5%</th><th>8%</th></tr></thead><tbody><tr><td>Xác suất</td><td>10%</td><td>20%</td><td>30%</td><td>25%</td><td>10%</td><td>5%</td></tr></tbody></table>
+<ul><li>Phân phối <b>lệch</b>: có khả năng nhỏ sản phẩm “cất cánh”.</li><li>Giả định doanh số ngành và thị phần <b>độc lập</b>: kinh tế bùng nổ làm tăng doanh số ngành, nhưng khó ảnh hưởng thị phần.</li></ul>
+<div class="fx">$$\text{Giá năm tới} = 190 + 1 \times \text{Doanh số ngành (triệu)} \pm 3$$
+<p>Giá phụ thuộc quy mô thị trường (cầu cao thì bán được giá cao hơn); ±3 mỗi trường hợp xác suất 50%. Vd doanh số ngành 11 triệu → giá 204 hoặc 198.</p></div>
+<table class="tb num"><thead><tr><th>Tăng trưởng doanh số ngành năm 2</th><th>1%</th><th>3%</th><th>5%</th></tr></thead><tbody><tr><td>Xác suất</td><td>20%</td><td>60%</td><td>20%</td></tr></tbody></table>
+<p>Làm tương tự cho các năm sau, cho thị phần, giá, chi phí và đầu tư. Cần chú ý tương quan: quản lý kém làm các chi phí cùng tăng.</p>
+<p><b>Bước 3 – Máy tính rút một kết quả</b></p>
+<div class="ex"><p><b>🔍 Một lần rút:</b> doanh số ngành 10 triệu, thị phần 2%, giá +3.</p>
+<p>Giá = 190 + 10 + 3 = 203 USD; doanh thu năm tới = 10 triệu × 0,02 × 203 = <mark>40,6 triệu USD</mark>.</p>
+<p>Xác suất của đúng tổ hợp này = 0,20 × 0,20 × 0,50 = <b>0,02</b> (sẽ còn nhỏ hơn khi thêm các năm sau, chi phí, đầu tư).</p></div>
+<p><b>Bước 4 – Lặp lại</b> hàng nghìn, thậm chí hàng triệu lần → <b>phân phối dòng tiền</b> cho từng năm (đầu ra cơ bản của Monte Carlo).</p>
+<p><b>Bước 5 – Tính NPV:</b> lấy dòng tiền kỳ vọng từng năm từ phân phối, chiết khấu ở suất phù hợp.</p>
+<p><b>Đánh giá</b></p>
+<ul>
+<li>Ưu: mô tả rõ tương tác giữa các biến → phân tích đầy đủ hơn (ít nhất trên lý thuyết); phải xây mô hình chính xác nên hiểu dự án sâu hơn.</li>
+<li>Nhược: lãnh đạo hoài nghi vì phức tạp; khó mô hình phân phối và tương tác; kết quả máy tính thiếu trực giác kinh tế.</li>
+</ul>
+<div class="event"><p><b>📌 Thực tế áp dụng</b></p><ul><li>Monte Carlo có từ ít nhất những năm 1940 nhưng chỉ khoảng 15% doanh nghiệp trong mẫu của Graham và Harvey dùng mô phỏng.</li><li>Ngành dược đi đầu (vd Merck).</li></ul></div>
+<h3>📝 Câu hỏi ôn tập 7.2</h3>
+<details class="q"><summary>✏️ Tự luyện: Xác suất rút được doanh số ngành 11 triệu, thị phần 3% và giá −3 là bao nhiêu? Doanh thu khi đó?</summary><div><p>Xác suất = 0,20 × 0,30 × 0,50 = <b>0,03</b>. Giá = 190 + 11 − 3 = 198; doanh thu = 11 triệu × 0,03 × 198 = <b>65,34 triệu USD</b>.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện: Monte Carlo hơn phân tích kịch bản ở đâu?</summary><div><p>Kịch bản chỉ xét vài tình huống chọn sẵn; Monte Carlo cho tất cả biến cùng biến động theo phân phối và tương quan đã khai báo, cho ra cả phân phối dòng tiền.</p></div></details>
+
+<h2>7.3 Quyền chọn thực</h2>
+<div class="def"><p><b>Quyền chọn thực</b> (real options): những điều chỉnh doanh nghiệp có thể làm <b>sau khi</b> dự án bắt đầu (mở rộng, từ bỏ, chờ…). NPV truyền thống bỏ qua chúng nên <b>đánh giá thấp</b> giá trị dự án.</p></div>
+
+<h3>Quyền mở rộng</h3>
+<div class="def"><p><b>Quyền mở rộng</b> (option to expand): nếu dự án thí điểm thành công thì nhân rộng.</p></div>
+<h3>📊 Ví dụ trong sách – Khách sạn băng của Ebonya Washington</h3>
+<ul>
+<li>Hóa chất làm nước đóng băng ở 100°F; Ebonya muốn xây khách sạn bằng băng.</li>
+<li>Đầu tư 12 triệu, dòng tiền vĩnh viễn 2 triệu/năm, r = 20% → NPV = −12 + 2/0,20 = <b>−2 triệu</b>.</li>
+<li>Thực ra 2 triệu là trung bình: 50% được 3 triệu, 50% được 1 triệu.</li>
+</ul>
+<table class="tb num"><thead><tr><th>Dự báo</th><th>Tính</th><th>NPV (USD)</th></tr></thead><tbody>
+<tr><td>Lạc quan</td><td>−12.000.000 + 3.000.000/0,20</td><td>3.000.000</td></tr>
+<tr><td>Bi quan</td><td>−12.000.000 + 1.000.000/0,20</td><td>−7.000.000</td></tr>
+<tr><td>Trung bình (không mở rộng)</td><td>0,5 × 3 + 0,5 × (−7) triệu</td><td>−2.000.000</td></tr>
+<tr class="hl"><td>Có quyền mở rộng 10 địa điểm</td><td>0,5 × 10 × 3 + 0,5 × (−7) triệu</td><td>11.500.000</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
+<p><b>Bước 1:</b> nếu thành công, xây ở cả 10 nơi phù hợp → 10 × 3 triệu = <span style="color:#1e8449">30 triệu</span>.</p>
+<p><b>Bước 2:</b> nếu thất bại, chỉ chịu lỗ của khách sạn đầu: <span style="color:#c0392b">−7 triệu</span>.</p>
+<p><b>Bước 3:</b> 0,5 × 30 + 0,5 × (−7) = <mark>11,5 triệu USD</mark> → nên làm.</p></div>
+<p class="tip">💡 Người mở nhà hàng không nhất thiết lạc quan quá mức: họ biết khả năng thất bại cao nhưng vẫn làm vì cơ hội nhỏ trở thành McDonald’s hay Burger King tiếp theo.</p>
+
+<h3>Quyền từ bỏ</h3>
+<div class="def"><p><b>Quyền từ bỏ</b> (option to abandon): dừng dự án đang làm khi kết quả xấu. Nghe có vẻ hèn nhát nhưng tiết kiệm nhiều tiền, nên làm tăng giá trị mọi dự án.</p></div>
+<h3>📊 Ví dụ trong sách – Khách sạn băng, chỉ xây tối đa 1 cái</h3>
+<p>50% dòng tiền 6 triệu/năm, 50% dòng tiền −2 triệu/năm, vĩnh viễn.</p>
+<table class="tb num"><thead><tr><th>Trường hợp</th><th>NPV (USD)</th></tr></thead><tbody>
+<tr><td>Lạc quan: −12 + 6/0,2</td><td>18.000.000</td></tr>
+<tr><td>Bi quan: −12 − 2/0,2</td><td>−22.000.000</td></tr>
+<tr><td>Trung bình, không từ bỏ</td><td>−2.000.000</td></tr>
+<tr class="hl"><td>Có quyền từ bỏ sau năm 1</td><td>2.166.667</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
+<p><b>Bước 1:</b> đến năm 1 biết dự báo nào đúng. Nếu xấu, chịu −2 triệu ở năm 1 rồi bỏ, không chịu các năm sau: −12 − 2/1,20 = <span style="color:#c0392b">−13,667 triệu</span>.</p>
+<p><b>Bước 2:</b> 0,5 × 18 + 0,5 × (−13,667) = <mark>2,167 triệu USD</mark> &gt; 0 → nhận dự án.</p></div>
+<p>Ví dụ được đơn giản hóa (bỏ sau 1 năm, không có giá trị thanh lý), nhưng quyền từ bỏ có mặt khắp nơi.</p>
+<div class="event"><p><b>📌 Ngành điện ảnh – từ bỏ ở mọi giai đoạn (hình 7.6)</b></p>
+<ul>
+<li><b>Kịch bản:</b> mua/đặt viết tốn vài triệu USD; hơn 80% kịch bản bị bỏ. Hãng đặt nhiều để chọn vài kịch bản tốt, mạnh tay loại kịch bản dở vì chi phí này nhỏ so với lỗ khi làm phim dở.</li>
+<li><b>Sản xuất:</b> ngân sách hàng chục triệu; nếu “sa lầy” và vượt chi quá nhiều thì bỏ giữa chừng. Từ bỏ gần như luôn do chi phí cao, không do lo phim không có khán giả (chưa có thông tin đó trước khi ra rạp).</li>
+<li><b>Phát hành:</b> quảng cáo trung bình 40 triệu USD tại Mỹ, phim toàn cầu có thể trên 300 triệu; tiếp tục quảng cáo nếu vé bán chạy, dừng sau vài tuần nếu ế.</li>
+</ul></div>
+<div class="event"><p><b>📌 Euro Disney (nay là Disneyland Paris)</b></p>
+<ul>
+<li>Thỏa thuận năm 1987, mở cửa năm 1992 gần Paris. Khách ít hơn kỳ vọng: giá vé cao, không phục vụ rượu vang trong bữa ăn, thanh tra lao động Pháp phản đối quy định trang phục.</li>
+<li>Sau vài năm: phục vụ rượu vang, giảm giá vé → dùng <b>quyền điều chỉnh sản phẩm</b>, có lãi nhỏ.</li>
+<li>Dùng <b>quyền mở rộng</b>: mở công viên thứ hai Walt Disney Studios nhưng thất bại (giá vé cao, nội dung thiên Hollywood, đình công, nắng nóng).</li>
+<li>Hè 2003 gần phá sản; cân nhắc cả <b>quyền từ bỏ</b>. Năm 2005 tái cấu trúc với sự hỗ trợ của chính phủ Pháp; năm 2017 Disney công bố gói cứu trợ 1 tỷ euro cho công ty con có nợ gấp 15 lần lợi nhuận.</li>
+<li>Jay Rasulo (phụ trách các công viên Disney) nói đại ý: không bao giờ làm đúng 100% ngay lần đầu, mỗi công viên mở ra đều tính sẵn việc bổ sung nội dung.</li>
+</ul></div>
+<div class="event"><p><b>📌 Ngành dược năm 2020</b></p><ul><li>Nhiều hãng phát triển vắc-xin COVID-19, vài hãng ra thị trường, nhiều hãng thì không.</li><li>Trung bình tốn 2,6 tỷ USD để đưa một thuốc mới ra thị trường; chỉ 12% thuốc vào thử nghiệm lâm sàng được ra thị trường, thuốc ung thư thì 97% không đến được thị trường.</li></ul></div>
+
+<h3>Quyền chọn thời điểm</h3>
+<div class="def"><p><b>Quyền chọn thời điểm</b> (timing option): không phải làm ngay; có thể chờ đến khi điều kiện thuận lợi. Giải thích vì sao đất trống không tạo thu nhập vẫn có giá dương.</p></div>
+<h3>📊 Ví dụ trong sách – Đất trống trong đô thị</h3>
+<ul>
+<li>Sử dụng tốt nhất là xây cao ốc văn phòng: chi phí 1 triệu USD, tiền thuê ròng 90.000/năm vĩnh viễn, r = 10%.</li>
+<li>NPV = −1.000.000 + 90.000/0,10 = <b>−100.000</b> → chưa xây.</li>
+<li>Chính phủ có chương trình phục hồi đô thị: thành công → tiền thuê tăng → xây; thất bại → giá thuê giữ nguyên hoặc giảm → không xây.</li>
+<li>Giá trị đất phụ thuộc xác suất thành công và mức tăng tiền thuê, trừ đi chi phí giữ đất (thuế…).</li>
+</ul>
+<p>Mỏ đồng có chi phí khai thác cao hơn giá bán cũng tương tự: hiện không nên khai thác, nhưng đừng vội cho không, vì giá đồng tương lai có thể tăng đủ để có lãi.</p>
+<h3>📝 Câu hỏi ôn tập 7.3</h3>
+<details class="q"><summary>✏️ Tự luyện: Ở ví dụ khách sạn băng (3 triệu hoặc 1 triệu), nếu chỉ có 4 địa điểm phù hợp thì NPV bằng bao nhiêu?</summary><div><p>0,5 × 4 × 3 + 0,5 × (−7) = 6 − 3,5 = <b>2,5 triệu USD</b>.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện: Vì sao NPV truyền thống đánh giá thấp dự án?</summary><div><p>Vì nó giả định doanh nghiệp làm theo kế hoạch ban đầu đến cùng, bỏ qua khả năng mở rộng khi tốt, từ bỏ khi xấu hay chờ thời điểm. Các quyền này chỉ có thể làm tăng giá trị.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (số giả định): Ở ví dụ đất trống, nếu chờ 1 năm thì 40% tiền thuê lên 120.000/năm (vĩnh viễn), 60% giữ 90.000. Giá trị đất hôm nay?</summary><div><p>Nếu tăng: NPV tại năm 1 = −1.000.000 + 1.200.000 = 200.000 → xây. Nếu không: không xây, 0.</p><p>Giá trị hôm nay = 0,4 × 200.000 / 1,10 = <b>72.727 USD</b> (chưa trừ chi phí giữ đất).</p></div></details>
+
+<h2>7.4 Cây quyết định</h2>
+<ul><li>Quản lý điều chỉnh quyết định khi có thông tin mới. Một dự án có thể xem như một chuỗi quyền chọn thực.</li>
+<li><b>Cây quyết định</b> (decision tree) vẽ các điểm quyết định (hình vuông) và các điểm nhận thông tin (hình tròn), rồi <b>giải ngược</b>.</li></ul>
+<h3>📊 Ví dụ trong sách – SEC quay lại năm 0</h3>
+<ul>
+<li>Năm 0: kỹ thuật đã có, chưa thử thị trường. Làm mẫu và thử nghiệm mất 1 năm, chi <b>100 triệu</b>; xác suất thành công <b>75%</b>.</li>
+<li>Năm 1: quyết định có đầu tư 1.500 triệu sản xuất đại trà không.</li>
+</ul>
+<figure class="fig"><img src="vault/img/hdnsv7-cay-quyet-dinh.svg" alt="Cây quyết định của SEC"><figcaption>Hình minh hoạ: cây quyết định của SEC, giải ngược từ năm 1 về năm 0</figcaption></figure>
+<div class="ex"><p><b>🔍 Giải ngược từng bước</b></p>
+<p><b>Bước 1 – Thử thành công (75%):</b> NPV tại năm 1 = −1.500 + 900 × 3,3522 = <span style="color:#1e8449">1.518</span> &gt; 0 → đầu tư.</p>
+<p><b>Bước 2 – Thử thất bại (25%):</b> đầu tư cho NPV = <span style="color:#c0392b">−3.611</span> (sách không trình bày chi tiết) → không đầu tư, nhận 0.</p>
+<p><b>Bước 3 – Kỳ vọng tại năm 1:</b> $$0{,}75 \times 1.518 + 0{,}25 \times 0 = 1.139$$</p>
+<p><b>Bước 4 – NPV của việc thử nghiệm tại năm 0:</b> $$NPV = -100 + \frac{1.139}{1{,}15} = 890$$ → <mark>890 triệu USD &gt; 0, nên thử nghiệm</mark>.</p></div>
+<p class="tip">💡 Cảnh báo của sách: ở đây dùng 15% cho cả hai quyết định. Có lẽ nên dùng suất cao hơn cho giai đoạn thử nghiệm vì rủi ro hơn.</p>
+<p>Cây quyết định là cách tốt nhất với kiến thức đến giờ; chương sau sẽ có cách định giá quyền chọn tinh vi hơn (ban đầu dùng cho quyền chọn tài chính, cũng áp dụng được cho quyền chọn thực).</p>
+<h3>📝 Câu hỏi ôn tập 7.4</h3>
+<details class="q"><summary>✏️ Tự luyện: Nếu xác suất thử nghiệm thành công của SEC chỉ là 60%, có nên thử không?</summary><div><p>Kỳ vọng năm 1 = 0,6 × 1.518 = 910,8. NPV = −100 + 910,8/1,15 = <b>692 triệu</b> &gt; 0 → vẫn thử.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện: Vì sao cây quyết định phải giải từ phải sang trái?</summary><div><p>Vì quyết định ở năm 0 phụ thuộc giá trị của các lựa chọn ở năm 1; phải biết năm 1 sẽ làm gì trong từng tình huống (đầu tư hay không) thì mới tính được kỳ vọng để quyết định năm 0.</p></div></details>
+
+<h2>⚠️ Điểm dễ nhầm</h2>
+<ul>
+<li>“Ước tính tốt nhất” = giá trị kỳ vọng, không phải kịch bản tốt nhất.</li>
+<li>Hòa vốn kế toán không cần thuế; hòa vốn tài chính phải dùng số sau thuế và cộng lá chắn thuế khấu hao (dấu trừ trên tử số).</li>
+<li>Hòa vốn tài chính dùng <b>EAC</b>, không dùng khấu hao, để tính chi phí vốn mỗi năm.</li>
+<li>Bình quân NPV các kịch bản khi <b>không</b> có quyền chọn = NPV ban đầu; giá trị tăng thêm chỉ đến từ việc phản ứng khác nhau theo từng kịch bản.</li>
+<li>Với quyền từ bỏ, vẫn chịu dòng tiền xấu của năm đầu trước khi bỏ.</li>
+<li>Ở ví dụ SEC, năm 1 là “hiện tại” của dự án đầu tư; NPV 1.518 tính tại năm 1, phải chiết khấu thêm 1 năm khi xét quyết định năm 0.</li>
+</ul>
+
+<h2>Bảng tổng hợp công thức</h2>
+<table class="tb"><thead><tr><th>Nội dung</th><th>Công thức</th></tr></thead><tbody>
+<tr><td>Doanh thu</td><td>Thị phần × Quy mô thị trường × Giá</td></tr>
+<tr><td>Hòa vốn kế toán</td><td>(Định phí + Khấu hao) / (Giá − Biến phí đơn vị)</td></tr>
+<tr><td>EAC</td><td>Đầu tư ban đầu / PVIFA<sub>r,n</sub></td></tr>
+<tr><td>Hòa vốn tài chính</td><td>[EAC + Định phí(1 − T) − Khấu hao × T] / [(Giá − Biến phí đơn vị)(1 − T)]</td></tr>
+<tr><td>Độ nhạy NPV theo sản lượng</td><td>(Giá − Biến phí đơn vị)(1 − T) × PVIFA</td></tr>
+<tr><td>Giá trị quyền chọn</td><td>NPV có quyền chọn − NPV không có quyền chọn</td></tr>
+<tr><td>Cây quyết định</td><td>NPV₀ = −Chi phí giai đoạn đầu + Σ(xác suất × giá trị tốt nhất ở nhánh)/(1 + r)</td></tr>
+</tbody></table>
+
+<h2>📝 Câu hỏi cuối chương</h2>
+<details class="q"><summary>1. Rủi ro dự báo là gì? Sản phẩm mới hay đề xuất cắt giảm chi phí có rủi ro dự báo cao hơn?</summary><div><p>Rủi ro dự báo (forecasting risk) là khả năng quyết định sai vì dòng tiền dự báo sai. Sản phẩm mới có rủi ro cao hơn vì doanh thu, thị phần đều chưa biết; cắt giảm chi phí dựa trên quy trình đã có nên dễ dự báo hơn.</p></div></details>
+<details class="q"><summary>2. Khác biệt cốt lõi giữa phân tích độ nhạy và phân tích kịch bản?</summary><div><p>Độ nhạy đổi từng biến, giữ các biến khác ở kỳ vọng; kịch bản đổi đồng thời nhiều biến theo một tình huống, tính đến việc các biến biến động cùng nhau.</p></div></details>
+<details class="q"><summary>3. Đồng nghiệp nói: “Nếu doanh thu bình quân không vượt chi phí bình quân thì dòng tiền âm và phá sản.” Bạn trả lời thế nào?</summary><div><p>Quyết định nên dựa trên <b>biên</b>: chỉ cần doanh thu biên vượt chi phí biên thì làm thêm có lợi. Chi phí bình quân có thể chứa định phí và chi phí chìm không đổi khi quyết định, nên so bình quân có thể dẫn đến bỏ dự án có NPV dương.</p></div></details>
+<details class="q"><summary>4. Là cổ đông, bạn quan tâm nhất mức hòa vốn nào?</summary><div><p>Hòa vốn tài chính, vì chỉ ở đó dự án mới trả được lợi suất đòi hỏi trên vốn (NPV = 0). Hòa vốn kế toán hay hòa vốn tiền mặt vẫn làm giảm giá trị cổ đông.</p></div></details>
+<details class="q"><summary>5. Dự án thông thường đạt hòa vốn nào trước, nào sau?</summary><div><p>Thường: hòa vốn tiền mặt (OCF = 0) → hòa vốn kế toán → hòa vốn tài chính. Thứ tự này đúng khi EAC lớn hơn khấu hao, tức gần như mọi trường hợp có r &gt; 0; nếu không có khấu hao/đầu tư thì ba mức có thể trùng.</p></div></details>
+<details class="q"><summary>6. Vì sao NPV truyền thống có xu hướng đánh giá thấp dự án?</summary><div><p>Vì bỏ qua quyền chọn thực (mở rộng, từ bỏ, chờ, điều chỉnh) – những quyền này có giá trị không âm.</p></div></details>
+<details class="q"><summary>7. Tesla thấy dự án ở Mango Republic có NPV âm. Vì sao vẫn có thể làm? Quyền chọn nào?</summary><div><p>Vì vào sớm tạo chỗ đứng ở thị trường mới mở; nếu thị trường phát triển có thể mở rộng mạnh. Quyền chọn nhiều khả năng nhất là <b>quyền mở rộng</b> (thêm quyền từ bỏ nếu không thành).</p></div></details>
+<details class="q"><summary>8. Độ nhạy và hòa vốn liên quan nhau thế nào?</summary><div><p>Độ nhạy cho biết NPV đổi bao nhiêu khi sản lượng đổi; hòa vốn cho biết sản lượng phải giảm đến đâu thì NPV (hoặc lợi nhuận) về 0. Biết độ nhạy theo sản lượng, có thể lấy NPV gốc chia độ nhạy để ra khoảng cách đến điểm hòa vốn tài chính.</p></div></details>
+<details class="q"><summary>9. Công ty khai thác gỗ chờ thêm một năm thì có lợi gì?</summary><div><p>Cây lớn thêm (sản lượng gỗ nhiều hơn, chất lượng cao hơn), giá gỗ có thể tăng, và có thêm thông tin về giá trước khi quyết định. Đổi lại là chậm nhận tiền.</p></div></details>
+<details class="q"><summary>10. Đồng nghiệp cho rằng có vô số quyền chọn nên phân tích là vô ích. Đánh giá?</summary><div><p>Sai: phân tích vài quyền chọn quan trọng nhất vẫn tốt hơn bỏ qua tất cả. Dừng khi giá trị tăng thêm từ việc xét thêm quyền chọn nhỏ hơn chi phí phân tích, hoặc khi các quyền còn lại khó xảy ra hay ít ảnh hưởng.</p></div></details>
