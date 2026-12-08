@@ -222,18 +222,13 @@
    "v": 1
   },
   {
-   "id": "hdnsv-ch5-bt",
-   "file": "hdnsv-ch5-bt.json",
-   "v": 1
-  },
-  {
    "id": "hdnsv-ch6",
    "file": "hdnsv-ch6.json",
    "v": 1
   },
   {
-   "id": "hdnsv-ch6-bt",
-   "file": "hdnsv-ch6-bt.json",
+   "id": "hdnsv-bt",
+   "file": "hdnsv-bt.json",
    "v": 1
   }
  ]
