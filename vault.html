@@ -640,7 +640,7 @@ async function fontSizeDlg(){const doc=$("doc"),s=getSelection(),cells=csLive().
   doc.querySelectorAll("span:not([class]):not([style])").forEach(x=>{if(!x.attributes.length)x.replaceWith(...x.childNodes)});
   try{document.execCommand("styleWithCSS",false,true)}catch(x){}doc.dispatchEvent(new Event("input"))}
 function boxAtCaret(sel){const s=getSelection();if(!s.rangeCount)return null;let n=s.anchorNode;while(n&&n.nodeType!==1)n=n.parentNode;const b=n&&n.closest&&n.closest(sel||".def,.ex,.event,.note,.fx,.tip,.intro");return b&&$("doc").contains(b)?b:null}
-function unwrap(b){const kids=[...b.childNodes];if(b.classList.contains("fx")){/* công thức: giữ nguyên nội dung dạng đoạn */}
+function unwrap(b){if(!b.classList.contains("fx")&&b.matches(EBOX)&&boxEmpty(b)){dropBox(b);return}const kids=[...b.childNodes];if(b.classList.contains("fx")){/* công thức: giữ nguyên nội dung dạng đoạn */}
   const f=document.createDocumentFragment();kids.forEach(k=>{if(k.nodeType===3&&k.textContent.trim()){const p=document.createElement("p");p.textContent=k.textContent;f.append(p)}else if(k.nodeType===1)f.append(k)});b.replaceWith(f);$("doc").dispatchEvent(new Event("input"))}
 /* ---------- Đổi số thứ tự của mục trong danh sách số ---------- */
 function olLiAtCaret(){const s=getSelection();if(!s.rangeCount||!$("doc").contains(s.anchorNode))return null;const n=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentNode;const li=n.closest&&n.closest("li");return li&&li.parentElement&&li.parentElement.tagName==="OL"&&$("doc").contains(li)?li:null}
@@ -987,6 +987,14 @@ function caretRect(){const s=getSelection();if(!s.rangeCount)return null;const r
   const n=r.startContainer;if(n.nodeType===1){const c=n.childNodes[r.startOffset]||n.childNodes[r.startOffset-1];if(c&&c.getBoundingClientRect&&c.nodeName!=="BR"){const b=c.getBoundingClientRect();if(b.height)return b}}return null}
 function onEdgeLine(td,down){const cr=caretRect();if(!cr)return true;const cs=getComputedStyle(td),b=td.getBoundingClientRect(),lh=parseFloat(cs.lineHeight)||20;
   if(down)return cr.bottom+lh*.6>b.bottom-parseFloat(cs.paddingBottom);return cr.top-lh*.6<b.top+parseFloat(cs.paddingTop)}
+/* Ô trống (ghi nhớ, định nghĩa, ví dụ…): Backspace/Delete xoá hẳn ô; bấm vào ô trống thì con trỏ vào được trong ô */
+const EBOX=".def,.ex,.event,.note,.tip,.intro";
+function boxEmpty(b){return !b.textContent.replace(/[\s\u200b\u00a0]/g,"")&&!b.querySelector("img,table,mjx-container,math-field,hr,figure")}
+function dropBox(b){clearTimeout(uT);snapNow();const p=document.createElement("p");p.innerHTML="<br>";b.replaceWith(p);caretIn(p);$("doc").dispatchEvent(new Event("input"))}
+$("doc").addEventListener("keydown",e=>{if(!editing||(e.key!=="Backspace"&&e.key!=="Delete")||e.ctrlKey||e.metaKey||e.altKey)return;
+  const s=getSelection();if(!s.rangeCount||!s.isCollapsed)return;const b=boxAtCaret(EBOX);if(b&&boxEmpty(b)){e.preventDefault();e.stopImmediatePropagation();dropBox(b)}},true);
+$("doc").addEventListener("click",e=>{if(!editing)return;const b=e.target.closest&&e.target.closest(EBOX);if(!b||!$("doc").contains(b)||!boxEmpty(b))return;
+  if(!b.querySelector("p,li,h2,h3,h4")){b.innerHTML="<p><br></p>"}caretIn(b.querySelector("p,li,h2,h3,h4")||b)});
 $("doc").addEventListener("keydown",e=>{if(!editing)return;
   if(csLive().length>1){
     if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();clearTimeout(uT);snapNow();CS.forEach(c=>c.innerHTML="");const f=CS[0];csClear();caretIn(f);$("doc").dispatchEvent(new Event("input"));return}
