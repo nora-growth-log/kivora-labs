@@ -485,12 +485,12 @@ function histPush(id){const l=lessons[id];if(!l)return;const h=histGet(id);if(h.
   for(;;){try{localStorage.setItem(HK(id),JSON.stringify(h));break}catch(e){if(h.length<=1)break;h.pop()}}}
 function restoreTo(v){const id=cur,l=lessons[id];histPush(id);l.html=v.html;l.title=v.title||l.title;l.updated=Date.now();l.edited=true;queueSave(id);editing=false;renderLesson();toast("Đã khôi phục. Bản trước đó vẫn nằm trong “Các bản đã lưu trước đây”")}
 /* ---------- Hoàn tác / làm lại khi đang sửa ---------- */
-let ustack=[],uidx=-1,uT=0;
-function snapNow(){const h=$("doc").innerHTML;if(ustack[uidx]===h)return;ustack=ustack.slice(0,uidx+1);ustack.push(h);if(ustack.length>80)ustack.shift();uidx=ustack.length-1}
-function snapSoon(){clearTimeout(uT);uT=setTimeout(snapNow,450)}
-function setDoc(h){const d=$("doc");d.innerHTML=h;syncGaps();const r=document.createRange();r.selectNodeContents(d);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);clearTimeout(autoT);autoT=setTimeout(collect,1500)}
-function undo(){clearTimeout(uT);snapNow();if(uidx<=0){toast("Không còn gì để hoàn tác");return}uidx--;setDoc(ustack[uidx])}
-function redo(){if(uidx>=ustack.length-1){toast("Không còn gì để làm lại");return}uidx++;setDoc(ustack[uidx])}
+let ustack=[],uidx=-1,uT=0,udirty=false;
+function snapNow(){udirty=false;const h=$("doc").innerHTML;if(ustack[uidx]===h)return;ustack=ustack.slice(0,uidx+1);ustack.push(h);if(ustack.length>80)ustack.shift();uidx=ustack.length-1}
+function snapSoon(){udirty=true;clearTimeout(uT);uT=setTimeout(snapNow,450)}
+function setDoc(h){const d=$("doc");d.innerHTML=h;syncGaps();clearTimeout(uT);udirty=false;const r=document.createRange();r.selectNodeContents(d);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);clearTimeout(autoT);autoT=setTimeout(collect,1500)}
+function undo(){clearTimeout(uT);if(udirty)snapNow();if(uidx<=0){toast("Không còn gì để hoàn tác");return}uidx--;setDoc(ustack[uidx])}
+function redo(){clearTimeout(uT);if(udirty){snapNow();toast("Không còn gì để làm lại");return}if(uidx>=ustack.length-1){toast("Không còn gì để làm lại");return}uidx++;setDoc(ustack[uidx])}
 $("doc").addEventListener("keydown",e=>{if(!editing)return;const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&k==="z"){e.preventDefault();e.shiftKey?redo():undo()}else if((e.ctrlKey||e.metaKey)&&k==="y"){e.preventDefault();redo()}else if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();lineOut(e.shiftKey)}else if(e.key==="Tab"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();clearTimeout(uT);snapNow();doIndent(e.shiftKey)}});
 $("doc").addEventListener("beforeinput",e=>{if(!editing)return;if(e.inputType==="historyUndo"){e.preventDefault();undo()}else if(e.inputType==="historyRedo"){e.preventDefault();redo()}});
 /* Giữ nguyên chỗ đang đọc khi bấm Sửa / Xong (không nhảy lên đầu trang) */
@@ -927,10 +927,11 @@ function noteEdge(e){if(!editing)return null;const m=e.pointerType==="touch"?16:
     const R=Math.abs(x-b.right)<=m,B=Math.abs(y-b.bottom)<=m;if(R||B)return{n,R,B}}return null}
 $("doc").addEventListener("pointermove",e=>{if(nz||e.pointerType==="touch")return;const ed=noteEdge(e);if(ed)$("doc").style.cursor=ed.R&&ed.B?"nwse-resize":ed.R?"ew-resize":"ns-resize"});
 $("doc").addEventListener("pointerdown",e=>{const ed=noteEdge(e);if(!ed)return;e.preventDefault();clearTimeout(uT);snapNow();const b=ed.n.getBoundingClientRect();
-  nz={...ed,w0:b.width,h0:b.height,x0:e.clientX,y0:e.clientY,max:$("doc").getBoundingClientRect().width};document.body.classList.add("rzing")});
+  const mh=ed.n.style.minHeight;ed.n.style.minHeight="";const nat=ed.n.getBoundingClientRect().height;ed.n.style.minHeight=mh;
+  nz={...ed,nat,w0:b.width,h0:b.height,x0:e.clientX,y0:e.clientY,max:$("doc").getBoundingClientRect().width};document.body.classList.add("rzing")});
 window.addEventListener("pointermove",e=>{if(!nz)return;
   if(nz.R)nz.n.style.width=Math.round(Math.min(nz.max,Math.max(120,nz.w0+2*(e.clientX-nz.x0))))+"px";
-  if(nz.B)nz.n.style.minHeight=Math.round(Math.max(40,nz.h0+e.clientY-nz.y0))+"px"});
+  if(nz.B){const h=nz.h0+e.clientY-nz.y0;nz.n.style.minHeight=h<=nz.nat+8?"":Math.round(Math.max(40,h))+"px"}});
 function nzEnd(){if(!nz)return;nz=null;document.body.classList.remove("rzing");$("doc").style.cursor="";snapNow();$("doc").dispatchEvent(new Event("input"))}
 window.addEventListener("pointerup",nzEnd);window.addEventListener("pointercancel",nzEnd);
 document.addEventListener("touchmove",e=>{if(nz)e.preventDefault()},{passive:false});
