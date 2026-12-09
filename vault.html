@@ -140,8 +140,8 @@ body.rzing,body.rzing *{user-select:none;-webkit-user-select:none}
 .doc .note>:first-child{margin-top:0}.doc .note>:last-child{margin-bottom:0}
 body.edit .doc .note::after{content:"";position:absolute;right:3px;bottom:3px;width:10px;height:10px;border-right:2.5px solid #C0392B;border-bottom:2.5px solid #C0392B;border-radius:0 0 4px 0;opacity:.6;pointer-events:none}
 /* Công thức: chữ và số dùng font Nunito cho đồng bộ với bài */
-.doc mjx-container[jax="CHTML"] :is(mjx-mi,mjx-mn,mjx-mo,mjx-mtext,mjx-ms)>mjx-c:not(.TEX-S1,.TEX-S2,.TEX-S3,.TEX-S4,.TEX-A){font-family:Nunito,system-ui,sans-serif!important;font-weight:600}
-.doc mjx-container[jax="CHTML"] :is(mjx-mi,mjx-mn,mjx-mo,mjx-mtext,mjx-ms)>mjx-c:not(.TEX-S1,.TEX-S2,.TEX-S3,.TEX-S4,.TEX-A)::before{width:auto!important;padding-left:0!important;padding-right:0!important}
+.doc mjx-container[jax="CHTML"] :is(mjx-mi,mjx-mn,mjx-mo,mjx-mtext,mjx-ms):not(mjx-surd>*)>mjx-c:not(.TEX-S1,.TEX-S2,.TEX-S3,.TEX-S4,.TEX-A){font-family:Nunito,system-ui,sans-serif!important;font-weight:600}
+.doc mjx-container[jax="CHTML"] :is(mjx-mi,mjx-mn,mjx-mo,mjx-mtext,mjx-ms):not(mjx-surd>*)>mjx-c:not(.TEX-S1,.TEX-S2,.TEX-S3,.TEX-S4,.TEX-A)::before{width:auto!important;padding-left:0!important;padding-right:0!important}
 .doc mjx-container[jax="CHTML"] :is(mjx-mi,mjx-mn,mjx-mo)>mjx-c:is(.TEX-I,.TEX-BI){font-style:italic;padding-right:.07em}
 .doc mjx-container[jax="CHTML"] mjx-utext{width:auto!important;font-family:Nunito,system-ui,sans-serif!important;font-weight:600}
 .doc mjx-container[jax="CHTML"] mjx-mover{display:inline-block}
