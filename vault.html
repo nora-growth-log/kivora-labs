@@ -548,7 +548,14 @@ function syncGaps(){const doc=$("doc");if(!editing){doc.querySelectorAll("[data-
   doc.querySelectorAll(".fx").forEach(F=>{const els=[...F.children].filter(k=>!isGap(k));
     els.forEach((k,i)=>{const b=k.previousElementSibling,has=isGap(b),need=i>0&&isSolid(k)&&isSolid(els[i-1]);if(need&&!has)k.before(mkGap());else if(!need&&has)b.remove()});
     const L=F.lastElementChild;if(isGap(L))L.remove()});
-  [doc,...doc.querySelectorAll(GAP_BOX)].forEach(C=>{const els=[...C.children].filter(k=>!isGap(k)),n=els.length;
+  [doc,...doc.querySelectorAll(GAP_BOX)].forEach(C=>{
+    /* Đoạn rỗng hẳn (<p></p>, cao 0px) giữa/quanh các khung: không bấm vào được và làm mất nút chèn dòng → bỏ đi */
+    /* Dấu xuống dòng <br> lẻ nằm sát khung (trình duyệt hay tự chèn khi xoá) cũng chặn nút chèn dòng → bỏ đi */
+    const sib=(k,up)=>{let x=up?k.previousElementSibling:k.nextElementSibling;while(x&&(isGap(x)||x.tagName==="BR"))x=up?x.previousElementSibling:x.nextElementSibling;return x};
+    [...C.children].forEach(k=>{if(C.children.length<2)return;
+      if(k.tagName==="P"&&!k.firstChild)k.remove();
+      else if(k.tagName==="BR"){const u=sib(k,1),d=sib(k,0);if((!u||isSolid(u))&&(!d||isSolid(d))&&(u||d))k.remove()}});
+    const els=[...C.children].filter(k=>!isGap(k)),n=els.length;
     if(!n){[...C.children].forEach(k=>k.remove());return}
     for(let i=0;i<=n;i++){const need=i===0?isSolid(els[0]):i===n?isSolid(els[n-1]):isSolid(els[i-1])&&isSolid(els[i]);
       const b=i<n?els[i].previousElementSibling:C.lastElementChild,has=isGap(b);
@@ -566,7 +573,8 @@ $("doc").addEventListener("pointerdown",e=>{if(editing&&e.target.closest("[data-
 function gapNear(){const doc=$("doc");doc.querySelectorAll("[data-gap].near").forEach(g=>g.classList.remove("near"));if(!editing)return;
   const s=getSelection();if(!s.rangeCount||!doc.contains(s.anchorNode))return;
   for(let x=s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement;x&&x!==doc;x=x.parentElement){
-    if(isGap(x.previousElementSibling))x.previousElementSibling.classList.add("near");if(isGap(x.nextElementSibling))x.nextElementSibling.classList.add("near")}}
+    if(isGap(x.previousElementSibling))x.previousElementSibling.classList.add("near");if(isGap(x.nextElementSibling))x.nextElementSibling.classList.add("near");
+    if(x.matches(".fx"))x.querySelectorAll(":scope>[data-gap]").forEach(g=>g.classList.add("near"))}}
 document.addEventListener("selectionchange",()=>{if(editing)gapNear()});
 $("doc").addEventListener("click",e=>{if(!editing)return;const bt=e.target.closest("[data-gap] button");if(!bt)return;e.preventDefault();const g=bt.parentElement;if(g.parentElement.matches(".fx")){fxGapLine(g);return}if(g.parentElement.matches("p,li")){paraGapLine(g);return}newLine(g,true);g.remove()});
 function paraGapLine(g){const P=g.parentElement,tag=P.tagName,doc=$("doc");clearTimeout(uT);snapNow();
