@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="Sơ đồ: 1 đô la giảm 20% còn 0,80 rồi tăng 20% chỉ còn 0,96; trung bình số học 0 nhưng vẫn lỗ">
+<defs>
+<marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3B7DD6"/></marker>
+<marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#C0392B"/></marker>
+<marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2A9A6E"/></marker>
+</defs>
+<rect width="800" height="300" fill="#fff"/>
+<g font-family="Nunito,'Segoe UI',Arial,sans-serif" fill="#4A3856">
+<text x="400" y="34" text-anchor="middle" font-size="20" font-weight="800">−20% rồi +20%: trung bình số học = 0 nhưng vẫn lỗ</text>
+<rect x="60" y="80" width="160" height="90" rx="12" fill="#E3EFFF" stroke="#3B7DD6" stroke-width="2"/><text x="140" y="124" text-anchor="middle" font-size="26" font-weight="800" fill="#3B7DD6">$1,00</text><text x="140" y="152" text-anchor="middle" font-size="14" fill="#8A7896">Đầu năm 1</text>
+<rect x="320" y="80" width="160" height="90" rx="12" fill="#FDECEA" stroke="#C0392B" stroke-width="2"/><text x="400" y="124" text-anchor="middle" font-size="26" font-weight="800" fill="#C0392B">$0,80</text><text x="400" y="152" text-anchor="middle" font-size="14" fill="#8A7896">Cuối năm 1</text>
+<rect x="580" y="80" width="160" height="90" rx="12" fill="#FFEBDD" stroke="#CC6830" stroke-width="2"/><text x="660" y="124" text-anchor="middle" font-size="26" font-weight="800" fill="#CC6830">$0,96</text><text x="660" y="152" text-anchor="middle" font-size="14" fill="#8A7896">Cuối năm 2</text>
+<line x1="224" y1="125" x2="314" y2="125" stroke="#C0392B" stroke-width="2.5" marker-end="url(#aR)"/><text x="270" y="112" text-anchor="middle" font-size="16" font-weight="800" fill="#C0392B">−20%</text>
+<line x1="484" y1="125" x2="574" y2="125" stroke="#2A9A6E" stroke-width="2.5" marker-end="url(#aG)"/><text x="530" y="112" text-anchor="middle" font-size="16" font-weight="800" fill="#2A9A6E">+20%</text>
+<rect x="120" y="200" width="560" height="70" rx="12" fill="#F1E8FA" stroke="#8E5BB5" stroke-width="2"/>
+<text x="400" y="228" text-anchor="middle" font-size="15" font-weight="700">Số học: (−20% + 20%)/2 = 0%</text>
+<text x="400" y="254" text-anchor="middle" font-size="15" font-weight="700">Hình học: 0,96^(1/2) − 1 ≈ −2,02% · muốn hoà vốn cần +25%</text>
+</g></svg>

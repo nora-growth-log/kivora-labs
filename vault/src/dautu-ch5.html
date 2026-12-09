@@ -1,117 +1,249 @@
-<p class="intro">Phần này của Chương 5 (Rủi ro, lợi nhuận và dữ liệu lịch sử) chỉ gồm hai mục được học: <b>phân phối chuẩn</b> (5.4) và <b>độ lệch khỏi phân phối chuẩn, rủi ro đuôi</b> (5.5). Mục 5.4 giải thích vì sao giả định lợi nhuận phân phối chuẩn giúp việc quản lý đầu tư đơn giản hơn; mục 5.5 cho biết khi giả định đó sai thì đo rủi ro bằng gì: độ lệch (skew), độ nhọn (kurtosis), VaR, ES, LPSD và tần suất biến cố 3-sigma.</p>
+<p class="intro">Phần này của Chương 5 (Rủi ro, lợi nhuận và dữ liệu lịch sử) gồm hai mục được học. Mục 5.3 <b>Rủi ro và phần bù rủi ro</b> dạy cách đo lợi nhuận kỳ vọng và rủi ro bằng <b>phân tích kịch bản</b>, rồi so sánh phần thưởng với rủi ro qua <b>hệ số Sharpe</b>. Mục 5.6 <b>Học từ lợi nhuận lịch sử</b> chuyển sang dữ liệu thực tế: ước lượng lợi nhuận kỳ vọng bằng <b>trung bình số học</b>, đo kết quả quá khứ bằng <b>trung bình hình học</b>, ước lượng <b>phương sai, độ lệch chuẩn</b> từ mẫu và tác động của tần suất quan sát.</p>
 
 <h2>Tổng quan</h2>
-<table class="tb"><thead><tr><th>Thước đo</th><th>Đo cái gì</th><th>Dấu hiệu nguy hiểm</th></tr></thead><tbody>
-<tr><td>Độ lệch chuẩn (SD)</td><td>Mức biến động quanh trung bình</td><td>Đủ dùng khi phân phối chuẩn</td></tr>
-<tr><td>Độ lệch (skew)</td><td>Tính bất đối xứng</td><td>Skew &lt; 0: kết quả xấu cực đoan nhiều hơn</td></tr>
-<tr><td>Độ nhọn (kurtosis)</td><td>Độ dày của hai đuôi</td><td>Kurtosis &gt; 0: đuôi dày hơn phân phối chuẩn</td></tr>
-<tr><td>VaR</td><td>Mức lỗ ở phân vị thấp (1%, 5%)</td><td>VaR càng âm càng nguy hiểm</td></tr>
-<tr><td>Thiếu hụt kỳ vọng (ES)</td><td>Lỗ bình quân trong các kịch bản xấu nhất</td><td>Luôn tệ hơn VaR</td></tr>
-<tr><td>LPSD, hệ số Sortino</td><td>Biến động chỉ tính phần lợi nhuận vượt mức âm</td><td>LPSD cao, Sortino thấp</td></tr>
-<tr><td>Tần suất biến cố −3σ</td><td>Bao nhiêu lần rơi xa hơn 3 độ lệch chuẩn</td><td>Nhiều hơn 0,13% của phân phối chuẩn</td></tr>
+<table class="tb"><thead><tr><th>Khái niệm</th><th>Dùng để làm gì</th><th>Công thức gọn</th></tr></thead><tbody>
+<tr><td>HPR</td><td>Lợi nhuận thực tế trong kỳ nắm giữ</td><td>(Giá cuối − Giá đầu + Cổ tức)/Giá đầu</td></tr>
+<tr><td>Lợi nhuận kỳ vọng E(r)</td><td>Bình quân có trọng số xác suất của các kịch bản</td><td>Σ p(s)·r(s)</td></tr>
+<tr><td>Phương sai σ², độ lệch chuẩn σ</td><td>Đo mức “bất ngờ” quanh trung bình</td><td>Σ p(s)·[r(s) − E(r)]²; σ = √σ²</td></tr>
+<tr><td>Phần bù rủi ro</td><td>Phần thưởng cho việc chịu rủi ro</td><td>E(r) − r<sub>f</sub></td></tr>
+<tr><td>Hệ số Sharpe</td><td>Phần thưởng trên mỗi đơn vị rủi ro</td><td>Phần bù rủi ro / SD lợi nhuận vượt mức</td></tr>
+<tr><td>Trung bình số học</td><td>Dự báo lợi nhuận kỳ vọng tương lai</td><td>(r₁ + … + r<sub>n</sub>)/n</td></tr>
+<tr><td>Trung bình hình học</td><td>Đo kết quả thực tế đã đạt trong quá khứ</td><td>[(1+r₁)…(1+r<sub>n</sub>)]<sup>1/n</sup> − 1</td></tr>
+<tr><td>SD có hiệu chỉnh bậc tự do</td><td>Ước lượng SD không chệch từ mẫu</td><td>chia cho n − 1 thay vì n</td></tr>
 </tbody></table>
 
-<h2>5.4 Phân phối chuẩn</h2>
+<h2>5.3 Rủi ro và phần bù rủi ro</h2>
 <ul>
-<li>Phân phối tần suất lợi nhuận tháng của chỉ số thị trường rộng giai đoạn 1927–2021 (Hình 5.3 trong sách) có dạng gần như <b>đường cong hình chuông</b> của phân phối chuẩn. Vì vậy các nhà phân tích thường giả định lợi nhuận thị trường xấp xỉ phân phối chuẩn.</li>
+<li>Mọi khoản đầu tư đều có ít nhiều bất định về lợi nhuận tương lai.</li>
+<li>Nguồn rủi ro: <b>biến động kinh tế vĩ mô</b>, thay đổi vận may của <b>từng ngành</b>, và các diễn biến bất ngờ <b>riêng của doanh nghiệp</b>.</li>
 </ul>
-<div class="def"><p><b>Phân phối chuẩn</b> (normal distribution): phân phối đối xứng, có ba thước đo “điển hình” bằng nhau: <b>trung bình</b> (mean – giá trị kỳ vọng), <b>trung vị</b> (median – 50% kết quả nằm trên, 50% nằm dưới) và <b>yếu vị</b> (mode – giá trị có khả năng xảy ra nhất).</p></div>
-<p>Xác suất cao nhất ở gần trung bình và giảm dần khi xa trung bình. Để biết một kết quả “xa” đến đâu, ta đếm nó cách trung bình <b>bao nhiêu độ lệch chuẩn</b>:</p>
-<div class="fx">$$z = \dfrac{r - \text{Trung bình}}{\sigma}$$</div>
-<div class="ex"><p><b>Ví dụ trong sách:</b> lợi nhuận thấp hơn trung bình 15%.</p><ul><li>SD = 20%: chỉ là 15/20 = 0,75 độ lệch chuẩn → không hiếm.</li><li>SD = 5%: là 15/5 = 3 độ lệch chuẩn → <b>biến cố 3-sigma</b>, rất hiếm.</li></ul></div>
-<h3>📊 Hình 5.4 trong sách: phân phối chuẩn trung bình 10%, SD 20%</h3>
-<table class="tb num"><thead><tr><th>Khoảng</th><th>Tương ứng</th><th>Xác suất nằm trong khoảng</th></tr></thead><tbody>
-<tr><td>±1σ</td><td>−10% đến 30%</td><td>68,26%</td></tr>
-<tr><td>±2σ</td><td>−30% đến 50%</td><td>95,44%</td></tr>
-<tr><td>±3σ</td><td>−50% đến 70%</td><td>99,74%</td></tr>
+
+<h3>Lợi nhuận trong kỳ nắm giữ (HPR)</h3>
+<div class="def"><p><b>Lợi nhuận trong kỳ nắm giữ</b> (holding-period return – HPR): tỷ suất lợi nhuận thực tế đạt được trong suốt thời gian nắm giữ, gồm cả chênh lệch giá và cổ tức.</p></div>
+<div class="fx">$$\text{HPR} = \dfrac{\text{Giá cuối kỳ} - \text{Giá đầu kỳ} + \text{Cổ tức tiền mặt}}{\text{Giá đầu kỳ}}$$<p>Công thức 5.10. Định nghĩa này coi cổ tức được trả vào cuối kỳ. Nếu nhận cổ tức sớm hơn thì phải tính thêm thu nhập tái đầu tư từ lúc nhận đến cuối kỳ.</p></div>
+<div class="def"><p><b>Tỷ suất cổ tức</b> (dividend yield): phần lợi nhuận đến từ cổ tức. <b>HPR = Tỷ suất cổ tức + Tỷ suất lãi vốn</b> (rate of capital gains).</p></div>
+<div class="ex"><p><b>🔍 Ví dụ trong sách:</b> mua chứng chỉ quỹ giá $100, cuối năm giá $110, cổ tức trong năm $4.</p>
+<p>HPR = (110 − 100 + 4)/100 = <mark>14%</mark></p>
+<ul><li>Tỷ suất cổ tức = 4/100 = <span style="color:#1f6fb2">4%</span></li><li>Tỷ suất lãi vốn = 10/100 = <span style="color:#1e8449">10%</span></li></ul></div>
+
+<h3>Lợi nhuận kỳ vọng và độ lệch chuẩn</h3>
+<ul>
+<li>Không biết chắc giá một năm sau → không biết chắc HPR.</li>
+<li>Cách sắp xếp niềm tin: đặt ra các <b>kịch bản kinh tế</b> và xác suất của từng kịch bản.</li>
+</ul>
+<div class="def"><p><b>Phân tích kịch bản</b> (scenario analysis): liệt kê các kịch bản có thể xảy ra, xác suất và lợi nhuận tương ứng của từng kịch bản.</p></div>
+<div class="def"><p><b>Phân phối xác suất</b> (probability distribution) của HPR: danh sách các HPR có thể xảy ra cùng xác suất của chúng.</p></div>
+<div class="def"><p><b>Lợi nhuận kỳ vọng</b> (expected / mean rate of return): bình quân có trọng số xác suất của lợi nhuận trong các kịch bản.</p></div>
+<div class="fx">$$E(r) = \sum_s p(s)\,r(s)$$<p>Công thức 5.11. p(s): xác suất kịch bản s; r(s): HPR trong kịch bản s.</p></div>
+
+<h3>📊 Bảng tính 5.1 trong sách – Phân tích kịch bản quỹ đầu tư (giá mua $100, lãi tín phiếu 4%)</h3>
+<table class="tb num"><thead><tr><th>Kịch bản</th><th>Xác suất</th><th>Giá cuối năm</th><th>Cổ tức</th><th>HPR</th><th>Độ lệch khỏi TB</th><th>Bình phương độ lệch</th><th>Lợi nhuận vượt mức</th></tr></thead><tbody>
+<tr><td>Bùng nổ (boom)</td><td>0,25</td><td>126,50</td><td>4,50</td><td>0,3100</td><td>0,2124</td><td>0,0451</td><td>0,2700</td></tr>
+<tr><td>Tăng trưởng bình thường</td><td>0,45</td><td>110,00</td><td>4,00</td><td>0,1400</td><td>0,0424</td><td>0,0018</td><td>0,1000</td></tr>
+<tr><td>Suy thoái nhẹ</td><td>0,25</td><td>89,75</td><td>3,50</td><td>−0,0675</td><td>−0,1651</td><td>0,0273</td><td>−0,1075</td></tr>
+<tr><td>Suy thoái nặng</td><td>0,05</td><td>46,00</td><td>2,00</td><td>−0,5200</td><td>−0,6176</td><td>0,3815</td><td>−0,5600</td></tr>
+<tr class="hl"><td>Kết quả</td><td colspan="3">E(r) · σ² · σ</td><td>?</td><td colspan="3">Phần bù rủi ro · SD lợi nhuận vượt mức</td></tr>
 </tbody></table>
-<figure class="fig"><img src="vault/img/dt5-phan-phoi-chuan.svg" alt="Đường cong hình chuông trung bình 10%, các khoảng một và hai độ lệch chuẩn được đánh dấu"><figcaption>Hình minh hoạ: phân phối chuẩn trung bình 10%, SD 20% và các khoảng ±1σ, ±2σ</figcaption></figure>
-<p class="tip">💡 Nhớ nhanh “68 – 95 – 99,7”. Phần ngoài −3σ chỉ còn (100% − 99,74%)/2 = <b>0,13%</b>, tức 1,3 lần trên 1.000 quan sát.</p>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
+<p><b>Bước 1 – HPR từng kịch bản</b> (vd bùng nổ): (126,50 − 100 + 4,50)/100 = 0,31.</p>
+<p><b>Bước 2 – Lợi nhuận kỳ vọng</b></p>
+<p>E(r) = 0,25×0,31 + 0,45×0,14 + 0,25×(−0,0675) + 0,05×(−0,52) = <mark>0,0976 = 9,76%</mark></p>
+<p><b>Bước 3 – “Bất ngờ” trong từng kịch bản</b> = HPR − E(r). Bùng nổ: 31% − 9,76% = <span style="color:#1e8449">21,24%</span>; suy thoái nặng: −52% − 9,76% = <span style="color:#c0392b">−61,76%</span>.</p>
+<p><b>Bước 4 – Phương sai</b> = Σ xác suất × bình phương độ lệch</p>
+<p>σ² = 0,25×0,0451 + 0,45×0,0018 + 0,25×0,0273 + 0,05×0,3815 = <mark>0,0380</mark></p>
+<p><b>Bước 5 – Độ lệch chuẩn</b>: σ = √0,0380 = <mark>0,1949 = 19,49%</mark></p>
+<p><b>Bước 6 – Phần bù rủi ro</b> = 9,76% − 4% = <mark>5,76%</mark>; SD của lợi nhuận vượt mức cũng bằng <mark>19,49%</mark> (vì lãi tín phiếu cố định, trừ đi một hằng số không làm đổi độ phân tán).</p></div>
+<figure class="fig"><img src="vault/img/dt5-kich-ban.svg" alt="Biểu đồ cột HPR của quỹ trong bốn kịch bản, cùng đường E(r) 9,76% và lãi suất phi rủi ro 4%"><figcaption>Hình minh hoạ: HPR của quỹ trong bốn kịch bản của Bảng tính 5.1</figcaption></figure>
 
-<h3>Tính xác suất bằng Excel</h3>
-<div class="fx">$$P(r &lt; c) = \texttt{NORM.DIST}(c,\ \text{trung bình},\ \sigma,\ \text{TRUE}) = \texttt{NORM.S.DIST}\!\left(\dfrac{c - \text{trung bình}}{\sigma},\ \text{TRUE}\right)$$</div>
-<div class="ex"><p><b>🔍 Ví dụ 5.5 trong sách:</b> lợi nhuận tháng của S&amp;P 500 xấp xỉ chuẩn, trung bình 1%, SD 6%. Xác suất một tháng lỗ?</p><p>NORM.DIST(0, 1, 6, TRUE) = <mark>0,4338</mark>. Hoặc: 0 thấp hơn trung bình 1/6 độ lệch chuẩn → NORM.S.DIST(−1/6, TRUE) = 0,4338.</p><p>Tức khoảng 43% số tháng có lợi nhuận âm.</p></div>
-<details class="q"><summary>✏️ Câu hỏi kiểm tra 5.4 trong sách: với số liệu ví dụ 5.5, xác suất lợi nhuận tháng thấp hơn −15% là bao nhiêu?</summary><div><p>NORM.DIST(−15, 1, 6, TRUE) = <b>0,00383</b>. Hoặc −15% thấp hơn trung bình 16/6 độ lệch chuẩn: NORM.S.DIST(−16/6, TRUE) = 0,00383 (khoảng 0,4%).</p></div></details>
+<div class="def"><p><b>Phương sai</b> (variance): giá trị kỳ vọng của bình phương độ lệch so với lợi nhuận kỳ vọng. Bình phương để độ lệch dương và âm không triệt tiêu nhau.</p></div>
+<div class="fx">$$\text{Var}(r) = \sigma^2 = \sum_s p(s)\,[r(s) - E(r)]^2$$<p>Công thức 5.12.</p></div>
+<div class="def"><p><b>Độ lệch chuẩn</b> (standard deviation – SD, σ): căn bậc hai của phương sai, đưa đơn vị về lại giống lợi nhuận.</p></div>
+<div class="fx">$$\sigma = \sqrt{\sigma^2}$$</div>
 
-<h3>Vì sao phân phối chuẩn giúp quản lý đầu tư dễ hơn</h3>
-<ol>
-<li><b>Đối xứng</b>: xác suất lệch lên bằng xác suất lệch xuống cùng độ lớn, nên độ lệch chuẩn đo rủi ro <b>đầy đủ</b>.</li>
-<li><b>Ổn định</b> (stable): gộp các tài sản có lợi nhuận phân phối chuẩn thì danh mục cũng phân phối chuẩn.</li>
-<li><b>Chỉ cần hai tham số</b>: trung bình và độ lệch chuẩn là mô tả trọn phân phối.</li>
-<li>Quan hệ thống kê giữa các chứng khoán tóm gọn bằng <b>một hệ số tương quan</b>.</li>
-</ol>
-<p><b>Phân phối chuẩn có khớp thực tế không?</b> Không hoàn hảo: lợi nhuận thực không thể dưới −100%, còn phân phối chuẩn không loại trừ điều đó. Nhưng vẫn hữu ích nếu xác suất các kết quả vô lý nhỏ đến mức không đáng kể.</p>
-<div class="ex"><p><b>Ví dụ cân nặng trẻ sơ sinh:</b> trung bình 3.958 g, SD 511 g. Cân nặng âm nằm dưới trung bình 7,74 độ lệch chuẩn, xác suất chỉ khoảng 4,97 × 10<sup>−15</sup>, nên không cần lo.</p></div>
-
-<h2>5.5 Độ lệch khỏi phân phối chuẩn và rủi ro đuôi</h2>
-<p>Nếu lợi nhuận vượt mức phân phối chuẩn thì độ lệch chuẩn là thước đo rủi ro đầy đủ và <b>hệ số Sharpe</b> là thước đo kết quả đầy đủ. Nhưng lợi nhuận thực tế có thể lệch đáng kể khỏi phân phối chuẩn, và bỏ qua điều đó là nguy hiểm.</p>
-
-<h3>Độ lệch (skew)</h3>
-<div class="def"><p><b>Độ lệch</b> (skew): đo tính bất đối xứng; là trung bình của lũy thừa bậc ba các độ lệch so với trung bình, chia cho lũy thừa bậc ba của độ lệch chuẩn.</p></div>
-<div class="fx">$$\text{Skew} = \text{Trung bình}\left[\dfrac{(R - \bar{R})^{3}}{\hat{\sigma}^{3}}\right] \quad (5.14)$$</div>
+<h3>Làm bằng Excel</h3>
 <ul>
-<li>Lũy thừa bậc lẻ giữ nguyên dấu âm, nên <b>skew âm</b> nghĩa là kết quả xấu cực đoan xảy ra nhiều hơn kết quả tốt cực đoan: <b>lệch trái</b> (skewed to the left), đuôi trái dày.</li>
-<li><b>Skew dương</b>: kết quả tốt cực đoan chiếm ưu thế, <b>lệch phải</b>, đuôi phải dày.</li>
+<li>E(r): <code>=SUMPRODUCT(B8:B11, E8:E11)</code> – nhân từng cặp xác suất × HPR rồi cộng lại.</li>
+<li>Phương sai: <code>=SUMPRODUCT(B8:B11, G8:G11)</code> – xác suất × bình phương độ lệch.</li>
+<li>Độ lệch chuẩn: <code>=SQRT(G13)</code>.</li>
+<li>SD lợi nhuận vượt mức: <code>=SQRT(SUMPRODUCT(B8:B11, I8:I11))</code>.</li>
 </ul>
-<figure class="fig"><img src="vault/img/dt5-do-lech.svg" alt="Ba đường mật độ: chuẩn, lệch phải có đuôi phải dài và lệch trái có đuôi trái dài"><figcaption>Hình minh hoạ: phân phối lệch phải, lệch trái và chuẩn có cùng trung bình 6%, SD 20% (giống Hình 5.5 trong sách)</figcaption></figure>
-<table class="tb"><thead><tr><th>Phân phối</th><th>Độ lệch chuẩn đánh giá rủi ro thế nào</th></tr></thead><tbody>
-<tr><td>Lệch phải (skew &gt; 0)</td><td><b>Đánh giá quá cao</b> rủi ro: các bất ngờ tốt (nhà đầu tư không lo) vẫn làm tăng SD</td></tr>
-<tr class="hl"><td>Lệch trái (skew &lt; 0)</td><td><b>Đánh giá quá thấp</b> rủi ro: đây là trường hợp quan trọng hơn</td></tr>
+<p class="tip">💡 Độ lệch chuẩn không phân biệt bất ngờ tốt hay xấu; cả hai đều tính là “lệch”. Nhà đầu tư chỉ lo phần rủi ro giảm. Dù vậy, khi phân phối <b>gần đối xứng</b> quanh trung bình thì σ vẫn là thước đo rủi ro hợp lý. Nếu phân phối là <b>chuẩn</b> (hình chuông) thì E(r) và σ mô tả trọn vẹn phân phối.</p>
+
+<h3>Lợi nhuận vượt mức và phần bù rủi ro</h3>
+<div class="def"><p><b>Lãi suất phi rủi ro</b> (risk-free rate, r<sub>f</sub>): lãi suất kiếm được từ tài sản không rủi ro như tín phiếu Kho bạc, quỹ thị trường tiền tệ hay gửi ngân hàng.</p></div>
+<div class="def"><p><b>Phần bù rủi ro</b> (risk premium): chênh lệch giữa HPR kỳ vọng của tài sản rủi ro và lãi suất phi rủi ro.</p></div>
+<div class="def"><p><b>Lợi nhuận vượt mức</b> (excess return): chênh lệch giữa lợi nhuận <b>thực tế</b> của tài sản rủi ro và lãi suất phi rủi ro trong một kỳ cụ thể.</p></div>
+<ul>
+<li>Phần bù rủi ro = <b>giá trị kỳ vọng</b> của lợi nhuận vượt mức.</li>
+<li>SD của lợi nhuận vượt mức = thước đo <b>rủi ro</b> của nó.</li>
+</ul>
+<div class="def"><p><b>Ngại rủi ro</b> (risk aversion): nếu phần bù rủi ro bằng 0, nhà đầu tư ngại rủi ro sẽ không bỏ đồng nào vào cổ phiếu. Vì vậy về lý thuyết cổ phiếu luôn phải có phần bù rủi ro <b>dương</b> để nhà đầu tư chịu nắm giữ thay vì dồn hết vào tài sản phi rủi ro.</p></div>
+
+<h3>Hệ số phần thưởng trên biến động (hệ số Sharpe)</h3>
+<ul>
+<li>Nhà đầu tư quan tâm: chuyển từ tín phiếu sang danh mục rủi ro thì được thêm bao nhiêu lợi nhuận vượt mức kỳ vọng, và phải chịu bao nhiêu rủi ro.</li>
+<li>Dù lãi tín phiếu thay đổi theo thời gian, mua tín phiếu và giữ đến đáo hạn thì biết chắc lãi danh nghĩa của kỳ đó.</li>
+<li>Tài sản rủi ro được định giá sao cho phần bù rủi ro tương xứng với rủi ro của lợi nhuận <b>vượt mức</b>, nên đo rủi ro bằng SD của lợi nhuận vượt mức (không phải lợi nhuận tổng).</li>
+</ul>
+<div class="def"><p><b>Hệ số Sharpe</b> (Sharpe ratio, reward-to-volatility ratio): tỷ số giữa phần bù rủi ro và SD của lợi nhuận vượt mức. William Sharpe là người dùng rộng rãi đầu tiên. Thường dùng để đánh giá kết quả của các nhà quản lý đầu tư.</p></div>
+<div class="fx">$$\text{Sharpe} = \dfrac{\text{Phần bù rủi ro}}{\text{SD của lợi nhuận vượt mức}} = \dfrac{E(r_P) - r_f}{\sigma_P}$$<p>Công thức 5.13.</p></div>
+<div class="ex"><p><b>🔍 Ví dụ 5.4 trong sách:</b> Bảng tính 5.1 có phần bù rủi ro 5,76%, SD lợi nhuận vượt mức 19,49%.</p><p>Sharpe = 5,76/19,49 = <mark>0,30</mark></p></div>
+<p class="tip">⚠️ Hệ số Sharpe phù hợp cho <b>danh mục đa dạng hoá</b>. Áp dụng cho <b>từng tài sản riêng lẻ</b> (một cổ phiếu) thì không đủ (sẽ học ở Chương 7).</p>
+
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 5.3 trong sách: đầu tư $27.000 vào trái phiếu doanh nghiệp giá $900/mệnh giá $1.000, lãi năm $75. Giá cuối năm: lãi suất tăng (p 0,2) $850; không đổi (p 0,5) $915; giảm (p 0,3) $985. Tín phiếu lãi chắc chắn 5%. Tính HPR từng kịch bản, E(r), phần bù rủi ro và giá trị kỳ vọng cuối năm.</summary><div>
+<p>Số trái phiếu mua = 27.000/900 = 30.</p>
+<table class="tb num"><thead><tr><th>Lãi suất</th><th>Xác suất</th><th>HPR</th><th>Giá trị cuối năm</th></tr></thead><tbody>
+<tr><td>Tăng</td><td>0,2</td><td>(75 + 850)/900 − 1 = 0,0278</td><td>(75 + 850)×30 = $27.750</td></tr>
+<tr><td>Không đổi</td><td>0,5</td><td>0,1000</td><td>$29.700</td></tr>
+<tr><td>Giảm</td><td>0,3</td><td>0,1778</td><td>$31.800</td></tr>
+</tbody></table>
+<p>E(r) = 0,2×0,0278 + 0,5×0,1 + 0,3×0,1778 = <b>0,1089 = 10,89%</b></p>
+<p>Giá trị kỳ vọng cuối năm = <b>$29.940</b>. Phần bù rủi ro = 10,89% − 5% = <b>5,89%</b>.</p></div></details>
+
+<h3>📝 Câu hỏi ôn tập 5.3</h3>
+<details class="q"><summary>Vì sao tính phương sai lại bình phương độ lệch thay vì cộng thẳng độ lệch?</summary><div><p>Để độ lệch dương và âm không triệt tiêu nhau. Bình phương làm mọi độ lệch đều dương. Sau đó lấy căn để đưa về đơn vị gốc (σ).</p></div></details>
+<details class="q"><summary>Phân biệt phần bù rủi ro và lợi nhuận vượt mức.</summary><div><p>Lợi nhuận vượt mức là chênh lệch <b>thực tế</b> trong một kỳ giữa lợi nhuận tài sản rủi ro và r<sub>f</sub>. Phần bù rủi ro là <b>giá trị kỳ vọng</b> của lợi nhuận vượt mức.</p></div></details>
+<details class="q"><summary>Khi nào σ là thước đo rủi ro chưa đầy đủ?</summary><div><p>Khi phân phối lợi nhuận bất đối xứng, vì σ coi bất ngờ tốt và xấu như nhau. Khi phân phối gần đối xứng thì σ hợp lý; với phân phối chuẩn thì E(r) và σ mô tả trọn phân phối.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (số giả định): cổ phiếu có 3 kịch bản: tốt (p 0,3) HPR 25%; bình thường (p 0,5) 10%; xấu (p 0,2) −15%. r<sub>f</sub> = 3%. Tính E(r), σ và Sharpe.</summary><div>
+<p>E(r) = 0,3×25 + 0,5×10 + 0,2×(−15) = <b>9,5%</b></p>
+<p>σ² = 0,3×(15,5)² + 0,5×(0,5)² + 0,2×(−24,5)² = 72,075 + 0,125 + 120,05 = 192,25 (%²) → σ = <b>13,87%</b></p>
+<p>Sharpe = (9,5 − 3)/13,87 = <b>0,47</b></p></div></details>
+
+<h2>5.6 Học từ lợi nhuận lịch sử</h2>
+
+<h3>Chuỗi thời gian và phân tích kịch bản</h3>
+<ul>
+<li><b>Phân tích kịch bản</b> nhìn về tương lai: tự đặt kịch bản, xác suất, lợi nhuận → tính phần bù rủi ro và SD.</li>
+<li><b>Dữ liệu lịch sử</b> là <b>chuỗi thời gian</b> (time series) lợi nhuận thực tế. Các lợi nhuận này không nhất thiết khớp với xác suất mà nhà đầu tư đã đánh giá lúc đầu.</li>
+<li>Từ chuỗi thời gian, ta chỉ có thể <b>suy ra</b> phân phối xác suất đã sinh ra chúng, hoặc ít nhất là lợi nhuận kỳ vọng và SD.</li>
+</ul>
+
+<h3>Lợi nhuận kỳ vọng và trung bình số học</h3>
+<ul><li>Với dữ liệu lịch sử, coi mỗi quan sát là một “kịch bản” <b>đồng khả năng</b>: n quan sát → mỗi quan sát có xác suất 1/n.</li></ul>
+<div class="def"><p><b>Trung bình số học</b> (arithmetic average): tổng các lợi nhuận chia cho số quan sát; là ước lượng của lợi nhuận kỳ vọng.</p></div>
+<div class="fx">$$E(r) = \sum_{s=1}^{n} p(s)\,r(s) = \dfrac{1}{n}\sum_{s=1}^{n} r(s)$$<p>Công thức 5.16 = trung bình số học của lợi nhuận lịch sử.</p></div>
+
+<h3>📊 Bảng tính 5.2 trong sách – Chuỗi HPR 5 năm của một danh mục giả định</h3>
+<table class="tb num"><thead><tr><th>Năm</th><th>Xác suất ngầm định</th><th>HPR</th><th>Bình phương độ lệch</th><th>1 + HPR</th><th>Chỉ số tài sản</th></tr></thead><tbody>
+<tr><td>1</td><td>0,2</td><td>−0,1189</td><td>0,0196</td><td>0,8811</td><td>0,8811</td></tr>
+<tr><td>2</td><td>0,2</td><td>−0,2210</td><td>0,0586</td><td>0,7790</td><td>0,6864</td></tr>
+<tr><td>3</td><td>0,2</td><td>0,2869</td><td>0,0707</td><td>1,2869</td><td>0,8833</td></tr>
+<tr><td>4</td><td>0,2</td><td>0,1088</td><td>0,0077</td><td>1,1088</td><td>0,9794</td></tr>
+<tr><td>5</td><td>0,2</td><td>0,0491</td><td>0,0008</td><td>1,0491</td><td>1,0275</td></tr>
+<tr class="hl"><td colspan="6">Trung bình số học · trung bình hình học · phương sai · SD (có và không hiệu chỉnh)</td></tr>
+</tbody></table>
+<div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
+<p><b>Bước 1 – Trung bình số học</b> (Ví dụ 5.6): (−0,1189 − 0,2210 + 0,2869 + 0,1088 + 0,0491)/5 = <mark>0,0210 = 2,10%</mark>. Bằng đúng SUMPRODUCT(xác suất 0,2, HPR) → cộng xác suất × HPR chính là lấy trung bình số học.</p>
+<p><b>Bước 2 – Chỉ số tài sản</b>: $1 nhân dần với (1 + HPR) → cuối năm 5 còn <span style="color:#1f6fb2">$1,0275</span>, tức lợi nhuận tích luỹ 5 năm 2,75%.</p>
+<p><b>Bước 3 – Trung bình hình học</b>: g = 1,0275<sup>1/5</sup> − 1 = <mark>0,0054 = 0,54%</mark></p>
+<p><b>Bước 4 – Phương sai</b> (Ví dụ 5.8) = 0,2 × tổng bình phương độ lệch = <mark>0,0315</mark>; SD = √0,0315 = <mark>0,1774</mark> (Excel: STDEV.P).</p>
+<p><b>Bước 5 – SD hiệu chỉnh bậc tự do</b> (df = 4): √(0,0315 × 5/4) = <mark>0,1983</mark> (Excel: STDEV.S).</p></div>
+<figure class="fig"><img src="vault/img/dt5-chi-so-tai-san.svg" alt="Đường chỉ số tài sản của 1 đô la qua 5 năm, giảm còn 0,6864 ở năm 2 rồi lên 1,0275 ở năm 5, so với đường tăng đều 0,54% mỗi năm"><figcaption>Hình minh hoạ: chỉ số tài sản của $1 trong Bảng tính 5.2 so với đường tăng đều theo trung bình hình học</figcaption></figure>
+<p class="tip">💡 Nếu chuỗi lợi nhuận lịch sử đại diện tốt cho phân phối xác suất thật, trung bình số học là dự báo hợp lý (không chệch) cho HPR kỳ vọng tương lai. Đây là lý do trung bình số học được dùng rộng rãi.</p>
+
+<h3>Lợi nhuận bình quân hình học (theo thời gian)</h3>
+<div class="def"><p><b>Chỉ số tài sản</b> (wealth index): giá trị tích luỹ của $1 đầu tư từ đầu giai đoạn mẫu; mỗi năm nhân với <b>lợi nhuận gộp</b> (gross return) = 1 + HPR.</p></div>
+<div class="def"><p><b>Lợi nhuận bình quân hình học</b> (geometric / compound rate of return, g): mức HPR <b>cố định</b> hằng năm mà nếu ghép lãi sẽ cho đúng giá trị cuối kỳ như chuỗi lợi nhuận thực tế.</p></div>
+<div class="fx">$$(1+g)^n = \text{Giá trị cuối kỳ} = (1+r_1)(1+r_2)\cdots(1+r_n)$$
+$$g = \text{Giá trị cuối kỳ}^{1/n} - 1$$<p>Công thức 5.17.</p></div>
+<div class="def"><p><b>Lợi nhuận bình quân theo thời gian</b> (time-weighted average return): tên người làm nghề hay gọi g, nhấn mạnh mỗi kỳ có trọng số bằng nhau. Khác với <b>lợi nhuận bình quân theo dòng tiền</b> (dollar-weighted), nơi kỳ có nhiều vốn hơn ảnh hưởng nhiều hơn đến giá trị cuối (học ở Chương 24).</p></div>
+<ul>
+<li>Trung bình hình học (0,54%) <b>nhỏ hơn</b> trung bình số học (2,10%).</li>
+<li>Lợi nhuận càng biến động, chênh lệch giữa hai loại trung bình càng lớn.</li>
+</ul>
+<div class="fx">$$E[\text{TB hình học}] = E[\text{TB số học}] - \tfrac{1}{2}\sigma^2$$<p>Công thức 5.18. Đúng chính xác khi lợi nhuận phân phối chuẩn, là xấp xỉ tốt khi gần chuẩn. Phải viết lợi nhuận dạng <b>số thập phân</b>, không dùng %.</p></div>
+<p class="tip">💡 Kiểm tra với Bảng tính 5.2: 0,0210 − ½ × 0,0315 ≈ 0,0053, rất gần g = 0,0054.</p>
+
+<h3>📊 Ví dụ 5.7 trong sách – Trung bình hình học và số học</h3>
+<div class="ex"><ul>
+<li>Năm 1: −20%; năm 2: +20%. Trung bình số học = <b>0</b>.</li>
+<li>$1 sau hai năm: 0,80 × 1,20 = <mark>$0,96</mark> → trung bình hình học <b>âm</b>.</li>
+<li>Lý do: mức tăng 20% năm 2 áp lên <b>nền vốn nhỏ hơn</b> mức giảm 20% năm 1. Muốn hoà vốn sau khi mất 20% cần lãi <span style="color:#c0392b">25%</span>.</li>
+<li>Đảo thứ tự (+20% rồi −20%): vẫn còn 1,20 × 0,80 = $0,96 vì mức giảm áp lên nền lớn hơn.</li>
+</ul></div>
+<figure class="fig"><img src="vault/img/dt5-so-hoc-hinh-hoc.svg" alt="Sơ đồ 1 đô la giảm 20% còn 0,80 rồi tăng 20% thành 0,96"><figcaption>Hình minh hoạ: giảm 20% rồi tăng 20% vẫn lỗ 4%</figcaption></figure>
+<div class="event"><p><b>📌 Đo quá khứ bằng hình học, dự báo tương lai bằng số học (chú thích 8 trong sách)</b></p><ul>
+<li>Kết quả quá khứ của một giai đoạn được đo bằng trung bình <b>hình học</b>.</li>
+<li>Nhưng dự báo tương lai từ chính mẫu đó lại dùng trung bình <b>số học</b>.</li>
+<li>Lý do: tương lai luôn có cả bất ngờ tốt và xấu. Khi ghép lãi, chuỗi bất ngờ tốt tác động lên của cải cuối kỳ mạnh hơn chuỗi bất ngờ xấu cùng độ lớn. Vì bất đối xứng này, trung bình hình học của mẫu là ước lượng <b>chệch xuống</b> của lợi nhuận bình quân tương lai; mức chệch bằng <b>một nửa phương sai</b>, nên dùng trung bình số học để sửa.</li>
+</ul></div>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 5.6 trong sách: đầu tư $1 triệu đầu năm 2028 vào quỹ chỉ số. Năm 2028 lỗ 40%. Năm 2029 cần lãi bao nhiêu để về lại vốn gốc?</summary><div><p>(1 + r)(1 − 0,40) = 1 → r = 1/0,6 − 1 = <b>66,7%</b></p></div></details>
+
+<h3>Ước lượng phương sai và độ lệch chuẩn</h3>
+<ul>
+<li>Thực tế không quan sát được E(r), nên tính độ lệch so với <b>trung bình mẫu</b> r̄ thay cho E(r), mỗi quan sát xác suất 1/n.</li>
+</ul>
+<div class="fx">$$\hat{\sigma}^2 = \dfrac{1}{n}\sum_{s=1}^{n}[r(s) - \bar{r}]^2$$<p>Công thức 5.19. Dấu mũ (^) cho biết đây là giá trị <b>ước lượng</b>.</p></div>
+<div class="def"><p><b>Chệch do bậc tự do</b> (degrees of freedom bias): ước lượng 5.19 bị <b>chệch xuống</b> vì lấy độ lệch so với r̄ (đã ước lượng) chứ không phải E(r) thật. Sửa bằng cách nhân với n/(n − 1).</p></div>
+<div class="fx">$$\hat{\sigma}^2 = \dfrac{1}{n-1}\sum_{s=1}^{n}[r(s) - \bar{r}]^2 \qquad \hat{\sigma} = \sqrt{\dfrac{1}{n-1}\sum_{s=1}^{n}[r(s) - \bar{r}]^2}$$<p>Công thức 5.20.</p></div>
+<table class="tb"><thead><tr><th>Hàm Excel</th><th>Cách tính</th><th>Bảng tính 5.2</th></tr></thead><tbody>
+<tr><td>STDEV.P</td><td>Chia cho n, không hiệu chỉnh (5.19)</td><td>0,1774</td></tr>
+<tr><td>STDEV.S</td><td>Chia cho n − 1, có hiệu chỉnh (5.20)</td><td>0,1983</td></tr>
+</tbody></table>
+<p class="tip">💡 Mẫu lớn thì n/(n − 1) gần bằng 1, khác biệt giữa hai cách gần như không đáng kể.</p>
+<details class="q"><summary>✏️ Câu hỏi kiểm tra 5.7 trong sách: dùng HPR năm 3–5 của Bảng tính 5.2 (0,2869; 0,1088; 0,0491). Tính (a) trung bình số học, (b) trung bình hình học, (c) SD có hiệu chỉnh bậc tự do, (d) hệ số Sharpe với r<sub>f</sub> = 6%.</summary><div>
+<p>(a) (0,2869 + 0,1088 + 0,0491)/3 = <b>14,83%</b></p>
+<p>(b) (1,2869 × 1,1088 × 1,0491)<sup>1/3</sup> − 1 = <b>14,39%</b></p>
+<p>(c) SD = <b>12,37%</b> (STDEV.S)</p>
+<p>(d) Sharpe = (14,83 − 6,0)/12,37 = <b>0,71</b></p></div></details>
+
+<h3>Ước lượng trung bình và SD từ dữ liệu tần suất cao hơn</h3>
+<ul>
+<li><b>Trung bình</b>: tần suất quan sát <b>không</b> làm ước lượng chính xác hơn. Điều quan trọng là <b>độ dài</b> của chuỗi thời gian.
+<ul><li>10 lợi nhuận năm cho ước lượng lợi nhuận kỳ vọng chính xác ngang 120 lợi nhuận tháng, vì trung bình tháng phải khớp với trung bình năm.</li>
+<li>Mẫu 100 năm chính xác hơn mẫu 10 năm, <b>nếu</b> phân phối lợi nhuận không đổi suốt 100 năm.</li></ul></li>
+<li><b>Quy tắc</b>: dùng mẫu dài nhất mà bạn vẫn tin là đến từ cùng một phân phối. Tuy vậy, dữ liệu thế kỷ 19 có thể không còn phù hợp để ước lượng thế kỷ 21 → độ chính xác của ước lượng trung bình có giới hạn.</li>
+<li><b>Độ lệch chuẩn</b>: <b>có</b> thể chính xác hơn khi tăng số quan sát, vì quan sát dày hơn cho thêm thông tin về độ lệch quanh trung bình.</li>
+</ul>
+<div class="fx">$$\sigma_A^2 = 12\,\sigma_M^2 \qquad \sigma_A = \sqrt{12}\,\sigma_M$$<p>Khi lợi nhuận các tháng <b>không tương quan</b> và phương sai mỗi tháng bằng nhau: phương sai T tháng = T × phương sai 1 tháng. A: năm; M: tháng.</p></div>
+<p class="tip">💡 Trung bình và phương sai tăng <b>tỷ lệ thuận</b> với thời gian; SD tăng theo <b>căn bậc hai</b> của thời gian. Nếu các tháng có tương quan thì việc quy đổi phức tạp hơn, phải tính đến tương quan chuỗi.</p>
+
+<h3>📝 Câu hỏi ôn tập 5.6</h3>
+<details class="q"><summary>Khi nào dùng trung bình số học, khi nào dùng trung bình hình học?</summary><div><p>Số học: dự báo lợi nhuận kỳ vọng tương lai (ước lượng không chệch). Hình học: đo kết quả thực tế đã đạt của một giai đoạn quá khứ (mức lãi cố định cho cùng giá trị cuối kỳ).</p></div></details>
+<details class="q"><summary>Vì sao trung bình hình học luôn ≤ trung bình số học?</summary><div><p>Vì lãi và lỗ tác động bất đối xứng lên giá trị cuối kỳ: mỗi mức lãi/lỗ áp lên nền vốn khác nhau. Biến động càng lớn, chênh lệch càng lớn, xấp xỉ ½σ².</p></div></details>
+<details class="q"><summary>STDEV.P và STDEV.S khác nhau thế nào? Nên dùng hàm nào cho mẫu lịch sử?</summary><div><p>STDEV.P chia cho n (chệch xuống khi dùng r̄); STDEV.S chia cho n − 1 (đã hiệu chỉnh bậc tự do). Mẫu lịch sử nên dùng STDEV.S.</p></div></details>
+<details class="q"><summary>Đổi từ lợi nhuận tháng sang tháng nhiều hơn (dữ liệu ngày) giúp ước lượng trung bình hay SD chính xác hơn?</summary><div><p>Chỉ giúp SD chính xác hơn. Độ chính xác của ước lượng trung bình phụ thuộc vào độ dài giai đoạn mẫu, không phụ thuộc tần suất.</p></div></details>
+<details class="q"><summary>✏️ Tự luyện (số giả định): SD lợi nhuận tháng là 5%, các tháng không tương quan. SD năm là bao nhiêu?</summary><div><p>σ<sub>A</sub> = √12 × 5% = <b>17,32%</b></p></div></details>
+<details class="q"><summary>✏️ Tự luyện (số giả định): lợi nhuận 3 năm là 10%, −5%, 20%. Tính trung bình số học và hình học.</summary><div><p>Số học = (10 − 5 + 20)/3 = <b>8,33%</b></p><p>Hình học = (1,10 × 0,95 × 1,20)<sup>1/3</sup> − 1 = 1,254<sup>1/3</sup> − 1 = <b>7,84%</b></p></div></details>
+
+<h2>⚠️ Điểm dễ nhầm</h2>
+<ul>
+<li>Đo rủi ro trong hệ số Sharpe bằng SD của lợi nhuận <b>vượt mức</b>, không phải lợi nhuận tổng.</li>
+<li>Hệ số Sharpe phù hợp cho danh mục đa dạng hoá, không phù hợp cho từng cổ phiếu riêng lẻ.</li>
+<li>Công thức ½σ² phải dùng số thập phân (0,0315), không dùng % (3,15).</li>
+<li>Hoà vốn sau khi lỗ x% cần lãi nhiều hơn x%: lỗ 20% cần lãi 25%, lỗ 40% cần lãi 66,7%.</li>
+<li>Dữ liệu dày hơn không làm ước lượng trung bình chính xác hơn; chỉ có mẫu dài hơn mới giúp.</li>
+</ul>
+
+<h2>Bảng tổng hợp công thức</h2>
+<table class="tb"><thead><tr><th>Đại lượng</th><th>Công thức</th></tr></thead><tbody>
+<tr><td>HPR (5.10)</td><td>(Giá cuối − Giá đầu + Cổ tức)/Giá đầu</td></tr>
+<tr><td>Lợi nhuận kỳ vọng (5.11)</td><td>Σ p(s)·r(s)</td></tr>
+<tr><td>Phương sai (5.12)</td><td>Σ p(s)·[r(s) − E(r)]²</td></tr>
+<tr><td>Hệ số Sharpe (5.13)</td><td>[E(r<sub>P</sub>) − r<sub>f</sub>]/σ<sub>P</sub></td></tr>
+<tr><td>Trung bình số học (5.16)</td><td>(1/n)·Σ r(s)</td></tr>
+<tr><td>Trung bình hình học (5.17)</td><td>[(1 + r₁)…(1 + r<sub>n</sub>)]<sup>1/n</sup> − 1</td></tr>
+<tr><td>Quan hệ hai trung bình (5.18)</td><td>TB hình học ≈ TB số học − ½σ²</td></tr>
+<tr><td>Phương sai mẫu không hiệu chỉnh (5.19)</td><td>(1/n)·Σ [r(s) − r̄]²</td></tr>
+<tr><td>Phương sai mẫu có hiệu chỉnh (5.20)</td><td>[1/(n − 1)]·Σ [r(s) − r̄]²</td></tr>
+<tr><td>Quy đổi tháng → năm</td><td>σ<sub>A</sub>² = 12σ<sub>M</sub>²; σ<sub>A</sub> = √12·σ<sub>M</sub></td></tr>
 </tbody></table>
 
-<h3>Độ nhọn (kurtosis)</h3>
-<div class="def"><p><b>Độ nhọn</b> (kurtosis): đo mức độ <b>đuôi dày</b> (fat tails): xác suất kết quả cực đoan ở cả hai phía cao hơn, đổi lại xác suất các độ lệch vừa phải thấp hơn (“vai thon”).</p></div>
-<div class="fx">$$\text{Kurtosis} = \text{Trung bình}\left[\dfrac{(R - \bar{R})^{4}}{\hat{\sigma}^{4}}\right] - 3 \quad (5.15)$$<p>Trừ 3 vì với phân phối chuẩn tỷ số này bằng 3. Do đó kurtosis của phân phối chuẩn được quy về 0; kurtosis &gt; 0 là dấu hiệu đuôi dày.</p></div>
-<ul>
-<li>Phân phối đuôi dày vẫn có thể đối xứng, nhưng SD sẽ <b>đánh giá thấp</b> khả năng xảy ra biến cố cực đoan (cả lỗ lớn lẫn lãi lớn).</li>
-<li>Vì lũy thừa bậc bốn, kurtosis rất nhạy với giá trị cực đoan, nên là thước đo tự nhiên của <b>rủi ro đuôi</b> (tail risk): rủi ro của các kết quả ở rất xa trong đuôi phân phối.</li>
-<li>Phân phối đuôi dày trong Hình 5.6 của sách có kurtosis 0,35.</li>
-<li>Excel: hàm <b>SKEW</b> và <b>KURT</b>.</li>
-</ul>
-<details class="q"><summary>✏️ Câu hỏi kiểm tra 5.5 trong sách: tính skew và kurtosis cho 5 lợi nhuận năm giả định trong Bảng tính 5.2.</summary><div><p>Nếu coi 5 giá trị là xác suất thật, dùng (5.14), (5.15): Skew = <b>0,0931</b>; Kurtosis = <b>−1,2081</b>.</p><p>Vì đây là mẫu lịch sử ngắn nên cần hiệu chỉnh bậc tự do, giống khi tính SD. Excel cho: SKEW = <b>0,1387</b>; KURT = <b>−0,2832</b>.</p></div></details>
-
-<h3>Bốn thước đo rủi ro giảm giá dùng trong thực tế</h3>
-<p>Người làm thực tế đặc biệt lo các khoản lỗ lớn nên dùng thêm bốn thước đo trực quan hơn.</p>
-
-<h3>1. Giá trị chịu rủi ro (VaR)</h3>
-<div class="def"><p><b>Giá trị chịu rủi ro</b> (value at risk – VaR): mức lỗ ứng với một phân vị rất thấp của phân phối lợi nhuận (ví dụ 1% hoặc 5%). Viết VaR để phân biệt với Var (phương sai).</p></div>
-<div class="def"><p><b>Phân vị</b> (quantile) q: giá trị mà q% kết quả nằm dưới nó. Trung vị là phân vị 50%.</p></div>
-<ul>
-<li><b>VaR 1%</b>: 99% lợi nhuận sẽ cao hơn mức này, 1% thấp hơn. Là ranh giới tách 1% kịch bản xấu nhất khỏi phần còn lại.</li>
-<li>Với phân phối chuẩn, VaR xác định hoàn toàn bởi trung bình và SD; −2,33 là phân vị 1% của phân phối chuẩn tắc.</li>
-<li>Khi không chuẩn: sắp xếp các quan sát từ cao xuống thấp, lấy lợi nhuận ở phân vị 1% của mẫu.</li>
-</ul>
-<div class="fx">$$\text{VaR}(1\%,\ \text{chuẩn}) = \text{Trung bình} - 2{,}33\,\sigma$$</div>
-<div class="ex"><p><b>Ví dụ:</b> trung bình 10%, SD 20% → VaR 1% = 10% − 2,33 × 20% = <mark>−36,6%</mark>. Cứ 100 năm thì khoảng 1 năm lỗ nặng hơn 36,6%.</p></div>
-
-<h3>2. Thiếu hụt kỳ vọng (ES)</h3>
-<div class="def"><p><b>Thiếu hụt kỳ vọng</b> (expected shortfall – ES), còn gọi <b>kỳ vọng đuôi có điều kiện</b> (conditional tail expectation – CTE): lỗ <b>bình quân</b> khi đã rơi vào nhóm kịch bản xấu nhất.</p></div>
-<ul>
-<li>VaR là mức <b>lạc quan nhất</b> trong 1% kịch bản xấu (lỗ nhỏ nhất của nhóm), bỏ qua độ lớn của các khoản lỗ xa hơn trong đuôi.</li>
-<li>ES 1% từ dữ liệu lịch sử: lấy 1% quan sát tệ nhất rồi tính trung bình. Luôn tệ hơn (hoặc bằng) VaR.</li>
-<li>Lưu ý: ước lượng VaR, ES từ mẫu lịch sử có sai số lớn vì dựa trên rất ít quan sát cực đoan.</li>
-</ul>
-<p class="tip">💡 VaR trả lời “lỗ <b>ít nhất</b> bao nhiêu trong 1% ngày xấu nhất?”, còn ES trả lời “trong 1% ngày xấu nhất thì <b>trung bình</b> lỗ bao nhiêu?”.</p>
-
-<h3>3. Độ lệch chuẩn phần dưới (LPSD) và hệ số Sortino</h3>
-<p>Dùng SD khi phân phối không chuẩn có hai vấn đề: (1) phân phối bất đối xứng nên cần xét riêng kết quả xấu; (2) lựa chọn thay thế là tài sản phi rủi ro, nên cần đo độ lệch so với <b>lãi suất phi rủi ro</b>, không phải so với trung bình mẫu.</p>
-<div class="def"><p><b>Độ lệch chuẩn phần dưới</b> (lower partial standard deviation – LPSD): tính như độ lệch chuẩn nhưng chỉ dùng các <b>lợi nhuận vượt mức âm</b> (độ lệch âm so với lãi suất phi rủi ro): bình phương, lấy trung bình có điều kiện lợi nhuận vượt mức âm, rồi khai căn.</p></div>
-<ul><li>LPSD bỏ qua <b>tần suất</b> lợi nhuận vượt mức âm: hai danh mục có cùng bình quân bình phương độ lệch âm cho cùng LPSD dù số lần âm khác nhau.</li></ul>
-<div class="def"><p><b>Hệ số Sortino</b> (Sortino ratio): lợi nhuận vượt mức bình quân chia cho LPSD; biến thể của hệ số Sharpe.</p></div>
-<div class="fx">$$\text{Sharpe} = \dfrac{\overline{R_p - r_f}}{\sigma} \qquad \text{Sortino} = \dfrac{\overline{R_p - r_f}}{\text{LPSD}}$$</div>
-
-<h3>4. Tần suất tương đối của lợi nhuận âm 3-sigma</h3>
-<ul>
-<li>Lợi nhuận cực đoan còn gọi là <b>bước nhảy</b> (jumps): giá biến động lớn đột ngột.</li>
-<li>So sánh tỷ lệ quan sát thấp hơn trung bình từ 3 độ lệch chuẩn trở xuống với tỷ lệ của phân phối chuẩn tương ứng (<b>0,13%</b>).</li>
-<li>Hữu ích nhất với mẫu lớn, tần suất cao (dữ liệu ngày, tháng). Hiếm nhưng khi xảy ra thì ảnh hưởng mạnh đến kết quả đầu tư.</li>
-</ul>
-
-<h2>Câu hỏi ôn tập</h2>
-<details class="q"><summary>Bốn lý do giả định phân phối chuẩn làm việc quản lý đầu tư dễ hơn?</summary><div><p>Đối xứng nên SD đo rủi ro đầy đủ; ổn định (danh mục của các tài sản chuẩn cũng chuẩn); chỉ cần hai tham số; quan hệ giữa các chứng khoán tóm gọn bằng hệ số tương quan.</p></div></details>
-<details class="q"><summary>Skew âm có nghĩa gì? Khi đó SD đánh giá rủi ro cao hay thấp?</summary><div><p>Kết quả xấu cực đoan xảy ra nhiều hơn kết quả tốt cực đoan (đuôi trái dày). SD <b>đánh giá thấp</b> rủi ro.</p></div></details>
-<details class="q"><summary>Vì sao công thức kurtosis trừ đi 3?</summary><div><p>Vì với phân phối chuẩn tỷ số trung bình (R − R̄)⁴/σ⁴ bằng 3. Trừ 3 để lấy phân phối chuẩn làm mốc 0; kurtosis dương nghĩa là đuôi dày hơn chuẩn.</p></div></details>
-<details class="q"><summary>Danh mục có lợi nhuận năm phân phối chuẩn, trung bình 8%, SD 15%. Tính VaR 1%.</summary><div><p>8% − 2,33 × 15% = <b>−26,95%</b>.</p></div></details>
-<details class="q"><summary>Vì sao ES là thước đo rủi ro đuôi tốt hơn VaR?</summary><div><p>VaR chỉ cho biết mức lỗ ở ranh giới phân vị, là mức nhẹ nhất trong nhóm kịch bản xấu, bỏ qua độ lớn các khoản lỗ xa hơn. ES lấy bình quân toàn bộ nhóm kịch bản xấu nên phản ánh cả các khoản lỗ cực đoan.</p></div></details>
-<details class="q"><summary>LPSD khác độ lệch chuẩn thông thường ở hai điểm nào?</summary><div><p>(1) Chỉ dùng các kết quả xấu (lợi nhuận vượt mức âm); (2) đo độ lệch so với lãi suất phi rủi ro thay vì so với trung bình mẫu.</p></div></details>
-<details class="q"><summary>Lợi nhuận tháng trung bình 1%, SD 6%. Dùng Excel, viết công thức tính xác suất một tháng lỗ hơn 10%.</summary><div><p>=NORM.DIST(−10, 1, 6, TRUE) hoặc =NORM.S.DIST(−11/6, TRUE) ≈ <b>0,0334</b> (khoảng 3,3%).</p></div></details>
+<h2>📝 Câu hỏi cuối chương</h2>
+<details class="q"><summary>Bài 7 trong sách: giá kỳ vọng của cổ phiếu: bùng nổ (p 0,35) giá $140, HPR 44,5%; tăng trưởng (p 0,30) $110, 14%; suy thoái (p 0,35) $80, −16,5%. Tính trung bình và SD của HPR.</summary><div>
+<p>E(r) = 0,35×44,5 + 0,30×14 + 0,35×(−16,5) = <b>14%</b></p>
+<p>σ² = 0,35×30,5² + 0,30×0² + 0,35×(−30,5)² = 651,175 (%²) → σ = <b>25,52%</b></p></div></details>
+<details class="q"><summary>Bài 9 trong sách: biến q nhận 0 (p 0,25), 1 (p 0,25), 2 (p 0,50). Tính SD của q.</summary><div>
+<p>E(q) = 0 + 0,25 + 1 = 1,25</p>
+<p>σ² = 0,25×1,5625 + 0,25×0,0625 + 0,5×0,5625 = 0,6875 → σ = <b>0,8292</b></p></div></details>
+<details class="q"><summary>Bài CFA 1 trong sách: có $100.000. Cổ phiếu: p 0,6 lãi $50.000, p 0,4 lỗ $30.000. Tín phiếu: chắc chắn lãi $5.000. Phần bù rủi ro bằng đô la là bao nhiêu?</summary><div>
+<p>Lãi kỳ vọng cổ phiếu = 0,6×50.000 + 0,4×(−30.000) = $18.000</p>
+<p>Phần bù rủi ro = 18.000 − 5.000 = <b>$13.000</b></p></div></details>
+<details class="q"><summary>Bài CFA 2 trong sách: thị trường giá xuống (p 0,2) −25%; bình thường (p 0,3) 10%; giá lên (p 0,5) 24%. Lợi nhuận kỳ vọng?</summary><div><p>0,2×(−25) + 0,3×10 + 0,5×24 = <b>10%</b></p></div></details>
+<details class="q"><summary>Bài CFA 3–5 trong sách: xác suất (0,2; 0,5; 0,3). Cổ phiếu X: −20%, 18%, 50%. Cổ phiếu Y: −15%, 20%, 10%. Tính E(r), SD từng cổ phiếu; E(r) danh mục $9.000 X + $1.000 Y.</summary><div>
+<p>E(r<sub>X</sub>) = 0,2×(−20) + 0,5×18 + 0,3×50 = <b>20%</b>; E(r<sub>Y</sub>) = 0,2×(−15) + 0,5×20 + 0,3×10 = <b>10%</b></p>
+<p>σ<sub>X</sub>² = 0,2×40² + 0,5×(−2)² + 0,3×30² = 592 → σ<sub>X</sub> ≈ <b>24%</b></p>
+<p>σ<sub>Y</sub>² = 0,2×25² + 0,5×10² + 0,3×0² = 175 → σ<sub>Y</sub> ≈ <b>13%</b></p>
+<p>Danh mục: 0,9×20% + 0,1×10% = <b>19%</b></p></div></details>
+<details class="q"><summary>Bài CFA 6 trong sách: xác suất kinh tế ở trạng thái trung tính là 0,5; khi kinh tế trung tính, xác suất cổ phiếu kém là 0,3. Xác suất kinh tế trung tính VÀ cổ phiếu kém?</summary><div><p>0,5 × 0,3 = <b>0,15</b></p></div></details>
+<details class="q"><summary>Bài CFA 7 trong sách: tốt (p 0,1) 15%; bình thường (p 0,6) 13%; kém (p 0,3) 7%. Lợi nhuận kỳ vọng?</summary><div><p>0,1×15 + 0,6×13 + 0,3×7 = <b>11,4%</b></p></div></details>
