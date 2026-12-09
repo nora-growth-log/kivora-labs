@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-10",
+ "title": "Fed tightens the screws again, eyes more hikes in 2027",
+ "src": {
+  "name": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/economy/policy/article/fed-raises-interest-rates-by-quarter-percentage-point-projects-at-least-2-more-hikes-next-year-205600290.html"
+ },
+ "en": [
+  "The Federal Reserve tightened the screws on borrowing costs again on Wednesday, lifting its benchmark rate by a quarter of a percentage point to a range of 4% to 4.25% in a unanimous vote that marked its second hike since September.",
+  "Chair Kevin Warsh said the central bank was using its tools to rein in inflation in a \"vigorous, resilient economy, quite near full employment,\" after core PCE prices accelerated to 3.3% year on year in October from 3.1% in September.",
+  "Policymakers also signalled that the tightening cycle has further to run, with nine officials pencilling in two more hikes next year and eight projecting three, while inflation is not expected to return to the Fed's 2% target until after 2028.",
+  "The move flies in the face of President Donald Trump's calls for a \"giant\" rate cut, though Warsh, who once again sat out the so-called dot plot and hinted that it could be scrapped in 2027, played down the political pressure."
+ ],
+ "vi": [
+  "Hôm thứ Tư, Cục Dự trữ Liên bang Mỹ (Fed) tiếp tục siết chặt chi phí vay, nâng lãi suất cơ bản thêm 0,25 điểm phần trăm lên khung 4%–4,25% trong một cuộc bỏ phiếu nhất trí hoàn toàn, đánh dấu lần tăng thứ hai kể từ tháng 9.",
+  "Chủ tịch Kevin Warsh cho biết ngân hàng trung ương đang dùng các công cụ của mình để kiềm chế lạm phát trong một \"nền kinh tế mạnh mẽ, vững vàng, rất gần mức toàn dụng lao động\", sau khi chỉ số giá PCE lõi tăng tốc lên 3,3% so với cùng kỳ năm trước trong tháng 10, từ mức 3,1% của tháng 9.",
+  "Các nhà hoạch định chính sách cũng phát tín hiệu rằng chu kỳ thắt chặt vẫn chưa dừng lại: chín quan chức dự kiến tăng lãi suất thêm hai lần trong năm tới và tám người dự báo ba lần, trong khi lạm phát được cho là chỉ quay về mục tiêu 2% của Fed sau năm 2028.",
+  "Động thái này đi ngược hẳn lời kêu gọi cắt giảm lãi suất \"thật mạnh\" của Tổng thống Donald Trump, dù ông Warsh, người một lần nữa không tham gia biểu đồ chấm và ngụ ý rằng biểu đồ này có thể bị bãi bỏ vào năm 2027, đã xem nhẹ áp lực chính trị."
+ ],
+ "k": [
+  ["tightened the screws on", "borrowing costs", "benchmark rate", "a quarter of a percentage point", "unanimous vote"],
+  ["rein in inflation", "full employment", "accelerated to", "year on year"],
+  ["signalled", "has further to run", "pencilling in", "return to the Fed's 2% target"],
+  ["flies in the face of", "sat out", "be scrapped", "played down", "political pressure"]
+ ],
+ "vocab": [
+  {"t": "tighten the screws on", "k": "Thành ngữ", "vi": "siết chặt, gây sức ép lên", "note": "Nghĩa đen là vặn chặt ốc. Trong tin kinh tế dùng khi cơ quan quản lý siết chính sách (lãi suất, tín dụng, quy định) hoặc gây áp lực lên ai đó.", "ex": "Regulators are tightening the screws on lenders that pile into risky property loans.", "exVi": "Các cơ quan quản lý đang siết chặt những ngân hàng đổ xô cho vay bất động sản rủi ro."},
+  {"t": "borrowing costs", "k": "Cụm từ", "vi": "chi phí vay", "note": "Cách nói phổ biến thay cho interest rates khi nhấn vào gánh nặng với người đi vay (doanh nghiệp, hộ gia đình, chính phủ). Luôn ở dạng số nhiều.", "ex": "Higher borrowing costs have forced many small firms to shelve expansion plans.", "exVi": "Chi phí vay tăng cao đã buộc nhiều doanh nghiệp nhỏ gác lại kế hoạch mở rộng."},
+  {"t": "benchmark rate", "k": "Cụm từ", "vi": "lãi suất cơ bản, lãi suất chuẩn", "note": "Lãi suất chính sách do ngân hàng trung ương ấn định, làm mốc cho các mức lãi suất khác. Đi với raise/lift/cut/hold the benchmark rate.", "ex": "The central bank held its benchmark rate steady for a third consecutive meeting.", "exVi": "Ngân hàng trung ương giữ nguyên lãi suất cơ bản trong cuộc họp thứ ba liên tiếp."},
+  {"t": "a quarter of a percentage point", "k": "Cụm từ", "vi": "0,25 điểm phần trăm", "note": "Cách báo chí nói về mức tăng/giảm 25 điểm cơ bản (25 basis points). Lưu ý percentage point (điểm phần trăm) khác percent (phần trăm).", "ex": "Mortgage rates fell by a quarter of a percentage point after the central bank's cut.", "exVi": "Lãi suất vay mua nhà giảm 0,25 điểm phần trăm sau khi ngân hàng trung ương cắt giảm lãi suất."},
+  {"t": "rein in", "k": "Cụm động từ", "vi": "kiềm chế, kìm hãm", "note": "Gốc từ việc ghìm cương ngựa. Dùng với inflation, spending, debt, costs: rein in inflation/spending.", "ex": "The government plans to rein in public spending to narrow the budget deficit.", "exVi": "Chính phủ dự định kiềm chế chi tiêu công để thu hẹp thâm hụt ngân sách."},
+  {"t": "full employment", "k": "Cụm từ", "vi": "toàn dụng lao động, việc làm đầy đủ", "note": "Trạng thái gần như mọi người muốn làm việc đều có việc, chỉ còn thất nghiệp tự nhiên. Là một trong hai mục tiêu của Fed (cùng với ổn định giá).", "ex": "With the economy at full employment, companies are struggling to find skilled workers.", "exVi": "Khi nền kinh tế ở mức toàn dụng lao động, các công ty chật vật tìm lao động có tay nghề."},
+  {"t": "have further to run", "k": "Thành ngữ", "vi": "còn tiếp diễn, chưa đến hồi kết", "note": "Dùng cho xu hướng, chu kỳ, đợt tăng giá… được dự đoán sẽ còn kéo dài. Biến thể: have (much) further to run, have room to run.", "ex": "Analysts believe the rally in bank stocks has further to run as profits keep rising.", "exVi": "Giới phân tích tin rằng đà tăng của cổ phiếu ngân hàng vẫn chưa dừng lại khi lợi nhuận tiếp tục tăng."},
+  {"t": "pencil in", "k": "Cụm động từ", "vi": "dự kiến (tạm), lên kế hoạch sơ bộ", "note": "Nghĩa gốc là ghi bút chì vào lịch, tức là có thể thay đổi. Trong tin kinh tế: pencil in a rate hike/growth of 5% = dự kiến nhưng chưa chắc chắn.", "ex": "Most economists have pencilled in growth of around 6% for next year.", "exVi": "Phần lớn các nhà kinh tế dự kiến mức tăng trưởng khoảng 6% cho năm tới."},
+  {"t": "fly in the face of", "k": "Thành ngữ", "vi": "đi ngược lại, trái ngược hẳn với", "note": "Dùng khi một hành động/kết quả mâu thuẫn rõ với lời kêu gọi, kỳ vọng, quy luật hay bằng chứng.", "ex": "The price hike flies in the face of the company's promise to keep products affordable.", "exVi": "Việc tăng giá đi ngược hẳn cam kết của công ty là giữ sản phẩm ở mức giá phải chăng."},
+  {"t": "sit out", "k": "Cụm động từ", "vi": "đứng ngoài, không tham gia", "note": "Chủ động không tham gia một hoạt động, cuộc bỏ phiếu hay giai đoạn nào đó. Trong đầu tư: sit out the rally/the volatility = đứng ngoài thị trường.", "ex": "Many retail investors chose to sit out the market turmoil and keep their money in deposits.", "exVi": "Nhiều nhà đầu tư cá nhân chọn đứng ngoài cơn biến động thị trường và gửi tiền vào ngân hàng."},
+  {"t": "scrap", "k": "Từ", "vi": "bãi bỏ, hủy bỏ", "note": "Động từ ngắn gọn rất hay gặp trong tít báo, thay cho abolish/cancel: scrap a plan, a tax, a policy, a deal.", "ex": "The government decided to scrap the tax on imported machinery to attract more investment.", "exVi": "Chính phủ quyết định bãi bỏ thuế đánh vào máy móc nhập khẩu để thu hút thêm đầu tư."},
+  {"t": "play down", "k": "Cụm động từ", "vi": "xem nhẹ, giảm nhẹ tầm quan trọng", "note": "Cố ý làm cho một vấn đề có vẻ ít nghiêm trọng hơn; trái nghĩa với play up (thổi phồng). Đi với risks, concerns, pressure, impact.", "ex": "The finance minister played down concerns that the currency could weaken sharply.", "exVi": "Bộ trưởng Tài chính xem nhẹ lo ngại rằng đồng tiền có thể mất giá mạnh."}
+ ]
+}
