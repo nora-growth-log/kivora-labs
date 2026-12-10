@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-11",
+ "title": "ADB ratchets up Vietnam's growth call to 9%",
+ "src": {
+  "name": "VNA (VietnamPlus)",
+  "url": "https://en.vietnamplus.vn/adb-sharply-raises-vietnams-2026-growth-forecast-to-9-post356892.vnp"
+ },
+ "en": [
+  "The Asian Development Bank has ratcheted up its growth forecast for Vietnam, now projecting the economy to expand by 9% in 2026, a marked upgrade from the 7.8% it had predicted in September.",
+  "In its December Asian Development Outlook, the Manila-based lender credited the upbeat outlook to robust exports, a steady stream of foreign direct investment and a ramp-up in public investment, and also nudged its 2027 forecast up to 8.2% from 7.6%.",
+  "The flip side of the boom is mounting price pressure, with inflation now seen at 4.6% this year and 4.2% next year as food, housing and energy costs climb on the back of resilient domestic demand and strong credit growth.",
+  "The bank cautioned, however, that the road ahead is not all plain sailing, citing uncertainty over U.S. trade policy, exchange rate volatility and possible delays in rolling out public investment, while warning that stubborn inflation and currency pressures could tie the hands of policymakers looking to ease monetary policy."
+ ],
+ "vi": [
+  "Ngân hàng Phát triển châu Á (ADB) đã nâng dự báo tăng trưởng cho Việt Nam, hiện kỳ vọng nền kinh tế tăng 9% trong năm 2026, một mức điều chỉnh tăng đáng kể so với con số 7,8% mà ngân hàng này đưa ra hồi tháng 9.",
+  "Trong báo cáo Triển vọng Phát triển châu Á tháng 12, tổ chức cho vay có trụ sở tại Manila cho rằng triển vọng khả quan này có được là nhờ xuất khẩu mạnh, dòng vốn đầu tư trực tiếp nước ngoài đổ vào đều đặn và đầu tư công được đẩy mạnh, đồng thời nâng nhẹ dự báo năm 2027 lên 8,2% từ 7,6%.",
+  "Mặt trái của đà bùng nổ này là áp lực giá cả ngày càng lớn, với lạm phát hiện được dự báo ở mức 4,6% năm nay và 4,2% năm sau, khi chi phí lương thực, nhà ở và năng lượng leo thang nhờ nhu cầu trong nước vững vàng và tín dụng tăng trưởng mạnh.",
+  "Tuy nhiên, ADB cũng cảnh báo rằng chặng đường phía trước không hề suôn sẻ, nêu ra sự bất định quanh chính sách thương mại của Mỹ, biến động tỷ giá và nguy cơ chậm triển khai đầu tư công, đồng thời lưu ý rằng lạm phát dai dẳng và áp lực lên tiền đồng có thể trói tay các nhà hoạch định chính sách đang muốn nới lỏng tiền tệ."
+ ],
+ "k": [
+  [
+   "ratcheted up",
+   "growth forecast",
+   "a marked upgrade from"
+  ],
+  [
+   "the Manila-based lender",
+   "credited the upbeat outlook to",
+   "a steady stream of",
+   "a ramp-up in",
+   "nudged its 2027 forecast up"
+  ],
+  [
+   "The flip side of",
+   "mounting price pressure",
+   "on the back of",
+   "resilient domestic demand"
+  ],
+  [
+   "cautioned",
+   "not all plain sailing",
+   "rolling out",
+   "tie the hands of",
+   "ease monetary policy"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "ratchet up",
+   "k": "Cụm động từ",
+   "vi": "nâng dần lên, đẩy lên (từng nấc)",
+   "note": "Hay dùng với dự báo, lãi suất, áp lực, thuế quan; hàm ý tăng theo từng bậc và khó đảo ngược.",
+   "ex": "The central bank ratcheted up interest rates three times in a row to cool the property market.",
+   "exVi": "Ngân hàng trung ương đã nâng lãi suất ba lần liên tiếp để hạ nhiệt thị trường bất động sản."
+  },
+  {
+   "t": "a marked upgrade from …",
+   "k": "Cụm từ",
+   "vi": "mức nâng (dự báo, xếp hạng) đáng kể so với …",
+   "note": "'marked' = rõ rệt, đáng kể; 'upgrade' dùng cho dự báo hoặc xếp hạng tín nhiệm được nâng lên. Trái nghĩa: a downgrade.",
+   "ex": "Moody's new rating is a marked upgrade from its previous assessment of the country.",
+   "exVi": "Mức xếp hạng mới của Moody's là bước nâng hạng đáng kể so với đánh giá trước đây về quốc gia này."
+  },
+  {
+   "t": "credit … to …",
+   "k": "Cụm từ",
+   "vi": "cho rằng … là nhờ …, quy công cho …",
+   "note": "Cấu trúc credit A to B: A (kết quả tốt) là nhờ B (nguyên nhân). Dùng khi nguyên nhân mang nghĩa tích cực; nếu tiêu cực thường dùng blame … on.",
+   "ex": "Analysts credited the rebound in retail sales to lower fuel prices.",
+   "exVi": "Các nhà phân tích cho rằng doanh số bán lẻ phục hồi là nhờ giá nhiên liệu giảm."
+  },
+  {
+   "t": "upbeat",
+   "k": "Từ",
+   "vi": "lạc quan, khả quan",
+   "note": "Tính từ hay gặp trong báo kinh tế: upbeat outlook / forecast / data. Trái nghĩa: downbeat, gloomy.",
+   "ex": "Shares rose after the company issued an upbeat sales forecast for next year.",
+   "exVi": "Cổ phiếu tăng sau khi công ty đưa ra dự báo doanh số khả quan cho năm tới."
+  },
+  {
+   "t": "a steady stream of …",
+   "k": "Cụm từ",
+   "vi": "một dòng … đều đặn, liên tục",
+   "note": "Dùng cho vốn, đơn hàng, khách hàng, tin tức… đến liên tục không ngắt quãng.",
+   "ex": "The port has attracted a steady stream of new shipping contracts this year.",
+   "exVi": "Cảng biển này đã thu hút liên tục các hợp đồng vận tải mới trong năm nay."
+  },
+  {
+   "t": "a ramp-up in …",
+   "k": "Từ",
+   "vi": "sự đẩy mạnh, tăng tốc …",
+   "note": "Danh từ của cụm động từ 'ramp up' (tăng mạnh sản lượng, chi tiêu, đầu tư). Đi với giới từ 'in'.",
+   "ex": "A ramp-up in chip production helped the factory double its revenue.",
+   "exVi": "Việc đẩy mạnh sản xuất chip đã giúp nhà máy tăng gấp đôi doanh thu."
+  },
+  {
+   "t": "nudge … up",
+   "k": "Cụm động từ",
+   "vi": "nâng nhẹ, nhích lên",
+   "note": "'nudge' = huých nhẹ; nudge up/down diễn tả điều chỉnh nhỏ. Tân ngữ có thể đứng giữa: nudged its forecast up.",
+   "ex": "The bank nudged its deposit rates up by 0.2 percentage points.",
+   "exVi": "Ngân hàng nâng nhẹ lãi suất tiền gửi thêm 0,2 điểm phần trăm."
+  },
+  {
+   "t": "the flip side of …",
+   "k": "Thành ngữ",
+   "vi": "mặt trái của …",
+   "note": "Chỉ hệ quả tiêu cực đi kèm một điều tích cực. Hay đứng đầu câu: The flip side of … is …",
+   "ex": "The flip side of a strong currency is that exporters lose their price edge.",
+   "exVi": "Mặt trái của đồng tiền mạnh là các nhà xuất khẩu mất lợi thế về giá."
+  },
+  {
+   "t": "mounting",
+   "k": "Từ",
+   "vi": "ngày càng tăng, chồng chất",
+   "note": "Tính từ thường đi với pressure, losses, debt, concerns để nhấn mạnh xu hướng tăng dần.",
+   "ex": "The airline is struggling with mounting debt after two years of losses.",
+   "exVi": "Hãng hàng không đang chật vật với khoản nợ ngày càng chồng chất sau hai năm thua lỗ."
+  },
+  {
+   "t": "on the back of …",
+   "k": "Thành ngữ",
+   "vi": "nhờ vào, nhờ được thúc đẩy bởi …",
+   "note": "Rất phổ biến trong báo tài chính để nêu nguyên nhân/động lực của một xu hướng.",
+   "ex": "The stock market hit a record high on the back of strong corporate earnings.",
+   "exVi": "Thị trường chứng khoán lập đỉnh mới nhờ lợi nhuận doanh nghiệp khả quan."
+  },
+  {
+   "t": "not all plain sailing",
+   "k": "Thành ngữ",
+   "vi": "không hề suôn sẻ, còn nhiều trắc trở",
+   "note": "'plain sailing' = thuận buồm xuôi gió; thường dùng ở dạng phủ định để nói còn khó khăn phía trước.",
+   "ex": "The merger has not been all plain sailing, with regulators raising several concerns.",
+   "exVi": "Thương vụ sáp nhập không hề suôn sẻ khi cơ quan quản lý nêu ra nhiều lo ngại."
+  },
+  {
+   "t": "tie the hands of …",
+   "k": "Thành ngữ",
+   "vi": "trói tay, hạn chế khả năng hành động của …",
+   "note": "Dùng khi hoàn cảnh hoặc quy định khiến ai đó không thể làm điều họ muốn. Biến thể: tie someone's hands.",
+   "ex": "High public debt could tie the hands of the government if a recession hits.",
+   "exVi": "Nợ công cao có thể trói tay chính phủ nếu suy thoái ập đến."
+  }
+ ]
+}
