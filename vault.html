@@ -365,8 +365,9 @@ body.edit .doc .fx:hover::after{opacity:1}
     <button class="btn pri" id="newBtn">+ Bài mới</button>
     <div class="rel"><button class="iconbtn" id="menuBtn" aria-label="Thêm lựa chọn">⋯</button>
       <div class="menu" id="menu" hidden>
-        <button data-m="import">Nhập từ sổ sơ đồ tư duy cũ</button>
+        <button data-m="import">Nhập bài (tệp .json)</button>
         <button data-m="export">Xuất toàn bộ Vault (tệp sao lưu)</button>
+        <button data-m="gh">Sao lưu lên GitHub…</button>
         <button data-m="sync" id="mSync">Đăng nhập để đồng bộ</button>
       </div></div>
   </div>
@@ -388,6 +389,7 @@ body.edit .doc .fx:hover::after{opacity:1}
         <button data-l="pcm" id="pcmBtn">In kèm ghi chú cuối bài: Tắt</button>
         <button data-l="export">Xuất chương này (tệp .json)</button>
         <button data-l="hist">Các bản đã lưu trước đây</button>
+        <button data-l="ghh">Các bản sao lưu trên GitHub</button>
         <button data-l="orig" id="origBtn">Khôi phục bản gốc Claude soạn</button>
         <button data-l="dup">Nhân bản bài này</button>
         <button data-l="del" class="danger">Xoá bài này</button>
@@ -424,21 +426,33 @@ function setStatus(t){$("status").textContent=t||""}
 let idbP=null;function idb(){return idbP||(idbP=new Promise((res,rej)=>{try{const r=indexedDB.open("kivora-vault",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
 async function idbGet(k){const d=await idb();return new Promise((res,rej)=>{const q=d.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
 async function idbSet(k,v){const d=await idb();return new Promise((res,rej)=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>res();t.onerror=t.onabort=()=>rej(t.error)})}
-let useIdb=false,saveBad=false,HIST={},IMG={};
+let useIdb=null,saveBad=false,HIST={},IMG={};
 function saveFail(){if(saveBad)return;saveBad=true;setStatus("⚠ Chưa lưu được trên máy này");toast("⚠ Chưa lưu được bài trên máy này. Đừng tải lại trang, bấm ⋯ → Xuất chương này để giữ bản đang sửa")}
 function saveOk(){if(saveBad){saveBad=false;setStatus("Đã lưu trên máy này")}}
-async function lsLoad(){try{useIdb=!!(await idb())}catch(e){useIdb=false}
-  if(useIdb){try{const o=await idbGet("lessons");if(o&&typeof o==="object"){lessons=o}else{const x=JSON.parse(localStorage.getItem(LS)||"{}");if(x&&typeof x==="object")lessons=x;await idbSet("lessons",lessons)}
-      HIST=(await idbGet("hist"))||{};IMG=(await idbGet("imgs"))||{};
-      for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith("kivora-vault-hist-")){const id=k.slice(18);try{if(!HIST[id])HIST[id]=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){}}}
-      await idbSet("hist",HIST);
-      for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&(k===LS||k.startsWith("kivora-vault-hist-")))localStorage.removeItem(k)}
-      return}catch(e){useIdb=false}}
-  try{const o=JSON.parse(localStorage.getItem(LS)||"{}");if(o&&typeof o==="object")lessons=o}catch(e){}}
-function lsSave(){if(useIdb){idbSet("lessons",lessons).then(saveOk,()=>{try{localStorage.setItem(LS,JSON.stringify(lessons));saveOk()}catch(e){saveFail()}});return}
-  try{localStorage.setItem(LS,JSON.stringify(lessons));saveOk()}catch(e){saveFail()}}
-function seenGet(){try{return JSON.parse(localStorage.getItem(LSS)||"{}")}catch(e){return{}}}
-function seenSet(o){try{localStorage.setItem(LSS,JSON.stringify(o))}catch(e){}}
+/* Mỗi tài khoản có kho riêng trên máy (lessons@<mã tài khoản>); chưa đăng nhập dùng kho "guest".
+   Dữ liệu cũ (trước khi tách) thuộc về tài khoản đầu tiên đăng nhập trên máy này. */
+let acct=null;const CLAIM="kivora-vault-legacy-owner";
+async function idbDel(k){const d=await idb();return new Promise(res=>{const t=d.transaction("kv","readwrite");t.objectStore("kv").delete(k);t.oncomplete=t.onerror=t.onabort=()=>res()})}
+async function loadAcct(a){acct=a;lessons={};HIST={};Object.values(timers).forEach(clearTimeout);timers={};pending={};gone=new Set();saveBad=false;
+  if(useIdb===null){try{useIdb=!!(await idb())}catch(e){useIdb=false}}
+  let o=null,h=null;
+  if(useIdb){try{o=await idbGet("lessons@"+a);h=await idbGet("hist@"+a);if(!Object.keys(IMG).length)IMG=(await idbGet("imgs"))||{}}catch(e){useIdb=false}}
+  if(!useIdb){try{o=JSON.parse(localStorage.getItem(LS+"@"+a)||"null")}catch(e){}}
+  if(!o&&a!=="guest"&&!localStorage.getItem(CLAIM)){let L=null,H=null;
+    if(useIdb){try{L=await idbGet("lessons");H=await idbGet("hist")}catch(e){}}
+    if(!L){try{L=JSON.parse(localStorage.getItem(LS)||"null")}catch(e){}}
+    H=H||{};for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith("kivora-vault-hist-")){const id=k.slice(18);try{if(!H[id])H[id]=JSON.parse(localStorage.getItem(k)||"[]")}catch(e){}}}
+    for(const k of [LSS,"kivora-vault-gone"]){const v=localStorage.getItem(k);if(v!=null&&localStorage.getItem(k+"@"+a)==null)localStorage.setItem(k+"@"+a,v)}
+    o=L&&typeof L==="object"?L:{};h=H;localStorage.setItem(CLAIM,a);
+    if(useIdb){try{await idbSet("lessons@"+a,o);await idbSet("hist@"+a,h);await idbDel("lessons");await idbDel("hist");
+      for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&(k===LS||k.startsWith("kivora-vault-hist-")))localStorage.removeItem(k)}}catch(e){}}
+    else{try{localStorage.setItem(LS+"@"+a,JSON.stringify(o))}catch(e){}}}
+  if(acct!==a)return;lessons=o&&typeof o==="object"?o:{};HIST=h||{};
+  try{gone=new Set(JSON.parse(localStorage.getItem("kivora-vault-gone@"+a)||"[]"))}catch(e){gone=new Set()}}
+function lsSave(){if(!acct)return;if(useIdb){const a=acct;idbSet("lessons@"+a,lessons).then(saveOk,()=>{try{localStorage.setItem(LS+"@"+a,JSON.stringify(lessons));saveOk()}catch(e){saveFail()}});return}
+  try{localStorage.setItem(LS+"@"+acct,JSON.stringify(lessons));saveOk()}catch(e){saveFail()}}
+function seenGet(){try{return JSON.parse(localStorage.getItem(LSS+"@"+acct)||"{}")}catch(e){return{}}}
+function seenSet(o){try{localStorage.setItem(LSS+"@"+acct,JSON.stringify(o))}catch(e){}}
 const valid=l=>l&&typeof l==="object"&&typeof l.title==="string"&&typeof l.html==="string";
 
 /* ---------- Làm sạch HTML (chỉ giữ thẻ an toàn) ---------- */
@@ -571,11 +585,11 @@ $("qaBtn").onclick=()=>{const ds=[...$("doc").querySelectorAll("details.q")];con
 /* ---------- Sửa bài ---------- */
 $("updBtn").onclick=()=>applyUpdate(cur);
 /* ---------- Lịch sử: lưu bản trước mỗi lần sửa (trên máy này) ---------- */
-const HK=id=>"kivora-vault-hist-"+id;
+const HK=id=>"kvh@"+acct+":"+id;
 function histGet(id){if(useIdb)return (HIST[id]||[]).slice();try{return JSON.parse(localStorage.getItem(HK(id))||"[]")}catch(e){return[]}}
 function histPush(id){const l=lessons[id];if(!l)return;const h=histGet(id);if(h.length&&h[0].html===l.html&&h[0].title===l.title)return;
   h.unshift({t:Date.now(),title:l.title,subject:l.subject||"",html:l.html});while(h.length>10)h.pop();
-  if(useIdb){HIST[id]=h;idbSet("hist",HIST).catch(()=>{});return}
+  if(useIdb){HIST[id]=h;idbSet("hist@"+acct,HIST).catch(()=>{});return}
   for(;;){try{localStorage.setItem(HK(id),JSON.stringify(h));break}catch(e){if(h.length<=1)break;h.pop()}}}
 function restoreTo(v){const id=cur,l=lessons[id];histPush(id);l.html=v.html;l.title=v.title||l.title;l.updated=Date.now();l.edited=true;queueSave(id);editing=false;renderLesson();toast("Đã khôi phục. Bản trước đó vẫn nằm trong “Các bản đã lưu trước đây”")}
 /* ---------- Hoàn tác / làm lại khi đang sửa ---------- */
@@ -606,7 +620,7 @@ function collect(){if(cmEdit)return false;const l=lessons[cur];if(!l)return fals
   const html=clean(c.innerHTML),title=($("ttl").textContent||"").trim()||"Bài chưa đặt tên",sub=$("subIn")?$("subIn").value.trim():l.subject||"";
   if(html===l.html&&title===l.title&&sub===(l.subject||""))return false;
   l.html=html;l.title=title;l.subject=sub;l.updated=Date.now();l.edited=true;queueSave(cur);return true}
-function finishEdit(){imgBarHide();lnkHide();if(cmEdit)cmClose("save");frClose();cmPopHide();const back=keepPos();clearTimeout(autoT);pmClose();csClear();ut=null;tbui.innerHTML="";collect();if(cur&&lessons[cur])histPush(cur);editing=false;if(cur&&lessons[cur]){renderLesson();back()}toast("Đã lưu")}
+function finishEdit(){imgBarHide();lnkHide();if(cmEdit)cmClose("save");frClose();cmPopHide();const back=keepPos();clearTimeout(autoT);pmClose();csClear();ut=null;tbui.innerHTML="";collect();if(cur&&lessons[cur]){histPush(cur);ghQueue(cur)}editing=false;if(cur&&lessons[cur]){renderLesson();back()}toast("Đã lưu")}
 let autoT=0;
 $("doc").addEventListener("input",e=>{if(!editing)return;if(!e.isComposing){clearTimeout(gapT);gapT=setTimeout(syncGaps,250)}snapSoon();clearTimeout(autoT);autoT=setTimeout(collect,1500)});
 $("ttl").addEventListener("input",()=>{if(!editing)return;clearTimeout(autoT);autoT=setTimeout(collect,1500)});
@@ -868,6 +882,15 @@ ${chip?"":`<label class="fxin"><input type="checkbox" id="fxInl"> Nằm cùng d�
   mf.addEventListener("keydown",e=>{if(e.key!=="Tab")return;e.preventDefault();e.stopPropagation();const p=mf.position;mf.executeCommand(e.shiftKey?"moveToPreviousPlaceholder":"moveToNextPlaceholder");if(mf.position===p)mf.executeCommand(e.shiftKey?"moveBeforeParent":"moveAfterParent")},true)}
 function pickImage(){const s=getSelection();const saved=s.rangeCount&&$("doc").contains(s.anchorNode)?s.getRangeAt(0).cloneRange():null;
   const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.onchange=()=>{const f=inp.files[0];if(f)addImage(f,saved)};inp.click()}
+function shrinkImg(img){const draw=m=>{const k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality="high";g.drawImage(img,0,0,c.width,c.height);return c};
+  const lim=600000;let c=draw(1800),url=c.toDataURL("image/png");if(url.length>lim)url=c.toDataURL("image/jpeg",.92);if(url.length>lim){c=draw(1400);url=c.toDataURL("image/jpeg",.88)}if(url.length>lim){c=draw(1000);url=c.toDataURL("image/jpeg",.82)}return url.length>lim?null:url}
+/* Hình của bài soạn sẵn (vault/img/… trên trang công khai) được chép thẳng vào bài trong tài khoản, để gỡ được thư mục công khai */
+let inlBusy=false;
+async function inlineRepoImgs(){if(inlBusy)return;inlBusy=true;const a=acct;try{for(const id of Object.keys(lessons)){const l=lessons[id];if(!l||!/src="vault\/img\//.test(l.html||""))continue;
+    const paths=[...new Set([...l.html.matchAll(/src="(vault\/img\/[^"]+)"/g)].map(m=>m[1]))],map={};
+    for(const pth of paths){try{const im=new Image();await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=pth});const u=shrinkImg(im);if(u)map[pth]=u}catch(e){}}
+    if(acct!==a||!Object.keys(map).length)continue;if(editing&&id===cur)continue;
+    lessons[id].html=lessons[id].html.replace(/src="(vault\/img\/[^"]+)"/g,(m,pth)=>map[pth]?'src="'+map[pth]+'"':m);queueSave(id);if(cur===id&&!editing)renderLesson()}}finally{inlBusy=false}}
 function addImage(f,at){const img=new Image();img.onload=()=>{const draw=m=>{const k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality="high";g.drawImage(img,0,0,c.width,c.height);return c};
     const lim=600000;let c=draw(1800),url=c.toDataURL("image/png");if(url.length>lim)url=c.toDataURL("image/jpeg",.92);if(url.length>lim){c=draw(1400);url=c.toDataURL("image/jpeg",.88)}if(url.length>lim){c=draw(1000);url=c.toDataURL("image/jpeg",.82)}
     URL.revokeObjectURL(img.src);if(url.length>lim){toast("Ảnh quá lớn, thử ảnh nhỏ hơn");return}
@@ -1270,8 +1293,8 @@ $("menu").addEventListener("click",async e=>{const k=e.target.dataset.m;$("menu"
 /* ---------- Đồng bộ Firebase (tài khoản chung Kivora Labs / My Life Dashboard) ---------- */
 const CFG={apiKey:"AIzaSyBOUCXDR6U5h9DBkeKzLmcuhOqZbscCsnY",authDomain:"nora-apps-e3607.firebaseapp.com",projectId:"nora-apps-e3607",storageBucket:"nora-apps-e3607.firebasestorage.app",messagingSenderId:"858032496117",appId:"1:858032496117:web:02e8a0e223caeddc7994bc"};
 let FBA=null,user=null,col=null,unsub=null;try{if(window.firebase){firebase.initializeApp(CFG);FBA={auth:firebase.auth(),db:firebase.firestore()}}}catch(e){FBA=null}
-const gone=new Set((()=>{try{return JSON.parse(localStorage.getItem("kivora-vault-gone")||"[]")}catch(e){return[]}})());
-function goneSave(){try{localStorage.setItem("kivora-vault-gone",JSON.stringify([...gone]))}catch(e){}}
+let gone=new Set();
+function goneSave(){try{localStorage.setItem("kivora-vault-gone@"+acct,JSON.stringify([...gone]))}catch(e){}}
 const DOC=id=>"vault_"+id.replace(/[^A-Za-z0-9_-]/g,"_");
 function queueSave(id,del){if(!del&&gone.delete(id))goneSave();pending[id]=del?"del":"set";lsSave();clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),600);if(!cur)renderLib()}
 async function flush(id){if(!col){setStatus(user?"Đang chờ kết nối…":"Đã lưu trên máy này");return}const what=pending[id];if(!what)return;
@@ -1293,27 +1316,26 @@ function gate(show){let g=$("gate");if(!show){if(g)g.remove();return}if(g)return
   document.body.appendChild(g);g.querySelector("#gL").onclick=()=>{try{sessionStorage.setItem("kivora-vault-later","1")}catch(x){}gate(false)};
   g.querySelector("#gForm").addEventListener("submit",e=>{e.preventDefault();const m=g.querySelector("#gM");m.textContent="Đang đăng nhập…";FBA.auth.signInWithEmailAndPassword(g.querySelector("#gE").value.trim(),g.querySelector("#gP").value).catch(x=>m.textContent=fbErr(x))})}
 async function migrateFromMindmap(){let maps=null;try{const s=await FBA.db.collection("users").doc(user.uid).collection("lumora").doc("mindmap").get();if(s.exists&&s.data().data)maps=JSON.parse(s.data().data)}catch(e){}
-  let local=null;try{local=JSON.parse(localStorage.getItem("mindbook-maps-v1")||"null")}catch(e){}
-  const all={...(local&&typeof local==="object"?(local.maps||local):{}),...(maps||{})};return convertMaps(all)}
+  return convertMaps(maps||{})}
 async function startSync(){let first=true;
   try{const g=await col.where("kind","==","vault-del").get();g.forEach(d=>{const x=d.data();if(x&&x.lid)gone.add(x.lid)});goneSave()}catch(e){}
   unsub=col.where("kind","==","vault").onSnapshot(s=>{const remote=new Set();let changed=false;
     for(const ch of s.docChanges()){const d=ch.doc.data(),id=d&&d.lid;if(!id)continue;if(ch.type!=="removed")remote.add(id);if(pending[id])continue;
       if(ch.type==="removed"){gone.add(id);goneSave();if(lessons[id]){delete lessons[id];changed=true}}
       else{let l=null;try{l=JSON.parse(d.data)}catch(e){}if(valid(l)&&(!lessons[id]||(l.updated||0)>=(lessons[id].updated||0)||(l.edited&&!lessons[id].edited))){if(!(editing&&id===cur)){const u=unpackImg(l);lessons[id]=u.l;changed=true;if(u.miss.length&&col)fetchImgs(u.miss).then(n=>{if(!n||lessons[id]!==u.l)return;lessons[id]=unpackImg(u.l).l;lsSave();if(cur===id&&!editing)renderLesson()})}}}}
-    if(first&&!s.metadata.fromCache){s.docs.forEach(d=>remote.add(d.data().lid));for(const id of Object.keys(lessons))if(!remote.has(id)){if(gone.has(id)){delete lessons[id];changed=true}else queueSave(id)}first=false;
-      migrateFromMindmap().then(()=>applySeeds());setStatus("Đã đồng bộ")}
+    if(first&&!s.metadata.fromCache){const RU={};s.docs.forEach(d=>{const x=d.data();remote.add(x.lid);RU[x.lid]=x.updated||0});for(const id of Object.keys(lessons))if(!remote.has(id)){if(gone.has(id)){delete lessons[id];changed=true}else queueSave(id)}else if((lessons[id].updated||0)>RU[id])queueSave(id);first=false;
+      migrateFromMindmap().then(()=>inlineRepoImgs());setStatus("Đã đồng bộ")}
     lsSave();if(changed){if(cur&&!editing&&lessons[cur])renderLesson();else if(cur&&!lessons[cur])location.hash="";else if(!cur)renderLib()}},
   err=>setStatus("Chưa đồng bộ được"+(err&&err.code?" ("+err.code+")":"")+" · vẫn lưu trên máy này"))}
 
-(async()=>{await lsLoad();route();
-if(!FBA){setStatus("Đang lưu trên máy này");let local=null;try{local=JSON.parse(localStorage.getItem("mindbook-maps-v1")||"null")}catch(e){}if(local)convertMaps(local.maps||local);applySeeds()}
-else FBA.auth.onAuthStateChanged(u=>{user=u;updSync();if(unsub){unsub();unsub=null}col=null;
-  if(!u){setStatus("Chưa đăng nhập · đang lưu trên máy này");let later=false;try{later=!!sessionStorage.getItem("kivora-vault-later")}catch(x){}if(!later)gate(true);applySeeds();return}
-  gate(false);setStatus("Đang đồng bộ…");col=FBA.db.collection("users").doc(u.uid).collection("lumora");
-  /* Bài gốc vừa nạp lúc chưa đăng nhập thì không đẩy lên, để bản đã sửa trên tài khoản không bị ghi đè */
-  for(const id of Object.keys(pending)){const l=lessons[id];if(pending[id]==="set"&&l&&!l.edited&&seedInfo[id])delete pending[id]}
-  for(const id of Object.keys(pending))flush(id);startSync()});
+(async()=>{
+if(!FBA){await loadAcct("guest");route();setStatus("Đang lưu trên máy này");inlineRepoImgs();updSync();return}
+let gen=0;
+FBA.auth.onAuthStateChanged(async u=>{const g=++gen;user=u;updSync();if(unsub){unsub();unsub=null}col=null;if(editing)finishEdit();
+  await loadAcct(u?u.uid:"guest");if(g!==gen)return;
+  if(cur&&!lessons[cur])location.hash="";else route();
+  if(!u){setStatus("Chưa đăng nhập · đang lưu trên máy này");let later=false;try{later=!!sessionStorage.getItem("kivora-vault-later")}catch(x){}if(!later)gate(true);return}
+  gate(false);setStatus("Đang đồng bộ…");col=FBA.db.collection("users").doc(u.uid).collection("lumora");startSync()});
 updSync()})();
 window.addEventListener("beforeunload",e=>{if(saveBad){e.preventDefault();e.returnValue=""}});
 
@@ -1635,5 +1657,45 @@ function stayFix(b){const doc=$("doc"),s=getSelection();if(!b.isConnected||!s.ra
   else{(b.compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING)?b.append(x):b.prepend(x);try{const r=document.createRange();r.setStart(an,ao);r.collapse(true);s.removeAllRanges();s.addRange(r)}catch(e){caretIn(x)}}
   doc.dispatchEvent(new Event("input"))}
 $("doc").addEventListener("beforeinput",e=>{if(!editing||(e.inputType!=="insertParagraph"&&e.inputType!=="insertLineBreak"))return;const b=stayBox();if(b)setTimeout(()=>stayFix(b),0)});
+
+/* ---------- Sao lưu lên GitHub: mỗi lần bấm ✓, chương đã sửa được đẩy lên kho riêng tư; GitHub giữ lịch sử mọi lần lưu ---------- */
+const GHK0="kivora-vault-gh";
+let GHK=GHK0;
+function ghCfg(){GHK=GHK0+"@"+acct;try{return JSON.parse(localStorage.getItem(GHK)||"null")}catch(e){return null}}
+function ghPath(id){return "lessons/"+id.replace(/[^A-Za-z0-9_-]/g,"_")+".json"}
+function b64utf8(str){const u=new TextEncoder().encode(str);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+async function gh(path,opt={}){const c=ghCfg();if(!c)throw {m:"Chưa cài đặt sao lưu"};const r=await fetch("https://api.github.com/repos/"+c.repo+path,{...opt,headers:{Authorization:"Bearer "+c.token,Accept:opt.raw?"application/vnd.github.raw+json":"application/vnd.github+json",...(opt.body?{"Content-Type":"application/json"}:{})}});
+  if(r.status===404&&opt.ok404)return null;if(!r.ok){let m="";try{m=(await r.json()).message}catch(e){}throw {m:"GitHub báo lỗi "+r.status+(m?" ("+m+")":""),st:r.status}}return opt.raw?r.text():r.json()}
+function ghDone(){try{return JSON.parse(localStorage.getItem(GHK+"-done")||"{}")}catch(e){return{}}}
+async function ghPut(id){const l=lessons[id];if(!l)return false;const data=JSON.stringify(l),done=ghDone(),h=await imgHash(data);if(done[id]===h)return false;
+  const path=ghPath(id),cur0=await gh("/contents/"+path,{ok404:true});
+  await gh("/contents/"+path,{method:"PUT",body:JSON.stringify({message:"Lưu "+(l.title||id)+" · "+new Date().toLocaleString("vi-VN"),content:b64utf8(data),...(cur0&&cur0.sha?{sha:cur0.sha}:{})})});
+  done[id]=h;try{localStorage.setItem(GHK+"-done",JSON.stringify(done))}catch(e){}return true}
+const ghQ=new Set();let ghBusy=false;
+function ghQueue(id){if(!ghCfg())return;ghQ.add(id);ghRun()}
+async function ghRun(){if(ghBusy)return;ghBusy=true;try{while(ghQ.size){const id=ghQ.values().next().value;ghQ.delete(id);
+    try{if(await ghPut(id))toast("Đã sao lưu “"+(lessons[id]&&lessons[id].title||id)+"” lên GitHub")}catch(e){toast("⚠ Chưa sao lưu được lên GitHub: "+(e&&e.m||"không có mạng"));break}}}finally{ghBusy=false}}
+async function ghDlg(){const c=ghCfg()||{repo:"nora-growth-log/kivora-vault-backup",token:""};let act=null;
+  await modal(`<h3>Sao lưu lên GitHub</h3><p style="margin:0;color:var(--soft);font-size:14px">Mỗi lần bấm ✓, chương vừa sửa tự được đẩy lên kho GitHub này. GitHub giữ lại mọi lần lưu, nên bản nào cũng lấy lại được (⋯ trong bài → Các bản sao lưu trên GitHub). Nên dùng kho <b>riêng tư</b>, vì kho kivora-labs đang công khai.</p>
+    <label for="ghR">Kho (tài khoản/tên kho)</label><input id="ghR" value="${esc(c.repo)}"><label for="ghT">Mã truy cập (token)</label><input id="ghT" type="password" autocomplete="off" placeholder="github_pat_…" value="${esc(c.token)}">
+    <p id="ghM" style="min-height:1.3em;font-size:14px;margin:8px 0 0"></p><div class="row">${ghCfg()?'<button class="btn danger" id="ghX" style="margin-right:auto">Tắt sao lưu</button>':""}<button class="btn" data-r="0">Đóng</button><button class="btn" id="ghA">Sao lưu tất cả ngay</button><button class="btn pri" id="ghOk">Lưu và kiểm tra</button></div>`,(d,done)=>{
+    const M=d.querySelector("#ghM"),save=async()=>{const repo=d.querySelector("#ghR").value.trim().replace(/^https:\/\/github\.com\//,"").replace(/\/+$/,""),token=d.querySelector("#ghT").value.trim();
+        if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){M.textContent="Điền đủ tên kho và mã truy cập";return false}
+        const old=localStorage.getItem(GHK);localStorage.setItem(GHK,JSON.stringify({repo,token}));M.textContent="Đang kiểm tra…";
+        try{const r=await gh("");if(!r.permissions||!r.permissions.push)throw {m:"Mã này chưa có quyền ghi vào kho"};M.textContent=(r.private?"✓ Kết nối được kho riêng tư":"⚠ Kết nối được, nhưng kho đang CÔNG KHAI: ai cũng xem được bài của bạn");return true}
+        catch(e){if(old)localStorage.setItem(GHK,old);else localStorage.removeItem(GHK);M.textContent="⚠ "+(e&&e.m||"Không có mạng");return false}};
+    d.querySelector("#ghOk").onclick=()=>save();
+    d.querySelector("#ghA").onclick=async()=>{if(!await save())return;const ids=Object.keys(lessons).filter(id=>valid(lessons[id]));let n=0,i=0;
+      for(const id of ids){i++;M.textContent="Đang sao lưu "+i+"/"+ids.length+"…";try{if(await ghPut(id))n++}catch(e){M.textContent="⚠ "+(e&&e.m||"Không có mạng");return}}M.textContent="✓ Xong: "+n+" chương mới được sao lưu, "+(ids.length-n)+" chương không đổi"};
+    const x=d.querySelector("#ghX");if(x)x.onclick=()=>{localStorage.removeItem(GHK);localStorage.removeItem(GHK+"-done");toast("Đã tắt sao lưu GitHub trên máy này");done(0)}})}
+async function ghHistDlg(){const id=cur,l=lessons[id];if(!l)return;if(!ghCfg()){toast("Chưa bật sao lưu: về Thư viện → ⋯ → Sao lưu lên GitHub");return}
+  let cs;try{cs=await gh("/commits?per_page=30&path="+encodeURIComponent(ghPath(id)))}catch(e){toast("⚠ "+(e&&e.m||"Không có mạng"));return}
+  if(!cs||!cs.length){toast("Chương này chưa có bản sao lưu nào trên GitHub");return}
+  const i=await choose("Bản sao lưu trên GitHub",cs.map(c=>new Date(c.commit.author.date).toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"})));if(i==null)return;
+  let o;try{o=JSON.parse(await gh("/contents/"+ghPath(id)+"?ref="+cs[i].sha,{raw:true}))}catch(e){toast("⚠ Chưa tải được bản này: "+(e&&e.m||"lỗi"));return}
+  if(!valid(o)){toast("Bản này bị lỗi, không mở được");return}
+  if(await confirmBox("Khôi phục bản này?","Nội dung hiện tại sẽ được cất vào “Các bản đã lưu trước đây”, nên vẫn quay lại được.","Khôi phục")){if(editing)finishEdit();restoreTo(o);ghQueue(id)}}
+$("menu").addEventListener("click",e=>{if(e.target.dataset.m==="gh")ghDlg()});
+$("lmenu").addEventListener("click",e=>{if(e.target.dataset.l==="ghh")ghHistDlg()});
 </script>
 </body>
