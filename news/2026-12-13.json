@@ -1,0 +1,33 @@
+{"date":"2026-12-13","title":"UK economy stalls in October as services slip","src":{"name":"ITV News (via Yahoo News UK)","url":"https://uk.news.yahoo.com/uk-economy-flatlines-october-no-071140587.html"},
+"en":[
+"Britain's economy flatlined in October, official figures showed on Friday, falling short of the 0.1% growth economists had pencilled in after a 0.2% expansion in September.",
+"A 0.1% dip in the country's dominant services sector wiped out gains of 0.3% in production and 0.7% in construction, with car dealerships taking the biggest hit as sales slumped 4.6% after a bumper September fuelled by new number plates.",
+"Zooming out, however, the picture looks less bleak: output grew 0.6% in the three months to October, while AI-linked industries such as computer programming and consultancy continued to outpace the broader services sector.",
+"Chancellor John Healey said the data underscored the strain that lingering global uncertainty is putting on the UK economy."
+],
+"vi":[
+"Nền kinh tế Anh đi ngang trong tháng 10, theo số liệu chính thức công bố hôm thứ Sáu, thấp hơn mức tăng 0,1% mà các nhà kinh tế dự tính, sau khi đã tăng trưởng 0,2% trong tháng 9.",
+"Mức sụt giảm 0,1% của khu vực dịch vụ, vốn chiếm tỷ trọng chi phối trong nền kinh tế, đã xóa sạch mức tăng 0,3% của sản xuất và 0,7% của xây dựng, trong đó các đại lý ô tô chịu thiệt nặng nhất khi doanh số lao dốc 4,6% sau một tháng 9 bội thu nhờ đợt phát hành biển số xe mới.",
+"Tuy nhiên, nếu nhìn rộng hơn, bức tranh không đến mức ảm đạm: sản lượng tăng 0,6% trong ba tháng tính đến tháng 10, trong khi các ngành gắn với AI như lập trình máy tính và tư vấn tiếp tục tăng nhanh hơn toàn khu vực dịch vụ.",
+"Bộ trưởng Tài chính John Healey cho biết số liệu này cho thấy rõ sức ép mà tình trạng bất ổn toàn cầu kéo dài đang đè lên nền kinh tế Anh."
+],
+"k":[
+["flatlined","falling short of","pencilled in","expansion"],
+["dip","dominant services sector","wiped out","taking the biggest hit","slumped","a bumper September","fuelled by"],
+["Zooming out","the picture looks less bleak","in the three months to October","outpace"],
+["underscored","the strain","lingering global uncertainty"]
+],
+"vocab":[
+{"t":"flatline","k":"Từ","vi":"đi ngang, đứng yên (không tăng trưởng)","note":"Gốc là thuật ngữ y khoa (điện tim thành đường thẳng); báo kinh tế dùng khi GDP, doanh số tăng 0%. Gần nghĩa: stagnate, stall.","ex":"Retail sales flatlined in November as shoppers held back ahead of Black Friday.","exVi":"Doanh số bán lẻ đi ngang trong tháng 11 khi người mua hàng chần chừ chờ Black Friday."},
+{"t":"fall short of …","k":"Cụm động từ","vi":"không đạt, thấp hơn (kỳ vọng, mục tiêu)","note":"Theo sau thường là expectations, forecasts, targets. Danh từ: a shortfall.","ex":"The company's quarterly profit fell short of analysts' estimates, sending its shares lower.","exVi":"Lợi nhuận quý của công ty thấp hơn ước tính của giới phân tích, khiến cổ phiếu giảm."},
+{"t":"pencil in","k":"Cụm động từ","vi":"dự tính, tạm đặt (con số, lịch) trước","note":"Hàm ý con số/kế hoạch còn có thể thay đổi, như viết bằng bút chì. Hay dùng: economists had pencilled in…, markets pencil in a rate cut.","ex":"Traders have pencilled in two rate cuts by the middle of next year.","exVi":"Giới giao dịch đã tính sẵn hai lần giảm lãi suất trước giữa năm sau."},
+{"t":"wipe out","k":"Cụm động từ","vi":"xóa sạch, triệt tiêu","note":"Dùng khi một khoản lỗ/giảm làm mất hết khoản tăng trước đó: wipe out gains, wipe out profits.","ex":"A late sell-off wiped out the index's gains for the week.","exVi":"Đợt bán tháo cuối phiên đã xóa sạch mức tăng trong tuần của chỉ số."},
+{"t":"take the biggest hit","k":"Thành ngữ","vi":"chịu thiệt hại nặng nhất","note":"'take a hit' = bị tổn thất; thêm biggest/hardest để so sánh giữa các ngành, nhóm.","ex":"Exporters took the biggest hit from the stronger currency.","exVi":"Các doanh nghiệp xuất khẩu chịu thiệt nặng nhất khi đồng nội tệ mạnh lên."},
+{"t":"slump","k":"Từ","vi":"lao dốc, sụt mạnh","note":"Động từ hoặc danh từ (a slump in sales); mạnh hơn fall/drop, nhẹ hơn collapse.","ex":"Home sales slumped 12% as mortgage rates climbed.","exVi":"Doanh số nhà ở lao dốc 12% khi lãi suất vay mua nhà tăng."},
+{"t":"bumper","k":"Từ","vi":"bội thu, kỷ lục, rất lớn","note":"Tính từ đứng trước danh từ: a bumper harvest, a bumper year, bumper profits.","ex":"Airlines are bracing for a bumper holiday season.","exVi":"Các hãng hàng không đang chuẩn bị cho một mùa lễ đông khách kỷ lục."},
+{"t":"fuelled by …","k":"Cụm từ","vi":"được thúc đẩy bởi …","note":"Chỉ nguyên nhân làm một xu hướng tăng lên; Anh viết fuelled, Mỹ viết fueled.","ex":"The rally was fuelled by hopes of a trade deal.","exVi":"Đà tăng được thúc đẩy bởi hy vọng về một thỏa thuận thương mại."},
+{"t":"zoom out","k":"Cụm động từ","vi":"nhìn rộng ra, nhìn tổng thể","note":"Đặt đầu câu ('Zooming out, …') để chuyển từ số liệu ngắn hạn sang xu hướng dài hơn.","ex":"Zooming out, the stock is still up 40% over the past year.","exVi":"Nhìn rộng ra, cổ phiếu này vẫn tăng 40% trong một năm qua."},
+{"t":"outpace","k":"Từ","vi":"tăng nhanh hơn, vượt","note":"outpace + đối tượng so sánh: wages outpace inflation, imports outpace exports.","ex":"Wage growth has outpaced inflation for six consecutive months.","exVi":"Tăng trưởng tiền lương đã vượt lạm phát sáu tháng liên tiếp."},
+{"t":"underscore","k":"Từ","vi":"nhấn mạnh, cho thấy rõ","note":"Trang trọng hơn show/highlight; chủ ngữ thường là data, figures, the move.","ex":"The weak jobs report underscores the case for lower interest rates.","exVi":"Báo cáo việc làm yếu cho thấy rõ lý do cần hạ lãi suất."},
+{"t":"lingering uncertainty","k":"Cụm từ","vi":"sự bất ổn kéo dài, dai dẳng","note":"'lingering' = còn vương lại, chưa dứt; cũng dùng: lingering inflation, lingering concerns.","ex":"Lingering uncertainty over tariffs has kept firms from investing.","exVi":"Bất ổn dai dẳng về thuế quan khiến các doanh nghiệp chưa dám đầu tư."}
+]}
