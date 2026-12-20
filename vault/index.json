@@ -174,7 +174,7 @@
   {
    "id": "tcdnnc-ch8-gon",
    "file": "tcdnnc-ch8-gon.json",
-   "v": 1
+   "v": 2
   },
   {
    "id": "tcdnnc-ch9",
@@ -209,6 +209,11 @@
   {
    "id": "tcdnnc-ch22",
    "file": "tcdnnc-ch22.json",
+   "v": 1
+  },
+  {
+   "id": "tcdnnc-bt",
+   "file": "tcdnnc-bt.json",
    "v": 1
   },
   {
