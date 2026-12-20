@@ -94,6 +94,7 @@ body.reading.hidebar .lbar{transform:translateY(-110%)}
 .toc b{display:block;margin-bottom:6px;color:var(--soft);font-size:12px;letter-spacing:.04em}
 .toc a{display:block;color:var(--ink);text-decoration:none;padding:6px 8px;border-radius:8px}
 .toc a.h3{padding-left:20px;color:var(--soft);font-size:13px}
+.toc a.h4{padding-left:34px;color:var(--soft);font-size:12.5px}
 .toc a:hover,.toc a.on{background:var(--lav)}
 @media(max-width:900px){.tocpeek{display:none}.toc{left:10px;right:10px;top:auto;bottom:10px;width:auto;max-height:60vh;border-left:2px solid var(--line);border-radius:18px;transform:translateY(120%)}.toc.open{transform:none}}
 @media(min-width:901px){#tocBtn{display:none}}
@@ -107,7 +108,7 @@ body.reading.hidebar .lbar{transform:translateY(-110%)}
 .doc h2{font-size:clamp(22px,3.6vw,26px);color:var(--lavD);margin:38px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--lav)}
 .doc h2:first-child{margin-top:8px}
 .doc h3{font-size:19px;color:var(--peachD);margin:28px 0 10px}
-.doc h4{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:16px;color:var(--soft);margin:30px 0 4px;letter-spacing:.02em}
+.doc h4{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:17px;color:var(--peachD);margin:24px 0 8px}
 .doc p{margin:8px 0}
 .doc ul,.doc ol{margin:8px 0;padding-left:26px}
 .doc li{margin:4px 0}
@@ -576,8 +577,8 @@ function renderLesson(){cmPopHide();imgBarHide();lnkHide();if(cmEdit){cmEdit=nul
   const doc=$("doc");try{window.MathJax&&MathJax.typesetClear&&MathJax.typesetClear([doc])}catch(e){}doc.innerHTML=l.html.replace(/#(1f6fb2|c0392b|1e8449|d35400|b7950b|7d3c98|3b3342)\b/gi,m=>OLDC[m.toLowerCase()]||m);doc.contentEditable=editing?"true":"false";prepCaps(doc);
   doc.querySelectorAll("table").forEach(t=>{if(!t.parentElement.classList.contains("tbw")){const w=document.createElement("div");w.className="tbw";t.replaceWith(w);w.append(t)}});
   if(!editing){abcify(doc);foldWork(doc)}
-  let i=0;doc.querySelectorAll("h2,h3").forEach(h=>h.id="s"+(++i));
-  $("toc").innerHTML=`<b>MỤC LỤC</b>`+[...doc.querySelectorAll("h2,h3")].map(h=>`<a href="#${h.id}" class="${h.tagName.toLowerCase()}" data-toc="${h.id}">${esc(h.textContent)}</a>`).join("");
+  let i=0;doc.querySelectorAll("h2,h3,h4").forEach(h=>h.id="s"+(++i));
+  $("toc").innerHTML=`<b>MỤC LỤC</b>`+[...doc.querySelectorAll("h2,h3,h4")].map(h=>`<a href="#${h.id}" class="${h.tagName.toLowerCase()}" data-toc="${h.id}">${esc(h.textContent)}</a>`).join("");
   $("tbar").hidden=!editing;$("editBtn").hidden=editing;$("quizBtn").hidden=editing;$("qaBtn").hidden=editing;
   document.body.classList.toggle("edit",editing);
   if(editing){doc.querySelectorAll("details.q").forEach(d=>d.open=true);chipify(doc);syncGaps()}else typeset(doc)}
