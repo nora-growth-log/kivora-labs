@@ -110,6 +110,9 @@ body.reading.hidebar .lbar{transform:translateY(-110%)}
 .doc h3{font-size:19px;color:var(--peachD);margin:28px 0 10px}
 .doc h4{font-family:"Baloo 2",Nunito,system-ui,sans-serif;font-size:17px;color:var(--peachD);margin:24px 0 8px}
 .doc p{margin:8px 0}
+.doc p,.doc li{text-align:justify}
+.doc figure.fig img:not([style*="width"]){width:75%}
+@media(max-width:600px){.doc figure.fig img:not([style*="width"]){width:100%}}
 .doc ul,.doc ol{margin:8px 0;padding-left:26px}
 .doc li{margin:4px 0}
 .doc li>ul,.doc li>ol{margin:4px 0}
@@ -129,7 +132,7 @@ body.rzing,body.rzing *{user-select:none;-webkit-user-select:none}
 .doc .ex.bl.fold .blh{border-bottom:0;margin-bottom:0;border-radius:10px}.doc .ex.bl.fold>:not(.blh){display:none}
 .doc .ex.bl>:not(.blh){margin-left:14px;margin-right:14px}
 .doc .event{background:#FFFBF7;border-left:5px solid var(--peachD);border-radius:10px;padding:10px 16px;margin:12px 0}
-.doc .fx{background:#FAFCFF;border:1.5px solid #E6F0FD;border-radius:12px;padding:10px 14px;margin:12px 0;overflow-x:auto}
+.doc .fx{background:#FAFCFF;border:2.5px solid #8FB4E6;border-radius:12px;padding:10px 14px;margin:12px 0;overflow-x:auto}
 .doc .fx p{font-size:14px;color:var(--soft);margin:4px 0 0}
 .doc [data-gap]{height:0;position:relative;user-select:none;-webkit-user-select:none}
 .doc [data-gap] button{position:absolute;left:0;right:0;top:-10px;height:20px;border:0;background:none;padding:0;margin:0;cursor:pointer;opacity:0;transition:opacity .15s;z-index:3}
@@ -181,10 +184,11 @@ body.edit .doc .col{outline:1.5px dashed #CDBFEF;outline-offset:4px;border-radiu
 .cpick button.del{color:#C0392B}
 .doc mark{background:#fff1a8;color:inherit;border-radius:3px;padding:0 2px}
 .doc sup,.doc sub{font-size:.72em;line-height:0;position:relative}.doc sup{vertical-align:super}.doc sub{vertical-align:sub}
-.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px;line-height:1.4}
+.doc table{border-collapse:collapse;width:auto;max-width:100%;margin:12px auto;font-size:14px;line-height:1.4}
 .doc .tbw{overflow-x:auto;margin:12px 0}
-.doc .tbw table{margin:0}
-.doc th,.doc td{border:1.5px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+.doc .tbw table{margin:0 auto}
+.doc th,.doc td{border:1.5px solid var(--line);padding:7px 10px;vertical-align:middle;text-align:left}
+.doc th{text-align:center!important}
 .doc th{background:#FCFAFE;font-weight:800}
 .doc table.num td:not(:first-child),.doc table.num th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
 .doc tr.hl td{background:#FDF3F3;font-weight:800}
@@ -225,7 +229,7 @@ body.quiz .doc .def:not(.peek) mjx-container{filter:blur(6px)}
 .doc figure.fig.al-l img,.doc figure.fig.al-r img{display:inline-block}
 .doc .va-t{vertical-align:top!important}.doc .va-m{vertical-align:middle!important}.doc .va-b{vertical-align:bottom!important}
 .doc table.tal-c,.doc table.tal-r,.doc table.tal-l{width:auto}
-.doc table.tal-c{margin-left:auto!important;margin-right:auto!important}.doc table.tal-r{margin-left:auto!important;margin-right:0!important}
+.doc table.tal-c{margin-left:auto!important;margin-right:auto!important}.doc table.tal-l{margin-left:0!important;margin-right:auto!important}.doc table.tal-r{margin-left:auto!important;margin-right:0!important}
 body.edit .doc img.imgsel{outline:3px solid var(--lavD);outline-offset:2px}
 /* ---------- Chế độ sửa ---------- */
 body.edit .doc figure.fig>figcaption:empty,body.edit .doc .fx>p:empty{min-height:1.4em}
