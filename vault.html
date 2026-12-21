@@ -161,6 +161,9 @@ body.edit .doc .note::after{content:"";position:absolute;right:3px;bottom:3px;wi
 .doc mjx-container[jax="CHTML"] mjx-mover>mjx-over>mjx-mo>mjx-c.mjx-cAF{display:block}
 .doc mjx-container[jax="CHTML"] mjx-mover>mjx-over>mjx-mo>mjx-c.mjx-cAF::before{content:""!important;display:block;width:auto!important;padding:0!important;margin:0 .08em .62em;border-top:.06em solid currentColor}
 .doc .tip{background:#FFFCEF;border-radius:10px;padding:8px 14px}
+/* tiêu đề ví dụ (📊) và câu hỏi ôn tập (📝): không phải heading, không vào mục lục */
+.doc .vd{display:table;font:700 17px/1.35 "Baloo 2",Nunito,sans-serif;color:var(--mintD);background:#E9F9F1;border:1.5px solid rgba(42,154,110,.4);border-radius:999px;padding:4px 16px;margin:24px 0 10px;text-align:left}
+.doc .oq{font:700 17px/1.35 "Baloo 2",Nunito,sans-serif;color:var(--skyD);background:#EBF4FF;border-left:5px solid var(--skyD);border-radius:10px;padding:6px 14px;margin:28px 0 10px;text-align:left}
 .doc .key{background:#FFF0F6;border-left:5px solid var(--brand);border-radius:10px;padding:10px 14px;margin:12px 0 14px}
 .doc .key p{margin:0}
 .doc ul.pts{padding-left:20px;margin:8px 0}.doc ul.pts li{margin:5px 0}
@@ -479,7 +482,7 @@ const valid=l=>l&&typeof l==="object"&&typeof l.title==="string"&&typeof l.html=
 
 /* ---------- Làm sạch HTML (chỉ giữ thẻ an toàn) ---------- */
 const OK_TAGS=new Set("P H2 H3 H4 B STRONG I EM U MARK SPAN BR UL OL LI DIV TABLE THEAD TBODY TR TH TD COLGROUP COL DETAILS SUMMARY A SUB SUP CODE BLOCKQUOTE HR FIGURE FIGCAPTION IMG".split(" "));
-const OK_CLS=new Set(["cm","def","ex","event","note","fx","tip","intro","q","tb","num","hl","tbw","fig","al-l","al-c","al-r","al-j","tal-l","tal-c","tal-r","va-m","va-b","bd-thick","bd-dash","bd-h","bd-out","bd-none","cols","col"]);
+const OK_CLS=new Set(["key","remember","more","pts","vd","oq","cm","def","ex","event","note","fx","tip","intro","q","tb","num","hl","tbw","fig","al-l","al-c","al-r","al-j","tal-l","tal-c","tal-r","va-m","va-b","bd-thick","bd-dash","bd-h","bd-out","bd-none","cols","col"]);
 function clean(html,noCm){const d=new DOMParser().parseFromString("<div>"+html+"</div>","text/html").body.firstChild;d.querySelectorAll("span.mchip").forEach(x=>x.replaceWith(chipText(x)));
   (function walk(n){for(const c of [...n.childNodes]){if(c.nodeType===3)continue;if(c.nodeType!==1){c.remove();continue}
     if(noCm&&c.tagName==="SPAN"&&/(^|\s)cm(\s|$)/.test(c.getAttribute("class")||"")){const f=document.createDocumentFragment();f.append(...c.childNodes);c.replaceWith(f);walk(n);return}
