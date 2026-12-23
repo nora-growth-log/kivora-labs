@@ -46,7 +46,7 @@
 <div class="def"><p><b>Ngang giá thực hiện</b> (at the money): giá cổ phiếu bằng giá thực hiện; thực hiện quyền chọn thì được đúng bằng 0.</p></div>
 <p class="tip">💡 Slide của môn gọi ngắn gọn: <b>cao giá</b> (in the money), <b>ngang giá</b> (at the money), <b>kiệt giá</b> (out of the money). Đừng nhầm “ngang giá” ở đây với “ngang giá quyền chọn mua – bán” ở mục 22.6.</p>
 
-<div class="fx">$$C_{\text{đáo hạn}} = \max(S - E;\ 0)$$<p>S = giá cổ phiếu khi đáo hạn, E = giá thực hiện. Giá trị không bao giờ âm vì người nắm giữ không bị bắt buộc thực hiện.</p></div>
+<div class="fx">$$C_{\text{đáo hạn}} = \max(S - E;\ 0)$$<p>C = giá trị quyền chọn mua khi đáo hạn; S = giá cổ phiếu khi đáo hạn; E = giá thực hiện. Giá trị không bao giờ âm vì người nắm giữ không bị bắt buộc thực hiện.</p></div>
 <h3>📊 Ví dụ trong sách: quyền chọn mua IBM, giá thực hiện 100 USD (1 cổ phần)</h3>
 <table class="tb num"><thead><tr><th>Giá IBM khi đáo hạn</th><th>Thực hiện?</th><th>Giá trị quyền chọn mua</th></tr></thead><tbody>
 <tr><td>90</td><td>Không (trả 100 mua thứ đáng 90?)</td><td>0</td></tr>
@@ -71,7 +71,7 @@
 
 <h2>22.3 Quyền chọn bán</h2>
 <div class="def"><p><b>Quyền chọn bán</b> (put option): quyền bán một tài sản với giá thực hiện cố định trong một khoảng thời gian. Có giá trị khi giá cổ phiếu <b>thấp hơn</b> giá thực hiện, ngược với quyền chọn mua.</p></div>
-<div class="fx">$$P_{\text{đáo hạn}} = \max(E - S;\ 0)$$<p>Giá cổ phiếu khi đáo hạn giảm 1 USD thì giá trị quyền chọn bán tăng 1 USD (khi S &lt; E).</p></div>
+<div class="fx">$$P_{\text{đáo hạn}} = \max(E - S;\ 0)$$<p>P = giá trị quyền chọn bán khi đáo hạn; E = giá thực hiện; S = giá cổ phiếu khi đáo hạn.</p><p>Giá cổ phiếu khi đáo hạn giảm 1 USD thì giá trị quyền chọn bán tăng 1 USD (khi S &lt; E).</p></div>
 <h3>📊 Ví dụ trong sách: quyền chọn bán, giá thực hiện 50 USD</h3>
 <table class="tb num"><thead><tr><th>Giá cổ phiếu khi đáo hạn</th><th>Thực hiện?</th><th>Giá trị quyền chọn bán</th></tr></thead><tbody>
 <tr><td>30</td><td>Có</td><td>50 − 30 = 20</td></tr>
@@ -96,7 +96,8 @@
 <h2>22.4 Bán quyền chọn</h2>
 <div class="def"><p><b>Bán (viết) quyền chọn mua</b> (selling, writing a call): nhận phí và có <b>nghĩa vụ</b> giao cổ phần với giá thực hiện nếu người nắm giữ yêu cầu.</p></div>
 <div class="def"><p><b>Bán (viết) quyền chọn bán</b> (selling, writing a put): nhận phí và có nghĩa vụ <b>mua</b> cổ phần với giá thực hiện nếu người nắm giữ yêu cầu.</p></div>
-<div class="fx">$$\text{Người bán quyền chọn mua khi đáo hạn} = -\max(S - E;\ 0) \qquad \text{Người bán quyền chọn bán} = -\max(E - S;\ 0)$$<p>Chưa tính phí đã nhận lúc bán.</p></div>
+<div class="fx">$$\text{Người bán quyền chọn mua khi đáo hạn} = -\max(S - E;\ 0)$$
+$$\text{Người bán quyền chọn bán khi đáo hạn} = -\max(E - S;\ 0)$$<p>S = giá cổ phiếu khi đáo hạn; E = giá thực hiện. Chưa tính phí đã nhận lúc bán.</p></div>
 <div class="ex"><p><b>🔍 Ví dụ trong sách (giá thực hiện 50 USD)</b></p>
 <p><b>Bán quyền chọn mua, giá cổ phiếu 60:</b> biết sẽ bị thực hiện, người bán mua cổ phần ngoài thị trường 60 USD, buộc phải bán 50 USD → lỗ 50 − 60 = <mark>−10 USD</mark>. Giá dưới 50 thì không bị thực hiện, nghĩa vụ bằng 0.</p>
 <p><b>Bán quyền chọn bán, giá cổ phiếu 40:</b> người nắm giữ thực hiện, bán cho người bán quyền chọn ở 50 USD, nhưng cổ phần chỉ đáng 40 → lỗ 40 − 50 = <mark>−10 USD</mark>. Giá trên 50 thì không mất gì.</p></div>
@@ -107,8 +108,8 @@
 </ul>
 <h3>Lợi nhuận sau khi tính phí</h3>
 <p>Các đồ thị giá trị khi đáo hạn chưa tính phí quyền chọn. Tính cả phí thì đồ thị của người mua dịch <b>xuống</b> đúng bằng phí, đồ thị của người bán dịch <b>lên</b> đúng bằng phí.</p>
-<div class="fx">$$\text{Hoà vốn quyền chọn mua} = E + \text{Phí}$$
-$$\text{Hoà vốn quyền chọn bán} = E - \text{Phí}$$</div>
+<div class="fx">$$\text{Hoà vốn quyền chọn mua} = \text{Giá thực hiện} + \text{Phí}$$
+$$\text{Hoà vốn quyền chọn bán} = \text{Giá thực hiện} - \text{Phí}$$</div>
 <p class="vd">📊 Ví dụ – Giá thực hiện 50 USD, phí 10 USD</p>
 <table class="tb num"><thead><tr><th>Giá cổ phiếu khi đáo hạn</th><th>Mua quyền chọn mua</th><th>Bán quyền chọn mua</th><th>Mua quyền chọn bán</th><th>Bán quyền chọn bán</th></tr></thead><tbody>
 <tr><td>0</td><td>−10</td><td>10</td><td>40</td><td>−40</td></tr>
@@ -175,7 +176,7 @@ $$\text{Hoà vốn quyền chọn bán} = E - \text{Phí}$$</div>
 <h3>📝 Câu hỏi kiểm tra 22.5</h3>
 <details class="q"><summary>Quyền chọn bán giá thực hiện 10 USD giá gần nhất 1,50. Một hợp đồng tốn bao nhiêu?</summary><div><p>1,50 × 100 = <b>150 USD</b>.</p></div></details>
 <details class="q"><summary>Khối lượng và hợp đồng mở khác nhau thế nào?</summary><div><p>Khối lượng là số hợp đồng giao dịch trong ngày; hợp đồng mở là tổng số hợp đồng đang còn lưu hành (chưa đóng).</p></div></details>
-<details class="q"><summary>Vì sao trong bảng, giá quyền chọn mua giảm dần khi giá thực hiện tăng?</summary><div><p>Vì quyền mua với giá thực hiện cao hơn kém giá trị hơn: khoản thu được khi đáo hạn max(S − E; 0) nhỏ hơn với mọi giá cổ phiếu.</p></div></details>
+<details class="q"><summary>Vì sao trong bảng, giá quyền chọn mua giảm dần khi giá thực hiện tăng?</summary><div><p>Vì quyền mua với giá thực hiện cao hơn kém giá trị hơn: khoản thu được khi đáo hạn (giá cổ phiếu trừ giá thực hiện, tối thiểu bằng 0) nhỏ hơn với mọi giá cổ phiếu.</p></div></details>
 
 <h2>22.6 Kết hợp các quyền chọn</h2>
 <p>Quyền chọn mua và quyền chọn bán là “viên gạch” để ghép thành các vị thế phức tạp hơn. Mục này ghép hai chiến lược khác nhau nhưng cho kết quả y hệt nhau, từ đó suy ra ngang giá quyền chọn mua – bán.</p>
@@ -220,9 +221,9 @@ $$\text{Hoà vốn quyền chọn bán} = E - \text{Phí}$$</div>
 
 <p><b>Chuyển vế được gì?</b> Mỗi cách chuyển vế cho biết hai chiến lược tương đương nhau. Dấu cộng là mua, dấu trừ là bán.</p>
 <div class="def"><p><b>Cổ phiếu tổng hợp</b> (synthetic stock, còn gọi là cổ phiếu tự tạo): mua quyền chọn mua, bán quyền chọn bán và mua trái phiếu không trả lãi định kỳ; kết quả giống hệt mua một cổ phần.</p></div>
-<div class="fx">$$S = C - P + PV(E)$$</div>
+<div class="fx">$$S = C - P + PV(E)$$<p>S = giá cổ phiếu; C = giá quyền chọn mua; P = giá quyền chọn bán; PV(E) = giá trị hiện tại của giá thực hiện.</p></div>
 <div class="def"><p><b>Bán quyền chọn mua có bảo đảm</b> (selling a covered call, còn gọi là quyền chọn mua được phòng ngừa): mua cổ phiếu và đồng thời bán quyền chọn mua trên cổ phiếu đó. Đây là chiến lược thận trọng, tương đương với bán quyền chọn bán và mua trái phiếu không trả lãi định kỳ.</p></div>
-<div class="fx">$$S - C = -P + PV(E)$$<p>Khi đáo hạn (giá thực hiện 50 USD): dưới 50, vị thế đáng bằng cổ phiếu; trên 50, vị thế dừng ở 50.</p></div>
+<div class="fx">$$S - C = -P + PV(E)$$<p>S = giá cổ phiếu; C = giá quyền chọn mua; P = giá quyền chọn bán; PV(E) = giá trị hiện tại của giá thực hiện.</p><p>Khi đáo hạn (giá thực hiện 50 USD): dưới 50, vị thế đáng bằng cổ phiếu; trên 50, vị thế dừng ở 50.</p></div>
 
 <p class="vd">📊 Ví dụ – Lợi nhuận của hai chiến lược kết hợp</p>
 <p>Các đồ thị trên cho giá trị khi đáo hạn. Muốn biết <b>lãi hay lỗ</b>, phải trừ số tiền đã bỏ ra. Cổ phiếu mua giá 40 USD; quyền chọn mua và quyền chọn bán đều có giá thực hiện 50 USD, phí 10 USD.</p>
@@ -254,6 +255,7 @@ $$\text{Hoà vốn quyền chọn bán} = E - \text{Phí}$$</div>
 <div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
 <p><b>Bước 1 – Chuyển vế để tìm P</b></p>
 <p>$$P = -S + C + PV(E)$$</p>
+<p>P = giá quyền chọn bán; S = giá cổ phiếu; C = giá quyền chọn mua; PV(E) = giá trị hiện tại của giá thực hiện.</p>
 <p><b>Bước 2 – Giá trị hiện tại của giá thực hiện</b> (3 tháng):</p>
 <p>$$PV(E) = \dfrac{85}{1{,}005^3} = 83{,}74$$</p>
 <p><b>Bước 3 – Thay số</b></p>
@@ -263,13 +265,14 @@ $$\text{Hoà vốn quyền chọn bán} = E - \text{Phí}$$</div>
 <p class="vd">📊 Ví dụ 22.3 – Tín phiếu kho bạc tổng hợp (Smolira Corp.)</p>
 <p>Cổ phiếu giá 110 USD. Quyền chọn mua 1 năm, giá thực hiện 110 USD, giá 15 USD. Quyền chọn bán cùng điều khoản giá 5 USD. Lãi suất phi rủi ro là bao nhiêu?</p>
 <div class="ex"><p><b>Bước 1 – Tìm giá trái phiếu không trả lãi định kỳ</b></p>
+<p>PV(E) = giá trị hiện tại của giá thực hiện; S = giá cổ phiếu; P = giá quyền chọn bán; C = giá quyền chọn mua.</p>
 <p>$$PV(E) = S + P - C = 110 + 5 - 15 = 100$$</p>
 <p><b>Bước 2 – Suy ra lãi suất:</b> trả 100 hôm nay, nhận 110 sau 1 năm.</p>
-<p>$$r = \dfrac{110}{100} - 1 = 0{,}10$$</p>
+<p>$$\text{Lãi suất phi rủi ro} = \dfrac{110}{100} - 1 = 0{,}10$$</p>
 <p>= <mark>10%</mark></p></div>
 
 <details class="q"><summary>✏️ Tự luyện (Bài tập 6): cổ phiếu 73 USD; quyền chọn mua giá thực hiện 70 USD, đáo hạn sau 3 tháng, giá 5,27 USD; lãi suất phi rủi ro 2,6%/năm ghép lãi liên tục. Quyền chọn bán cùng giá thực hiện đáng bao nhiêu?</summary><div>
-<p>Ghép lãi liên tục nên chiết khấu bằng hàm mũ, 3 tháng = 0,25 năm.</p>
+<p>Ghép lãi liên tục nên chiết khấu bằng hàm mũ, 3 tháng = 0,25 năm. PV(E) = giá trị hiện tại của giá thực hiện; P = giá quyền chọn bán.</p>
 <p>$$PV(E) = 70 \times e^{-0{,}026 \times 0{,}25} = 69{,}55$$</p>
 <p>$$P = -73 + 5{,}27 + 69{,}55 = 1{,}82$$</p>
 <p>= <mark>1,82 USD</mark></p></div></details>
@@ -286,6 +289,7 @@ $$\text{Hoà vốn quyền chọn bán} = E - \text{Phí}$$</div>
 <details class="q"><summary>Vì sao nói quyền chọn bán bảo vệ giống mua bảo hiểm?</summary><div><p>Vì cổ phiếu luôn bán được ở giá thực hiện dù giá thị trường giảm sâu tới đâu; đổi lại phải trả trước phí quyền chọn bán.</p></div></details>
 <details class="q"><summary>Vì sao hai chiến lược ở phương trình (22.1) phải có cùng chi phí?</summary><div><p>Vì chúng cho kết quả giống nhau ở mọi giá cổ phiếu. Nếu một chiến lược rẻ hơn, mọi người sẽ chọn nó và bỏ chiến lược kia.</p></div></details>
 <details class="q"><summary>(Bài tập 8) Quyền chọn bán và quyền chọn mua cùng giá thực hiện 65 USD, đáo hạn sau 3 tháng, giá lần lượt 5,27 và 1,04 USD; lãi suất phi rủi ro 3,1%/năm ghép lãi liên tục. Giá cổ phiếu hiện tại?</summary><div>
+<p>PV(E) = giá trị hiện tại của giá thực hiện; S = giá cổ phiếu; C = giá quyền chọn mua; P = giá quyền chọn bán.</p>
 <p>$$PV(E) = 65 \times e^{-0{,}031 \times 0{,}25} = 64{,}50$$</p>
 <p>$$S = C - P + PV(E) = 1{,}04 - 5{,}27 + 64{,}50 = 60{,}27$$</p>
 <p>= <mark>60,27 USD</mark></p></div></details>
@@ -337,7 +341,7 @@ $$\text{Hoà vốn quyền chọn bán} = E - \text{Phí}$$</div>
 <li><b>Cổ phiếu vô giá trị:</b> quyền chọn mua cũng bằng 0.</li>
 <li><b>Giá cổ phiếu rất cao so với giá thực hiện:</b> gần như chắc chắn sẽ thực hiện, nên người giữ quyền chọn giống như đã sở hữu cổ phiếu, chỉ còn phải trả giá thực hiện khi đáo hạn.</li>
 </ol>
-<div class="fx">$$C \approx S - PV(E)$$<p>Áp dụng khi giá cổ phiếu cao hơn giá thực hiện rất nhiều.</p></div>
+<div class="fx">$$C \approx S - PV(E)$$<p>C = giá quyền chọn mua; S = giá cổ phiếu; PV(E) = giá trị hiện tại của giá thực hiện. Áp dụng khi giá cổ phiếu cao hơn giá thực hiện rất nhiều.</p></div>
 
 <p class="vd">📊 Ví dụ – Độ biến động làm quyền chọn mua có giá trị (giá thực hiện 110 USD)</p>
 <table class="tb num"><thead><tr><th>Cổ phiếu</th><th>Giá xấu (xác suất 0,5)</th><th>Giá tốt (xác suất 0,5)</th><th>Giá kỳ vọng</th><th>Quyền chọn mua ở giá tốt</th></tr></thead><tbody>
@@ -407,7 +411,7 @@ $$\text{Hoà vốn quyền chọn bán} = E - \text{Phí}$$</div>
 <p>$$0{,}5 \times 40 - 20 = 0$$</p>
 <p>Trùng khớp với quyền chọn mua ở cả hai trạng thái.</p>
 <p><b>Bước 4 – Giá quyền chọn:</b> dòng tiền giống nhau thì chi phí ban đầu phải giống nhau.</p>
-<p>$$C = 0{,}5 \times 50 - 18{,}18 = 6{,}82$$</p>
+<p>$$\text{Giá quyền chọn mua} = 0{,}5 \times 50 - 18{,}18 = 6{,}82$$</p>
 <p>= <mark>6,82 USD</mark></p></div>
 <figure class="fig"><img src="vault/img/tcdnnc22-hai-trang-thai.svg" alt="Cây hai trạng thái: cổ phiếu 50 lên 60 hoặc xuống 40; quyền chọn mua 6,82 thành 10 hoặc 0; danh mục nửa cổ phần và vay 18,18 cho cùng kết quả"><figcaption>Hình minh hoạ: quyền chọn mua và danh mục “nửa cổ phần + tiền vay” cho cùng dòng tiền</figcaption></figure>
 
@@ -422,23 +426,23 @@ $$\text{Hoà vốn quyền chọn bán} = E - \text{Phí}$$</div>
 <p><b>Bước 1 – Lợi suất cổ phiếu ở hai trạng thái</b></p>
 <p>$$\dfrac{60}{50} - 1 = 20\%$$</p>
 <p>$$\dfrac{40}{50} - 1 = -20\%$$</p>
-<p><b>Bước 2 – Xác suất giá tăng (p):</b> lợi suất kỳ vọng phải bằng 10%.</p>
+<p><b>Bước 2 – Xác suất giá tăng (p):</b> lợi suất kỳ vọng phải bằng 10%. Trong công thức, p là xác suất giá tăng, 1 − p là xác suất giá giảm.</p>
 <p>$$0{,}10 = p \times 0{,}20 + (1 - p) \times (-0{,}20)$$</p>
-<p>$$p = 0{,}75$$</p>
-<p>$$1 - p = 0{,}25$$</p>
+<p>$$\text{Xác suất giá tăng} = 0{,}75$$</p>
+<p>$$\text{Xác suất giá giảm} = 1 - 0{,}75 = 0{,}25$$</p>
 <p><b>Bước 3 – Giá quyền chọn mua</b></p>
-<p>$$C = \dfrac{0{,}75 \times 10 + 0{,}25 \times 0}{1{,}10} = 6{,}82$$</p>
+<p>$$\text{Giá quyền chọn mua} = \dfrac{0{,}75 \times 10 + 0{,}25 \times 0}{1{,}10} = 6{,}82$$</p>
 <p>= <mark>6,82 USD</mark>, đúng bằng cách sao chép.</p></div>
 <p class="tip">💡 Xác suất 0,75 không phải xác suất thật của thị trường. Đó chỉ là con số giúp tính nhanh, vì giá quyền chọn không phụ thuộc xác suất thật.</p>
 <details class="q"><summary>✏️ Tự luyện (Bài tập 16): cổ phiếu 84 USD, năm tới tăng hoặc giảm 18%. Quyền chọn mua giá thực hiện 80 USD, 1 năm. Lãi suất phi rủi ro 8%. Giá trung lập rủi ro của quyền chọn mua?</summary><div>
-<p><b>Bước 1 – Xác suất tăng</b></p>
+<p><b>Bước 1 – Xác suất tăng:</b> p là xác suất giá tăng, 1 − p là xác suất giá giảm.</p>
 <p>$$0{,}08 = p \times 0{,}18 + (1 - p) \times (-0{,}18)$$</p>
-<p>$$p = \dfrac{0{,}26}{0{,}36} = 0{,}7222$$</p>
+<p>$$\text{Xác suất giá tăng} = \dfrac{0{,}26}{0{,}36} = 0{,}7222$$</p>
 <p><b>Bước 2 – Quyền chọn khi đáo hạn</b></p>
 <p>$$84 \times 1{,}18 - 80 = 19{,}12$$</p>
 <p>$$\max(84 \times 0{,}82 - 80;\ 0) = 0$$</p>
 <p><b>Bước 3 – Chiết khấu</b></p>
-<p>$$C = \dfrac{0{,}7222 \times 19{,}12}{1{,}08} = 12{,}79$$</p>
+<p>$$\text{Giá quyền chọn mua} = \dfrac{0{,}7222 \times 19{,}12}{1{,}08} = 12{,}79$$</p>
 <p>= <mark>12,79 USD</mark></p></div></details>
 
 <h3>Mô hình Black-Scholes</h3>
@@ -446,14 +450,17 @@ $$\text{Hoà vốn quyền chọn bán} = E - \text{Phí}$$</div>
 <div class="def"><p><b>Mô hình Black-Scholes</b> (Black-Scholes option pricing model): công thức tính giá quyền chọn mua từ năm thông số: giá cổ phiếu, giá thực hiện, lãi suất phi rủi ro, phương sai lợi suất và thời gian tới đáo hạn.</p></div>
 <div class="fx">$$C = S\,N(d_1) - E e^{-Rt} N(d_2)$$
 $$d_1 = \dfrac{\ln\left(\dfrac{S}{E}\right) + \left(R + \dfrac{\sigma^2}{2}\right)t}{\sqrt{\sigma^2 t}}$$
-$$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
+$$d_2 = d_1 - \sqrt{\sigma^2 t}$$<p>C = giá quyền chọn mua; các ký hiệu còn lại giải thích trong bảng ngay dưới.</p></div>
 <table class="tb"><thead><tr><th>Ký hiệu</th><th>Ý nghĩa</th></tr></thead><tbody>
+<tr><td>C</td><td>Giá quyền chọn mua</td></tr>
 <tr><td>S</td><td>Giá cổ phiếu hiện tại</td></tr>
 <tr><td>E</td><td>Giá thực hiện</td></tr>
 <tr><td>R</td><td>Lãi suất phi rủi ro năm, ghép lãi liên tục</td></tr>
 <tr><td>\(\sigma^2\)</td><td>Phương sai (theo năm) của lợi suất liên tục trên cổ phiếu</td></tr>
 <tr><td>t</td><td>Thời gian tới đáo hạn, tính bằng <b>năm</b></td></tr>
 <tr><td>N(d)</td><td>Xác suất để biến ngẫu nhiên phân phối chuẩn tắc nhỏ hơn hoặc bằng d</td></tr>
+<tr><td>\(d_1,\ d_2\)</td><td>Hai giá trị trung gian, dùng để tra N(d)</td></tr>
+<tr><td>e, ln</td><td>Cơ số logarit tự nhiên (khoảng 2,718) và logarit tự nhiên</td></tr>
 </tbody></table>
 
 <p class="vd">📊 Ví dụ 22.4 – Black-Scholes cho Private Equipment Company (PEC)</p>
@@ -467,14 +474,14 @@ $$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
 <tr class="hl"><td>Giá quyền chọn mua C</td><td>?</td></tr>
 </tbody></table>
 <div class="ex"><p><b>🔍 Tính cho dòng tô đỏ</b></p>
-<p><b>Bước 1 – Tính d₁ và d₂</b></p>
+<p><b>Bước 1 – Tính d₁ và d₂</b> (hai giá trị trung gian để tra xác suất)</p>
 <p>$$d_1 = \dfrac{\ln\left(\dfrac{50}{49}\right) + \left(0{,}07 + \dfrac{0{,}09}{2}\right) \times \dfrac{199}{365}}{\sqrt{0{,}09 \times \dfrac{199}{365}}}$$</p>
 <p>$$d_1 = \dfrac{0{,}0202 + 0{,}0627}{0{,}2215} = 0{,}3742$$</p>
 <p>$$d_2 = 0{,}3742 - 0{,}2215 = 0{,}1527$$</p>
-<p><b>Bước 2 – Tìm N(d₁) và N(d₂)</b> bằng hàm NORMSDIST trong Excel hoặc tra Bảng 22.3:</p>
+<p><b>Bước 2 – Tìm N(d₁) và N(d₂)</b> bằng hàm NORMSDIST trong Excel hoặc tra Bảng 22.3. N(d) là xác suất để biến phân phối chuẩn tắc nhỏ hơn hoặc bằng d.</p>
 <p>$$N(0{,}3742) = 0{,}6459$$</p>
 <p>$$N(0{,}1527) = 0{,}5607$$</p>
-<p><b>Bước 3 – Tính C</b></p>
+<p><b>Bước 3 – Tính C</b> (giá quyền chọn mua)</p>
 <p>$$C = 50 \times 0{,}6459 - 49 \times e^{-0{,}07 \times \frac{199}{365}} \times 0{,}5607$$</p>
 <p>$$C = 50 \times 0{,}6459 - 49 \times 0{,}9626 \times 0{,}5607$$</p>
 <p>$$C = 32{,}295 - 26{,}447 = 5{,}85$$</p>
@@ -524,9 +531,10 @@ $$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
 <h3>Hiểu ý nghĩa công thức Black-Scholes</h3>
 <p>Công thức có cùng dạng với phương trình (22.2) của mô hình hai trạng thái:</p>
 <table class="tb"><thead><tr><th>Mô hình hai trạng thái</th><th>Black-Scholes</th><th>Ví dụ PEC</th></tr></thead><tbody>
-<tr><td>Delta</td><td>\(N(d_1)\)</td><td>Mua 0,6459 cổ phần</td></tr>
+<tr><td>Delta (số cổ phần cần mua)</td><td>\(N(d_1)\)</td><td>Mua 0,6459 cổ phần</td></tr>
 <tr><td>Số tiền vay</td><td>\(E e^{-Rt} N(d_2)\)</td><td>Vay 26,45 USD</td></tr>
 </tbody></table>
+<p>E = giá thực hiện; R = lãi suất phi rủi ro; t = thời gian tới đáo hạn (năm); N(d₁), N(d₂) = xác suất tích luỹ tại d₁, d₂.</p>
 <ul>
 <li><b>Bốn thông số quan sát được:</b> giá cổ phiếu, giá thực hiện, lãi suất, thời gian tới đáo hạn. Chỉ <b>phương sai</b> phải ước tính, thường từ dữ liệu quá khứ, có thể chỉnh lên nếu sắp có sự kiện làm cổ phiếu biến động mạnh.</li>
 <li><b>Không cần biết mức ngại rủi ro</b> của nhà đầu tư.</li>
@@ -540,7 +548,7 @@ $$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
 <h3>📌 Tóm tắt mục 22.8</h3>
 <table class="tb"><thead><tr><th>Cách định giá</th><th>Ý chính</th></tr></thead><tbody>
 <tr><td>Sao chép</td><td>Mua delta cổ phần, vay một phần tiền</td></tr>
-<tr><td>Trung lập rủi ro</td><td>Chọn p để lợi suất kỳ vọng = lãi suất phi rủi ro, rồi chiết khấu</td></tr>
+<tr><td>Trung lập rủi ro</td><td>Chọn xác suất để lợi suất kỳ vọng = lãi suất phi rủi ro, rồi chiết khấu</td></tr>
 <tr><td>Black-Scholes</td><td>5 thông số, chỉ phương sai phải ước tính</td></tr>
 <tr><td>Không cần biết</td><td>Xác suất thật, mức ngại rủi ro, lợi suất kỳ vọng</td></tr>
 </tbody></table>
@@ -554,7 +562,7 @@ $$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
 <p><b>Bước 2 – Tiền vay:</b> một cổ phần nhiều hơn quyền chọn đúng 50 ở cả hai trạng thái.</p>
 <p>$$\text{Tiền vay} = \dfrac{50}{1{,}04} = 48{,}08$$</p>
 <p><b>Bước 3 – Giá quyền chọn</b></p>
-<p>$$C = 65 \times 1 - 48{,}08 = 16{,}92$$</p>
+<p>$$\text{Giá quyền chọn mua} = 65 \times 1 - 48{,}08 = 16{,}92$$</p>
 <p>= <mark>16,92 USD</mark></p></div></details>
 <details class="q"><summary>Trong Black-Scholes, N(d₁) có ý nghĩa gì khi sao chép quyền chọn mua?</summary><div><p>Là delta: số cổ phần cần mua để sao chép một quyền chọn mua.</p></div></details>
 
@@ -571,7 +579,7 @@ $$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
 <div class="ex"><p><b>🔍 Lời giải từng bước</b></p>
 <p><b>Bước 1 – Kịch bản 1, 2</b> (dòng tiền ≥ 800): trái chủ nhận đủ 800; cổ đông nhận phần dư 1.000 − 800 = <mark>200</mark> và 850 − 800 = <mark>50</mark>.</p>
 <p><b>Bước 2 – Kịch bản 3, 4</b> (dòng tiền &lt; 800): trái chủ không được trả đủ, nhận toàn bộ dòng tiền 700 và 550; cổ đông nhận <mark>0</mark>.</p>
-<p><b>Bước 3 – Công thức:</b> cổ đông nhận max(V − 800; 0), giống hệt giá trị quyền chọn mua với tài sản cơ sở là <b>doanh nghiệp</b>, giá thực hiện 800. Trái chủ nhận min(V; 800).</p></div>
+<p><b>Bước 3 – Công thức:</b> cổ đông nhận max(V − 800; 0), với V là dòng tiền của doanh nghiệp, giống hệt giá trị quyền chọn mua với tài sản cơ sở là <b>doanh nghiệp</b>, giá thực hiện 800. Trái chủ nhận min(V; 800).</p></div>
 
 <h3>Doanh nghiệp nhìn theo quyền chọn mua</h3>
 <ul>
@@ -602,9 +610,9 @@ $$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
 <h3>Thống nhất hai cách nhìn bằng ngang giá quyền chọn mua – bán</h3>
 <div class="def"><p><b>Ngang giá quyền chọn mua – bán</b> (put-call parity, phương trình 22.1, giới thiệu ở mục 22.6): Giá cổ phiếu cơ sở + Giá quyền chọn bán = Giá quyền chọn mua + Giá trị hiện tại của giá thực hiện. Chỉ đúng khi hai quyền chọn cùng giá thực hiện, cùng ngày đáo hạn.</p></div>
 <p>Áp dụng cho doanh nghiệp: tài sản cơ sở là <b>doanh nghiệp</b> (không phải cổ phiếu); giá thực hiện là 800 USD nợ gốc và lãi; giá trị hiện tại của 800 theo lãi suất phi rủi ro là <b>giá trị trái phiếu không rủi ro vỡ nợ</b>.</p>
-<div class="fx">$$\underbrace{\text{Quyền chọn mua trên DN}}_{\text{cổ đông theo quyền chọn mua}} = \underbrace{\text{Giá trị DN} + \text{Quyền chọn bán trên DN} - \text{Trái phiếu không rủi ro}}_{\text{cổ đông theo quyền chọn bán}} \quad (22.3)$$</div>
-<div class="fx">$$\underbrace{\text{Giá trị DN} - \text{Quyền chọn mua trên DN}}_{\text{trái chủ theo quyền chọn mua}} = \underbrace{\text{Trái phiếu không rủi ro} - \text{Quyền chọn bán trên DN}}_{\text{trái chủ theo quyền chọn bán}} \quad (22.4)$$<p>Dấu trừ trước quyền chọn mua ở vế trái (22.4): trái chủ là người <b>bán</b> quyền chọn mua.</p></div>
-<details class="q"><summary>✏️ Tự luyện: kiểm tra (22.3) và (22.4) bằng dòng tiền Popov ở kịch bản “khá thành công” (V = 850) và “khá thất bại” (V = 700) khi đáo hạn.</summary><div><p><b>V = 850:</b> quyền chọn mua = 50; quyền chọn bán = 0; trái phiếu không rủi ro trả 800. Vế phải (22.3) = 850 + 0 − 800 = 50 = vế trái ✓. (22.4): 850 − 50 = 800 = 800 − 0 ✓.</p><p><b>V = 700:</b> quyền chọn mua = 0; quyền chọn bán = 100. (22.3): 700 + 100 − 800 = 0 ✓. (22.4): 700 − 0 = 700 = 800 − 100 ✓.</p></div></details>
+<div class="fx">$$\underbrace{\text{Quyền chọn mua trên DN}}_{\text{cổ đông theo quyền chọn mua}} = \underbrace{\text{Giá trị DN} + \text{Quyền chọn bán trên DN} - \text{Trái phiếu không rủi ro}}_{\text{cổ đông theo quyền chọn bán}} \quad (22.3)$$<p>DN = doanh nghiệp.</p></div>
+<div class="fx">$$\underbrace{\text{Giá trị DN} - \text{Quyền chọn mua trên DN}}_{\text{trái chủ theo quyền chọn mua}} = \underbrace{\text{Trái phiếu không rủi ro} - \text{Quyền chọn bán trên DN}}_{\text{trái chủ theo quyền chọn bán}} \quad (22.4)$$<p>DN = doanh nghiệp. Dấu trừ trước quyền chọn mua ở vế trái (22.4): trái chủ là người <b>bán</b> quyền chọn mua.</p></div>
+<details class="q"><summary>✏️ Tự luyện: kiểm tra (22.3) và (22.4) bằng dòng tiền Popov ở kịch bản “khá thành công” (V = 850) và “khá thất bại” (V = 700) khi đáo hạn.</summary><div><p>V là giá trị (dòng tiền) của doanh nghiệp khi đáo hạn.</p><p><b>V = 850:</b> quyền chọn mua = 50; quyền chọn bán = 0; trái phiếu không rủi ro trả 800. Vế phải (22.3) = 850 + 0 − 800 = 50 = vế trái ✓. (22.4): 850 − 50 = 800 = 800 − 0 ✓.</p><p><b>V = 700:</b> quyền chọn mua = 0; quyền chọn bán = 100. (22.3): 700 + 100 − 800 = 0 ✓. (22.4): 700 − 0 = 700 = 800 − 100 ✓.</p></div></details>
 
 <h3>Bảo lãnh khoản vay</h3>
 <ul>
@@ -625,7 +633,7 @@ $$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
 <li><b>Bảo lãnh nợ mới:</b> trái chủ mới không được lợi (thị trường cạnh tranh buộc họ nhận lãi thấp vì rủi ro thấp). Cổ đông được lợi vì vay được lãi thấp; một phần lợi ích cũng về trái chủ cũ vì giá trị doanh nghiệp cao hơn. Muốn giữ hết lợi ích, cổ đông nên đàm phán lại hoặc mua lại nợ cũ trước khi có bảo lãnh, như Chrysler đã làm.</li>
 </ol>
 <h3>📝 Câu hỏi kiểm tra 22.9</h3>
-<details class="q"><summary>Công ty nợ (gốc + lãi) 500 khi đáo hạn. Giá trị doanh nghiệp khi đó là 420 và 650: cổ đông và trái chủ nhận bao nhiêu?</summary><div><p>V = 420: cổ đông max(420 − 500; 0) = <b>0</b>; trái chủ <b>420</b>. V = 650: cổ đông <b>150</b>; trái chủ <b>500</b>.</p></div></details>
+<details class="q"><summary>Công ty nợ (gốc + lãi) 500 khi đáo hạn. Giá trị doanh nghiệp khi đó là 420 và 650: cổ đông và trái chủ nhận bao nhiêu?</summary><div><p>V là giá trị doanh nghiệp khi đáo hạn. V = 420: cổ đông max(420 − 500; 0) = <b>0</b>; trái chủ <b>420</b>. V = 650: cổ đông <b>150</b>; trái chủ <b>500</b>.</p></div></details>
 <details class="q"><summary>Theo cách nhìn quyền chọn mua, tài sản cơ sở và giá thực hiện của quyền chọn mà cổ đông nắm là gì?</summary><div><p>Tài sản cơ sở là doanh nghiệp (tài sản của công ty); giá thực hiện là số tiền gốc và lãi phải trả trái chủ.</p></div></details>
 <details class="q"><summary>Trái phiếu không rủi ro cùng mệnh giá, kỳ hạn trị giá 760; quyền chọn bán của cổ đông trên doanh nghiệp trị giá 45. Trái phiếu rủi ro của công ty trị giá bao nhiêu?</summary><div><p>760 − 45 = <b>715</b>.</p></div></details>
 <details class="q"><summary>Bảo lãnh khoản vay của chính phủ có “miễn phí” không? Vì sao?</summary><div><p>Không. Chính phủ đã bán một quyền chọn bán cho doanh nghiệp; nó có giá trị hiện tại dương miễn còn khả năng vỡ nợ, dù cuối cùng có thể không phải chi tiền.</p></div></details>
@@ -657,17 +665,17 @@ $$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
 <tr><td>Giá trị thị trường của nợ</td><td>9,576</td><td>2,999</td><td>13,354</td></tr>
 </tbody></table>
 <div class="ex"><p><b>🔍 Tính cho dòng tô đỏ (cột SDA)</b></p>
-<p><b>Bước 1 – d₁ và d₂</b></p>
+<p><b>Bước 1 – d₁ và d₂</b> (hai giá trị trung gian của Black-Scholes): tài sản 30, mệnh giá nợ 12, lãi suất 0,05, độ lệch chuẩn 0,50, kỳ hạn 3 năm.</p>
 <p>$$d_1 = \dfrac{\ln\left(\dfrac{30}{12}\right) + \left(0{,}05 + \dfrac{0{,}50^2}{2}\right) \times 3}{0{,}50 \times \sqrt{3}} = 1{,}6643$$</p>
 <p>$$d_2 = 1{,}6643 - 0{,}50 \times \sqrt{3} = 0{,}7982$$</p>
-<p><b>Bước 2 – Xác suất tích luỹ</b></p>
+<p><b>Bước 2 – Xác suất tích luỹ N(d)</b></p>
 <p>$$N(1{,}6643) = 0{,}9520$$</p>
 <p>$$N(0{,}7982) = 0{,}7876$$</p>
 <p><b>Bước 3 – Vốn cổ phần</b></p>
-<p>$$30 \times 0{,}9520 - 12 \times e^{-0{,}05 \times 3} \times 0{,}7876 \approx 20{,}42$$</p>
+<p>$$\text{Vốn cổ phần} = 30 \times 0{,}9520 - 12 \times e^{-0{,}05 \times 3} \times 0{,}7876 \approx 20{,}42$$</p>
 <p>= <mark>20,424 triệu USD</mark> (tính bằng bảng tính, không làm tròn giữa chừng)</p>
 <p><b>Bước 4 – Nợ</b></p>
-<p>$$30 - 20{,}424 = 9{,}576$$</p>
+<p>$$\text{Nợ} = 30 - 20{,}424 = 9{,}576$$</p>
 <p>= <mark>9,576 triệu USD</mark>. RDA và công ty sau sáp nhập tính tương tự.</p></div>
 
 <div class="ex"><p><b>🔍 Ai được, ai mất?</b></p>
@@ -741,7 +749,7 @@ $$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
 <p class="tip">💡 Liên hệ Chương 17: khi doanh nghiệp kiệt quệ tài chính, cổ đông có khuynh hướng chấp nhận dự án rủi ro cao. Cách nhìn quyền chọn giải thích vì sao.</p>
 
 <details class="q"><summary>✏️ Tự luyện (Bài tập 21, 22): Sunburn Sunscreen có tài sản 10.900 USD, trái phiếu không trả lãi định kỳ mệnh giá 10.000 USD đáo hạn sau 1 năm, độ lệch chuẩn 31%, lãi suất phi rủi ro 6% ghép lãi liên tục. Dự án A: NPV 2.400, độ lệch chuẩn thành 49%. Dự án B: NPV 2.800, độ lệch chuẩn thành 26%. Cổ đông thích dự án nào?</summary><div>
-<p>Tính bằng Black-Scholes, chỉ khác tài sản và độ lệch chuẩn:</p>
+<p>Tính bằng Black-Scholes, chỉ khác tài sản và độ lệch chuẩn (d₁, d₂ là hai giá trị trung gian):</p>
 <table class="tb num"><thead><tr><th>USD</th><th>Hiện tại</th><th>Dự án A</th><th>Dự án B</th></tr></thead><tbody>
 <tr><td>Tài sản</td><td>10.900</td><td>13.300</td><td>13.700</td></tr>
 <tr><td>\(d_1\)</td><td>0,6265</td><td>0,9494</td><td>1,5716</td></tr>
@@ -809,19 +817,34 @@ $$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
 <h2>Tóm tắt chương</h2>
 <ol>
 <li>Quyền chọn quen thuộc nhất là quyền chọn mua và quyền chọn bán: quyền mua hoặc bán cổ phần với giá thực hiện định trước. Kiểu Mỹ thực hiện bất cứ lúc nào tới và kể cả ngày đáo hạn; kiểu châu Âu chỉ vào ngày đáo hạn.</li>
-<li>Khi đáo hạn: quyền chọn mua đáng max(S − E; 0), quyền chọn bán đáng max(E − S; 0); người bán quyền chọn nhận phí và chịu đúng khoản ngược lại (trò chơi tổng bằng 0).</li>
+<li>Khi đáo hạn: quyền chọn mua đáng max(S − E; 0), quyền chọn bán đáng max(E − S; 0), với S là giá cổ phiếu, E là giá thực hiện; người bán quyền chọn nhận phí và chịu đúng khoản ngược lại (trò chơi tổng bằng 0).</li>
 <li>Mua cổ phiếu và mua quyền chọn bán tương đương với mua quyền chọn mua và mua trái phiếu không trả lãi định kỳ. Từ đó có ngang giá quyền chọn mua – bán.</li>
 <li>Giá trị quyền chọn phụ thuộc năm yếu tố: giá tài sản cơ sở, giá thực hiện, ngày đáo hạn, độ biến động của tài sản cơ sở, lãi suất trái phiếu phi rủi ro. Mô hình Black-Scholes tính giá quyền chọn từ năm yếu tố này.</li>
 <li>Nhiều lý thuyết tài chính doanh nghiệp có thể trình bày bằng quyền chọn: (a) cổ phiếu phổ thông là quyền chọn mua trên doanh nghiệp; (b) cổ đông tăng giá trị quyền chọn mua của mình bằng cách tăng rủi ro doanh nghiệp; (c) dự án thực có quyền chọn ẩn làm tăng giá trị.</li>
 </ol>
 <h3>Bảng tóm tắt công thức</h3>
+<table class="tb"><thead><tr><th>Ký hiệu</th><th>Ý nghĩa</th></tr></thead><tbody>
+<tr><td>S</td><td>Giá cổ phiếu</td></tr>
+<tr><td>E</td><td>Giá thực hiện</td></tr>
+<tr><td>C</td><td>Giá quyền chọn mua</td></tr>
+<tr><td>P</td><td>Giá quyền chọn bán</td></tr>
+<tr><td>PV(E)</td><td>Giá trị hiện tại của giá thực hiện</td></tr>
+<tr><td>V</td><td>Giá trị doanh nghiệp khi nợ đáo hạn</td></tr>
+<tr><td>D</td><td>Nợ phải trả khi đáo hạn (gốc và lãi)</td></tr>
+<tr><td>DN</td><td>Doanh nghiệp</td></tr>
+<tr><td>R</td><td>Lãi suất phi rủi ro năm, ghép lãi liên tục</td></tr>
+<tr><td>t</td><td>Thời gian tới đáo hạn (năm)</td></tr>
+<tr><td>\(\sigma^2\)</td><td>Phương sai năm của lợi suất cổ phiếu</td></tr>
+<tr><td>\(d_1,\ d_2\)</td><td>Hai giá trị trung gian của Black-Scholes</td></tr>
+<tr><td>N(d)</td><td>Xác suất tích luỹ của phân phối chuẩn tắc tại d</td></tr>
+</tbody></table>
 <table class="tb"><thead><tr><th>Nội dung</th><th>Công thức</th></tr></thead><tbody>
 <tr><td>Mua quyền chọn mua, giá trị khi đáo hạn</td><td>max(S − E; 0)</td></tr>
 <tr><td>Mua quyền chọn bán, giá trị khi đáo hạn</td><td>max(E − S; 0)</td></tr>
 <tr><td>Bán quyền chọn mua / bán quyền chọn bán</td><td>−max(S − E; 0) / −max(E − S; 0)</td></tr>
 <tr><td>Lãi ròng người mua</td><td>Giá trị khi đáo hạn − Phí đã trả</td></tr>
 <tr><td>Lãi ròng người bán</td><td>Phí đã nhận − Giá trị khi đáo hạn</td></tr>
-<tr><td>Hoà vốn mua quyền chọn mua / bán</td><td>E + Phí / E − Phí</td></tr>
+<tr><td>Hoà vốn mua quyền chọn mua / bán</td><td>Giá thực hiện + Phí / Giá thực hiện − Phí</td></tr>
 <tr><td>Giá trị hợp đồng</td><td>Giá mỗi quyền chọn × 100 × Số hợp đồng</td></tr>
 <tr><td>Ngang giá quyền chọn mua – bán (22.1)</td><td>\(S + P = C + PV(E)\)</td></tr>
 <tr><td>Giới hạn giá quyền chọn mua</td><td>\(\max(S - E;\ 0) \le C \le S\)</td></tr>
@@ -838,7 +861,7 @@ $$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
 <tr><td>Phương trình (22.4)</td><td>Giá trị DN − Quyền chọn mua = Trái phiếu không rủi ro − Quyền chọn bán</td></tr>
 <tr><td>Chi phí bảo lãnh khoản vay</td><td>Trái phiếu không rủi ro − Trái phiếu rủi ro = Giá trị quyền chọn bán</td></tr>
 <tr><td>Giá trị nợ (22.10)</td><td>Giá trị tài sản − Giá trị vốn cổ phần (tính bằng Black-Scholes)</td></tr>
-<tr><td>NPV dòng tiền vĩnh viễn (Exoff)</td><td>−Chi phí + (Giá − Chi phí khai thác) × Sản lượng / r</td></tr>
+<tr><td>NPV dòng tiền vĩnh viễn (Exoff)</td><td>−Chi phí + (Giá − Chi phí khai thác) × Sản lượng / Suất chiết khấu</td></tr>
 </tbody></table>
 
 <h2>Câu hỏi ôn tập cuối chương</h2>
@@ -847,21 +870,21 @@ $$d_2 = d_1 - \sqrt{\sigma^2 t}$$</div>
 <details class="q"><summary>1. Quyền chọn mua là gì? Quyền chọn bán là gì? Khi nào muốn mua mỗi loại? Loại nào có lợi nhuận tiềm năng lớn hơn? Vì sao?</summary><div><p>Quyền chọn mua: quyền mua tài sản với giá cố định trong một thời hạn; mua khi kỳ vọng giá <b>tăng</b>. Quyền chọn bán: quyền bán tài sản với giá cố định; mua khi kỳ vọng giá <b>giảm</b> (hoặc để bảo vệ cổ phần đang có).</p><p>Quyền chọn mua có lợi nhuận tiềm năng lớn hơn: về lý thuyết <b>không giới hạn</b> vì giá cổ phiếu tăng không giới hạn. Quyền chọn bán tối đa bằng giá thực hiện vì giá cổ phiếu không xuống dưới 0.</p></div></details>
 <details class="q"><summary>2. Hoàn thành câu “(Người mua/người bán) quyền chọn (mua/bán) (trả/nhận) tiền cho (quyền/nghĩa vụ) (mua/bán) một tài sản xác định với giá cố định trong thời hạn cố định” cho: a) người mua quyền chọn mua; b) người mua quyền chọn bán; c) người bán quyền chọn mua; d) người bán quyền chọn bán.</summary><div><p>a) Người mua quyền chọn mua <b>trả</b> tiền cho <b>quyền mua</b>.</p><p>b) Người mua quyền chọn bán <b>trả</b> tiền cho <b>quyền bán</b>.</p><p>c) Người bán quyền chọn mua <b>nhận</b> tiền cho <b>nghĩa vụ bán</b>.</p><p>d) Người bán quyền chọn bán <b>nhận</b> tiền cho <b>nghĩa vụ mua</b>.</p></div></details>
 <details class="q"><summary>3. Quyền chọn kiểu Mỹ khác kiểu châu Âu thế nào?</summary><div><p>Kiểu Mỹ thực hiện được bất cứ lúc nào tới ngày đáo hạn; kiểu châu Âu chỉ thực hiện được vào ngày đáo hạn.</p></div></details>
-<details class="q"><summary>4. Giá trị nội tại của quyền chọn mua? Của quyền chọn bán? Hiểu thế nào?</summary><div><p>Quyền chọn mua: max(S − E; 0). Quyền chọn bán: max(E − S; 0). Đó là giá trị nếu thực hiện ngay (cũng là giá trị khi đáo hạn): phần quyền chọn đang cao hơn giá thực hiện. Với quyền chọn kiểu Mỹ, giá quyền chọn không thể thấp hơn mức này. (Thuật ngữ “giá trị nội tại” được định nghĩa ở mục 22.7.)</p></div></details>
+<details class="q"><summary>4. Giá trị nội tại của quyền chọn mua? Của quyền chọn bán? Hiểu thế nào?</summary><div><p>Quyền chọn mua: max(S − E; 0). Quyền chọn bán: max(E − S; 0). S là giá cổ phiếu, E là giá thực hiện. Đó là giá trị nếu thực hiện ngay (cũng là giá trị khi đáo hạn): phần quyền chọn đang cao hơn giá thực hiện. Với quyền chọn kiểu Mỹ, giá quyền chọn không thể thấp hơn mức này. (Thuật ngữ “giá trị nội tại” được định nghĩa ở mục 22.7.)</p></div></details>
 <details class="q"><summary>5. Cổ phiếu Patel giá 50 USD; quyền chọn mua giá thực hiện 35 USD bán 10 USD. Có gì sai? Kiếm lời thế nào nếu quyền chọn đáo hạn hôm nay?</summary><div><p>Đáo hạn hôm nay, quyền chọn mua phải đáng max(50 − 35; 0) = 15 USD, nhưng chỉ bán 10 → bị định giá thấp.</p><p>Mua quyền chọn 10, thực hiện trả 35, bán cổ phần 50 → lời 50 − 35 − 10 = <b>5 USD</b> mỗi cổ phần, không rủi ro.</p></div></details>
 <details class="q"><summary>6. Rủi ro của cổ phiếu tăng thì giá quyền chọn mua và quyền chọn bán thay đổi thế nào? Vì sao?</summary><div><p>Cả hai đều <b>tăng</b>. Người giữ quyền chọn hưởng phần có lợi khi giá đi xa theo hướng tốt, còn khi giá đi theo hướng xấu thì chỉ mất tối đa phí đã trả.</p></div></details>
 <details class="q"><summary>7. Đúng hay sai: rủi ro phi hệ thống của cổ phiếu không ảnh hưởng tới giá cổ phiếu vì đa dạng hoá được, nên cũng không ảnh hưởng tới giá quyền chọn mua?</summary><div><p><b>Sai.</b> Giá quyền chọn phụ thuộc <b>tổng</b> độ biến động của cổ phiếu (phương sai trong Black-Scholes), gồm cả rủi ro hệ thống lẫn phi hệ thống.</p></div></details>
-<details class="q"><summary>8. Cổ phiếu giá 30 USD. Quyền chọn mua và quyền chọn bán cùng giá thực hiện 30 USD: loại nào đắt hơn?</summary><div><p><b>Quyền chọn mua</b> đắt hơn. Theo ngang giá quyền chọn mua – bán:</p><p>$$C - P = S - PV(E)$$</p><p>Với S = E = 30 và lãi suất dương, giá trị hiện tại của 30 nhỏ hơn 30 nên vế phải dương. Ngoài ra, quyền chọn mua có lợi nhuận tiềm năng không giới hạn, còn quyền chọn bán chỉ lãi tối đa bằng giá thực hiện trừ phí.</p></div></details>
+<details class="q"><summary>8. Cổ phiếu giá 30 USD. Quyền chọn mua và quyền chọn bán cùng giá thực hiện 30 USD: loại nào đắt hơn?</summary><div><p><b>Quyền chọn mua</b> đắt hơn. Theo ngang giá quyền chọn mua – bán:</p><p>$$C - P = S - PV(E)$$</p><p>C = giá quyền chọn mua; P = giá quyền chọn bán; S = giá cổ phiếu; PV(E) = giá trị hiện tại của giá thực hiện.</p><p>Với S = E = 30 và lãi suất dương, giá trị hiện tại của 30 nhỏ hơn 30 nên vế phải dương. Ngoài ra, quyền chọn mua có lợi nhuận tiềm năng không giới hạn, còn quyền chọn bán chỉ lãi tối đa bằng giá thực hiện trừ phí.</p></div></details>
 <details class="q"><summary>9. Lãi suất tín phiếu kho bạc bất ngờ tăng. Giá quyền chọn mua và quyền chọn bán thay đổi thế nào?</summary><div><p>Quyền chọn mua <b>tăng</b>: giá thực hiện phải trả sau có giá trị hiện tại nhỏ đi. Quyền chọn bán <b>giảm</b>: giá thực hiện được nhận sau có giá trị hiện tại nhỏ đi.</p></div></details>
 <details class="q"><summary>10. Khoản vay sinh viên thường được chính phủ Mỹ bảo lãnh. Các bảo lãnh này không xuất hiện trong chi tiêu chính phủ hay số thâm hụt chính thức. Vì sao? Có nên xuất hiện không?</summary><div><p>Không xuất hiện vì không có dòng tiền chi ra trừ khi người vay vỡ nợ; đây là nghĩa vụ tiềm tàng. Nhưng chính phủ đã bán một <b>quyền chọn bán</b> cho người cho vay; nó có giá trị hiện tại dương ngay khi cấp bảo lãnh. Để phản ánh đúng chi phí thật, nên ghi nhận giá trị (chi phí kỳ vọng) của các bảo lãnh này.</p></div></details>
 <details class="q"><summary>11. Kéo dài thời gian tới đáo hạn ảnh hưởng thế nào tới giá trị quyền chọn?</summary><div><p>Với quyền chọn kiểu Mỹ: giá trị <b>tăng</b> (hoặc ít nhất không giảm), cả quyền chọn mua lẫn quyền chọn bán, vì có thêm thời gian và sự linh hoạt. Quyền chọn kiểu châu Âu thì không nhất thiết.</p></div></details>
 <details class="q"><summary>12. Độ biến động lợi suất cổ phiếu tăng ảnh hưởng thế nào tới giá trị quyền chọn?</summary><div><p>Cả quyền chọn mua và quyền chọn bán đều <b>tăng</b> giá trị: khả năng giá đi rất xa theo hướng có lợi lớn hơn, trong khi hướng bất lợi thì quyền chọn vẫn chỉ về 0.</p></div></details>
 <details class="q"><summary>13. Hợp đồng bảo hiểm được coi như quyền chọn. Từ phía người mua bảo hiểm, đó là loại quyền chọn gì? Vì sao?</summary><div><p><b>Quyền chọn bán</b>: người mua trả phí để có quyền “bán” tài sản bị hư hại (giá trị đã giảm) cho công ty bảo hiểm với giá trị được bảo hiểm (giống giá thực hiện). Giá trị tài sản càng giảm, khoản bồi thường càng lớn; tài sản không sao thì quyền chọn hết hạn, mất phí.</p></div></details>
-<details class="q"><summary>14. Người ta nói cổ đông của doanh nghiệp có vay nợ nắm quyền chọn mua trên tài sản doanh nghiệp. Giải thích.</summary><div><p>Khi nợ đáo hạn, nếu giá trị tài sản lớn hơn số nợ, cổ đông “thực hiện”: trả nợ (giá thực hiện) và giữ phần còn lại V − D. Nếu tài sản nhỏ hơn nợ, cổ đông bỏ đi nhờ trách nhiệm hữu hạn, nhận 0, trái chủ nhận doanh nghiệp. Khoản cổ đông nhận max(V − D; 0) chính là giá trị quyền chọn mua trên tài sản doanh nghiệp với giá thực hiện bằng nợ phải trả.</p></div></details>
+<details class="q"><summary>14. Người ta nói cổ đông của doanh nghiệp có vay nợ nắm quyền chọn mua trên tài sản doanh nghiệp. Giải thích.</summary><div><p>Khi nợ đáo hạn, nếu giá trị tài sản lớn hơn số nợ, cổ đông “thực hiện”: trả nợ (giá thực hiện) và giữ phần còn lại V − D (V là giá trị tài sản, D là số nợ phải trả). Nếu tài sản nhỏ hơn nợ, cổ đông bỏ đi nhờ trách nhiệm hữu hạn, nhận 0, trái chủ nhận doanh nghiệp. Khoản cổ đông nhận max(V − D; 0) chính là giá trị quyền chọn mua trên tài sản doanh nghiệp với giá thực hiện bằng nợ phải trả.</p></div></details>
 <details class="q"><summary>15. Bạn là giám đốc điều hành Titan Industries, vừa được thưởng nhiều quyền chọn mua cổ phiếu dành cho nhân viên. Dự án 1 có NPV lớn, làm giảm tổng rủi ro công ty. Dự án 2 có NPV nhỏ, làm tăng tổng rủi ro. Bạn định chọn dự án 1 thì nhớ tới số quyền chọn của mình. Điều này ảnh hưởng thế nào?</summary><div><p>Quyền chọn tăng giá trị khi độ biến động tăng, nên bạn có động cơ cá nhân để chọn dự án 2 dù NPV nhỏ hơn. NPV lớn của dự án 1 làm giá cổ phiếu (và quyền chọn) tăng, nhưng rủi ro giảm lại kéo giá quyền chọn xuống; tác động nào mạnh hơn thì phải tính. Đây là xung đột lợi ích giữa nhà quản lý và cổ đông.</p></div></details>
-<details class="q"><summary>16. Quyền chọn bán và quyền chọn mua cùng giá thực hiện, cùng kỳ hạn. Biết gì về giá tương đối của chúng? Chứng minh và giải thích.</summary><div><p>Chuyển vế ngang giá quyền chọn mua – bán:</p><p>$$C - P = S - PV(E)$$</p><ul><li>Giá cổ phiếu lớn hơn giá trị hiện tại của giá thực hiện → quyền chọn mua đắt hơn.</li><li>Giá cổ phiếu nhỏ hơn giá trị hiện tại của giá thực hiện → quyền chọn bán đắt hơn.</li><li>Trường hợp giá cổ phiếu bằng giá thực hiện và lãi suất dương → quyền chọn mua đắt hơn, vì người mua được trả chậm giá thực hiện.</li></ul></div></details>
-<details class="q"><summary>17. Quyền chọn bán và quyền chọn mua cùng kỳ hạn, cùng giá thực hiện và cùng giá. Loại nào đang cao hơn giá thực hiện?</summary><div><p><b>Quyền chọn bán.</b> Hai giá bằng nhau nên:</p><p>$$S - PV(E) = 0 \quad \Rightarrow \quad S = PV(E) \lt E$$</p><p>(khi lãi suất dương). Giá cổ phiếu thấp hơn giá thực hiện nên quyền chọn bán có lợi nếu thực hiện ngay.</p></div></details>
-<details class="q"><summary>18. Làm sao sao chép một cổ phần bằng quyền chọn mua, quyền chọn bán và tín phiếu kho bạc?</summary><div><p>Mua quyền chọn mua, bán quyền chọn bán (cùng giá thực hiện, cùng ngày đáo hạn) và mua tín phiếu kho bạc có mệnh giá bằng giá thực hiện, đáo hạn cùng ngày:</p><p>$$S = C - P + PV(E)$$</p></div></details>
+<details class="q"><summary>16. Quyền chọn bán và quyền chọn mua cùng giá thực hiện, cùng kỳ hạn. Biết gì về giá tương đối của chúng? Chứng minh và giải thích.</summary><div><p>Chuyển vế ngang giá quyền chọn mua – bán:</p><p>$$C - P = S - PV(E)$$</p><p>C = giá quyền chọn mua; P = giá quyền chọn bán; S = giá cổ phiếu; PV(E) = giá trị hiện tại của giá thực hiện.</p><ul><li>Giá cổ phiếu lớn hơn giá trị hiện tại của giá thực hiện → quyền chọn mua đắt hơn.</li><li>Giá cổ phiếu nhỏ hơn giá trị hiện tại của giá thực hiện → quyền chọn bán đắt hơn.</li><li>Trường hợp giá cổ phiếu bằng giá thực hiện và lãi suất dương → quyền chọn mua đắt hơn, vì người mua được trả chậm giá thực hiện.</li></ul></div></details>
+<details class="q"><summary>17. Quyền chọn bán và quyền chọn mua cùng kỳ hạn, cùng giá thực hiện và cùng giá. Loại nào đang cao hơn giá thực hiện?</summary><div><p><b>Quyền chọn bán.</b> Hai giá bằng nhau nên:</p><p>$$S - PV(E) = 0 \quad \Rightarrow \quad S = PV(E) \lt E$$</p><p>(khi lãi suất dương). S = giá cổ phiếu; E = giá thực hiện; PV(E) = giá trị hiện tại của giá thực hiện. Giá cổ phiếu thấp hơn giá thực hiện nên quyền chọn bán có lợi nếu thực hiện ngay.</p></div></details>
+<details class="q"><summary>18. Làm sao sao chép một cổ phần bằng quyền chọn mua, quyền chọn bán và tín phiếu kho bạc?</summary><div><p>Mua quyền chọn mua, bán quyền chọn bán (cùng giá thực hiện, cùng ngày đáo hạn) và mua tín phiếu kho bạc có mệnh giá bằng giá thực hiện, đáo hạn cùng ngày:</p><p>$$S = C - P + PV(E)$$</p><p>S = giá cổ phiếu; C = giá quyền chọn mua; P = giá quyền chọn bán; PV(E) = giá trị hiện tại của giá thực hiện.</p></div></details>
 
 
 <h3>Bài tập</h3>
