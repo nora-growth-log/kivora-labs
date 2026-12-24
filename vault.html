@@ -518,6 +518,23 @@ body.acad .doc :is(.exm>.gv,.ex,.ex.solo,.rq,.sum){padding-left:14px;padding-rig
 @media print{body.acad .doc :is(.def,.fx,.sum,details.q,figure.fig,table){break-inside:avoid}body.acad .doc :is(h2,h3,.vd,.oq){break-after:avoid}body.acad .layout{margin:0!important;max-width:none!important}body.acad *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 body.acad .doc .step>.res:first-of-type{margin-top:0!important}
 body.acad .doc .gv::before{margin-bottom:8px}
+/* ---------- Viết tay (vault-ink.js) ---------- */
+.paper{position:relative}
+#inkSvg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:5}
+#inkHl{position:absolute;left:0;top:0;pointer-events:none}#inkHl i{position:absolute;border-radius:1.2px}#inkHl i.h{border-radius:4px;mix-blend-mode:multiply}
+@media(max-width:860px){#inkBtn .lb,#tocBtn .lb{display:none}}
+#inkLive{position:fixed;left:0;top:0;pointer-events:none;z-index:14}
+body:not(.ink) #inkLive{display:none}
+body.ink .paper{cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y pinch-zoom}
+body.ink .doc *{cursor:inherit}
+body.ink #toast{bottom:84px}
+#inkBar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;width:max-content;max-width:calc(100vw - 16px);background:#fff;border:2px solid var(--line);border-radius:20px;padding:5px 8px;box-shadow:0 8px 24px rgba(74,56,86,.2);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#inkBar button{width:40px;height:44px;border:0;border-radius:12px;background:none;display:inline-grid;place-items:center;font-size:20px;font-weight:800;padding:0}
+#inkBar button.on{background:var(--lav)}#inkBar button:disabled{opacity:.3}
+#inkBar button.ok{width:auto;padding:0 14px;font-size:15px;background:var(--mintD);color:#fff;margin-left:4px}
+#inkBar i{width:1.5px;height:24px;background:var(--line);margin:0 4px}
+#inkBar .sw{width:22px;height:22px;border-radius:50%}#inkBar .dt{border-radius:50%;background:var(--ink)}
+@media print{#inkSvg,#inkHl,#inkLive,#inkBar{display:none!important}}
 </style>
 </head>
 <body>
@@ -548,6 +565,7 @@ body.acad .doc .gv::before{margin-bottom:8px}
     <span class="sp"></span>
     <button class="btn" id="quizBtn" title="Che phần giải thích của định nghĩa để tự nhớ lại" aria-label="Che định nghĩa">🙈<span class="lb"> Che định nghĩa</span></button>
     <button class="btn" id="qaBtn" aria-label="Mở hết đáp án">❓<span class="lb"> Mở hết đáp án</span></button>
+    <button class="btn" id="inkBtn" title="Viết tay, tô và gạch chân trên bài" aria-label="Viết tay trên bài">🖊️<span class="lb"> Viết tay</span></button>
     <button class="btn pri" id="editBtn">✏️<span class="lb2"> Sửa</span></button>
     <div class="rel"><button class="iconbtn" id="lmBtn" aria-label="Thêm lựa chọn cho bài">⋯</button>
       <div class="menu" id="lmenu" hidden>
@@ -707,7 +725,7 @@ $("q").addEventListener("input",renderLib);
 /* ---------- Mở bài ---------- */
 function route(){const m=location.hash.match(/^#\/(.+)$/);const id=m&&decodeURIComponent(m[1]);const ms=location.hash.match(/^#m\/(.+)$/);let ns=null;try{ns=ms?decodeURIComponent(ms[1]):null}catch(x){}if(!id&&ns!==curSub){curSub=ns;$("q").value=""}
   document.body.classList.remove("hidebar");if(id&&lessons[id]){if(editing&&cur&&cur!==id)finishEdit();cur=id;document.body.classList.add("reading");$("lib").hidden=true;$("les").hidden=false;renderLesson();window.scrollTo(0,0)}
-  else{if(editing)finishEdit();cur=null;document.body.classList.remove("reading","acad");$("les").hidden=true;$("lib").hidden=false;document.body.classList.remove("quiz");renderLib()}}
+  else{if(editing)finishEdit();cur=null;document.body.classList.remove("reading","acad");$("les").hidden=true;$("lib").hidden=false;document.body.classList.remove("quiz");renderLib();window.inkRender&&inkRender()}}
 window.addEventListener("hashchange",route);
 $("backBtn").onclick=()=>{const l=lessons[cur];location.hash=l?subHash(l.subject):""};
 function subjects(){return [...new Set(Object.values(lessons).filter(valid).map(l=>l.subject||"").filter(Boolean))].sort((a,b)=>a.localeCompare(b,"vi"))}
@@ -736,11 +754,11 @@ function renderLesson(){shPick(null);cmPopHide();imgBarHide();lnkHide();if(cmEdi
   $("toc").innerHTML=`<b>MỤC LỤC</b>`+[...doc.querySelectorAll("h2,h3,h4")].map(h=>`<a href="#${h.id}" class="${h.tagName.toLowerCase()}" data-toc="${h.id}">${esc(tocText(h))}</a>`).join("");
   $("tbar").hidden=!editing;$("editBtn").hidden=editing;$("quizBtn").hidden=editing;$("qaBtn").hidden=editing;
   document.body.classList.toggle("edit",editing);
-  if(editing){doc.querySelectorAll("details.q").forEach(d=>d.open=true);chipify(doc);syncGaps()}else typeset(doc)}
+  if(editing){doc.querySelectorAll("details.q").forEach(d=>d.open=true);chipify(doc);syncGaps()}else typeset(doc);window.inkRender&&inkRender()}
 /* Giao diện giáo trình: công thức dài hơn khung thì thu nhỏ vừa khung (tối thiểu 68%), quá nữa mới cuộn ngang */
 function fitFx(){if(editing||!document.body.classList.contains("acad"))return;$("doc").querySelectorAll('mjx-container[display="true"]').forEach(c=>{c.style.removeProperty("font-size");const w=c.clientWidth;if(!w||c.scrollWidth<=w+2)return;const k=Math.max(.68,w/c.scrollWidth*.985);c.style.setProperty("font-size",(parseFloat(getComputedStyle(c).fontSize)*k)+"px","important")})}
 let fitT=0;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(fitFx,200)});$("doc").addEventListener("toggle",e=>{if(e.target.open)fitFx()},true);
-let mjTries=0;function typeset(el){if(editing)return;if(window.MathJax&&MathJax.typesetPromise){const go=()=>{if(editing)return;MathJax.typesetPromise([el]).then(fitFx).catch(()=>{})};document.fonts&&document.fonts.load?Promise.all([document.fonts.load("600 16px Nunito"),document.fonts.load("italic 600 16px Nunito"),...(document.body.classList.contains("acad")?[document.fonts.load("400 16px 'Source Serif 4'","Giá trị quyền"),document.fonts.load("400 16px 'Source Sans 3'","Giá trị quyền")]:[])]).then(()=>document.fonts.ready).then(go,go):go()}else if(mjTries++<40)setTimeout(()=>typeset(el),250)}
+let mjTries=0;function typeset(el){if(editing)return;if(window.MathJax&&MathJax.typesetPromise){const go=()=>{if(editing)return;MathJax.typesetPromise([el]).then(fitFx).then(()=>window.inkLayout&&inkLayout()).catch(()=>{})};document.fonts&&document.fonts.load?Promise.all([document.fonts.load("600 16px Nunito"),document.fonts.load("italic 600 16px Nunito"),...(document.body.classList.contains("acad")?[document.fonts.load("400 16px 'Source Serif 4'","Giá trị quyền"),document.fonts.load("400 16px 'Source Sans 3'","Giá trị quyền")]:[])]).then(()=>document.fonts.ready).then(go,go):go()}else if(mjTries++<40)setTimeout(()=>typeset(el),250)}
 /* Đưa công thức đã hiển thị về lại dạng $$…$$ để không bị xoá khi lưu */
 function untypeset(el){const cs=el.querySelectorAll("mjx-container");if(!cs.length)return;const map=new Map();try{for(const it of MathJax.startup.document.getMathItemsWithin(el)){const a=(it.start&&it.start.delim)||(it.display?"$$":"$"),b=(it.end&&it.end.delim)||a;map.set(it.typesetRoot,a+it.math+b)}}catch(e){}cs.forEach(c=>{const t=map.get(c);if(t!=null)c.replaceWith(document.createTextNode(t))});try{MathJax.typesetClear([el])}catch(e){}}
 $("toc").addEventListener("click",e=>{const a=e.target.closest("[data-toc]");if(!a)return;e.preventDefault();const h=$(a.dataset.toc);if(h)h.scrollIntoView({behavior:"smooth",block:"start"});$("toc").classList.remove("open")});
@@ -1414,12 +1432,12 @@ $("lmenu").addEventListener("click",async e=>{const k=e.target.dataset.l;$("lmen
   if(k==="orig"){const it=seedInfo[cur];if(!it){toast("Bài này không có bản gốc do Claude soạn");return}
     if(!await confirmBox("Khôi phục bản gốc?","Thay nội dung bằng bản Claude soạn. Nội dung hiện tại được cất vào “Các bản đã lưu trước đây”.","Khôi phục"))return;
     try{const r=await fetch("vault/"+it.file+"?t="+Date.now());const o=await r.json();if(!valid(o))throw 0;restoreTo(o);lessons[cur].edited=false;lessons[cur].v=it.v||1;queueSave(cur)}catch(e){toast("Chưa tải được bản gốc, thử lại sau")}}
-  if(k==="export"){if(editing)collect();const L=lessons[cur];const txt=JSON.stringify({app:"kivora-vault",exported:Date.now(),lessons:{[cur]:L}});
+  if(k==="export"){if(editing)collect();const L=lessons[cur];const txt=JSON.stringify({app:"kivora-vault",exported:Date.now(),lessons:{[cur]:L},...(window.inkAll?{ink:{[cur]:(await inkAll())[cur]}}:{})});
     const nm=String(L.title||cur).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)||cur;
     try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=nm+".json";document.body.appendChild(a);a.click();a.remove();toast("Đã tải tệp "+nm+".json")}catch(x){toast("Chưa xuất được, thử lại sau")}return}
   if(k==="print"){document.querySelectorAll("#doc details").forEach(d=>d.open=true);window.print()}
   if(k==="pcm"){pcmSet(!pcmOn());toast(pcmOn()?"Khi in, ghi chú sẽ nằm cuối bài":"Khi in sẽ không kèm ghi chú");return}
-  if(k==="dup"){const id="l"+uid();lessons[id]={...l,title:l.title+" (bản sao)",created:Date.now(),updated:Date.now()};queueSave(id);location.hash="#/"+encodeURIComponent(id)}
+  if(k==="dup"){const id="l"+uid();lessons[id]={...l,title:l.title+" (bản sao)",created:Date.now(),updated:Date.now()};queueSave(id);if(window.inkCopy)await inkCopy(cur,id);location.hash="#/"+encodeURIComponent(id)}
   if(k==="del"&&await confirmBox("Xoá bài?",`Xoá “${l.title}” khỏi Vault trên mọi thiết bị. Không hoàn tác được.`,"Xoá")){const id=cur,sb=l.subject;delete lessons[id];editing=false;queueSave(id,true);location.hash=subHash(sb)}});
 
 /* ---------- Chuyển sơ đồ tư duy cũ thành bài học ---------- */
@@ -1464,11 +1482,12 @@ async function applySeeds(){let j=null;try{const r=await fetch("vault/index.json
 
 /* ---------- Nhập, xuất ---------- */
 $("menu").addEventListener("click",async e=>{const k=e.target.dataset.m;$("menu").hidden=true;if(!k)return;
-  if(k==="export"){const txt=JSON.stringify({app:"kivora-vault",exported:Date.now(),lessons});try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="vault-sao-luu.json";document.body.appendChild(a);a.click();a.remove()}catch(x){}toast("Đã tải tệp vault-sao-luu.json")}
+  if(k==="export"){const txt=JSON.stringify({app:"kivora-vault",exported:Date.now(),lessons,...(window.inkAll?{ink:await inkAll()}:{})});try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="vault-sao-luu.json";document.body.appendChild(a);a.click();a.remove()}catch(x){}toast("Đã tải tệp vault-sao-luu.json")}
   if(k==="import"){let txt=null;await modal(`<h3>Nhập dữ liệu</h3><p>Dán dữ liệu đã xuất từ sổ sơ đồ tư duy cũ (hoặc tệp sao lưu Vault), hoặc chọn tệp .json.</p><input type="file" id="iF" accept=".json,application/json"><label for="iA">Hoặc dán vào đây</label><textarea id="iA"></textarea><div class="row"><button class="btn" data-r="0">Huỷ</button><button class="btn pri" id="iOk">Nhập</button></div>`,(d,done)=>{
       d.querySelector("#iOk").onclick=async()=>{let t=d.querySelector("#iA").value.trim();const f=d.querySelector("#iF").files[0];if(!t&&f)t=await f.text();txt=t;done(1)}});
     if(!txt)return;let o;try{o=JSON.parse(txt)}catch(x){toast("Dữ liệu không đúng định dạng");return}
     if(o&&o.lessons){let n=0;for(const [id,l] of Object.entries(o.lessons))if(valid(l)){lessons[id]={...l,updated:Date.now()};queueSave(id);n++}
+      if(o.ink&&window.inkImport)await inkImport(o.ink);
       let d=0;for(const id of (Array.isArray(o.remove)?o.remove:[]))if(lessons[id]&&!o.lessons[id]){histPush&&(()=>{const c=cur;cur=id;histPush(id);cur=c})();delete lessons[id];queueSave(id,true);d++}
       toast("Đã nhập "+n+" bài"+(d?", xoá "+d+" bài cũ":""));renderLib();return}
     const maps=o&&o.maps&&typeof o.maps==="object"?o.maps:o;const seen=seenGet();for(const k2 of Object.keys(maps||{}))delete seen["mm:"+k2];seenSet(seen);
@@ -1481,7 +1500,7 @@ let FBA=null,user=null,col=null,unsub=null;try{if(window.firebase){firebase.init
 let gone=new Set();
 function goneSave(){try{localStorage.setItem("kivora-vault-gone@"+acct,JSON.stringify([...gone]))}catch(e){}}
 const DOC=id=>"vault_"+id.replace(/[^A-Za-z0-9_-]/g,"_");
-function queueSave(id,del){if(!del&&gone.delete(id))goneSave();pending[id]=del?"del":"set";lsSave();clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),600);if(!cur)renderLib()}
+function queueSave(id,del){if(del&&window.inkDrop)inkDrop(id);if(!del&&gone.delete(id))goneSave();pending[id]=del?"del":"set";lsSave();clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),600);if(!cur)renderLib()}
 async function flush(id){if(!col){setStatus(user?"Đang chờ kết nối…":"Đã lưu trên máy này");return}const what=pending[id];if(!what)return;
   try{if(what==="del"){gone.add(id);goneSave();await col.doc(DOC(id)).set({kind:"vault-del",lid:id,updated:Date.now()})}else{const l=lessons[id];if(!l){delete pending[id];return}const data=await packCloud(l);if(data.length>1000000)throw {code:"bài quá lớn"};await col.doc(DOC(id)).set({kind:"vault",lid:id,data,updated:l.updated||Date.now()})}
     if(pending[id]===what)delete pending[id];setStatus("Đã đồng bộ")}catch(e){const c=e&&e.code||"";setStatus("Chưa đồng bộ được"+(c?" ("+c+")":"")+(saveBad?"":" · vẫn lưu trên máy này"));if(c&&!/unavailable|network|deadline/.test(c))toast("⚠ Chưa đồng bộ được lên tài khoản ("+c+"). Bản sửa vẫn nằm trên máy này")}}
@@ -1520,7 +1539,7 @@ FBA.auth.onAuthStateChanged(async u=>{const g=++gen;user=u;updSync();if(unsub){u
   await loadAcct(u?u.uid:"guest");if(g!==gen)return;
   if(cur&&!lessons[cur])location.hash="";else route();
   if(!u){setStatus("Chưa đăng nhập · đang lưu trên máy này");let later=false;try{later=!!sessionStorage.getItem("kivora-vault-later")}catch(x){}if(!later)gate(true);return}
-  gate(false);setStatus("Đang đồng bộ…");col=FBA.db.collection("users").doc(u.uid).collection("lumora");startSync()});
+  gate(false);setStatus("Đang đồng bộ…");col=FBA.db.collection("users").doc(u.uid).collection("lumora");startSync();window.inkSync&&inkSync()});
 updSync()})();
 window.addEventListener("beforeunload",e=>{if(saveBad){e.preventDefault();e.returnValue=""}});
 
@@ -2057,4 +2076,5 @@ async function shapeDlg(){if(cmEdit){toast("Chưa chèn được hình khối v�
   try{if(!localStorage.getItem("kv-shptip")){localStorage.setItem("kv-shptip","1");toast("Kéo để dời, bấm đúp để gõ chữ, nút Vị trí để chọn cách chữ bao quanh")}}catch(x){}}
 {const _sd=setDoc;setDoc=function(h){shTx=null;shPick(null);_sd(h);shRender($("doc"))}}
 </script>
+<script src="vault-ink.js"></script>
 </body>
