@@ -839,6 +839,61 @@ body.corn #doc details.cn-lp[open]>summary{color:var(--lavD);text-decoration:und
 body.corn #doc details.cn-lp>.cn-old{background:none;border-radius:0}body.corn #doc details.cn-lp>.cn-old::before{content:none!important}
 body.corn.edit #doc .cn-np{overflow:visible}
 @media(max-width:600px){body.corn #doc details.cn-lp>summary{margin-left:0}body.corn #doc .cn-s304{margin:0 auto 6px!important}}
+/* Ghi chép cho các bài cấu trúc cũ (ghi) */
+body.ghi{--cue:168px;--gx:calc(var(--cue) + 22px);--sans:"Segoe UI","Noto Sans",system-ui,sans-serif}
+body.ghi .paper{max-width:900px;border:1px solid var(--line);border-radius:20px;box-shadow:none;padding:0 34px 26px var(--gx);background:linear-gradient(#EFAFC9,#EFAFC9) var(--cue) 0/1.5px 100% no-repeat #fff}
+body.ghi .paper>:is(.ttl,.meta){margin-left:calc(24px - var(--gx));margin-right:-10px;position:relative;z-index:1}
+body.ghi .paper>.ttl{background:#fff;margin-bottom:0;padding:24px 0 4px;font:700 clamp(23px,3.6vw,29px)/1.3 var(--sans);color:var(--brand)}
+body.ghi .paper>.meta{background:#fff;padding-bottom:14px;margin-bottom:0;font-family:var(--sans)}
+body.ghi .doc{font:400 16px/1.65 var(--sans)}
+body.ghi .doc h2{position:relative;font:700 clamp(21px,3.4vw,25px)/1.3 var(--sans);border:0;margin:52px 0 10px;padding:46px 0 0}
+body.ghi .doc h2::before{content:"";position:absolute;top:0;left:calc(-1*var(--gx) - 1px);right:-35px;height:22px;background:var(--bg);border:solid var(--line);border-width:1px 0}
+body.ghi .doc>h2:first-child{margin-top:0;padding-top:42px}
+body.ghi .doc h3{font:600 18px/1.4 var(--sans);margin:34px 0 10px}
+body.ghi .doc h4{font-family:var(--sans);font-weight:600}
+body.ghi .doc :is(b,strong,th){font-weight:600}
+body.ghi .doc mark{background:none;padding:0;color:#946A00;font-weight:600}
+body.ghi .doc li::marker{color:var(--lavD)}
+body.ghi .doc .intro{background:none;padding:26px 0 0;margin:0;font-size:16.5px;border-radius:0}
+body.ghi .doc :is(.def,.fx,.ex,.event,.tip,.key,.remember){position:relative}
+/* cột gợi nhớ */
+body.ghi .doc>.def{display:flow-root;background:none;border:0;border-radius:0;padding:0;margin:14px 0}
+body.ghi .doc>.def>p{margin:0 0 6px}
+body.ghi .doc>.def>p:first-child>b:first-child{float:left;width:calc(var(--cue) - 36px);margin-left:calc(18px - var(--gx));text-align:right;font-size:15px;line-height:1.45;padding-top:2px;color:var(--lavD)}
+body.ghi .doc>:is(.fx,.ex:not(.bl),.event,.tip)::before{position:absolute;top:8px;left:calc(18px - var(--gx));width:calc(var(--cue) - 36px);text-align:right;font:600 15px/1.45 var(--sans);color:var(--lavD)}
+body.ghi .doc>.fx::before{content:"Công thức"}
+body.ghi .doc>.ex:not(.bl)::before{content:"Ví dụ";color:var(--mintD)}
+body.ghi .doc>.event::before{content:"Thực tế";color:var(--peachD)}
+body.ghi .doc>.tip::before{content:"Mẹo nhớ";color:#946A00}
+/* ô */
+body.ghi .doc .fx{background:none;border:0;border-radius:0;padding:0;margin:16px 0;overflow:visible}
+body.ghi .doc .fx mjx-container[display="true"]{background:#DBE9FF;color:#123F7F;border-radius:12px;padding:14px 16px!important;margin:0 0 8px!important}
+body.ghi .doc .fx p{font-size:14px;color:var(--soft);margin:4px 0}
+body.ghi .doc .ex:not(.bl){background:#F1FBF5;border:0;border-radius:12px;padding:10px 16px}
+body.ghi .doc .event{background:none;border:0;border-radius:0;padding:0}
+body.ghi .doc .event>:first-child{margin-top:4px}
+body.ghi .doc .tip{background:none;padding:0;border-radius:0}
+body.ghi .doc .tip::before{top:0}
+body.ghi .doc>.event::before{top:4px}
+body.ghi .doc table{font-size:14.5px}
+body.ghi .doc :is(th,td){border-width:0 0 1px;border-color:var(--line);padding:8px 10px}
+body.ghi .doc th{background:#F6F2FF;color:var(--ink);border:0}
+body.ghi .doc tr.hl td{background:#FDECEC;font-weight:600}
+body.ghi .doc details.q{border:1px solid #D5E4F8;border-radius:10px}
+body.ghi .doc details.q>summary{font-weight:600}
+body.ghi .doc details.q[open]>summary{border-bottom:1px dashed #D5E4F8}
+body.ghi .doc figure.fig img{border:0;border-radius:0}
+body.ghi .doc mjx-container[jax="CHTML"] mjx-utext{font-family:var(--sans)!important}
+body.ghi.quiz .doc>.def:not(.peek)>p:first-child{background:#F4F1FA;border-radius:10px;text-shadow:none}
+body.ghi.quiz .doc>.def:not(.peek)>p:first-child>b:first-child{background:#fff}
+@media(max-width:600px){body.ghi{--cue:14px;--gx:28px}body.ghi .paper{padding-right:14px}
+body.ghi .paper>:is(.ttl,.meta){margin-left:-10px}
+body.ghi .doc h2::before{right:-15px}
+body.ghi .doc>.def>p:first-child>b:first-child{float:none;display:block;width:auto;margin:0;text-align:left}
+body.ghi .doc>:is(.fx,.ex:not(.bl),.event,.tip)::before{position:static;display:block;width:auto;text-align:left}
+body.ghi .doc :is(p,li){text-align:left}}
+body.ghi .doc>figure.fig img:not([style*="width"]){width:100%}
+body.ghi .doc .fx mjx-mtext mjx-utext{font-weight:600!important}
 </style>
 </head>
 <body>
@@ -1029,7 +1084,7 @@ $("q").addEventListener("input",renderLib);
 /* ---------- Mở bài ---------- */
 function route(){const m=location.hash.match(/^#\/(.+)$/);const id=m&&decodeURIComponent(m[1]);const ms=location.hash.match(/^#m\/(.+)$/);let ns=null;try{ns=ms?decodeURIComponent(ms[1]):null}catch(x){}if(!id&&ns!==curSub){curSub=ns;$("q").value=""}
   document.body.classList.remove("hidebar");if(id&&lessons[id]){if(editing&&cur&&cur!==id)finishEdit();cur=id;document.body.classList.add("reading");$("lib").hidden=true;$("les").hidden=false;renderLesson();window.scrollTo(0,0)}
-  else{if(editing)finishEdit();cur=null;document.body.classList.remove("reading","acad","corn");$("les").hidden=true;$("lib").hidden=false;document.body.classList.remove("quiz");renderLib()}}
+  else{if(editing)finishEdit();cur=null;document.body.classList.remove("reading","acad","corn","ghi");$("les").hidden=true;$("lib").hidden=false;document.body.classList.remove("quiz");renderLib()}}
 window.addEventListener("hashchange",route);
 $("backBtn").onclick=()=>{const l=lessons[cur];location.hash=l?subHash(l.subject):""};
 function subjects(){return [...new Set(Object.values(lessons).filter(valid).map(l=>l.subject||"").filter(Boolean))].sort((a,b)=>a.localeCompare(b,"vi"))}
@@ -1053,7 +1108,7 @@ function renderLesson(){shPick(null);cmPopHide();imgBarHide();lnkHide();if(cmEdi
     :`<span>📚 ${esc(l.subject||"Chưa xếp môn")}</span><span>· Sửa lần cuối ${new Date(l.updated||Date.now()).toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"})}</span>`;
   $("updBar").hidden=!(updates[cur]&&!editing);
   const OLDC={"#1f6fb2":"#3B7DD6","#c0392b":"#C0392B","#1e8449":"#2A9A6E","#d35400":"#CC6830","#b7950b":"#A87900","#7d3c98":"#7A58D6","#3b3342":"#4A3856"};
-  const doc=$("doc");try{window.MathJax&&MathJax.typesetClear&&MathJax.typesetClear([doc])}catch(e){}doc.innerHTML=l.html.replace(/#(1f6fb2|c0392b|1e8449|d35400|b7950b|7d3c98|3b3342)\b/gi,m=>OLDC[m.toLowerCase()]||m);doc.contentEditable=editing?"true":"false";document.body.classList.toggle("acad",!!doc.querySelector(".acad"));{const cn=!!doc.querySelector("h2.corn");document.body.classList.toggle("corn",cn);qzLabel()}prepCaps(doc);
+  const doc=$("doc");try{window.MathJax&&MathJax.typesetClear&&MathJax.typesetClear([doc])}catch(e){}doc.innerHTML=l.html.replace(/#(1f6fb2|c0392b|1e8449|d35400|b7950b|7d3c98|3b3342)\b/gi,m=>OLDC[m.toLowerCase()]||m);doc.contentEditable=editing?"true":"false";document.body.classList.toggle("acad",!!doc.querySelector(".acad"));{const cn=!!doc.querySelector("h2.corn");document.body.classList.toggle("corn",cn);document.body.classList.toggle("ghi",!cn&&!document.body.classList.contains("acad")&&doc.querySelectorAll(".def").length>1);qzLabel()}prepCaps(doc);
   doc.querySelectorAll("table").forEach(t=>{if(!t.parentElement.classList.contains("tbw")){const w=document.createElement("div");w.className="tbw";t.replaceWith(w);w.append(t)}});
   shRender(doc);if(!editing){abcify(doc);foldWork(doc)}
   let i=0;doc.querySelectorAll("h2,h3,h4").forEach(h=>h.id="s"+(++i));
