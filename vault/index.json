@@ -414,22 +414,22 @@
   {
    "id": "tcdnnc-ch10-ghichep",
    "file": "tcdnnc-ch10-ghichep.json",
-   "v": 1
+   "v": 2
   },
   {
    "id": "tcdnnc-ch11-ghichep",
    "file": "tcdnnc-ch11-ghichep.json",
-   "v": 1
+   "v": 2
   },
   {
    "id": "tcdnnc-ch8-ghichep",
    "file": "tcdnnc-ch8-ghichep.json",
-   "v": 1
+   "v": 2
   },
   {
    "id": "tcdnnc-ch9-ghichep",
    "file": "tcdnnc-ch9-ghichep.json",
-   "v": 1
+   "v": 2
   },
   {
    "id": "tcdnnc-ch24-ghichep",
@@ -449,7 +449,7 @@
   {
    "id": "tcdnnc-ch17-ghichep",
    "file": "tcdnnc-ch17-ghichep.json",
-   "v": 1
+   "v": 2
   },
   {
    "id": "tcdnnc-ch20-ghichep",
@@ -494,6 +494,11 @@
   {
    "id": "hdnsv-ch21-ghichep",
    "file": "hdnsv-ch21-ghichep.json",
+   "v": 1
+  },
+  {
+   "id": "tcdnnc-ch16",
+   "file": "tcdnnc-ch16.json",
    "v": 1
   }
  ]
