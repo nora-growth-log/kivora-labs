@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://kivoralabs.vercel.app/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.56.0/dist/tabler-icons.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:wght@400;600;700&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -24,22 +24,23 @@
 --lav:#E9DEFF;--lavD:#7A58D6;--mint:#D3F4E4;--mintD:#2A9A6E;--sky:#D7EAFF;--skyD:#3B7DD6;--butter:#FFF2C4;--butterD:#A87900;--peach:#FFE3D1;--peachD:#CC6830;--pink:#FFDDEA}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:70px}
-body{margin:0;background:var(--bg);background-image:radial-gradient(var(--line) 1.5px,transparent 1.6px);background-size:22px 22px;color:var(--ink);font:16px/1.65 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);background-image:radial-gradient(var(--line) 1.5px,transparent 1.6px);background-size:22px 22px;color:var(--ink);font:16px/1.65 "Segoe UI","Noto Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--lavD);outline-offset:2px}
 .appnav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:6px;padding:8px 12px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:2px solid rgba(0,0,0,.05)}
-.appnav a{font:700 14px/1 Nunito,system-ui,sans-serif;text-decoration:none;color:#8A7896;padding:10px 16px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.appnav a{font:700 14px/1 "Segoe UI","Noto Sans",system-ui,sans-serif;text-decoration:none;color:#8A7896;padding:10px 16px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 .appnav a.on{color:#fff;background:#8f7bd8}
 @media(max-width:440px){.appnav{gap:3px;padding-left:6px;padding-right:6px}.appnav a{padding:10px 9px;font-size:13px}}
 .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 120px}
-h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.2}
-.btn{border:2px solid var(--line);background:#fff;border-radius:99px;min-height:44px;padding:0 16px;font-weight:800;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+b,strong{font-weight:700}
+h1,h2,h3{font-family:"Segoe UI","Noto Sans",system-ui,sans-serif;line-height:1.2}
+.btn{border:2px solid var(--line);background:#fff;border-radius:99px;min-height:44px;padding:0 16px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .btn.pri{background:var(--lavD);border-color:var(--lavD);color:#fff}
 .btn.ok{background:var(--mintD);border-color:var(--mintD);color:#fff}
 .btn.danger{color:#b03a3a}
-.iconbtn{border:2px solid var(--line);background:#fff;border-radius:12px;width:44px;height:44px;display:inline-grid;place-items:center;font-weight:900}
+.iconbtn{border:2px solid var(--line);background:#fff;border-radius:12px;width:44px;height:44px;display:inline-grid;place-items:center;font-weight:700}
 #status{font-size:13px;color:var(--soft);font-weight:700}
 /* ---------- Thư viện ---------- */
 .libhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 16px}
@@ -49,11 +50,11 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.2}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px 18px;text-align:left;box-shadow:0 4px 0 rgba(74,56,86,.06);display:flex;flex-direction:column;gap:6px;min-height:120px}
 .card:hover{border-color:#d9c6f0}
-.card b{font:700 19px/1.25 "Baloo 2",Nunito,sans-serif}
+.card b{font:700 19px/1.25 "Segoe UI","Noto Sans",system-ui,sans-serif}
 .card small{color:var(--soft);font-size:13px}
 .chcard{min-height:0;padding:18px 14px 16px;align-items:center;justify-content:flex-start;text-align:center;gap:6px}
 .chcard .ci{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:27px;margin-bottom:2px;flex:none}
-.chcard .chl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.chcard .chl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
 .chcard b{font-size:17px;line-height:1.3;display:block;width:100%;overflow-wrap:break-word;hyphens:auto}
 .chcard:hover .ci{transform:scale(1.06)}.chcard .ci{transition:transform .15s}
 .card{position:relative}
@@ -67,8 +68,8 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.2}
 .pin{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid #BDEBD5;border-radius:18px;padding:12px 18px;color:var(--mintD);box-shadow:0 4px 0 rgba(42,154,110,.08)}
 .pin:hover{border-color:var(--mintD)}
 .pin .ti{font-size:22px;flex:none}
-.pin b{font:700 18px/1.25 "Baloo 2",Nunito,sans-serif;color:var(--mintD);flex:1}
-.pin small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;flex:none}
+.pin b{font:700 18px/1.25 "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--mintD);flex:1}
+.pin small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;flex:none}
 .subjgrid{padding-top:12px;row-gap:24px}
 .subjcard{min-height:170px;background:#fff;border:2px solid var(--sc,var(--lav));padding:26px 18px 18px;gap:8px;align-items:center;justify-content:center;text-align:center;color:var(--sd,var(--lavD));transition:transform .15s}
 .subjcard:hover{transform:translateY(-2px) rotate(-.4deg);border-color:var(--sd,var(--lavD))}
@@ -77,7 +78,7 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.2}
 .subjcard .tape::before{left:-3px}.subjcard .tape::after{right:-3px}
 .subjcard .sic{width:56px;height:56px;border-radius:50%;background:var(--sc,var(--lav));display:grid;place-items:center;font-size:28px;line-height:1;flex:none}
 .subjcard b{font-size:21px;line-height:1.2;color:var(--sd,var(--lavD));display:block;width:100%;overflow-wrap:break-word}
-.subjcard small{color:var(--sd,var(--lavD));background:var(--sc,var(--lav));font-size:12px;font-weight:800;padding:3px 12px;border-radius:99px}
+.subjcard small{color:var(--sd,var(--lavD));background:var(--sc,var(--lav));font-size:12px;font-weight:700;padding:3px 12px;border-radius:99px}
 .subjhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
 .subjhead h2{margin:0;font-size:clamp(24px,5vw,32px);color:var(--lavD)}
 .empty{background:#fff;border:2px dashed var(--line);border-radius:20px;padding:28px;text-align:center;color:var(--soft)}
@@ -90,7 +91,7 @@ body.reading.hidebar .lbar{transform:translateY(-110%)}
 .layout{display:block;max-width:900px;margin:0 auto}
 .toc{position:fixed;left:0;top:90px;z-index:25;width:290px;max-height:calc(100vh - 110px);overflow:auto;background:#fff;border:2px solid var(--line);border-left:0;border-radius:0 18px 18px 0;padding:12px 12px 12px 14px;font-size:14px;line-height:1.35;transform:translateX(-100%);transition:transform .22s;box-shadow:0 20px 50px -24px rgba(60,40,80,.5)}
 .toc.open,.tocpeek:hover+.toc,.toc:hover{transform:none}
-.tocpeek{position:fixed;left:0;top:90px;bottom:20px;width:22px;z-index:24;display:flex;align-items:flex-start;justify-content:center}.tocpeek span{margin-top:20px;writing-mode:vertical-rl;transform:rotate(180deg);background:#fff;border:2px solid var(--line);border-left:0;border-radius:0 10px 10px 0;padding:12px 3px;font-size:12px;font-weight:800;color:var(--soft);letter-spacing:.06em}
+.tocpeek{position:fixed;left:0;top:90px;bottom:20px;width:22px;z-index:24;display:flex;align-items:flex-start;justify-content:center}.tocpeek span{margin-top:20px;writing-mode:vertical-rl;transform:rotate(180deg);background:#fff;border:2px solid var(--line);border-left:0;border-radius:0 10px 10px 0;padding:12px 3px;font-size:12px;font-weight:700;color:var(--soft);letter-spacing:.06em}
 .toc b{display:block;margin-bottom:6px;color:var(--soft);font-size:12px;letter-spacing:.04em}
 .toc a{display:block;color:var(--ink);text-decoration:none;padding:6px 8px;border-radius:8px}
 .toc a.h3{padding-left:20px;color:var(--soft);font-size:13px}
@@ -100,7 +101,7 @@ body.reading.hidebar .lbar{transform:translateY(-110%)}
 @media(min-width:901px){#tocBtn{display:none}}
 .paper{max-width:900px}
 .paper{background:#fff;border:2px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,44px);box-shadow:0 6px 0 rgba(74,56,86,.05)}
-.ttl{font:800 clamp(26px,4.5vw,32px)/1.15 "Baloo 2",Nunito,sans-serif;color:var(--brand);margin:0 0 4px;outline:none}
+.ttl{font:700 clamp(26px,4.5vw,32px)/1.15 "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--brand);margin:0 0 4px;outline:none}
 .meta{color:var(--soft);font-size:14px;margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .meta select,.meta input{border:2px solid var(--line);border-radius:10px;padding:4px 8px;background:#fff;font-size:14px}
 /* nội dung */
@@ -108,7 +109,7 @@ body.reading.hidebar .lbar{transform:translateY(-110%)}
 .doc h2{font-size:clamp(22px,3.6vw,26px);color:var(--lavD);margin:38px 0 12px;padding-bottom:6px;border-bottom:3px solid var(--lav)}
 .doc h2:first-child{margin-top:8px}
 .doc h3{font-size:19px;color:var(--peachD);margin:28px 0 10px}
-.doc h4{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:1em;line-height:inherit;color:var(--peachD);float:left;clear:both;width:46px;margin:0;padding:14px 0 0}
+.doc h4{font-family:"Segoe UI","Noto Sans",system-ui,sans-serif;font-weight:700;font-size:1em;line-height:inherit;color:var(--peachD);float:left;clear:both;width:46px;margin:0;padding:14px 0 0}
 .doc h4+p,.doc h4+[data-gap]+p{margin-top:0;padding-top:14px;padding-left:46px}
 .doc h4~details.q{margin-left:46px}
 .doc h4~:is(h2,h3,details,table,.tbw,figure,ul,ol,.fx,.ex,.note){clear:both}
@@ -133,7 +134,7 @@ body.rzing,body.rzing *{user-select:none;-webkit-user-select:none}
 .doc .def>p:first-child>b:first-child{color:var(--lavD)}
 .doc .ex{background:#F8FDFA;border-left:5px solid var(--mintD);border-radius:10px;padding:10px 16px;margin:12px 0}
 .doc .ex.bl{background:#FCFEFD;border:2px solid var(--line);border-radius:12px;margin:8px 0;padding:0 0 8px}.doc .ex.bl.fold{padding:0}
-.doc .ex.bl .blh{background:#fff;border-radius:10px 10px 0 0;cursor:pointer;user-select:none;margin:0;padding:10px 14px;font-weight:800;position:relative;border-bottom:2px dashed var(--line);margin-bottom:8px}
+.doc .ex.bl .blh{background:#fff;border-radius:10px 10px 0 0;cursor:pointer;user-select:none;margin:0;padding:10px 14px;font-weight:700;position:relative;border-bottom:2px dashed var(--line);margin-bottom:8px}
 .doc .ex.bl.fold .blh{border-bottom:0;margin-bottom:0;border-radius:10px}.doc .ex.bl.fold>:not(.blh){display:none}
 .doc .ex.bl>:not(.blh){margin-left:14px;margin-right:14px}
 .doc .event{background:#FFFBF7;border-left:5px solid var(--peachD);border-radius:10px;padding:10px 16px;margin:12px 0}
@@ -142,18 +143,18 @@ body.rzing,body.rzing *{user-select:none;-webkit-user-select:none}
 .doc [data-gap]{height:0;position:relative;user-select:none;-webkit-user-select:none}
 .doc [data-gap] button{position:absolute;left:0;right:0;top:-10px;height:20px;border:0;background:none;padding:0;margin:0;cursor:pointer;opacity:0;transition:opacity .15s;z-index:3}
 .doc [data-gap] button::before{content:"";position:absolute;left:6px;right:6px;top:9px;border-top:2px dashed #CDBBF2}
-.doc [data-gap] button span{position:absolute;right:10px;top:0;font:700 12px/18px Nunito,sans-serif;color:#7A58D6;background:#F6F1FF;border:1.5px solid #CDBBF2;border-radius:999px;padding:0 10px;white-space:nowrap}
+.doc [data-gap] button span{position:absolute;right:10px;top:0;font:700 12px/18px "Segoe UI","Noto Sans",system-ui,sans-serif;color:#7A58D6;background:#F6F1FF;border:1.5px solid #CDBBF2;border-radius:999px;padding:0 10px;white-space:nowrap}
 .doc [data-gap] button:hover,.doc [data-gap].near button,.doc [data-gap] button:focus-visible{opacity:1}
 .doc [data-gap] button:hover span{background:#7A58D6;color:#fff;border-color:#7A58D6}
 @media print{.doc [data-gap]{display:none}}
 .doc .note{background:#fff;border:3px solid #C0392B;border-radius:14px;padding:12px 18px;margin:16px auto;width:80%;max-width:100%;position:relative}
 .doc .note>:first-child{margin-top:0}.doc .note>:last-child{margin-bottom:0}
 body.edit .doc .note::after{content:"";position:absolute;right:3px;bottom:3px;width:10px;height:10px;border-right:2.5px solid #C0392B;border-bottom:2.5px solid #C0392B;border-radius:0 0 4px 0;opacity:.6;pointer-events:none}
-/* Công thức: chữ và số dùng font Nunito cho đồng bộ với bài */
-body:not(.acad,.corn) .doc mjx-container[jax="CHTML"] :is(mjx-mi,mjx-mn,mjx-mo,mjx-mtext,mjx-ms):not(mjx-surd>*)>mjx-c:not(.TEX-S1,.TEX-S2,.TEX-S3,.TEX-S4,.TEX-A){font-family:Nunito,system-ui,sans-serif!important;font-weight:600}
+/* Công thức: chữ và số dùng font Segoe UI cho đồng bộ với bài */
+body:not(.acad,.corn) .doc mjx-container[jax="CHTML"] :is(mjx-mi,mjx-mn,mjx-mo,mjx-mtext,mjx-ms):not(mjx-surd>*)>mjx-c:not(.TEX-S1,.TEX-S2,.TEX-S3,.TEX-S4,.TEX-A){font-family:"Segoe UI","Noto Sans",system-ui,sans-serif!important;font-weight:600}
 body:not(.acad,.corn) .doc mjx-container[jax="CHTML"] :is(mjx-mi,mjx-mn,mjx-mo,mjx-mtext,mjx-ms):not(mjx-surd>*)>mjx-c:not(.TEX-S1,.TEX-S2,.TEX-S3,.TEX-S4,.TEX-A)::before{width:auto!important;padding-left:0!important;padding-right:0!important}
 body:not(.acad,.corn) .doc mjx-container[jax="CHTML"] :is(mjx-mi,mjx-mn,mjx-mo)>mjx-c:is(.TEX-I,.TEX-BI){font-style:normal}
-.doc mjx-container[jax="CHTML"] mjx-utext{width:auto!important;font-family:Nunito,system-ui,sans-serif!important;font-weight:600}
+.doc mjx-container[jax="CHTML"] mjx-utext{width:auto!important;font-family:"Segoe UI","Noto Sans",system-ui,sans-serif!important;font-weight:600}
 .doc mjx-container[jax="CHTML"] mjx-mover{display:inline-block}
 .doc mjx-container[jax="CHTML"] mjx-mover>mjx-over{display:block;text-align:center;padding-left:0!important}
 .doc mjx-container[jax="CHTML"] mjx-mover>mjx-over>mjx-mo{width:auto!important;margin-left:0!important}
@@ -163,8 +164,8 @@ body:not(.acad,.corn) .doc mjx-container[jax="CHTML"] :is(mjx-mi,mjx-mn,mjx-mo)>
 .doc mjx-container[jax="CHTML"] mjx-mover>mjx-over>mjx-mo>mjx-c.mjx-cAF::before{content:""!important;display:block;width:auto!important;padding:0!important;margin:0 .08em .62em;border-top:.06em solid currentColor}
 .doc .tip{background:#FFFCEF;border-radius:10px;padding:8px 14px}
 /* tiêu đề ví dụ (📊) và câu hỏi ôn tập (📝): không phải heading, không vào mục lục */
-.doc .vd{display:table;font:700 17px/1.35 "Baloo 2",Nunito,sans-serif;color:var(--mintD);background:#E9F9F1;border:1.5px solid rgba(42,154,110,.4);border-radius:999px;padding:4px 16px;margin:24px 0 10px;text-align:left}
-.doc .oq{font:700 17px/1.35 "Baloo 2",Nunito,sans-serif;color:var(--skyD);background:#EBF4FF;border-left:5px solid var(--skyD);border-radius:10px;padding:6px 14px;margin:28px 0 10px;text-align:left}
+.doc .vd{display:table;font:700 17px/1.35 "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--mintD);background:#E9F9F1;border:1.5px solid rgba(42,154,110,.4);border-radius:999px;padding:4px 16px;margin:24px 0 10px;text-align:left}
+.doc .oq{font:700 17px/1.35 "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--skyD);background:#EBF4FF;border-left:5px solid var(--skyD);border-radius:10px;padding:6px 14px;margin:28px 0 10px;text-align:left}
 .doc .key{background:#FFF0F6;border-left:5px solid var(--brand);border-radius:10px;padding:10px 14px;margin:12px 0 14px}
 .doc .key p{margin:0}
 .doc ul.pts{padding-left:20px;margin:8px 0}.doc ul.pts li{margin:5px 0}
@@ -186,7 +187,7 @@ body:not(.acad,.corn) .doc mjx-container[jax="CHTML"] :is(mjx-mi,mjx-mn,mjx-mo)>
 .doc .col figure.fig{margin:0 0 6px}.doc .col .tbw{margin:0 0 8px}
 body.edit .doc .col{outline:1.5px dashed #CDBFEF;outline-offset:4px;border-radius:4px;min-height:2.2em}
 .cpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
-.cpick button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:7px;align-items:stretch;font:700 13px Nunito,system-ui,sans-serif;color:var(--ink);text-align:left}
+.cpick button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:7px;align-items:stretch;font:700 13px "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--ink);text-align:left}
 .cpick button:hover{border-color:var(--lavD);background:#FBF8FF}
 .cpick .cv{display:grid;gap:4px;height:26px}.cpick .cv i{background:var(--lav);border-radius:5px}
 .cpick button.del{color:#C0392B}
@@ -197,9 +198,9 @@ body.edit .doc .col{outline:1.5px dashed #CDBFEF;outline-offset:4px;border-radiu
 .doc .tbw table{margin:0 auto}
 .doc th,.doc td{border:1.5px solid var(--line);padding:7px 10px;vertical-align:middle;text-align:left}
 .doc th{text-align:center!important}
-.doc th{background:#FCFAFE;font-weight:800}
+.doc th{background:#FCFAFE;font-weight:700}
 .doc table.num td:not(:first-child),.doc table.num th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
-.doc tr.hl td{background:#FDF3F3;font-weight:800}
+.doc tr.hl td{background:#FDF3F3;font-weight:700}
 .doc table[style*="--bc"]{border-color:var(--bc)}.doc table[style*="--bc"] th,.doc table[style*="--bc"] td{border-color:var(--bc)}
 .doc table.bd-thick th,.doc table.bd-thick td{border-width:2.5px}
 .doc table.bd-dash th,.doc table.bd-dash td{border-style:dashed}
@@ -215,7 +216,7 @@ body.edit .doc table.bd-none td,body.edit .doc table.bd-none th,body.edit .doc t
 .crow input[type=text]{flex:1;min-width:110px}
 .seg{display:flex;gap:6px;margin:4px 0 8px}.seg button{flex:1}.seg button.on{background:var(--lav);border-color:#d9c6f0}
 .doc details.q{border:2px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}
-.doc details.q>summary{padding:10px 14px;font-weight:800;cursor:pointer;list-style:none;position:relative;padding-left:40px}
+.doc details.q>summary{padding:10px 14px;font-weight:700;cursor:pointer;list-style:none;position:relative;padding-left:40px}
 .doc details.q>summary::before{content:"❓";position:absolute;left:12px;top:10px}
 .doc details.q>summary::-webkit-details-marker{display:none}
 .doc details.q[open]>summary{border-bottom:2px dashed var(--line)}
@@ -249,7 +250,7 @@ body.edit .doc{min-height:300px;border-radius:12px;box-shadow:0 0 0 3px var(--la
 body.edit .doc details.q>div{display:block}
 body.edit .doc details.q:not([open])>div{border-top:2px dashed var(--line)}
 .tbar{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:3px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:5px;max-height:calc(100vh - 20px);overflow-y:auto;box-shadow:0 12px 30px -18px rgba(60,40,80,.55)}
-.tbar button{width:34px;height:32px;border:0;border-radius:8px;background:none;font-weight:800;padding:0;font-size:15px;line-height:1;display:grid;place-items:center;color:var(--ink)}
+.tbar button{width:34px;height:32px;border:0;border-radius:8px;background:none;font-weight:700;padding:0;font-size:15px;line-height:1;display:grid;place-items:center;color:var(--ink)}
 .tbar button:hover{background:var(--lav)}
 .tbar button.sw{width:18px;height:18px;border-radius:50%;margin:1px}
 .tbar .sws{display:grid;grid-template-columns:18px 18px;gap:4px;justify-items:center;padding:3px 0}.tbar .sws button[data-c]{grid-column:span 2;width:34px;height:28px}
@@ -275,7 +276,7 @@ body.edit .doc .mchip:hover{outline-color:var(--lavD);background:#f6f1ff}
 .fxbox math-field:focus-within{border-color:var(--lavD);outline:none}
 .fxbox math-field::part(menu-toggle){display:none}
 .fxpal{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.fxpal b{flex-basis:100%;font-size:12px;font-weight:800;color:var(--soft);margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
+.fxpal b{flex-basis:100%;font-size:12px;font-weight:700;color:var(--soft);margin-top:4px;text-transform:uppercase;letter-spacing:.04em}
 .fxpal button{min-width:44px;height:40px;padding:0 10px;border:2px solid var(--line);border-radius:10px;background:#fff;font-size:17px;font-weight:700;cursor:pointer}
 .fxpal button:hover{background:var(--lav);border-color:var(--lav)}
 .fxtxt{display:flex;gap:8px;margin-top:12px}.fxtxt input{flex:1}
@@ -284,10 +285,10 @@ body.edit .doc .mchip:hover{outline-color:var(--lavD);background:#f6f1ff}
 .dlg{position:fixed;inset:0;z-index:50;background:rgba(60,40,80,.35);display:grid;place-items:center;padding:16px}
 .box{background:#fff;border-radius:22px;padding:20px;width:min(460px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 60px -20px rgba(60,40,80,.5)}
 .box h3{margin:0 0 8px;font-size:22px;color:var(--lavD)}
-.box label{display:block;font-size:13px;font-weight:800;color:var(--soft);margin:10px 0 4px}
+.box label{display:block;font-size:13px;font-weight:700;color:var(--soft);margin:10px 0 4px}
 .box input,.box select,.box textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
 .box textarea{min-height:120px}
-.symg{margin:8px 0}.symg b{display:block;font-size:12px;font-weight:800;color:var(--soft);margin-bottom:4px;letter-spacing:.03em}.symg>div{display:flex;flex-wrap:wrap;gap:4px}
+.symg{margin:8px 0}.symg b{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-bottom:4px;letter-spacing:.03em}.symg>div{display:flex;flex-wrap:wrap;gap:4px}
 .symb{width:38px;height:38px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:18px;display:grid;place-items:center;padding:0}.symb:hover{background:var(--lav);border-color:var(--lavD)}.symb.hit{background:var(--mint)}
 .icg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.icb{position:relative;height:52px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:24px;display:grid;place-items:center;color:var(--ink)}
 .icb:hover,.icb:focus-visible{background:var(--lav);border-color:var(--lavD);color:var(--lavD)}
@@ -298,25 +299,25 @@ body.edit .doc .mchip:hover{outline-color:var(--lavD);background:#f6f1ff}
 .menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;font-weight:700;font-size:15px}
 .menu button:hover{background:var(--lav)}
 .rel{position:relative}
-#lightbox{position:fixed;inset:0;z-index:70;background:rgba(40,28,52,.85);overflow:auto;-webkit-overflow-scrolling:touch;padding:50px 10px 20px}#lightbox img{display:block;width:max(100%,860px);max-width:none;height:auto;margin:0 auto;background:#fff;border-radius:10px}#lightbox button{position:fixed;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;font-weight:900}#lightbox p{position:fixed;top:14px;left:14px;margin:0;color:#fff;font-size:13px;font-weight:700}
+#lightbox{position:fixed;inset:0;z-index:70;background:rgba(40,28,52,.85);overflow:auto;-webkit-overflow-scrolling:touch;padding:50px 10px 20px}#lightbox img{display:block;width:max(100%,860px);max-width:none;height:auto;margin:0 auto;background:#fff;border-radius:10px}#lightbox button{position:fixed;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;font-weight:700}#lightbox p{position:fixed;top:14px;left:14px;margin:0;color:#fff;font-size:13px;font-weight:700}
 .doc figure.fig img{cursor:zoom-in}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;z-index:60;max-width:90vw}
 @media print{.appnav,.lbar,.toc,.tbar,#toast{display:none!important}.layout{display:block}.paper{border:0;box-shadow:none;padding:0}body{background:#fff}.doc details.q>div{display:block}}
 .doc td.csel,.doc th.csel{background-image:linear-gradient(rgba(122,88,214,.2),rgba(122,88,214,.2));box-shadow:inset 0 0 0 1.5px #7A58D6}
 .doc .csel::selection,.doc .csel *::selection{background:transparent}
 .doc table:not([style*="fixed"]) td,.doc table:not([style*="fixed"]) th{min-width:56px}
-#pmenu{position:absolute;z-index:40;display:none;flex-wrap:wrap;gap:4px;align-items:center;max-width:min(560px,calc(100vw - 20px));background:#fff;border:1.5px solid #E9E2F7;border-radius:12px;padding:6px;box-shadow:0 6px 20px rgba(74,56,86,.18);font-family:Nunito,system-ui,sans-serif}
+#pmenu{position:absolute;z-index:40;display:none;flex-wrap:wrap;gap:4px;align-items:center;max-width:min(560px,calc(100vw - 20px));background:#fff;border:1.5px solid #E9E2F7;border-radius:12px;padding:6px;box-shadow:0 6px 20px rgba(74,56,86,.18);font-family:"Segoe UI","Noto Sans",system-ui,sans-serif}
 #pmenu.on{display:flex}
 #pmenu b{font-size:12px;color:var(--soft);padding:0 4px}
-#pmenu button{border:1.5px solid #E9E2F7;background:#FBF9FE;border-radius:99px;padding:5px 10px;font:700 13px Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
+#pmenu button{border:1.5px solid #E9E2F7;background:#FBF9FE;border-radius:99px;padding:5px 10px;font:700 13px "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap}
 #pmenu button:hover{background:#F2ECFC}
 #pmenu button.on{background:#7A58D6;border-color:#7A58D6;color:#fff}
 #pmenu .x{border:0;background:none;color:var(--soft);padding:5px 6px}
 #tbui{position:absolute;left:0;top:0;width:0;height:0;z-index:15;pointer-events:none}
-#tbui>*{position:absolute;pointer-events:auto;border:0;padding:0;margin:0;cursor:pointer;font-family:Nunito,system-ui,sans-serif}
+#tbui>*{position:absolute;pointer-events:auto;border:0;padding:0;margin:0;cursor:pointer;font-family:"Segoe UI","Noto Sans",system-ui,sans-serif}
 #tbui .g{background:#E9E2F7;border-radius:4px}#tbui .g:hover,#tbui .g.on{background:#7A58D6}
-#tbui .pl{width:20px;height:20px;border-radius:50%;background:#7A58D6;color:#fff;font-weight:800;font-size:16px;line-height:20px;text-align:center;box-shadow:0 2px 6px rgba(74,56,86,.3);display:none}
-#tbui .eb{background:#F6F2FD;color:#7A58D6;border:1.5px dashed #CDBFEF;border-radius:6px;font-weight:800;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center}
+#tbui .pl{width:20px;height:20px;border-radius:50%;background:#7A58D6;color:#fff;font-weight:700;font-size:16px;line-height:20px;text-align:center;box-shadow:0 2px 6px rgba(74,56,86,.3);display:none}
+#tbui .eb{background:#F6F2FD;color:#7A58D6;border:1.5px dashed #CDBFEF;border-radius:6px;font-weight:700;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center}
 #tbui .eb:hover{background:#EDE6FB;border-style:solid}
 
 /* ---------- Ghi chú (comment) cho chữ ---------- */
@@ -324,17 +325,17 @@ body.edit .doc .mchip:hover{outline-color:var(--lavD);background:#f6f1ff}
 .doc span.cm{cursor:help}
 body.edit .doc span.cm{cursor:text}
 .cmpop{position:absolute;z-index:45;width:max-content;min-width:180px;max-width:min(460px,calc(100vw - 16px));max-height:min(60vh,520px);overflow:auto;background:#fff;border:2px solid #F1DCEA;border-radius:14px;padding:8px 14px 10px;box-shadow:0 16px 36px -14px rgba(60,40,80,.45);font-size:15px;line-height:1.55;color:var(--ink)}
-.cmpop .cmh{font:800 12px/1.4 Nunito,system-ui,sans-serif;color:var(--brand);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.cmpop .cmh{font:700 12px/1.4 "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--brand);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
 .cmpop .doc{min-height:0!important;box-shadow:none!important;border-radius:0!important}
 .cmpop .doc>:first-child{margin-top:0}.cmpop .doc>:last-child{margin-bottom:0}
 .cmpop .doc table{font-size:13px}
 .cmpop .cmact{display:flex;gap:6px;justify-content:flex-end;margin-top:8px;padding-top:8px;border-top:1.5px dashed var(--line)}
-.cmpop .cmact button{border:1.5px solid var(--line);background:#fff;border-radius:9px;height:30px;padding:0 12px;font:800 13px Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.cmpop .cmact button{border:1.5px solid var(--line);background:#fff;border-radius:9px;height:30px;padding:0 12px;font:700 13px "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .cmpop .cmact button:hover{background:var(--lav)}.cmpop .cmact button.pri{background:var(--lavD);border-color:var(--lavD);color:#fff}
 .cmpop .cmact button.del{color:#C0392B}
 #cmBar{display:none}
 body.cmedit #cmBar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:#FFF8E1;border:2px solid #F6D78A;border-radius:14px;padding:10px 14px;margin-bottom:14px}
-#cmBar .cmt{font-weight:800;color:#A87900;flex:1 1 260px}#cmBar .cmt b{color:var(--ink)}
+#cmBar .cmt{font-weight:700;color:#A87900;flex:1 1 260px}#cmBar .cmt b{color:var(--ink)}
 #cmBar small{flex-basis:100%;color:var(--soft);font-size:13px;order:3}
 #cmBar .cmb{display:flex;gap:6px;flex-wrap:wrap}#cmBar .btn{min-height:36px;padding:0 12px;font-size:14px}
 body.cmedit #ttl,body.cmedit #meta,body.cmedit #updBar{display:none!important}
@@ -348,18 +349,18 @@ body.cmedit .doc{box-shadow:0 0 0 3px #F6D78A;min-height:220px}
 body.edit .doc a[href]{cursor:text}
 #lnkPop{position:absolute;z-index:46;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:min(420px,calc(100vw - 16px));background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 8px;box-shadow:0 12px 28px -14px rgba(60,40,80,.45);font-size:13px}
 #lnkPop .u{color:var(--skyD);font-weight:700;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#lnkPop button{border:1.5px solid var(--line);background:#fff;border-radius:8px;height:30px;padding:0 10px;font:800 12px Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+#lnkPop button{border:1.5px solid var(--line);background:#fff;border-radius:8px;height:30px;padding:0 10px;font:700 12px "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--ink);cursor:pointer}
 #lnkPop button:hover{background:var(--lav)}#lnkPop button.del{color:#C0392B}
 /* ---------- Chỉnh kích thước hình ---------- */
-#imgBar{position:absolute;z-index:46;display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:#fff;border:2px solid var(--line);border-radius:12px;padding:5px 8px;box-shadow:0 12px 28px -14px rgba(60,40,80,.45);font:700 12px Nunito,system-ui,sans-serif;color:var(--ink)}
-#imgBar button{border:1.5px solid var(--line);background:#fff;border-radius:8px;height:30px;min-width:40px;padding:0 8px;font:800 12px Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+#imgBar{position:absolute;z-index:46;display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:#fff;border:2px solid var(--line);border-radius:12px;padding:5px 8px;box-shadow:0 12px 28px -14px rgba(60,40,80,.45);font:700 12px "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--ink)}
+#imgBar button{border:1.5px solid var(--line);background:#fff;border-radius:8px;height:30px;min-width:40px;padding:0 8px;font:700 12px "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--ink);cursor:pointer}
 #imgBar button:hover,#imgBar button.on{background:var(--lav);border-color:var(--lavD)}
 #imgBar input[type=range]{width:110px;accent-color:#7A58D6}
 #imgBar .v{min-width:38px;text-align:right;color:var(--lavD)}
 /* ---------- Khung công thức: kéo mũi tên ↔ để đổi bề ngang ---------- */
 .doc .fx[style*="width"]{margin-left:auto;margin-right:auto;max-width:100%}
 body.edit .doc .fx{position:relative}
-body.edit .doc .fx::after{content:"↔";position:absolute;right:3px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid #9DBEEA;color:#3B7DD6;font:900 13px/19px Nunito,system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(59,125,214,.25);pointer-events:none;opacity:.75}
+body.edit .doc .fx::after{content:"↔";position:absolute;right:3px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid #9DBEEA;color:#3B7DD6;font:700 13px/19px "Segoe UI","Noto Sans",system-ui,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(59,125,214,.25);pointer-events:none;opacity:.75}
 body.edit .doc .fx:hover::after{opacity:1}
 /* ---------- Tìm và thay thế ---------- */
 #frp{position:fixed;top:76px;right:62px;z-index:35;width:min(390px,calc(100vw - 20px));background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 18px 40px -18px rgba(60,40,80,.5);font-size:14px}
@@ -367,7 +368,7 @@ body.edit .doc .fx:hover::after{opacity:1}
 #frp .frr{display:flex;gap:6px;align-items:center;margin:6px 0}
 #frp input[type=text]{flex:1;min-width:0;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;color:var(--ink);background:#fff}
 #frp input[type=text]:focus{border-color:var(--lavD);outline:none}
-#frp button{border:1.5px solid var(--line);background:#fff;border-radius:9px;height:34px;min-width:34px;padding:0 10px;font:800 13px Nunito,system-ui,sans-serif;cursor:pointer;color:var(--ink);white-space:nowrap}
+#frp button{border:1.5px solid var(--line);background:#fff;border-radius:9px;height:34px;min-width:34px;padding:0 10px;font:700 13px "Segoe UI","Noto Sans",system-ui,sans-serif;cursor:pointer;color:var(--ink);white-space:nowrap}
 #frp button:hover{background:var(--lav)}#frp #frX{border:0;min-width:30px;color:var(--soft)}
 #frp .frc{min-width:52px;text-align:center;color:var(--soft);font-weight:700;font-size:12px;white-space:nowrap}
 #frp .fro{display:flex;gap:14px;flex-wrap:wrap;color:var(--soft);font-weight:700;font-size:13px;margin-top:4px}#frp .fro label{display:flex;gap:5px;align-items:center;cursor:pointer}
@@ -375,7 +376,7 @@ body.edit .doc .fx:hover::after{opacity:1}
 ::highlight(kvf){background-color:#FFF1A8}
 ::highlight(kvfc){background-color:#FFB86B}
 /* ---------- Hộp nhập cỡ chữ ---------- */
-.fsrow{display:flex;gap:8px;align-items:center;margin-top:12px}.fsrow input{flex:1;text-align:center;font-size:22px!important;font-weight:800}.fsrow .btn{width:48px;padding:0;justify-content:center;font-size:22px}
+.fsrow{display:flex;gap:8px;align-items:center;margin-top:12px}.fsrow input{flex:1;text-align:center;font-size:22px!important;font-weight:700}.fsrow .btn{width:48px;padding:0;justify-content:center;font-size:22px}
 .fsq{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.fsq .btn{min-height:34px;padding:0 12px;font-size:14px}
 .fsprev{margin-top:12px;border:2px dashed var(--line);border-radius:12px;padding:6px 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.4;max-height:120px}
 /* ---------- Hình khối (shape) kiểu Word ---------- */
@@ -391,17 +392,17 @@ body.edit .doc .shp>.sht[contenteditable=true]{user-select:text;-webkit-user-sel
 #shpUI i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;border:2px solid #7A58D6;border-radius:50%;pointer-events:auto;touch-action:none}
 #shpUI i::before{content:"";position:absolute;inset:-9px}
 #shpUI i[data-h=rot]{background:#7A58D6;cursor:grab}#shpUI i[data-h=rot]::after{content:"";position:absolute;left:3px;top:10px;height:14px;border-left:1.5px dashed #7A58D6}
-#shpBar{position:absolute;z-index:46;background:#fff;border:2px solid var(--line);border-radius:12px;padding:5px 7px;box-shadow:0 12px 28px -14px rgba(60,40,80,.45);font:700 12px Nunito,system-ui,sans-serif;color:var(--ink);max-width:calc(100vw - 16px)}
+#shpBar{position:absolute;z-index:46;background:#fff;border:2px solid var(--line);border-radius:12px;padding:5px 7px;box-shadow:0 12px 28px -14px rgba(60,40,80,.45);font:700 12px "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--ink);max-width:calc(100vw - 16px)}
 #shpBar .r{display:flex;gap:4px;align-items:center;flex-wrap:wrap}#shpBar .pan{border-top:1.5px solid var(--line);margin-top:6px;padding-top:6px}
-#shpBar button{border:1.5px solid var(--line);background:#fff;border-radius:8px;height:32px;min-width:34px;padding:0 8px;font:800 12px Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+#shpBar button{border:1.5px solid var(--line);background:#fff;border-radius:8px;height:32px;min-width:34px;padding:0 8px;font:700 12px "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--ink);cursor:pointer}
 #shpBar button:hover,#shpBar button.on{background:var(--lav);border-color:var(--lavD)}#shpBar button.del{color:#C0392B}
 #shpBar .wr{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#shpBar .wr button{height:auto;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px}
 #shpBar input[type=range]{width:120px;accent-color:#7A58D6}
 .shpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;max-height:56vh;overflow:auto}
-.shpg button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 12px Nunito,system-ui,sans-serif;color:var(--ink);cursor:pointer}.shpg button:hover{background:var(--lav);border-color:var(--lavD)}
+.shpg button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 12px "Segoe UI","Noto Sans",system-ui,sans-serif;color:var(--ink);cursor:pointer}.shpg button:hover{background:var(--lav);border-color:var(--lavD)}
 @media print{#shpUI,#shpBar{display:none!important}}
 /* ---------- Giao diện "Giáo trình số" (acad): chỉ bật khi bài có class acad ở tiêu đề mục ---------- */
-body.acad{--sans:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
+body.acad{--sans:"Segoe UI","Noto Sans",system-ui,sans-serif;--serif:"Segoe UI","Noto Sans",system-ui,sans-serif}
 body.acad .lbar{background:var(--bg);gap:8px}
 body.acad .lbar .btn,body.acad .lbar .iconbtn{border-radius:6px;font-weight:700}
 body.acad .lbar .sp{font:600 14px/1.3 var(--sans);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
@@ -520,7 +521,7 @@ body.acad .doc .step>.res:first-of-type{margin-top:0!important}
 body.acad .doc .gv::before{margin-bottom:8px}
 /* ---------- Giao diện "Ghi chép Cornell" (corn): chỉ bật khi bài có class corn ở tiêu đề mục ---------- */
 
-body.corn{--sans:Nunito,system-ui,sans-serif;--serif:"Baloo 2",Nunito,system-ui,sans-serif}
+body.corn{--sans:"Segoe UI","Noto Sans",system-ui,sans-serif;--serif:"Segoe UI","Noto Sans",system-ui,sans-serif}
 body.corn .lbar{background:var(--bg);gap:8px}
 body.corn .lbar .btn,body.corn .lbar .iconbtn{border-radius:6px;font-weight:700}
 body.corn .lbar .sp{font:600 14px/1.3 var(--sans);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
@@ -660,7 +661,7 @@ body.corn .doc .tdo{color:var(--soft)!important;margin:10px 0 0;font-size:15px}
 body.corn .doc ul.tdl{margin:4px 0 8px;padding-left:26px;font-size:15px}
 body.corn .doc ul.tdl li{margin:3px 0;text-align:left}
 body.corn .doc ul.tdl mjx-container{font-size:112%!important}
-body.corn .doc mjx-container[jax="CHTML"] mjx-utext{width:auto!important;font-family:Nunito,sans-serif!important;font-weight:600;font-size:86%!important}
+body.corn .doc mjx-container[jax="CHTML"] mjx-utext{width:auto!important;font-family:"Segoe UI","Noto Sans",system-ui,sans-serif!important;font-weight:600;font-size:86%!important}
 body.corn .doc p.tip,body.corn .doc .event{background:#fff;border-radius:10px;padding:12px 18px;margin:30px 12px}
 body.corn .doc p.tip{border:1.5px solid #F0DC94;box-shadow:0 0 0 12px #FFF9E0}
 body.corn .doc .event{border:1.5px solid #FAD3BB;box-shadow:0 0 0 12px #FFF3EA}
@@ -938,7 +939,7 @@ body.ghi .doc .fx mjx-mtext mjx-utext{font-weight:600!important}
       </div></div>
   </div>
   <div class="tbar" id="tbar" hidden>
-<div class="grp"><button data-c="h2" title="Tiêu đề lớn" aria-label="Tiêu đề lớn"><b style="font-size:17px">T</b></button><button data-c="h3" title="Tiêu đề nhỏ" aria-label="Tiêu đề nhỏ"><b style="font-size:13px">T</b></button><button data-c="p" title="Đoạn thường" aria-label="Đoạn thường">¶</button></div><span class="sep"></span><div class="grp"><button data-c="bold" title="In đậm" aria-label="In đậm"><b>B</b></button><button data-c="italic" title="In nghiêng" aria-label="In nghiêng"><i>I</i></button><button data-c="sup" title="Chỉ số trên (Ctrl + Shift + =): bôi đen chữ rồi bấm, hoặc bấm rồi gõ; bấm lại để về chữ thường" aria-label="Chỉ số trên"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><text x="1" y="14" font-family="Nunito,system-ui,sans-serif" font-size="15" font-weight="800" fill="currentColor">x</text><text x="11.5" y="7" font-family="Nunito,system-ui,sans-serif" font-size="9" font-weight="800" fill="#E0588C">2</text></svg></button><button data-c="sub" title="Chỉ số dưới (Ctrl + =): bôi đen chữ rồi bấm, hoặc bấm rồi gõ; bấm lại để về chữ thường" aria-label="Chỉ số dưới"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><text x="1" y="14" font-family="Nunito,system-ui,sans-serif" font-size="15" font-weight="800" fill="currentColor">x</text><text x="11.5" y="17" font-family="Nunito,system-ui,sans-serif" font-size="9" font-weight="800" fill="#E0588C">2</text></svg></button><button data-c="fs" title="Cỡ chữ: bôi đen chữ rồi nhập số cỡ chữ" aria-label="Cỡ chữ"><i class="ti ti-text-size" aria-hidden="true"></i></button><button data-c="hl" title="Tô nền vàng" aria-label="Tô nền vàng"><span style="background:#FFF1A8;padding:0 3px;border-radius:3px">A</span></button><button data-c="cm" title="Ghi chú: bôi đen chữ rồi bấm để viết ghi chú (đặt con trỏ vào chữ đã có ghi chú để sửa)" aria-label="Ghi chú"><i class="ti ti-message-plus" aria-hidden="true"></i></button></div><span class="sep"></span><div class="grp sws"><button class="sw" data-color="#C0392B" style="background:#C0392B" title="Chữ đỏ" aria-label="Chữ đỏ"></button><button class="sw" data-color="#CC6830" style="background:#CC6830" title="Chữ cam" aria-label="Chữ cam"></button><button class="sw" data-color="#A87900" style="background:#A87900" title="Chữ vàng đậm" aria-label="Chữ vàng đậm"></button><button class="sw" data-color="#2A9A6E" style="background:#2A9A6E" title="Chữ xanh lá" aria-label="Chữ xanh lá"></button><button class="sw" data-color="#3B7DD6" style="background:#3B7DD6" title="Chữ xanh dương" aria-label="Chữ xanh dương"></button><button class="sw" data-color="#7A58D6" style="background:#7A58D6" title="Chữ tím" aria-label="Chữ tím"></button><button class="sw" data-color="#4A3856" style="background:#4A3856" title="Chữ màu thường" aria-label="Chữ màu thường"></button><button data-c="color" title="Thêm màu: bảng màu, nhập mã màu (màu chữ hoặc tô nền chữ)" aria-label="Thêm màu">🎨</button><button data-c="clear" title="Bỏ định dạng chữ" aria-label="Bỏ định dạng chữ">⌀</button></div><span class="sep"></span><div class="grp"><button data-c="ul" title="Danh sách chấm" aria-label="Danh sách chấm">•≡</button><button data-c="ol" title="Danh sách số" aria-label="Danh sách số">1≡</button><button data-c="olnum" title="Đổi số thứ tự của mục (hoặc bấm thẳng vào con số ở đầu mục)" aria-label="Đổi số thứ tự"><b style="font-size:13px">#</b></button><button data-c="indent" title="Thụt vào (phím Tab) – trong danh sách sẽ thành cấp con" aria-label="Thụt vào">⇥</button><button data-c="outdent" title="Thụt ra (Shift + Tab)" aria-label="Thụt ra">⇤</button></div><span class="sep"></span><div class="grp"><button data-c="al-l" title="Căn trái (chữ, ô bảng đang chọn hoặc hình đang chọn)" aria-label="Căn trái"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="15" y2="1"/><line x1="1" y1="5" x2="10" y2="5"/><line x1="1" y1="9" x2="15" y2="9"/><line x1="1" y1="13" x2="10" y2="13"/></svg></button><button data-c="al-c" title="Căn giữa (chữ, ô bảng đang chọn hoặc hình đang chọn)" aria-label="Căn giữa"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="15" y2="1"/><line x1="4" y1="5" x2="12" y2="5"/><line x1="1" y1="9" x2="15" y2="9"/><line x1="4" y1="13" x2="12" y2="13"/></svg></button><button data-c="al-r" title="Căn phải (chữ, ô bảng đang chọn hoặc hình đang chọn)" aria-label="Căn phải"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="15" y2="1"/><line x1="6" y1="5" x2="15" y2="5"/><line x1="1" y1="9" x2="15" y2="9"/><line x1="6" y1="13" x2="15" y2="13"/></svg></button><button data-c="al-j" title="Căn đều hai bên" aria-label="Căn đều hai bên"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="15" y2="1"/><line x1="1" y1="5" x2="15" y2="5"/><line x1="1" y1="9" x2="15" y2="9"/><line x1="1" y1="13" x2="15" y2="13"/></svg></button></div><span class="sep"></span><div class="grp"><button data-c="va-t" title="Chữ nằm trên cùng ô bảng (đặt con trỏ trong ô, hoặc kéo chọn nhiều ô)" aria-label="Căn trên trong ô"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="14" height="14" rx="2"/><line x1="4.5" y1="4.5" x2="11.5" y2="4.5" stroke-width="2.2" stroke-linecap="round"/></svg></button><button data-c="va-m" title="Chữ nằm giữa ô bảng theo chiều dọc" aria-label="Căn giữa theo chiều dọc trong ô"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="14" height="14" rx="2"/><line x1="4.5" y1="8" x2="11.5" y2="8" stroke-width="2.2" stroke-linecap="round"/></svg></button><button data-c="va-b" title="Chữ nằm dưới cùng ô bảng" aria-label="Căn dưới trong ô"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="14" height="14" rx="2"/><line x1="4.5" y1="11.5" x2="11.5" y2="11.5" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><span class="sep"></span><div class="grp"><button data-c="def" title="Ô định nghĩa (bấm lại để bỏ ô)" aria-label="Ô định nghĩa (bấm lại để bỏ ô)"><i class="dot" style="background:#7A58D6"></i></button><button data-c="ex" title="Ô ví dụ (bấm lại để bỏ ô)" aria-label="Ô ví dụ (bấm lại để bỏ ô)"><i class="dot" style="background:#2A9A6E"></i></button><button data-c="event" title="Ô sự kiện (bấm lại để bỏ ô)" aria-label="Ô sự kiện (bấm lại để bỏ ô)"><i class="dot" style="background:#CC6830"></i></button><button data-c="note" title="Ô ghi nhớ: kéo mép phải hoặc mép dưới để đổi kích thước (bấm lại để bỏ ô)" aria-label="Ô ghi nhớ"><i class="dot" style="background:#fff;border:2.5px solid #C0392B;border-radius:4px;opacity:1"></i></button><button data-c="fx" title="Công thức: gõ trực quan như MathType (bấm vào công thức có sẵn để sửa)" aria-label="Công thức">∑</button><button data-c="fxj" title="Gộp các khung công thức liền nhau thành 1 khung, hoặc tách ra lại (đặt con trỏ vào khung công thức)" aria-label="Gộp hoặc tách khung công thức"><i class="ti ti-arrow-merge-both" aria-hidden="true"></i></button><button data-c="sym" title="Ký hiệu: chữ Hy Lạp, mũi tên, ≥ ≤ ≠ …" aria-label="Ký hiệu">Ω</button><button data-c="q" title="Câu hỏi ôn tập" aria-label="Câu hỏi ôn tập">?</button><button data-c="table" title="Bảng (đặt con trỏ trong bảng để thêm, xoá dòng, cột hoặc xoá cả bảng)" aria-label="Bảng (đặt con trỏ trong bảng để thêm, xoá dòng, cột hoặc xoá cả bảng)">▦</button><button data-c="tfmt" title="Định dạng bảng: màu nền ô, kiểu viền, màu viền (đặt con trỏ trong bảng)" aria-label="Định dạng bảng"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="16" height="14" rx="2"/><rect x="1.8" y="1.8" width="7.2" height="5.2" fill="#FFD36E" stroke="none"/><line x1="1" y1="7" x2="17" y2="7"/><line x1="9" y1="1" x2="9" y2="15"/><line x1="1" y1="11" x2="17" y2="11"/></svg></button><button data-c="img" title="Chèn ảnh (bấm vào ảnh để chỉnh kích thước)" aria-label="Chèn ảnh">🖼</button><button data-c="shape" title="Chèn hình khối: hộp chữ, mũi tên, khung… kéo tới đâu cũng được như trong Word" aria-label="Chèn hình khối"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1.2" y="6.5" width="10" height="10" rx="1.5"/><circle cx="13.2" cy="6.2" r="5" fill="#E9DEFF"/></svg></button><button data-c="cols" title="Chia cột: đặt nhiều hình, bảng hoặc đoạn chữ cạnh nhau trên cùng một hàng (đặt con trỏ trong cột rồi bấm để thêm, bớt cột hoặc bỏ chia cột)" aria-label="Chia cột"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="6.5" height="14" rx="1.5"/><rect x="10.5" y="1" width="6.5" height="14" rx="1.5"/></svg></button><button data-c="link" title="Chèn liên kết (Ctrl + K): bôi đen chữ rồi bấm, hoặc đặt con trỏ vào liên kết có sẵn để sửa" aria-label="Chèn liên kết"><i class="ti ti-link" aria-hidden="true"></i></button><button data-c="unbox" title="Bỏ ô, giữ lại chữ" aria-label="Bỏ ô, giữ lại chữ">⬚</button></div><span class="sep"></span><div class="grp"><button data-c="fr" title="Tìm và thay thế (Ctrl + H)" aria-label="Tìm và thay thế"><i class="ti ti-replace" aria-hidden="true"></i></button><button data-c="undo" title="Hoàn tác" aria-label="Hoàn tác">↶</button><button data-c="redo" title="Làm lại" aria-label="Làm lại">↷</button><button data-c="done" title="Xong, lưu bài" aria-label="Xong, lưu bài" class="done">✓</button></div>
+<div class="grp"><button data-c="h2" title="Tiêu đề lớn" aria-label="Tiêu đề lớn"><b style="font-size:17px">T</b></button><button data-c="h3" title="Tiêu đề nhỏ" aria-label="Tiêu đề nhỏ"><b style="font-size:13px">T</b></button><button data-c="p" title="Đoạn thường" aria-label="Đoạn thường">¶</button></div><span class="sep"></span><div class="grp"><button data-c="bold" title="In đậm" aria-label="In đậm"><b>B</b></button><button data-c="italic" title="In nghiêng" aria-label="In nghiêng"><i>I</i></button><button data-c="sup" title="Chỉ số trên (Ctrl + Shift + =): bôi đen chữ rồi bấm, hoặc bấm rồi gõ; bấm lại để về chữ thường" aria-label="Chỉ số trên"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><text x="1" y="14" font-family="'Segoe UI','Noto Sans',system-ui,sans-serif" font-size="15" font-weight="700" fill="currentColor">x</text><text x="11.5" y="7" font-family="'Segoe UI','Noto Sans',system-ui,sans-serif" font-size="9" font-weight="700" fill="#E0588C">2</text></svg></button><button data-c="sub" title="Chỉ số dưới (Ctrl + =): bôi đen chữ rồi bấm, hoặc bấm rồi gõ; bấm lại để về chữ thường" aria-label="Chỉ số dưới"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><text x="1" y="14" font-family="'Segoe UI','Noto Sans',system-ui,sans-serif" font-size="15" font-weight="700" fill="currentColor">x</text><text x="11.5" y="17" font-family="'Segoe UI','Noto Sans',system-ui,sans-serif" font-size="9" font-weight="700" fill="#E0588C">2</text></svg></button><button data-c="fs" title="Cỡ chữ: bôi đen chữ rồi nhập số cỡ chữ" aria-label="Cỡ chữ"><i class="ti ti-text-size" aria-hidden="true"></i></button><button data-c="hl" title="Tô nền vàng" aria-label="Tô nền vàng"><span style="background:#FFF1A8;padding:0 3px;border-radius:3px">A</span></button><button data-c="cm" title="Ghi chú: bôi đen chữ rồi bấm để viết ghi chú (đặt con trỏ vào chữ đã có ghi chú để sửa)" aria-label="Ghi chú"><i class="ti ti-message-plus" aria-hidden="true"></i></button></div><span class="sep"></span><div class="grp sws"><button class="sw" data-color="#C0392B" style="background:#C0392B" title="Chữ đỏ" aria-label="Chữ đỏ"></button><button class="sw" data-color="#CC6830" style="background:#CC6830" title="Chữ cam" aria-label="Chữ cam"></button><button class="sw" data-color="#A87900" style="background:#A87900" title="Chữ vàng đậm" aria-label="Chữ vàng đậm"></button><button class="sw" data-color="#2A9A6E" style="background:#2A9A6E" title="Chữ xanh lá" aria-label="Chữ xanh lá"></button><button class="sw" data-color="#3B7DD6" style="background:#3B7DD6" title="Chữ xanh dương" aria-label="Chữ xanh dương"></button><button class="sw" data-color="#7A58D6" style="background:#7A58D6" title="Chữ tím" aria-label="Chữ tím"></button><button class="sw" data-color="#4A3856" style="background:#4A3856" title="Chữ màu thường" aria-label="Chữ màu thường"></button><button data-c="color" title="Thêm màu: bảng màu, nhập mã màu (màu chữ hoặc tô nền chữ)" aria-label="Thêm màu">🎨</button><button data-c="clear" title="Bỏ định dạng chữ" aria-label="Bỏ định dạng chữ">⌀</button></div><span class="sep"></span><div class="grp"><button data-c="ul" title="Danh sách chấm" aria-label="Danh sách chấm">•≡</button><button data-c="ol" title="Danh sách số" aria-label="Danh sách số">1≡</button><button data-c="olnum" title="Đổi số thứ tự của mục (hoặc bấm thẳng vào con số ở đầu mục)" aria-label="Đổi số thứ tự"><b style="font-size:13px">#</b></button><button data-c="indent" title="Thụt vào (phím Tab) – trong danh sách sẽ thành cấp con" aria-label="Thụt vào">⇥</button><button data-c="outdent" title="Thụt ra (Shift + Tab)" aria-label="Thụt ra">⇤</button></div><span class="sep"></span><div class="grp"><button data-c="al-l" title="Căn trái (chữ, ô bảng đang chọn hoặc hình đang chọn)" aria-label="Căn trái"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="15" y2="1"/><line x1="1" y1="5" x2="10" y2="5"/><line x1="1" y1="9" x2="15" y2="9"/><line x1="1" y1="13" x2="10" y2="13"/></svg></button><button data-c="al-c" title="Căn giữa (chữ, ô bảng đang chọn hoặc hình đang chọn)" aria-label="Căn giữa"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="15" y2="1"/><line x1="4" y1="5" x2="12" y2="5"/><line x1="1" y1="9" x2="15" y2="9"/><line x1="4" y1="13" x2="12" y2="13"/></svg></button><button data-c="al-r" title="Căn phải (chữ, ô bảng đang chọn hoặc hình đang chọn)" aria-label="Căn phải"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="15" y2="1"/><line x1="6" y1="5" x2="15" y2="5"/><line x1="1" y1="9" x2="15" y2="9"/><line x1="6" y1="13" x2="15" y2="13"/></svg></button><button data-c="al-j" title="Căn đều hai bên" aria-label="Căn đều hai bên"><svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="1" y1="1" x2="15" y2="1"/><line x1="1" y1="5" x2="15" y2="5"/><line x1="1" y1="9" x2="15" y2="9"/><line x1="1" y1="13" x2="15" y2="13"/></svg></button></div><span class="sep"></span><div class="grp"><button data-c="va-t" title="Chữ nằm trên cùng ô bảng (đặt con trỏ trong ô, hoặc kéo chọn nhiều ô)" aria-label="Căn trên trong ô"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="14" height="14" rx="2"/><line x1="4.5" y1="4.5" x2="11.5" y2="4.5" stroke-width="2.2" stroke-linecap="round"/></svg></button><button data-c="va-m" title="Chữ nằm giữa ô bảng theo chiều dọc" aria-label="Căn giữa theo chiều dọc trong ô"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="14" height="14" rx="2"/><line x1="4.5" y1="8" x2="11.5" y2="8" stroke-width="2.2" stroke-linecap="round"/></svg></button><button data-c="va-b" title="Chữ nằm dưới cùng ô bảng" aria-label="Căn dưới trong ô"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="14" height="14" rx="2"/><line x1="4.5" y1="11.5" x2="11.5" y2="11.5" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><span class="sep"></span><div class="grp"><button data-c="def" title="Ô định nghĩa (bấm lại để bỏ ô)" aria-label="Ô định nghĩa (bấm lại để bỏ ô)"><i class="dot" style="background:#7A58D6"></i></button><button data-c="ex" title="Ô ví dụ (bấm lại để bỏ ô)" aria-label="Ô ví dụ (bấm lại để bỏ ô)"><i class="dot" style="background:#2A9A6E"></i></button><button data-c="event" title="Ô sự kiện (bấm lại để bỏ ô)" aria-label="Ô sự kiện (bấm lại để bỏ ô)"><i class="dot" style="background:#CC6830"></i></button><button data-c="note" title="Ô ghi nhớ: kéo mép phải hoặc mép dưới để đổi kích thước (bấm lại để bỏ ô)" aria-label="Ô ghi nhớ"><i class="dot" style="background:#fff;border:2.5px solid #C0392B;border-radius:4px;opacity:1"></i></button><button data-c="fx" title="Công thức: gõ trực quan như MathType (bấm vào công thức có sẵn để sửa)" aria-label="Công thức">∑</button><button data-c="fxj" title="Gộp các khung công thức liền nhau thành 1 khung, hoặc tách ra lại (đặt con trỏ vào khung công thức)" aria-label="Gộp hoặc tách khung công thức"><i class="ti ti-arrow-merge-both" aria-hidden="true"></i></button><button data-c="sym" title="Ký hiệu: chữ Hy Lạp, mũi tên, ≥ ≤ ≠ …" aria-label="Ký hiệu">Ω</button><button data-c="q" title="Câu hỏi ôn tập" aria-label="Câu hỏi ôn tập">?</button><button data-c="table" title="Bảng (đặt con trỏ trong bảng để thêm, xoá dòng, cột hoặc xoá cả bảng)" aria-label="Bảng (đặt con trỏ trong bảng để thêm, xoá dòng, cột hoặc xoá cả bảng)">▦</button><button data-c="tfmt" title="Định dạng bảng: màu nền ô, kiểu viền, màu viền (đặt con trỏ trong bảng)" aria-label="Định dạng bảng"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="16" height="14" rx="2"/><rect x="1.8" y="1.8" width="7.2" height="5.2" fill="#FFD36E" stroke="none"/><line x1="1" y1="7" x2="17" y2="7"/><line x1="9" y1="1" x2="9" y2="15"/><line x1="1" y1="11" x2="17" y2="11"/></svg></button><button data-c="img" title="Chèn ảnh (bấm vào ảnh để chỉnh kích thước)" aria-label="Chèn ảnh">🖼</button><button data-c="shape" title="Chèn hình khối: hộp chữ, mũi tên, khung… kéo tới đâu cũng được như trong Word" aria-label="Chèn hình khối"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1.2" y="6.5" width="10" height="10" rx="1.5"/><circle cx="13.2" cy="6.2" r="5" fill="#E9DEFF"/></svg></button><button data-c="cols" title="Chia cột: đặt nhiều hình, bảng hoặc đoạn chữ cạnh nhau trên cùng một hàng (đặt con trỏ trong cột rồi bấm để thêm, bớt cột hoặc bỏ chia cột)" aria-label="Chia cột"><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="6.5" height="14" rx="1.5"/><rect x="10.5" y="1" width="6.5" height="14" rx="1.5"/></svg></button><button data-c="link" title="Chèn liên kết (Ctrl + K): bôi đen chữ rồi bấm, hoặc đặt con trỏ vào liên kết có sẵn để sửa" aria-label="Chèn liên kết"><i class="ti ti-link" aria-hidden="true"></i></button><button data-c="unbox" title="Bỏ ô, giữ lại chữ" aria-label="Bỏ ô, giữ lại chữ">⬚</button></div><span class="sep"></span><div class="grp"><button data-c="fr" title="Tìm và thay thế (Ctrl + H)" aria-label="Tìm và thay thế"><i class="ti ti-replace" aria-hidden="true"></i></button><button data-c="undo" title="Hoàn tác" aria-label="Hoàn tác">↶</button><button data-c="redo" title="Làm lại" aria-label="Làm lại">↷</button><button data-c="done" title="Xong, lưu bài" aria-label="Xong, lưu bài" class="done">✓</button></div>
   </div>
   <div class="layout">
     <div class="tocpeek" aria-hidden="true"><span>MỤC LỤC</span></div><nav class="toc" id="toc" aria-label="Mục lục"></nav>
@@ -1119,7 +1120,7 @@ function renderLesson(){shPick(null);cmPopHide();imgBarHide();lnkHide();if(cmEdi
 /* Giao diện giáo trình: công thức dài hơn khung thì thu nhỏ vừa khung (tối thiểu 68%), quá nữa mới cuộn ngang */
 function fitFx(){if(editing||!/\b(acad|corn)\b/.test(document.body.className))return;$("doc").querySelectorAll('mjx-container[display="true"]').forEach(c=>{c.style.removeProperty("font-size");const w=c.clientWidth;if(!w||c.scrollWidth<=w+2)return;const k=Math.max(.68,w/c.scrollWidth*.985);c.style.setProperty("font-size",(parseFloat(getComputedStyle(c).fontSize)*k)+"px","important")})}
 let fitT=0;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(fitFx,200)});$("doc").addEventListener("toggle",e=>{if(e.target.open)fitFx()},true);
-let mjTries=0;function typeset(el){if(editing)return;if(window.MathJax&&MathJax.typesetPromise){const go=()=>{if(editing)return;MathJax.typesetPromise([el]).then(fitFx).catch(()=>{})};document.fonts&&document.fonts.load?Promise.all([document.fonts.load("600 16px Nunito"),document.fonts.load("italic 600 16px Nunito"),...(document.body.classList.contains("acad")?[document.fonts.load("400 16px 'Source Serif 4'","Giá trị quyền"),document.fonts.load("400 16px 'Source Sans 3'","Giá trị quyền")]:[])]).then(()=>document.fonts.ready).then(go,go):go()}else if(mjTries++<40)setTimeout(()=>typeset(el),250)}
+let mjTries=0;function typeset(el){if(editing)return;if(window.MathJax&&MathJax.typesetPromise){const go=()=>{if(editing)return;MathJax.typesetPromise([el]).then(fitFx).catch(()=>{})};document.fonts&&document.fonts.load?Promise.all(["400","600","700","italic 400"].map(w=>document.fonts.load(w+" 16px 'Noto Sans'","Giá trị quyền"))).then(()=>document.fonts.ready).then(go,go):go()}else if(mjTries++<40)setTimeout(()=>typeset(el),250)}
 /* Đưa công thức đã hiển thị về lại dạng $$…$$ để không bị xoá khi lưu */
 function untypeset(el){const cs=el.querySelectorAll("mjx-container");if(!cs.length)return;const map=new Map();try{for(const it of MathJax.startup.document.getMathItemsWithin(el)){const a=(it.start&&it.start.delim)||(it.display?"$$":"$"),b=(it.end&&it.end.delim)||a;map.set(it.typesetRoot,a+it.math+b)}}catch(e){}cs.forEach(c=>{const t=map.get(c);if(t!=null)c.replaceWith(document.createTextNode(t))});try{MathJax.typesetClear([el])}catch(e){}}
 $("toc").addEventListener("click",e=>{const a=e.target.closest("[data-toc]");if(!a)return;e.preventDefault();const h=$(a.dataset.toc);if(h)h.scrollIntoView({behavior:"smooth",block:"start"});$("toc").classList.remove("open")});
@@ -1448,6 +1449,16 @@ async function inlineRepoImgs(){if(inlBusy)return;inlBusy=true;const a=acct;try{
     for(const pth of paths){try{const im=new Image();await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=pth});const u=shrinkImg(im);if(u)map[pth]=u}catch(e){}}
     if(acct!==a||!Object.keys(map).length)continue;if(editing&&id===cur)continue;
     lessons[id].html=lessons[id].html.replace(/src="(vault\/img\/[^"]+)"/g,(m,pth)=>map[pth]?'src="'+map[pth]+'"':m);queueSave(id);if(cur===id&&!editing)renderLesson()}}finally{inlBusy=false}}
+/* Ảnh minh họa đã chép vào bài trước khi đổi sang font Segoe UI: nhận ra bằng chú thích (alt) và tỷ lệ khung, thay bằng ảnh mới đúng một lần cho mỗi bài (l.ff) */
+async function refontImgs(){let M=null;const a=acct;for(const id of Object.keys(lessons)){const l=lessons[id];if(!l||l.ff||!/<img/.test(l.html||""))continue;if(editing&&id===cur)continue;
+    if(/src="kimg:/.test(l.html))continue;
+    if(!M){try{const r=await fetch("vault/img/alt.json?t="+Date.now());if(!r.ok)return;M=await r.json()}catch(e){return}}
+    const src=l.html,bx=document.createElement("template");bx.innerHTML=src;let n=0,bad=false;
+    const ld=u=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=u});
+    for(const im of bx.content.querySelectorAll('img[src^="data:image/"]')){const f=M[(im.getAttribute("alt")||"").replace(/\s+/g," ").trim()];if(!f)continue;
+      try{const o=await ld(im.getAttribute("src")),w=await ld("vault/img/"+f+"?f=2");if(Math.abs(o.width/o.height-w.width/w.height)>.02*w.width/w.height)continue;const u=shrinkImg(w);if(u){im.setAttribute("src",u);n++}}catch(e){bad=true}}
+    if(acct!==a)return;if(bad||lessons[id]!==l||l.html!==src||(editing&&id===cur))continue;
+    l.ff=1;if(n){l.html=bx.innerHTML;queueSave(id);if(cur===id)renderLesson()}else lsSave()}}
 function addImage(f,at){const img=new Image();img.onload=()=>{const draw=m=>{const k=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality="high";g.drawImage(img,0,0,c.width,c.height);return c};
     const lim=600000;let c=draw(1800),url=c.toDataURL("image/png");if(url.length>lim)url=c.toDataURL("image/jpeg",.92);if(url.length>lim){c=draw(1400);url=c.toDataURL("image/jpeg",.88)}if(url.length>lim){c=draw(1000);url=c.toDataURL("image/jpeg",.82)}
     URL.revokeObjectURL(img.src);if(url.length>lim){toast("Ảnh quá lớn, thử ảnh nhỏ hơn");return}
@@ -1888,12 +1899,12 @@ async function startSync(){let first=true;
       if(ch.type==="removed"){gone.add(id);goneSave();if(lessons[id]){delete lessons[id];changed=true}}
       else{let l=null;try{l=JSON.parse(d.data)}catch(e){}if(valid(l)&&(!lessons[id]||(l.updated||0)>=(lessons[id].updated||0)||(l.edited&&!lessons[id].edited))){if(!(editing&&id===cur)){const u=unpackImg(l);lessons[id]=u.l;changed=true;if(u.miss.length&&col)fetchImgs(u.miss).then(n=>{if(!n||lessons[id]!==u.l)return;lessons[id]=unpackImg(u.l).l;lsSave();if(cur===id&&!editing)renderLesson()})}}}}
     if(first&&!s.metadata.fromCache){const RU={};s.docs.forEach(d=>{const x=d.data();remote.add(x.lid);RU[x.lid]=x.updated||0});for(const id of Object.keys(lessons))if(!remote.has(id)){if(gone.has(id)){delete lessons[id];changed=true}else queueSave(id)}else if((lessons[id].updated||0)>RU[id])queueSave(id);first=false;
-      migrateFromMindmap().then(()=>inlineRepoImgs());setStatus("Đã đồng bộ")}
+      migrateFromMindmap().then(()=>inlineRepoImgs()).then(()=>refontImgs());setStatus("Đã đồng bộ")}
     lsSave();if(changed){if(cur&&!editing&&lessons[cur])renderLesson();else if(cur&&!lessons[cur])location.hash="";else if(!cur)renderLib()}},
   err=>setStatus("Chưa đồng bộ được"+(err&&err.code?" ("+err.code+")":"")+" · vẫn lưu trên máy này"))}
 
 (async()=>{
-if(!FBA){await loadAcct("guest");route();setStatus("Đang lưu trên máy này");inlineRepoImgs();updSync();return}
+if(!FBA){await loadAcct("guest");route();setStatus("Đang lưu trên máy này");inlineRepoImgs().then(refontImgs);updSync();return}
 let gen=0;
 FBA.auth.onAuthStateChanged(async u=>{const g=++gen;user=u;updSync();if(unsub){unsub();unsub=null}col=null;if(editing)finishEdit();
   await loadAcct(u?u.uid:"guest");if(g!==gen)return;
