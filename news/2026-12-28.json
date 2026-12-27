@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-28",
+ "title": "China's factory profit growth runs out of steam",
+ "src": {
+  "name": "Reuters (via WHBL)",
+  "url": "https://whbl.com/2026/12/26/chinas-industrial-profits-rise-14-8-in-january-november/"
+ },
+ "en": [
+  "Profit growth at China's industrial firms ran out of steam in November, slowing to 4.9% from a year earlier and hitting its weakest pace in three months as demand remained sluggish, official data showed on Sunday.",
+  "For the first 11 months of the year, profits climbed 14.8%, down a notch from the 16% gain clocked in the January-October period.",
+  "Electronics did much of the heavy lifting, with the sector's earnings roughly doubling, while profits in high-tech manufacturing surged 51.3%.",
+  "Utilities, by contrast, bore the brunt of the slowdown, as profits at electricity, heat, gas and water suppliers slumped 17.6%, underscoring how lopsided the gains have been."
+ ],
+ "vi": [
+  "Đà tăng lợi nhuận của các doanh nghiệp công nghiệp Trung Quốc đã hụt hơi trong tháng 11, chậm lại còn 4,9% so với cùng kỳ năm trước và là mức tăng yếu nhất trong ba tháng khi nhu cầu vẫn ì ạch, theo số liệu chính thức công bố hôm Chủ nhật.",
+  "Tính chung 11 tháng đầu năm, lợi nhuận tăng 14,8%, nhích xuống một chút so với mức tăng 16% ghi nhận trong giai đoạn tháng 1 đến tháng 10.",
+  "Ngành điện tử gánh phần lớn mức tăng, với lợi nhuận của ngành này tăng gần gấp đôi, trong khi lợi nhuận ngành sản xuất công nghệ cao tăng vọt 51,3%.",
+  "Ngược lại, các doanh nghiệp tiện ích chịu ảnh hưởng nặng nề nhất, khi lợi nhuận của các nhà cung cấp điện, nhiệt, khí đốt và nước giảm mạnh 17,6%, cho thấy rõ mức tăng trưởng đang lệch hẳn về một phía."
+ ],
+ "k": [
+  [
+   "Profit growth",
+   "ran out of steam",
+   "from a year earlier",
+   "its weakest pace in three months",
+   "sluggish",
+   "official data showed"
+  ],
+  [
+   "climbed",
+   "down a notch",
+   "clocked"
+  ],
+  [
+   "did much of the heavy lifting",
+   "roughly doubling",
+   "surged"
+  ],
+  [
+   "by contrast",
+   "bore the brunt of",
+   "slumped",
+   "underscoring",
+   "lopsided"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "run out of steam",
+   "k": "Thành ngữ",
+   "vi": "hụt hơi, mất đà",
+   "note": "Dùng cho tăng trưởng, đà tăng giá, một xu hướng đang yếu dần sau một thời gian mạnh. Chia động từ: ran/runs/running out of steam.",
+   "ex": "The stock market rally ran out of steam after the central bank signalled no more rate cuts.",
+   "exVi": "Đợt tăng của thị trường chứng khoán đã hụt hơi sau khi ngân hàng trung ương phát tín hiệu không cắt giảm lãi suất thêm."
+  },
+  {
+   "t": "from a year earlier",
+   "k": "Cụm từ",
+   "vi": "so với cùng kỳ năm trước",
+   "note": "Cách nói chuẩn của báo kinh tế thay cho 'year on year'; đặt ngay sau con số tăng/giảm.",
+   "ex": "Exports rose 12% from a year earlier, helped by strong electronics shipments.",
+   "exVi": "Xuất khẩu tăng 12% so với cùng kỳ năm trước, nhờ các lô hàng điện tử tăng mạnh."
+  },
+  {
+   "t": "weakest pace in …",
+   "k": "Cụm từ",
+   "vi": "tốc độ yếu nhất trong (bao lâu)",
+   "note": "Dùng để so sánh với mốc thời gian trước: weakest/fastest pace in three months, since 2020… Đi với động từ hit, mark.",
+   "ex": "Retail sales grew at their weakest pace in two years.",
+   "exVi": "Doanh số bán lẻ tăng với tốc độ yếu nhất trong hai năm."
+  },
+  {
+   "t": "sluggish",
+   "k": "Từ",
+   "vi": "ì ạch, chậm chạp, yếu ớt",
+   "note": "Tính từ hay dùng với demand, growth, sales, economy để chỉ hoạt động kém sôi động.",
+   "ex": "Sluggish consumer spending has forced retailers to slash prices.",
+   "exVi": "Chi tiêu tiêu dùng ì ạch đã buộc các nhà bán lẻ phải giảm giá mạnh."
+  },
+  {
+   "t": "down a notch",
+   "k": "Cụm từ",
+   "vi": "giảm nhẹ một chút, hạ một bậc",
+   "note": "Diễn tả mức giảm nhỏ so với kỳ trước; tương tự 'up a notch' cho mức tăng nhỏ.",
+   "ex": "The unemployment rate edged down a notch to 3.9% in March.",
+   "exVi": "Tỷ lệ thất nghiệp nhích xuống một chút, còn 3,9% trong tháng 3."
+  },
+  {
+   "t": "clock (a gain/growth)",
+   "k": "Từ",
+   "vi": "ghi nhận, đạt được (con số)",
+   "note": "Động từ clock trong báo kinh tế nghĩa là đạt/ghi nhận một con số tăng trưởng, thường ở dạng 'clock up' hoặc bị động 'the gain clocked in…'.",
+   "ex": "The company clocked record revenue of $5 billion last quarter.",
+   "exVi": "Công ty đã ghi nhận doanh thu kỷ lục 5 tỷ USD trong quý trước."
+  },
+  {
+   "t": "do the heavy lifting",
+   "k": "Thành ngữ",
+   "vi": "gánh phần việc chính, đóng góp chủ lực",
+   "note": "Chỉ bộ phận/ngành đóng góp nhiều nhất vào kết quả chung. Có thể thêm 'much of/most of the heavy lifting'.",
+   "ex": "Tech stocks have done most of the heavy lifting in this year's market rally.",
+   "exVi": "Cổ phiếu công nghệ đã đóng góp chủ lực vào đợt tăng của thị trường năm nay."
+  },
+  {
+   "t": "surge",
+   "k": "Từ",
+   "vi": "tăng vọt",
+   "note": "Động từ/danh từ chỉ mức tăng mạnh và nhanh; mạnh hơn rise hay climb.",
+   "ex": "Gold prices surged to a record high amid geopolitical tensions.",
+   "exVi": "Giá vàng tăng vọt lên mức cao kỷ lục giữa lúc căng thẳng địa chính trị."
+  },
+  {
+   "t": "bear the brunt of …",
+   "k": "Thành ngữ",
+   "vi": "hứng chịu nặng nề nhất",
+   "note": "Dùng khi một nhóm/ngành chịu tác động tiêu cực lớn nhất. Quá khứ: bore the brunt of.",
+   "ex": "Small exporters bore the brunt of the new tariffs.",
+   "exVi": "Các nhà xuất khẩu nhỏ hứng chịu tác động nặng nề nhất từ các mức thuế mới."
+  },
+  {
+   "t": "slump",
+   "k": "Từ",
+   "vi": "sụt giảm mạnh",
+   "note": "Động từ/danh từ chỉ mức giảm mạnh, đột ngột; đối nghĩa với surge.",
+   "ex": "Car sales slumped 20% after subsidies expired.",
+   "exVi": "Doanh số ô tô sụt giảm 20% sau khi các khoản trợ cấp hết hạn."
+  },
+  {
+   "t": "underscore",
+   "k": "Từ",
+   "vi": "nhấn mạnh, cho thấy rõ",
+   "note": "Động từ hay dùng ở cuối câu dạng V-ing để rút ra ý nghĩa của số liệu: underscoring the need for…, underscoring how…",
+   "ex": "The weak jobs report underscores the need for further stimulus.",
+   "exVi": "Báo cáo việc làm yếu kém cho thấy rõ sự cần thiết của các biện pháp kích thích bổ sung."
+  },
+  {
+   "t": "lopsided",
+   "k": "Từ",
+   "vi": "lệch, không cân đối",
+   "note": "Tính từ mô tả sự phân bổ không đều: lopsided growth/recovery/gains.",
+   "ex": "Economists warn that a lopsided recovery driven by exports alone is fragile.",
+   "exVi": "Các nhà kinh tế cảnh báo rằng một sự phục hồi lệch, chỉ dựa vào xuất khẩu, là rất mong manh."
+  }
+ ]
+}
