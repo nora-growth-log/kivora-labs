@@ -31,11 +31,17 @@ const COVER=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/;
 function readBook(j){const bad=m=>{throw new Error(m)},str=(v,m,max)=>{if(typeof v!=="string"||!v.trim())bad(m);return v.normalize("NFC").replace(/\s+/g," ").trim().slice(0,max||4000)};
   if(!j||j.type!=="kivora-library-book"||!j.book)bad("Đây không phải file sách của Library.");const b=j.book;
   if(typeof b.id!=="string"||!/^[a-z0-9-]{1,60}$/.test(b.id))bad("File thiếu mã sách.");if(!Array.isArray(b.chapters)||!b.chapters.length)bad("File không có chương nào.");
-  const ids=new Set(),o={id:b.id,title:str(b.title,"File thiếu tên sách.",200),author:typeof b.author==="string"?b.author.trim().slice(0,200):"",cover:typeof b.cover==="string"&&COVER.test(b.cover)?b.cover:"",chapters:[]};
+  const ids=new Set(),o={id:b.id,title:str(b.title,"File thiếu tên sách.",200),author:typeof b.author==="string"?b.author.trim().slice(0,200):"",cover:typeof b.cover==="string"&&COVER.test(b.cover)?b.cover:"",fig:fg(b.fig),parts:(Array.isArray(b.parts)?b.parts:[]).filter(p=>p&&typeof p.title==="string"&&Array.isArray(p.chapters)).map(p=>({title:p.title.slice(0,200),chapters:p.chapters.map(Number)})),chapters:[]};
   for(const c of b.chapters){const n=Number(c&&c.n);if(!Number.isInteger(n)||n<0)bad("Có chương thiếu số thứ tự.");if(o.chapters.some(x=>x.n===n))bad("Chương "+n+" bị lặp trong file.");if(!Array.isArray(c.notes))bad("Chương "+n+" không có ghi chú.");
-    o.chapters.push({n,title:str(c.title,"Chương "+n+" thiếu tên.",300),notes:c.notes.map(x=>{const id=str(x&&x.id,"Chương "+n+" có ghi chú thiếu mã.",40);if(!/^[A-Za-z0-9_-]+$/.test(id)||ids.has(id))bad("Mã ghi chú "+id+" không hợp lệ hoặc bị lặp.");ids.add(id);
-      return{id,title:str(x.title,"Ghi chú "+id+" thiếu tên.",300).replace(/[\[\]|]/g," "),text:str(x.text,"Ghi chú "+id+" thiếu nội dung."),example:typeof x.example==="string"?x.example.trim().slice(0,4000):"",links:(Array.isArray(x.links)?x.links:[]).filter(l=>l&&typeof l.to==="string"&&typeof l.why==="string").map(l=>({to:l.to,why:l.why.trim().slice(0,1000)}))}})})}
+    o.chapters.push({n,fig:fg(c.fig),title:str(c.title,"Chương "+n+" thiếu tên.",300),notes:c.notes.map(x=>{const id=str(x&&x.id,"Chương "+n+" có ghi chú thiếu mã.",40);if(!/^[A-Za-z0-9_-]+$/.test(id)||ids.has(id))bad("Mã ghi chú "+id+" không hợp lệ hoặc bị lặp.");ids.add(id);
+      return{id,title:str(x.title,"Ghi chú "+id+" thiếu tên.",300).replace(/[\[\]|]/g," "),short:typeof x.short==="string"?x.short.replace(/[\[\]|\s]+/g," ").trim().slice(0,60):"",fig:fg(x.fig),text:str(x.text,"Ghi chú "+id+" thiếu nội dung."),example:typeof x.example==="string"?x.example.trim().slice(0,4000):"",links:(Array.isArray(x.links)?x.links:[]).filter(l=>l&&typeof l.to==="string"&&typeof l.why==="string").map(l=>({to:l.to,why:l.why.trim().slice(0,1000)}))}})})}
   o.chapters.sort((a,b)=>a.n-b.n);return o}
+/* Hình SVG trong file sách: chỉ giữ các thẻ và thuộc tính vẽ, bỏ mọi thứ khác trước khi đưa vào trang */
+const fg=v=>typeof v==="string"&&v.length<4e4&&/^<svg /.test(v)?v:"";
+const FT=/^(svg|g|path|rect|circle|text)$/,FA=/^(viewBox|class|d|x|y|cx|cy|r|rx|width|height|transform|stroke-width)$/i;
+function figDom(v){v=fg(v);if(!v)return null;const g=new DOMParser().parseFromString(v,"text/html").querySelector("svg");if(!g)return null;
+  for(const e of [g,...g.querySelectorAll("*")]){if(!FT.test(e.localName)){e.remove();continue}for(const a of [...e.attributes])if(!(a.name==="aria-label"||(FA.test(a.name)&&/^[\w\s.,()+-]*$/.test(a.value))))e.removeAttribute(a.name)}
+  g.setAttribute("role","img");const f=el("figure","fig");f.append(document.importNode(g,true));return f}
 const nIdeas=b=>b.chapters.reduce((s,c)=>s+c.notes.length,0);
 const live=()=>Object.values(books).filter(b=>b&&!b.del&&Array.isArray(b.chapters)).sort((a,b)=>a.title.localeCompare(b.title,"vi"));
 function ilink(id,txt){const a=el("a","il",txt);a.dataset.id=id;a.href="#/"+encodeURIComponent(id);if(!N.has(id))a.classList.add("no");return a}
@@ -46,7 +52,7 @@ function build(){const N2=new Map(),nm=new Set(),uniq=(t,b)=>{let x=t;if(nm.has(
   const L=live();let ni=0;for(const b of L){const bid="b:"+b.id;N2.set(bid,{id:bid,kind:"bk",title:uniq(b.title,b.author||"sách"),subj:b.title,bk:b,out:new Map(),src:new Set(),text:b.author,ks:[]})}
   for(const b of L){const bid="b:"+b.id,B=N2.get(bid);
     for(const c of b.chapters){const cid="c:"+b.id+":"+c.n,cn="Chương "+c.n;const C={id:cid,kind:"ch",title:uniq(cn+" – "+c.title,b.title),cn,no:c.n,subj:B.title,bid,out:new Map(),src:new Set([bid]),text:"",ks:[]};N2.set(cid,C);B.ks.push(cid);
-      for(const x0 of c.notes){const id="i:"+b.id+":"+x0.id,ed=eOf(id),x=ed?{...x0,...ed.edit.f}:x0;N2.set(id,{id,kind:"k",title:uniq(x.title,b.title),subj:B.title,bid,cid,cn,x,out:new Map(),src:new Set([cid]),text:x.text+" "+x.example});C.ks.push(id);ni++}}
+      for(const x0 of c.notes){const id="i:"+b.id+":"+x0.id,ed=eOf(id),x=ed?{...x0,...ed.edit.f}:x0;N2.set(id,{id,kind:"k",title:uniq(x.title,b.title),subj:B.title,bid,cid,cn,x,sh:x.short||"",out:new Map(),src:new Set([cid]),text:x.text+" "+x.example+(x.short?" "+x.short:"")});C.ks.push(id);ni++}}
     /* mối liên quan là hai chiều nên ghi lý do ở cả hai đầu */
     for(const c of b.chapters)for(const x of c.notes)for(const l of x.links){const a=N2.get("i:"+b.id+":"+x.id),z=N2.get("i:"+b.id+":"+l.to);if(!z||z===a)continue;a.out.set(z.id,l.why);z.out.set(a.id,l.why)}}
   /* phần người dùng sửa ở các mối nối: bản sửa sau cùng được dùng, chuỗi rỗng nghĩa là bỏ nối */
@@ -57,7 +63,7 @@ function build(){const N2=new Map(),nm=new Set(),uniq=(t,b)=>{let x=t;if(nm.has(
 const xOf=id=>own["x:"+id],eOf=id=>{const o=own["e:"+id];return o&&!o.del&&o.edit?o:null};
 function syncOwn(){for(const [id,n] of [...N])if(n.kind==="me")N.delete(id);
   for(const o of Object.values(own))if(!o.del&&!/^[xe]:/.test(o.id))N.set(o.id,{id:o.id,kind:"me",title:o.title,subj:MINE,out:new Map(),src:new Set(),text:o.body,created:o.created});
-  byTitle=new Map();for(const n of N.values())if(!byTitle.has(low(n.title)))byTitle.set(low(n.title),n.id);
+  byTitle=new Map();for(const n of N.values())if(!byTitle.has(low(n.title)))byTitle.set(low(n.title),n.id);for(const n of N.values())if(n.sh&&!byTitle.has(low(n.sh)))byTitle.set(low(n.sh),n.id);
   for(const n of N.values()){n.un=[];n.mine=new Map();const o=n.kind==="me"?own[n.id]:xOf(n.id);if(!o||o.del)continue;
     for(const m of o.body.matchAll(/\[\[([^\[\]|]+)(?:\|[^\[\]]*)?\]\]/g)){const id=resolve(m[1]);if(!id){n.un.push(m[1].trim());continue}if(id===n.id||n.mine.has(id))continue;
       const s=o.body.lastIndexOf("\n",m.index)+1,e=(o.body.indexOf("\n",m.index)+1||o.body.length+1)-1;n.mine.set(id,[o.body.slice(Math.max(s,m.index-70),m.index),m[0],o.body.slice(m.index+m[0].length,Math.min(e,m.index+m[0].length+90))])}}
@@ -65,7 +71,10 @@ function syncOwn(){for(const [id,n] of [...N])if(n.kind==="me")N.delete(id);
   renderFiles();renderRight()}
 const resolve=t=>byTitle.get(low(t))||null;
 const outs=n=>new Set([...(n.mine||new Map()).keys(),...n.out.keys()].filter(i=>N.has(i)));
-const chap=n=>n.cn||n.title;
+const lab=n=>n.sh||n.title;
+/* các phần của sách, mỗi phần gồm vài chương; sách không chia phần thì trả về null */
+const partsOf=B=>{const P=(B.bk.parts||[]).map((p,i)=>({id:B.id+"/p"+i,t:p.title,ks:B.ks.filter(k=>p.chapters.includes(N.get(k).no))})).filter(p=>p.ks.length);if(!P.length)return null;const got=new Set(P.flatMap(p=>p.ks)),rest=B.ks.filter(k=>!got.has(k));if(rest.length)P.push({id:B.id+"/px",t:"Chương khác",ks:rest});return P};
+const chap=n=>n.kind==="k"?lab(n):n.cn||n.title;
 const place=n=>n.kind==="me"?MINE:n.kind==="k"?n.cn+(live().length>1?" · "+n.subj:""):n.kind==="ch"?n.subj:"Sách";
 
 /* ---------- Cột trái ---------- */
@@ -73,13 +82,14 @@ const openF=new Set(LSg("kv-lib-open",[MINE]));
 function row(label,icon,cnt){const b=el("button","tr");if(icon)b.append(ic(icon));b.append(el("span","",label));if(cnt!=null)b.append(el("small","",cnt));return b}
 function renderFiles(){const F=$("files"),st=F.scrollTop;F.textContent="";
   const fd=(par,key,label,cnt,fill)=>{const b=row(label,"chevron-right",cnt),k=el("div","kids");const set=o=>{b.setAttribute("aria-expanded",o);k.hidden=!o;if(o&&!k.childNodes.length)fill(k)};
-    b.onclick=()=>{const o=!openF.has(key);o?openF.add(key):openF.delete(key);LSs("kv-lib-open",[...openF]);set(o)};par.append(b,k);set(openF.has(key))};
+    b.onclick=()=>{const o=!openF.has(key);o?openF.add(key):openF.delete(key);LSs("kv-lib-open",[...openF]);set(o)};par.append(b,k);set(openF.has(key));return b};
   const file=(par,n,l)=>{const b=row(l||n.title);b.dataset.id=n.id;b.title=n.title;par.append(b)};
   const vi=new Intl.Collator("vi",{numeric:true}),A=[...N.values()].sort((a,b)=>vi.compare(a.title,b.title));
   const s=row("Kệ sách","books");s.dataset.id="start";F.append(s);
   const me=A.filter(n=>n.kind==="me");fd(F,MINE,MINE,me.length,k=>{me.forEach(n=>file(k,n));if(!me.length)k.append(el("div","pt","Chưa có ghi chú nào"))});
   for(const b of A.filter(n=>n.kind==="bk"))fd(F,b.id,b.title,b.ks.length,k=>{file(k,b,"Trang sách");
-    for(const c of b.ks.map(i=>N.get(i)))fd(k,c.id,c.title,c.ks.length,z=>{file(z,c,"Cả chương");c.ks.forEach(i=>{file(z,N.get(i));z.lastChild.classList.add("wr")})})});
+    const chs=(k,ks)=>{for(const c of ks.map(i=>N.get(i)))fd(k,c.id,c.title,c.ks.length,z=>{file(z,c,"Cả chương");c.ks.forEach(i=>{file(z,N.get(i),lab(N.get(i)));z.lastChild.classList.add("wr")})})};
+    const P=partsOf(b);if(P)for(const p of P)fd(k,p.id,p.t,p.ks.length,z=>chs(z,p.ks)).classList.add("wr");else chs(k,b.ks)});
   F.scrollTop=st;markFile()}
 function markFile(){document.querySelectorAll("#files .tr[data-id]").forEach(b=>b.classList.toggle("on",b.dataset.id===cur()))}
 $("files").onclick=e=>{const b=e.target.closest("[data-id]");if(b)go(b.dataset.id,{nt:e.ctrlKey||e.metaKey})};
@@ -92,7 +102,7 @@ function doSearch(){const q=$("sq").value.trim(),R=$("sr");R.textContent="";if(q
   for(const n of N.values()){const t=bodyOf(n).normalize("NFC");const h=nz(t),inT=nz(n.title).includes(f),at=[];for(let i=h.indexOf(f);i>=0&&at.length<30;i=h.indexOf(f,i+f.length))at.push(i);if(inT||at.length)L.push([n,t,at,inT])}
   L.sort((a,b)=>b[3]-a[3]||b[2].length-a[2].length);
   R.append(el("div","pt",L.length?`${L.length} ghi chú`:"Không tìm thấy. Thử từ ngắn hơn."));
-  for(const [n,t,at] of L.slice(0,60)){const d=el("div","res"),b=el("button","rt",n.title);b.dataset.id=n.id;d.append(b);for(const i of at.slice(0,2)){const s=snip([(i>50?"…":"")+t.slice(Math.max(0,i-50),i),t.slice(i,i+q.length),t.slice(i+q.length,i+q.length+80)]);s.dataset.id=n.id;s.dataset.q=t.slice(i,i+q.length);d.append(s)}R.append(d)}}
+  for(const [n,t,at] of L.slice(0,60)){const d=el("div","res"),b=el("button","rt",lab(n));b.dataset.id=n.id;d.append(b);if(n.sh)d.append(el("small","sub",n.cn+" · "+n.title));for(const i of at.slice(0,2)){const s=snip([(i>50?"…":"")+t.slice(Math.max(0,i-50),i),t.slice(i,i+q.length),t.slice(i+q.length,i+q.length+80)]);s.dataset.id=n.id;s.dataset.q=t.slice(i,i+q.length);d.append(s)}R.append(d)}}
 $("sr").onclick=e=>{const b=e.target.closest("[data-id]");if(b)go(b.dataset.id,{find:b.dataset.q})};
 function snip(s){const b=el("button","sn");b.append(s[0],el("mark","",s[1].replace(/^\[\[(?:[^|\]]*\|)?|\]\]$/g,"")),s[2]);return b}
 
@@ -108,9 +118,9 @@ function renderRight(){const B=$("rb");if(LG){LG.stop();LG=null}B.textContent=""
   const h=el("div","pt");h.append("Liên kết ngược",el("span","",bk.length));B.append(h);
   if(!bk.length)B.append(el("div","pt","Chưa có ghi chú nào nhắc đến đây."));
   bk.sort((a,b)=>(N.get(a[0]).kind==="me"?0:1)-(N.get(b[0]).kind==="me"?0:1));
-  const show=(L)=>{for(const [i,s] of L){const d=el("div","res"),m=N.get(i),t=el("button","rt",m.title);t.dataset.id=i;d.append(t);if(m.kind!=="me"){const z=el("small","",place(m));z.style.cssText="padding-left:6px;color:var(--soft)";d.append(z)}if(s){const q=snip(s);q.dataset.id=i;q.dataset.to=id;d.append(q)}B.append(d)}};
+  const show=(L)=>{for(const [i,s] of L){const d=el("div","res"),m=N.get(i),t=el("button","rt",lab(m));t.dataset.id=i;d.append(t);if(m.kind!=="me"){const z=el("small","",place(m));z.style.cssText="padding-left:6px;color:var(--soft)";d.append(z)}if(s){const q=snip(s);q.dataset.id=i;q.dataset.to=id;d.append(q)}B.append(d)}};
   show(bk.slice(0,25));if(bk.length>25){const m=el("button","bt","Xem thêm "+(bk.length-25));m.onclick=()=>{m.remove();const rest=[...B.children].filter(x=>x.dataset.ol);show(bk.slice(25));B.append(...rest)};B.append(m)}
-  const hs=[...document.querySelectorAll("#view .pg :is(h2,h3)")];if(hs.length>1){const p=el("div","pt","Dàn ý");p.dataset.ol=1;B.append(p);for(const x of hs){const r=row(plain(x));r.dataset.ol=1;if(x.tagName==="H3")r.style.paddingLeft="24px";r.onclick=()=>{x.scrollIntoView({block:"start"});if(narrow())showR(false)};B.append(r)}}}
+  const hs=[...document.querySelectorAll("#view .pg :is(h2,h3)")];if(hs.length>1){const p=el("div","pt","Dàn ý");p.dataset.ol=1;B.append(p);for(const x of hs){const r=row(x.dataset.sh||plain(x));r.dataset.ol=1;if(x.tagName==="H3")r.style.paddingLeft="24px";r.onclick=()=>{x.scrollIntoView({block:"start"});if(narrow())showR(false)};B.append(r)}}}
 $("rb").onclick=e=>{const b=e.target.closest("[data-id]");if(b){if(narrow())showR(false);go(b.dataset.id,{flash:b.dataset.to,nt:e.ctrlKey||e.metaKey})}};
 function scr(){const s=$("scrim");s.className=(narrow()&&!$("R").hidden?"on r":"")+(phone()&&!$("L").hidden?" on l":"")}
 function showL(v){$("L").hidden=!v;if(v&&phone())$("R").hidden=true;scr()}
@@ -155,11 +165,13 @@ const exBox=t=>{const d=el("div","call ex"),h=el("div","ct");h.append(ic("quote"
 const hasOwn=id=>{const x=xOf(id);return x&&!x.del&&x.body.trim()};
 function bodyDom(n){const w=el("div");
   if(n.kind==="me"){w.innerHTML=md(own[n.id].body);return w}
-  if(n.kind==="k"){w.append(el("p","",n.x.text));if(n.x.example)w.append(exBox(n.x.example));
-    const L=[...n.out].filter(([i])=>N.has(i));if(L.length){w.append(el("h2","","Ý liên quan"));for(const [i,why] of L){const m=N.get(i),d=el("div","rel"),t=el("div");t.append(ilink(i,m.title)," ",el("small","",m.cn));d.append(t,el("p","",why));w.append(d)}}
+  if(n.kind==="k"){w.append(el("p","",n.x.text));const fd=figDom(n.x.fig);if(fd)w.append(fd);if(n.x.example)w.append(exBox(n.x.example));
+    const L=[...n.out].filter(([i])=>N.has(i));if(L.length){w.append(el("h2","","Ý liên quan"));for(const [i,why] of L){const m=N.get(i),d=el("div","rel"),t=el("div");const a=ilink(i,lab(m));a.title=m.title;t.append(a," ",el("small","",m.cn));d.append(t,el("p","",why));w.append(d)}}
     return w}
-  if(n.kind==="ch"){for(const i of n.ks){const m=N.get(i),h=el("h2");h.append(ilink(i,m.title));w.append(h,el("p","",m.x.text));if(m.x.example)w.append(exBox(m.x.example));if(hasOwn(i)){const o=el("p","lead");o.append(ic("pencil")," Bạn đã viết thêm ở ý này");w.append(o)}}return w}
-  const o=el("ol","toc");for(const i of n.ks){const c=N.get(i),l=el("li"),a=ilink(i,c.title.replace(/^Chương \d+ – /,""));l.value=c.no;l.append(a);o.append(l)}w.append(el("h2","","Các chương"),o);return w}
+  if(n.kind==="ch"){const cf=figDom((N.get(n.bid).bk.chapters.find(c=>c.n===n.no)||{}).fig);if(cf)w.append(cf);for(const i of n.ks){const m=N.get(i),h=el("h2","ih",m.title);h.dataset.sh=lab(m);const k=el("p","kick");k.append(ilink(i,m.sh||"Mở ý này"));w.append(h,k,el("p","",m.x.text));const mf=figDom(m.x.fig);if(mf)w.append(mf);if(m.x.example)w.append(exBox(m.x.example));if(hasOwn(i)){const o=el("p","lead");o.append(ic("pencil")," Bạn đã viết thêm ở ý này");w.append(o)}}return w}
+  const bf=figDom(n.bk.fig);if(bf)w.append(bf);w.append(el("h2","","Các chương"));
+  const list=ks=>{const o=el("ol","toc");for(const i of ks){const c=N.get(i),l=el("li");l.value=c.no;l.append(ilink(i,c.title.replace(/^Chương \d+ – /,"")));o.append(l)}w.append(o)},P=partsOf(n);
+  if(P)for(const p of P){w.append(el("h3","pth",p.t));list(p.ks)}else list(n.ks);return w}
 function cover(b){if(b.cover){const i=el("img");i.src=b.cover;i.alt="Bìa sách "+b.title;return i}return el("span","noc",b.title)}
 /* Màn hình đầu: kệ sách */
 function startDom(p){const h=el("div","shh"),b=el("button","bt pri");b.append(ic("file-import")," Nhập sách");b.dataset.a="import";h.append(el("h1","","Kệ sách"),b);p.append(h);const L=live();
@@ -173,13 +185,13 @@ function relink(old,nw){for(const x of Object.values(own)){if(x.del||!x.body)con
 function fixForm(p,n){const eid="e:"+n.id,F={},L=new Map([...n.out].filter(([i])=>N.has(i))),was=new Map(L);
   p.append(el("h2","fxh","Sửa ý này"));
   const area=(par,label,v)=>{const l=el("label","fl",label),t=el("textarea","inp");t.value=v;t.rows=1;l.append(t);par.append(l);const fit=()=>{t.style.height="auto";t.style.height=t.scrollHeight+3+"px"};t.addEventListener("input",()=>{fit();eF=save});setTimeout(fit);return t};
-  F.title=area(p,"Tên ý",n.title);F.text=area(p,"Nội dung",n.x.text);F.example=area(p,"Ví dụ trong sách",n.x.example||"");
+  F.title=area(p,"Tên ý",n.title);F.sh=area(p,"Tên ngắn, dùng cho liên kết và bản đồ",n.sh);F.text=area(p,"Nội dung",n.x.text);F.example=area(p,"Ví dụ trong sách",n.x.example||"");
   if(L.size){p.append(el("div","pt","Lý do nối với ý liên quan"));for(const [i,w] of L){const m=N.get(i),d=el("div","rel"),t=area(d,m.title+" ("+m.cn+")",w),b=el("button","bt","Bỏ nối");t.addEventListener("input",()=>L.set(i,t.value.trim()||was.get(i)));b.onclick=()=>{const off=L.get(i)==="";L.set(i,off?t.value.trim()||was.get(i):"");t.disabled=!off;d.style.opacity=off?"":".5";b.textContent=off?"Bỏ nối":"Nối lại";eF=save};d.append(b);p.append(d)}}
-  function save(){const f={text:F.text.value.trim()||n.x.text,example:F.example.value.trim()};let t=F.title.value.replace(/[\[\]|\n]/g," ").replace(/\s+/g," ").trim()||n.title;if(low(t)!==low(n.title))t=freeName(t);f.title=t===n.title?n.x.title:t;
+  function save(){const f={text:F.text.value.trim()||n.x.text,example:F.example.value.trim()};let t=F.title.value.replace(/[\[\]|\n]/g," ").replace(/\s+/g," ").trim()||n.title;if(low(t)!==low(n.title))t=freeName(t);f.title=t===n.title?n.x.title:t;let h=F.sh.value.replace(/[\[\]|\s]+/g," ").trim()||n.sh;if(low(h)!==low(n.sh))h=freeName(h);if(h)f.short=h;
     const o=own[eid],l={...(o&&!o.del&&o.edit?o.edit.l:{})};for(const [i,w] of L)if(w!==was.get(i))l[i]=w;
-    own[eid]={id:eid,title:"",body:"",edit:{f,l},created:o&&o.created||Date.now(),updated:Date.now()};putOwn(eid);if(t!==n.title)relink(n.title,t);build()}
+    own[eid]={id:eid,title:"",body:"",edit:{f,l},created:o&&o.created||Date.now(),updated:Date.now()};putOwn(eid);if(t!==n.title)relink(n.title,t);if(n.sh&&h!==n.sh)relink(n.sh,h);build()}
   const r=el("div","rw"),c=el("button","bt","Huỷ"),k=el("button","bt pri","Lưu");
-  if(eOf(n.id)){const g=el("button","bt","Về bản gốc");g.style.marginRight="auto";g.onclick=()=>{eF=null;const old=n.title;own[eid]={id:eid,title:"",body:"",del:true,updated:Date.now()};putOwn(eid);build();const m=N.get(n.id);if(m&&m.title!==old){relink(old,m.title);syncOwn()}editing=null;render();toast("Đã trả về bản gốc")};r.append(g)}
+  if(eOf(n.id)){const g=el("button","bt","Về bản gốc");g.style.marginRight="auto";g.onclick=()=>{eF=null;const old=n.title,osh=n.sh;own[eid]={id:eid,title:"",body:"",del:true,updated:Date.now()};putOwn(eid);build();const m=N.get(n.id);if(m){if(m.title!==old)relink(old,m.title);if(osh&&m.sh&&m.sh!==osh)relink(osh,m.sh);syncOwn()}editing=null;render();toast("Đã trả về bản gốc")};r.append(g)}
   c.onclick=()=>{eF=null;editing=null;render()};k.onclick=()=>{const ch=!!eF;flushEd();editing=null;render();if(ch)toast("Đã lưu")};r.append(c,k);p.append(r)}
 
 /* ---------- Nhập sách ---------- */
@@ -193,7 +205,7 @@ function importBook(){if(FBA&&!user){toast("Đăng nhập trước để sách �
     k.onclick=()=>{z();books[b.id]={...b,updated:Date.now()};putBook(b.id);openF.add("b:"+b.id);LSs("kv-lib-open",[...openF]);build();go("b:"+b.id);toast("Đã nhập "+nIdeas(b)+" ý chính")}};f.click()}
 function render(opt={}){flushEd();if(G){G.stop();G=null}popHide();const V=$("view"),id=cur();V.textContent="";V.scrollTop=0;
   const n=N.get(id);$("bE").hidden=!n;$("bM").hidden=!n||(n.kind!=="me"&&n.kind!=="bk");$("bB").disabled=tab().p<1;$("bF").disabled=tab().p>=tab().h.length-1;$("bE").classList.toggle("on",!!editing);
-  $("crumb").textContent=n?(n.kind==="k"?n.subj+" / "+n.cn+" / ":n.kind==="bk"?"":n.subj+" / ")+n.title:id==="graph"?"Bản đồ ghi chú":"";
+  $("crumb").textContent=n?(n.kind==="k"?n.subj+" / "+n.cn+" / ":n.kind==="bk"?"":n.subj+" / ")+lab(n):id==="graph"?"Bản đồ ghi chú":"";
   document.title=(n?n.title:id==="graph"?"Bản đồ ghi chú":"Library")+" · Kivora Labs";
   if(id==="graph"){graphView(V)}
   else if(id==="empty"){const e=el("div","empty");for(const [t,a] of [["Tạo ghi chú mới","new"],["Mở nhanh một ghi chú","switch"],["Xem bản đồ ghi chú","graph"]]){const b=el("button","",t);b.dataset.a=a;e.append(b)}V.append(e)}
@@ -213,7 +225,7 @@ function render(opt={}){flushEd();if(G){G.stop();G=null}popHide();const V=$("vie
 function save(){LSs("kv-lib-tabs@"+acct,{tabs:tabs.map(t=>({h:t.h.slice(-30),p:Math.min(t.p,t.h.length-1,29)})),ti})}
 function go(id,o={}){editing=null;if(o.nt){tabs.splice(ti+1,0,{h:[id],p:0});ti++}else if(cur()!==id){const t=tab();t.h=t.h.slice(0,t.p+1);if(t.h[t.p]==="empty")t.h.pop();t.h.push(id);if(t.h.length>30)t.h.shift();t.p=t.h.length-1}
   if(o.edit)editing=id;if(phone()){showL(false);$("R").hidden=true;scr()}render(o);save();try{history.replaceState(null,"",id==="start"?"#":"#/"+encodeURIComponent(id))}catch(e){}}
-const tname=id=>N.has(id)?N.get(id).title:{graph:"Bản đồ ghi chú",start:"Kệ sách",empty:"Thẻ mới"}[id]||"…";
+const tname=id=>N.has(id)?lab(N.get(id)):{graph:"Bản đồ ghi chú",start:"Kệ sách",empty:"Thẻ mới"}[id]||"…";
 function renderTabs(){const B=$("tabl");B.textContent="";tabs.forEach((t,i)=>{const d=el("div","tab"+(i===ti?" on":""));d.setAttribute("role","tab");d.tabIndex=0;d.setAttribute("aria-selected",i===ti);d.append(el("span","",tname(t.h[t.p])));const x=el("button");x.setAttribute("aria-label","Đóng thẻ");x.append(ic("x"));
   const pick=()=>{if(i===ti)return;flushEd();editing=null;ti=i;render();save()};d.onclick=pick;d.onkeydown=e=>{if(e.key==="Enter"&&e.target===d)pick()};d.onauxclick=e=>{if(e.button===1)closeTab(i)};x.onclick=e=>{e.stopPropagation();closeTab(i)};d.append(x);B.append(d);if(i===ti&&B.scrollWidth>B.clientWidth)B.scrollLeft=d.offsetLeft-B.offsetLeft-40})}
 function closeTab(i){flushEd();editing=null;tabs.splice(i,1);if(!tabs.length)tabs=[{h:["empty"],p:0}];if(ti>i||ti>=tabs.length)ti=Math.max(0,ti-1);render();save()}
@@ -237,8 +249,8 @@ function editor(par,oid){const tb=el("div","etb"),ta=el("textarea","ed");ta.valu
   ta.oninput=()=>{chg();ac(ta)};ta.onkeydown=e=>acKey(e,ta);ta.onblur=()=>setTimeout(acHide,150);ta.onclick=()=>ac(ta);par.append(tb,ta);setTimeout(()=>{fit();ta.focus({preventScroll:true})})}
 let AC=null;function acHide(){if(AC){AC.d.remove();AC=null}}
 function caret(ta){const m=el("div"),c=getComputedStyle(ta);for(const k of ["fontFamily","fontSize","fontWeight","lineHeight","letterSpacing","padding"])m.style[k]=c[k];const r=ta.getBoundingClientRect();m.style.cssText+=`;position:fixed;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;width:${r.width}px;left:${r.left}px;top:${r.top}px`;m.textContent=ta.value.slice(0,ta.selectionStart);const s=el("span","","\u200b");m.append(s);document.body.append(m);const q=s.getBoundingClientRect();m.remove();return q}
-function find(q,lim){const f=fold(q.trim()),L=[];for(const n of N.values()){const t=fold(n.title),e=n.cn?fold(n.cn):"";let s=!f?(n.kind==="me"?2:0)+((back.get(n.id)||new Map()).size)/1000:t===f?9:t.startsWith(f)?7:t.includes(" "+f)?5:t.includes(f)?4:e.includes(f)?3:f.split(" ").every(w=>(t+" "+e).includes(w))?2:-1;if(s>=0)L.push([s+(n.kind==="me"?.5:0)-t.length/500,n])}return L.sort((a,b)=>b[0]-a[0]).slice(0,lim).map(x=>x[1])}
-function ac(ta){const p=ta.selectionStart,m=ta.value.slice(0,p).match(/\[\[([^\[\]\n|]*)$/);acHide();if(!m)return;const L=find(m[1],8);const d=el("div");d.id="ac";const it=L.map(n=>({t:n.title,s:place(n)}));if(m[1].trim()&&!resolve(m[1]))it.push({t:m[1].trim(),s:"tạo mới khi bấm"});if(!it.length)return;
+function find(q,lim){const f=fold(q.trim()),L=[];for(const n of N.values()){const t=fold(lab(n)),e=fold((n.cn||"")+" "+(n.sh?n.title:""));let s=!f?(n.kind==="me"?2:0)+((back.get(n.id)||new Map()).size)/1000:t===f?9:t.startsWith(f)?7:t.includes(" "+f)?5:t.includes(f)?4:e.includes(f)?3:f.split(" ").every(w=>(t+" "+e).includes(w))?2:-1;if(s>=0)L.push([s+(n.kind==="me"?.5:0)-t.length/500,n])}return L.sort((a,b)=>b[0]-a[0]).slice(0,lim).map(x=>x[1])}
+function ac(ta){const p=ta.selectionStart,m=ta.value.slice(0,p).match(/\[\[([^\[\]\n|]*)$/);acHide();if(!m)return;const L=find(m[1],8);const d=el("div");d.id="ac";const it=L.map(n=>({t:lab(n),s:place(n)}));if(m[1].trim()&&!resolve(m[1]))it.push({t:m[1].trim(),s:"tạo mới khi bấm"});if(!it.length)return;
   AC={d,it,i:0,s:p-m[1].length,p,ta};it.forEach((x,i)=>{const b=el("button","pi"+(i?"":" on"));b.append(el("span","",x.t),el("small","",x.s));b.onpointerdown=e=>e.preventDefault();b.onclick=()=>acPick(i);d.append(b)});document.body.append(d);const r=caret(ta),dn=r.bottom+236<innerHeight;d.style.left=Math.max(6,Math.min(r.left,innerWidth-308))+"px";if(dn)d.style.top=r.bottom+4+"px";else d.style.bottom=innerHeight-r.top+4+"px"}
 function acPick(i){const {ta,s,p,it}=AC;const e=ta.value.slice(p,p+2)==="]]"?p+2:p;ta.setRangeText(it[i].t+"]]",s,e,"end");acHide();ta.dispatchEvent(new Event("input"));ta.focus()}
 function acKey(e,ta){if(!AC)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();AC.i=(AC.i+(e.key==="ArrowDown"?1:-1)+AC.it.length)%AC.it.length;[...AC.d.children].forEach((b,i)=>{b.classList.toggle("on",i===AC.i);if(i===AC.i)b.scrollIntoView({block:"nearest"})})}else if(e.key==="Enter"||e.key==="Tab"){e.preventDefault();acPick(AC.i)}else if(e.key==="Escape"){e.stopPropagation();acHide()}}
@@ -262,7 +274,7 @@ let subjCol=()=>{const s=[...new Set([...N.values()].filter(n=>n.kind!=="me").ma
 function edgesIn(S,all){const E=[],d=new Set();for(const id of S){const n=N.get(id);if(!n)continue;const add=t=>{if(t===id||!S.has(t))return;const k=id<t?id+"\n"+t:t+"\n"+id;if(!d.has(k)){d.add(k);E.push([id,t])}};
     for(const t of n.mine.keys())add(t);if(n.kind==="k"){n.src.forEach(add);for(const t of n.out.keys())add(t)}else if(n.kind==="ch")n.src.forEach(add)}return E}
 class Graph{constructor(cv,ids,edges,o){this.cv=cv;this.o=o;this.x=cv.getContext("2d");const C=subjCol(),deg={};edges.forEach(([a,b])=>{deg[a]=(deg[a]||0)+1;deg[b]=(deg[b]||0)+1});
-    this.nodes=ids.filter(i=>N.has(i)).map(i=>{const n=N.get(i);return{id:i,t:n.title,s:chap(n.kind==="k"?{title:n.title}:n),kind:n.kind,c:n.kind==="me"?"#e0588c":C[n.subj],r:Math.min(o.small?8:18,3+Math.sqrt(deg[i]||0)*(o.small?.9:1.25)+(n.kind==="k"||n.kind==="me"?0:2))}});
+    this.nodes=ids.filter(i=>N.has(i)).map(i=>{const n=N.get(i);return{id:i,t:n.title+" "+lab(n),s:chap(n),kind:n.kind,c:n.kind==="me"?"#e0588c":C[n.subj],r:Math.min(o.small?8:18,3+Math.sqrt(deg[i]||0)*(o.small?.9:1.25)+(n.kind==="k"||n.kind==="me"?0:2))}});
     this.links=edges.map(([a,b])=>({source:a,target:b}));this.k=o.small?.8:Math.min(.6,.25+90/ids.length);this.tx=this.ty=0;this.h=null;this.adj=new Map(this.nodes.map(n=>[n.id,new Set([n.id])]));edges.forEach(([a,b])=>{this.adj.get(a).add(b);this.adj.get(b).add(a)});
     const F=window;const d3=F.d3;this.sim=d3.forceSimulation(this.nodes).force("l",d3.forceLink(this.links).id(d=>d.id).distance(o.small?55:o.dist||60).strength(o.small?.5:.25)).force("c",d3.forceManyBody().strength(-(o.small?130:o.rep||110)).distanceMax(900)).force("x",d3.forceX().strength(o.small?.09:.05)).force("y",d3.forceY().strength(o.small?.12:.05)).force("o",d3.forceCollide(n=>n.r+3)).on("tick",()=>this.draw());
     if(o.focus){const f=this.nodes.find(n=>n.id===o.focus);if(f){f.me=true;f.r+=2}}
@@ -289,9 +301,9 @@ class Graph{constructor(cv,ids,edges,o){this.cv=cv;this.o=o;this.x=cv.getContext
       mv+=Math.abs(dx)+Math.abs(dy);if(mv<6)return;if(dn){const [,X,Y]=this.at(e);dn.fx=X;dn.fy=Y;if(this.sim.alpha()<.1||!this.on){this.on=1;this.sim.alphaTarget(.25).restart()}}else{this.tx+=dx;this.ty+=dy;this.draw()}};
     c.onpointerup=c.onpointercancel=e=>{P.delete(e.pointerId);pd=0;if(P.size)return;this.on=0;this.sim.alphaTarget(0);if(dn){dn.fx=dn.fy=null;if(mv<6&&e.type==="pointerup"){const id=dn.id;if(this.tap){const n=dn;dn=null;this.tap(n);return}dn=null;if(this.o.small&&narrow())showR(false);go(id,{nt:e.ctrlKey||e.metaKey});return}}dn=null;if(e.pointerType==="touch"){this.h=null;this.draw()}};
     c.onpointerleave=()=>{if(!P.size&&this.h){this.h=null;this.draw()}}}}
-/* ---------- Dạng cây: sách → chương → ý chính, bấm để mở từng nhánh ---------- */
+/* ---------- Dạng cây: sách → phần → chương → ý chính, bấm để mở từng nhánh ---------- */
 const LV=["root","ch","sec","k"],TC=["","#c23fd3","#5b5bf0","#2f9e55"],TS={};
-class Tree{constructor(cv,subj,onSel){this.cv=cv;this.x=cv.getContext("2d");this.subj=subj;this.onSel=onSel;this.o={};this.S=TS[subj]||(TS[subj]={open:new Set(),pos:{},v:null,sel:null});this.h=null;this.k=1;this.tx=this.ty=0;
+class Tree{constructor(cv,subj,onSel){this.cv=cv;this.x=cv.getContext("2d");this.subj=subj;this.onSel=onSel;this.o={};this.S=TS[subj]||(TS[subj]={open:new Set((partsOf(N.get(subj))||[]).map(p=>p.id)),pos:{},v:null,sel:null});this.h=null;this.k=1;this.tx=this.ty=0;
     this.sim=window.d3.forceSimulation([]).on("tick",()=>this.draw()).stop();this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv.parentNode);
     const b=cv.parentNode.getBoundingClientRect();this.w=b.width;this.hh=b.height;this.make();if(this.S.v)[this.k,this.tx,this.ty]=this.S.v;else this.fit(this.nodes,true);this.size();this.bind();this.pick(this.nodes.find(n=>n.id===this.S.sel)||null)}
   stop(){this.keep();this.dead=true;this.sim.stop();this.ro.disconnect()}
@@ -300,12 +312,13 @@ class Tree{constructor(cv,subj,onSel){this.cv=cv;this.x=cv.getContext("2d");this
   make(){const O=this.S.open,P=this.S.pos,ns=[],ls=[];
     const add=(id,t,lv,par,x)=>{const n={id,t,lv,par,r:[13,9,6.5,5][lv],...x};ns.push(n);if(par)ls.push({source:par,target:n});return n};
     const B=N.get(this.subj),root=add("root",B.title,0,null,{});
-    for(const c of B.ks.map(i=>N.get(i))){const m=add(c.id,c.title.replace(/^(Chương \d+) – /,"$1. "),1,root,{ch:c.id,cn:c.cn,more:c.ks.length});if(O.has(c.id))c.ks.forEach(k=>add(k,N.get(k).title,3,m,{kid:k,more:0}))}
+    const ch=(par,lv,ks)=>{for(const c of ks.map(i=>N.get(i))){const m=add(c.id,c.title.replace(/^(Chương \d+) – /,"$1. "),lv,par,{ch:c.id,cn:c.cn,more:c.ks.length});if(O.has(c.id))c.ks.forEach(k=>add(k,lab(N.get(k)),3,m,{kid:k,more:0}))}};
+    const PT=partsOf(B);if(PT)for(const p of PT){const z=add(p.id,p.t.replace(/^(Quy luật số \d): Khiến (việc đó )?(trở nên |mang tính )?/,"$1: "),1,root,{more:p.ks.length});if(O.has(p.id))ch(z,2,p.ks)}else ch(root,1,B.ks);
     /* chỗ đứng ban đầu: nhánh mới toả ra phía ngoài, xa gốc */
     const kids=new Map();for(const n of ns)if(n.par){if(!kids.has(n.par))kids.set(n.par,[]);kids.get(n.par).push(n)}
     for(const n of ns){if(P[n.id]){[n.x,n.y]=P[n.id];continue}if(!n.par){n.x=n.y=0;continue}const L=kids.get(n.par),i=L.indexOf(n),p=n.par,out=Math.atan2(p.y,p.x),a=p.lv===0?i/L.length*2*Math.PI-Math.PI/2:out+((i+.5)/L.length-.5)*Math.PI*1.7;const d=p.lv===0?150:110;n.x=p.x+Math.cos(a)*d;n.y=p.y+Math.sin(a)*d}
     root.fx=root.fy=0;this.nodes=ns;this.links=ls;const d3=window.d3;
-    this.sim.stop().nodes(ns).force("l",d3.forceLink(ls).distance(l=>l.target.lv===1?(O.has(l.target.id)?250:150):120).strength(.7)).force("c",d3.forceManyBody().strength(n=>n.lv?-520:-900).distanceMax(700)).force("o",d3.forceCollide(n=>n.lv?50:62).iterations(2)).force("x",d3.forceX().strength(.012)).force("y",d3.forceY().strength(.012)).alpha(.9).alphaTarget(0);this.sim.tick(220)}
+    this.sim.stop().nodes(ns).force("l",d3.forceLink(ls).distance(l=>l.target.lv===1?(O.has(l.target.id)?210:130):l.target.lv===2?(O.has(l.target.id)?190:105):105).strength(.7)).force("c",d3.forceManyBody().strength(n=>n.lv?-520:-900).distanceMax(700)).force("o",d3.forceCollide(n=>n.lv?50:62).iterations(2)).force("x",d3.forceX().strength(.012)).force("y",d3.forceY().strength(.012)).alpha(.9).alphaTarget(0);this.sim.tick(220)}
   fit(L,now){const X=L.map(n=>n.x),Y=L.map(n=>n.y),a=Math.min(...X),z=Math.max(...X),c=Math.min(...Y),e=Math.max(...Y),top=78,bot=132,H=this.hh-top-bot,k=Math.max(.25,Math.min(1.25,(this.w-124)/(z-a+1),H/(e-c+1))),to=[k,-(a+z)/2*k,-(c+e)/2*k+(top-bot)/2];if(now){[this.k,this.tx,this.ty]=to;return}return to}
   /* chuyển từ vị trí cũ sang vị trí mới */
   move(focus){const from=this.S.pos,L=this.nodes.map(n=>{const p=from[n.id]||(n.par&&from[n.par.id])||[n.x,n.y];return[n,p[0],p[1],n.x,n.y]}),v=[this.k,this.tx,this.ty],to=this.fit(focus),end=()=>{for(const [n,,,x,y] of L){n.x=x;n.y=y}[this.k,this.tx,this.ty]=to;this.draw();this.keep()};
@@ -313,9 +326,9 @@ class Tree{constructor(cv,subj,onSel){this.cv=cv;this.x=cv.getContext("2d");this
   tap(n){this.h=null;if(n.kid){this.keep();go(n.kid);return}const O=this.S.open;this.keep();
     if(n.lv===0){this.pick(null);this.move(this.nodes);return}
     if(!n.more){this.pick(n);return}
-    if(O.has(n.id)){O.delete(n.id);for(const i of [...O])if(i.startsWith(n.id+"#"))O.delete(i)}else O.add(n.id);
+    if(O.has(n.id)){O.delete(n.id);if(!n.ch)for(const m of this.nodes)if(m.par===n)O.delete(m.id);for(const i of [...O])if(i.startsWith(n.id+"#"))O.delete(i)}else O.add(n.id);
     this.make();const m=this.nodes.find(x=>x.id===n.id);this.pick(m);this.move(O.has(n.id)?[m,...this.nodes.filter(x=>x.par===m)]:n.lv===2?[m.par,...this.nodes.filter(x=>x.par===m.par)]:this.nodes)}
-  all(on){this.keep();const O=this.S.open;O.clear();if(on)for(const n of N.values())if(n.kind==="ch"&&n.bid===this.subj&&n.ks.length)O.add(n.id);this.S.pos={};const old={root:[0,0]};this.S.pos=old;this.make();this.pick(null);this.move(this.nodes)}
+  all(on){this.keep();const O=this.S.open;O.clear();if(on)for(const n of N.values())if(n.kind==="ch"&&n.bid===this.subj&&n.ks.length)O.add(n.id);for(const p of partsOf(N.get(this.subj))||[])O.add(p.id);this.S.pos={};const old={root:[0,0]};this.S.pos=old;this.make();this.pick(null);this.move(this.nodes)}
   pick(n){this.S.sel=n&&n.id;this.sel=n;this.onSel(n);this.draw()}
   draw(){if(!this.d||!this.nodes)return;const x=this.x,cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue("--ink"),soft=cs.getPropertyValue("--soft"),edge=cs.getPropertyValue("--node"),bg=cs.getPropertyValue("--bg"),k=this.k;x.setTransform(this.d,0,0,this.d,0,0);x.clearRect(0,0,this.w,this.hh);
     const X=n=>n.x*k+this.tx+this.w/2,Y=n=>n.y*k+this.ty+this.hh/2,R=n=>Math.max(3.5,n.r*Math.min(1.1,Math.max(.6,k)));
@@ -326,11 +339,11 @@ class Tree{constructor(cv,subj,onSel){this.cv=cv;this.x=cv.getContext("2d");this
       if(!n.ln||n.lh!==fs){const W=n.t.split(" "),L=[""];for(const w of W){const t=(L[L.length-1]+" "+w).trim();if(L[L.length-1]&&x.measureText(t).width>108)L.push(w);else L[L.length-1]=t}n.ln=L.length>3?[L[0],L[1],L[2]+"…"]:L;n.lh=fs;n.tw=Math.max(...n.ln.map(t=>x.measureText(t).width))/2}
       /* thiếu chỗ thì chương chỉ hiện tên ngắn "Chương N", tên đủ nằm ở thanh dưới khi bấm */
       const hit=L=>{const w=L===n.ln?n.tw:x.measureText(L[0]).width/2,hb=[a-w,b,a+w,b+L.length*(fs+2.5)];return n!==this.h&&used.some(u=>u[0]<hb[2]&&u[2]>hb[0]&&u[1]<hb[3]&&u[3]>hb[1])?null:hb};
-      let ls=n.lv===1&&n!==this.h&&n!==this.sel&&(k<.85||!hit(n.ln))?[n.cn]:n.ln;let hb=hit(ls);if(!hb&&n.lv===1){ls=[n.cn.replace(/\D+/,"")];hb=hit(ls)}if(!hb)continue;used.push(hb);
+      let ls=n.cn&&n!==this.h&&n!==this.sel&&(k<.7||!hit(n.ln))?[n.cn]:n.ln;let hb=hit(ls);if(!hb&&n.cn){ls=[n.cn.replace(/\D+/,"")];hb=hit(ls)}if(!hb)continue;used.push(hb);
       ls.forEach((t,i)=>{x.strokeStyle=bg;x.lineWidth=3.5;x.strokeText(t,a,b+i*(fs+2.5));x.fillStyle=ink;x.fillText(t,a,b+i*(fs+2.5))})}}}
 for(const m of ["at","zoom","bind"])Tree.prototype[m]=Graph.prototype[m];
-function treeView(w,c){const sb=el("div","tsel"),t=el("span"),ex=el("button","bt"),go1=el("button","bt pri","Mở chương");const show=n=>{t.textContent=n?n.t:"Bấm vào một chương để mở các ý chính. Bấm chấm xanh lá để đọc ý đó.";t.classList.toggle("hint",!n);go1.hidden=!n;const o=G?G.S.open.size:(TS[GF.subj]&&TS[GF.subj].open.size);ex.textContent=o?"Thu gọn":"Mở hết ý";ex.hidden=!!n;go1.onclick=()=>go(n.ch,{sec:n.sec})};
-  sb.append(t,ex,go1);w.append(sb);G=null;const g=new Tree(c,GF.subj,show);G=g;ex.onclick=()=>g.all(!g.S.open.size);show(g.sel||null);
+function treeView(w,c){const anyCh=()=>!!TS[GF.subj]&&[...TS[GF.subj].open].some(i=>i.startsWith("c:"));const sb=el("div","tsel"),t=el("span"),ex=el("button","bt"),go1=el("button","bt pri","Mở chương");const show=n=>{t.textContent=n?n.t:"Bấm vào một phần hoặc một chương để mở nhánh. Bấm chấm xanh lá để đọc ý đó.";t.classList.toggle("hint",!n);go1.hidden=!n||!n.ch;const o=anyCh();ex.textContent=o?"Thu gọn":"Mở hết ý";ex.hidden=!!n;go1.onclick=()=>go(n.ch,{sec:n.sec})};
+  sb.append(t,ex,go1);w.append(sb);G=null;const g=new Tree(c,GF.subj,show);G=g;ex.onclick=()=>g.all(!anyCh());show(g.sel||null);
   c.setAttribute("aria-label","Dạng cây sách "+N.get(GF.subj).title+". Có thể mở cùng nội dung này trong danh sách ghi chú ở cột trái.")}
 const GF=Object.assign({mode:"tree",subj:"",bk:true,k:true,ch:true,me:true,rep:110,dist:60,off:[]},LSg("kv-lib-graph",{}));
 function graphView(V){const w=el("div");w.style.cssText="position:absolute;inset:0;overflow:hidden";const c=el("canvas");c.setAttribute("role","img");w.append(c);V.append(w);
@@ -353,7 +366,7 @@ function over(box,close){const o=el("div","ov");o.append(box);document.body.appe
 function picker(ph,get){if(document.querySelector(".ov"))return;const b=el("div","box"),i=el("input"),l=el("div","pl");i.placeholder=ph;i.setAttribute("aria-label",ph);b.append(i,l);b.setAttribute("role","dialog");const x=over(b);let L=[],at=0;
   const dr=()=>{L=get(i.value);at=0;l.textContent="";L.forEach((r,k)=>{const p=el("button","pi"+(k?"":" on"));p.append(el("span","",r.t),el("small","",r.s||""));p.onclick=e=>{x();r.f(e)};l.append(p)})};i.oninput=dr;
   i.onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!L.length)return;l.children[at].classList.remove("on");at=(at+(e.key==="ArrowDown"?1:-1)+L.length)%L.length;l.children[at].classList.add("on");l.children[at].scrollIntoView({block:"nearest"})}else if(e.key==="Enter"&&L[at]&&!e.isComposing){e.preventDefault();x();L[at].f(e)}};dr();i.focus()}
-const sw=()=>picker("Tìm hoặc tạo ghi chú…",q=>{const R=find(q,30).map(n=>({t:n.title,s:place(n),f:e=>go(n.id,{nt:e.ctrlKey||e.metaKey})}));if(q.trim()&&!resolve(q))R.push({t:q.trim(),s:"Tạo ghi chú mới",f:()=>create(q)});return R});
+const sw=()=>picker("Tìm hoặc tạo ghi chú…",q=>{const R=find(q,30).map(n=>({t:lab(n),s:place(n),f:e=>go(n.id,{nt:e.ctrlKey||e.metaKey})}));if(q.trim()&&!resolve(q))R.push({t:q.trim(),s:"Tạo ghi chú mới",f:()=>create(q)});return R});
 function delBook(n){const b=el("div","box pad");b.style.maxWidth="420px";b.append(el("h3","","Xoá “"+n.title+"” khỏi kệ?"),el("p","","Các ý chính của sách sẽ bị xoá trên mọi thiết bị. Ghi chú và phần bạn đã sửa vẫn được giữ và hiện lại nếu bạn nhập lại sách này."));const r=el("div","rw"),c=el("button","bt","Giữ lại"),d=el("button","bt","Xoá sách");d.style.color="#c0392b";r.append(c,d);b.append(r);const x=over(b);c.onclick=()=>x();c.focus();
   d.onclick=()=>{x();const id=n.bk.id;books[id]={id,del:true,updated:Date.now()};putBook(id);build();go("start");toast("Đã xoá sách khỏi kệ")}}
 /* Chọn giao diện: đổi ngay khi bấm, nhớ cho cả Notes và Library */

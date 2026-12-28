@@ -115,7 +115,17 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 22px}.bk{display:flex;flex-direction:column;border-radius:6px}.bk b{margin-top:10px;line-height:1.35}.bk small{color:var(--soft);font-size:14px}
 .cv{display:flex;align-items:flex-end;aspect-ratio:2/3;border-bottom:3px solid var(--line)}.pg .cv img,.pg .bcv img{display:block;width:100%;max-height:100%;object-fit:contain;object-position:bottom;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.22)}.bk:hover img{box-shadow:0 5px 16px rgba(0,0,0,.3)}
 .noc{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:150px;padding:12px;text-align:center;font-weight:700;background:var(--sel);border-radius:3px}
-.bcv{float:right;width:120px;margin:0 0 14px 20px}.toc li{padding:4px 0}
+.bcv{float:right;width:120px;margin:0 0 14px 20px}.toc li{padding:4px 0}.pg h3.pth{margin:1.5em 0 .3em;font-size:1.08em}.pth+.toc{margin:0 0 0 4px;border-left:2px solid var(--line);padding-left:2.4em}
+.pg h2.ih{margin-bottom:.15em;font-size:1.28em}.pg .kick{margin:0 0 .5em;font-size:.93em}.rel a.il{font-weight:600}.sub{display:block;color:var(--soft);padding:0 6px 3px;font-size:12.5px;line-height:1.4}
+/* Hình minh họa: cùng font với bài, màu Vault rất nhạt, đổi theo nền sáng tối */
+.fig{--f0:#fff;--g0:#d9cfe0;--i0:#8A7896;--tx:#4A3856;--ts:#7b6a87;--c1:#3B7DD6;--c2:#7A58D6;--c3:#2A9A6E;--c4:#CC6830;--c5:#A87900;--c6:#E0588C;--f1:#EBF4FF;--f2:#F4EEFF;--f3:#E9F9F1;--f4:#FFF1E8;--f5:#FFF8DC;max-width:460px;border:1px solid var(--line);border-radius:14px;padding:6px;background:#fff}
+:root[data-th=dark] .fig{--f0:#262626;--g0:#4a4a4a;--i0:#a79db0;--tx:#e4dfe8;--ts:#b0a7b8;--c1:#7fb1f2;--c2:#b6a0f8;--c3:#6fcfa3;--c4:#f0a27a;--c5:#dcb64a;--c6:#f28ab0;--f1:#22303f;--f2:#2d2840;--f3:#20352c;--f4:#3b2a21;--f5:#383016;background:var(--bg)}
+.pg .fig{margin:1.4em auto;clear:both}.fig svg{display:block;width:100%;height:auto;font-family:"Segoe UI","Noto Sans",system-ui,sans-serif}
+.fig :is(rect,circle,path){stroke-width:1.4}.fig .f0{fill:var(--f0);stroke:var(--g0)}
+.fig .f1{fill:var(--f1);stroke:color-mix(in srgb,var(--c1) 42%,transparent)}.fig .f2{fill:var(--f2);stroke:color-mix(in srgb,var(--c2) 42%,transparent)}.fig .f3{fill:var(--f3);stroke:color-mix(in srgb,var(--c3) 42%,transparent)}.fig .f4{fill:var(--f4);stroke:color-mix(in srgb,var(--c4) 42%,transparent)}.fig .f5{fill:var(--f5);stroke:color-mix(in srgb,var(--c5) 42%,transparent)}.fig .g1{fill:var(--c1)}.fig .l1,.fig .i1 *{stroke:var(--c1)}.fig text.k1{fill:var(--c1)}.fig .g2{fill:var(--c2)}.fig .l2,.fig .i2 *{stroke:var(--c2)}.fig text.k2{fill:var(--c2)}.fig .g3{fill:var(--c3)}.fig .l3,.fig .i3 *{stroke:var(--c3)}.fig text.k3{fill:var(--c3)}.fig .g4{fill:var(--c4)}.fig .l4,.fig .i4 *{stroke:var(--c4)}.fig text.k4{fill:var(--c4)}.fig .g5{fill:var(--c5)}.fig .l5,.fig .i5 *{stroke:var(--c5)}.fig text.k5{fill:var(--c5)}.fig .g6{fill:var(--c6)}.fig .l6,.fig .i6 *{stroke:var(--c6)}.fig text.k6{fill:var(--c6)}
+.fig .l0{stroke:var(--i0)}.fig .i0 *{stroke:var(--i0)}.fig [class^=l]{fill:none;stroke-linecap:round;stroke-linejoin:round}.fig .w{stroke-width:2.6}.fig .d{stroke-dasharray:5 5}.fig g[class] *{fill:none;stroke-width:inherit;stroke-linecap:round;stroke-linejoin:round}
+.fig text{fill:var(--tx);font-size:13px;text-anchor:middle}.fig .s{font-size:11.5px;fill:var(--ts)}.fig .b{font-weight:600}.fig .h{font-size:15px;font-weight:700}.fig .n{font-size:22px;font-weight:600}
+.fig .as{text-anchor:start}.fig .ae{text-anchor:end}
 .pg .fixb{margin-top:8px}.pg .fxh{margin:0 0 10px}.fl{display:block;font-size:13.5px;font-weight:600;color:var(--soft);margin:0 0 14px}.fl textarea{display:block;margin-top:4px;resize:none;overflow:hidden;line-height:1.6;font-weight:400;color:var(--ink)}.rel .fl{margin-bottom:8px}.pg p{white-space:pre-line}.own p{white-space:normal}
 .rel{border-left:2px solid var(--line);padding:2px 0 2px 14px;margin:0 0 14px}.rel small{color:var(--soft);white-space:nowrap}.rel p{margin:.2em 0 0;color:var(--soft);font-size:.95em}
 @media(max-width:700px){.shelf{grid-template-columns:repeat(2,1fr);gap:22px 18px}.bcv{width:92px;margin-left:14px}}
@@ -152,6 +162,6 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <aside class="side" id="R" aria-label="Liên kết và dàn ý"><div class="sh"><span style="font-weight:600;font-size:13px;padding-left:8px">Liên kết</span><span class="sp"></span><button class="ib" data-a="right" aria-label="Đóng cột phải"><i class="ti ti-x"></i></button></div><div class="sb" id="rb"></div></aside>
 </div>
 <div id="toast" role="status" hidden></div>
-<script src="library.js?v=3"></script>
+<script src="library.js?v=4"></script>
 </body>
 </html>
