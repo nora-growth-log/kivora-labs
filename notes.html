@@ -29,7 +29,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;backgroun
 .appnav{flex:none;display:flex;justify-content:center;gap:6px;padding:5px 12px;background:var(--bg2);border-bottom:1px solid var(--line)}
 .appnav a{font:700 14px/1 "Segoe UI","Noto Sans",system-ui,sans-serif;text-decoration:none;color:var(--soft);padding:8px 16px;border-radius:99px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
 .appnav a.on{color:#fff;background:#7a63cf}
-@media(max-width:440px){.appnav{gap:1px;padding:4px}.appnav a{padding:8px;font-size:13px}}
+@media(max-width:560px){.appnav{gap:1px;padding:4px 2px}.appnav a{padding:8px clamp(4px,1.7vw,9px);font-size:clamp(12px,3.4vw,13px)}}
 #app{flex:1;display:flex;min-height:0;position:relative}
 .rib{flex:none;width:44px;background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0}
 .ib{width:32px;height:32px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;color:var(--soft);flex:none}
@@ -111,7 +111,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 </style>
 </head>
 <body>
-<nav class="appnav"><a href="./">Excel</a><a href="english.html">Từ vựng</a><a href="newsroom.html">Newsroom</a><a href="vault.html">Vault</a><a href="notes.html" class="on">Notes</a></nav>
+<nav class="appnav"><a href="./">Excel</a><a href="english.html">Từ vựng</a><a href="newsroom.html">Newsroom</a><a href="vault.html">Vault</a><a href="notes.html" class="on">Notes</a><a href="library.html">Library</a></nav>
 <div id="app">
   <div class="rib">
     <button class="ib" data-a="left" title="Ẩn hoặc hiện cột trái" aria-label="Ẩn hoặc hiện cột trái"><i class="ti ti-layout-sidebar"></i></button>

@@ -32,7 +32,7 @@ button{cursor:pointer}
 .appnav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:6px;padding:8px 12px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:2px solid rgba(0,0,0,.05)}
 .appnav a{font:700 14px/1 "Segoe UI","Noto Sans",system-ui,sans-serif;text-decoration:none;color:#8A7896;padding:10px 16px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
 .appnav a.on{color:#fff;background:#8f7bd8}
-@media(max-width:440px){.appnav{gap:3px;padding-left:6px;padding-right:6px}.appnav a{padding:10px 9px;font-size:13px}}
+@media(max-width:560px){.appnav{gap:1px;padding-left:2px;padding-right:2px}.appnav a{padding:10px clamp(4px,1.7vw,9px);font-size:clamp(12px,3.4vw,13px)}}
 .wrap{max-width:1180px;margin:0 auto;padding:16px 16px 120px}
 b,strong{font-weight:700}
 h1,h2,h3{font-family:"Segoe UI","Noto Sans",system-ui,sans-serif;line-height:1.2}
@@ -899,7 +899,7 @@ body.ghi .doc .fx mjx-mtext mjx-utext{font-weight:600!important}
 </style>
 </head>
 <body>
-<nav class="appnav"><a href="./">Excel</a><a href="english.html">Từ vựng</a><a href="newsroom.html">Newsroom</a><a href="vault.html" class="on">Vault</a><a href="notes.html">Notes</a></nav>
+<nav class="appnav"><a href="./">Excel</a><a href="english.html">Từ vựng</a><a href="newsroom.html">Newsroom</a><a href="vault.html" class="on">Vault</a><a href="notes.html">Notes</a><a href="library.html">Library</a></nav>
 <div class="wrap">
 
 <section id="lib">
