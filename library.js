@@ -1,6 +1,6 @@
 /* Library: kho ghi chú sách. Giao diện và phần lõi lấy từ tab Notes (notes.js), dữ liệu tách riêng hoàn toàn.
    Sách do người dùng tự nhập từ file .json, lưu ở IndexedDB "kivora-library" và Firestore kind "lib-book";
-   ghi chú tự viết lưu ở Firestore kind "lib-note". Không đọc và không ghi dữ liệu của Vault hay Notes. */
+   ghi chú tự viết lưu ở Firestore kind "lib-note", kể cả phần sửa lại ý chính (mã "e:"), nên nhập lại sách không làm mất. Không đọc và không ghi dữ liệu của Vault hay Notes. */
 "use strict";
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LSg=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -46,15 +46,17 @@ function build(){const N2=new Map(),nm=new Set(),uniq=(t,b)=>{let x=t;if(nm.has(
   const L=live();let ni=0;for(const b of L){const bid="b:"+b.id;N2.set(bid,{id:bid,kind:"bk",title:uniq(b.title,b.author||"sách"),subj:b.title,bk:b,out:new Map(),src:new Set(),text:b.author,ks:[]})}
   for(const b of L){const bid="b:"+b.id,B=N2.get(bid);
     for(const c of b.chapters){const cid="c:"+b.id+":"+c.n,cn="Chương "+c.n;const C={id:cid,kind:"ch",title:uniq(cn+" – "+c.title,b.title),cn,no:c.n,subj:B.title,bid,out:new Map(),src:new Set([bid]),text:"",ks:[]};N2.set(cid,C);B.ks.push(cid);
-      for(const x of c.notes){const id="i:"+b.id+":"+x.id;N2.set(id,{id,kind:"k",title:uniq(x.title,b.title),subj:B.title,bid,cid,cn,x,out:new Map(),src:new Set([cid]),text:x.text+" "+x.example});C.ks.push(id);ni++}}
+      for(const x0 of c.notes){const id="i:"+b.id+":"+x0.id,ed=eOf(id),x=ed?{...x0,...ed.edit.f}:x0;N2.set(id,{id,kind:"k",title:uniq(x.title,b.title),subj:B.title,bid,cid,cn,x,out:new Map(),src:new Set([cid]),text:x.text+" "+x.example});C.ks.push(id);ni++}}
     /* mối liên quan là hai chiều nên ghi lý do ở cả hai đầu */
     for(const c of b.chapters)for(const x of c.notes)for(const l of x.links){const a=N2.get("i:"+b.id+":"+x.id),z=N2.get("i:"+b.id+":"+l.to);if(!z||z===a)continue;a.out.set(z.id,l.why);z.out.set(a.id,l.why)}}
+  /* phần người dùng sửa ở các mối nối: bản sửa sau cùng được dùng, chuỗi rỗng nghĩa là bỏ nối */
+  for(const o of Object.values(own).filter(o=>o.edit&&!o.del).sort((a,b)=>a.updated-b.updated)){const a=N2.get(o.id.slice(2));if(!a)continue;for(const [i,w] of Object.entries(o.edit.l||{})){const z=N2.get(i);if(!z)continue;if(w){a.out.set(i,w);z.out.set(a.id,w)}else{a.out.delete(i);z.out.delete(a.id)}}}
   for(const n of N2.values())if(n.kind==="k"&&n.out.size)n.text+=" "+[...n.out.values()].join(" ");
   N=N2;built=true;syncOwn();status(L.length?`${L.length} sách · ${ni} ý chính`:"Chưa có sách nào")}
 /* Ghép ghi chú của người dùng vào mạng, tính lại liên kết ngược */
-const xOf=id=>own["x:"+id];
+const xOf=id=>own["x:"+id],eOf=id=>{const o=own["e:"+id];return o&&!o.del&&o.edit?o:null};
 function syncOwn(){for(const [id,n] of [...N])if(n.kind==="me")N.delete(id);
-  for(const o of Object.values(own))if(!o.del&&!o.id.startsWith("x:"))N.set(o.id,{id:o.id,kind:"me",title:o.title,subj:MINE,out:new Map(),src:new Set(),text:o.body,created:o.created});
+  for(const o of Object.values(own))if(!o.del&&!/^[xe]:/.test(o.id))N.set(o.id,{id:o.id,kind:"me",title:o.title,subj:MINE,out:new Map(),src:new Set(),text:o.body,created:o.created});
   byTitle=new Map();for(const n of N.values())if(!byTitle.has(low(n.title)))byTitle.set(low(n.title),n.id);
   for(const n of N.values()){n.un=[];n.mine=new Map();const o=n.kind==="me"?own[n.id]:xOf(n.id);if(!o||o.del)continue;
     for(const m of o.body.matchAll(/\[\[([^\[\]|]+)(?:\|[^\[\]]*)?\]\]/g)){const id=resolve(m[1]);if(!id){n.un.push(m[1].trim());continue}if(id===n.id||n.mine.has(id))continue;
@@ -166,13 +168,27 @@ function startDom(p){const h=el("div","shh"),b=el("button","bt pri");b.append(ic
     p.append(w);return}
   const g=el("div","shelf");for(const k of L){const c=el("button","bk"),f=el("span","cv");f.append(cover(k));c.append(f,el("b","",k.title),el("small","",k.author));c.dataset.go="b:"+k.id;c.onclick=e=>go(c.dataset.go,{nt:e.ctrlKey||e.metaKey});g.append(c)}p.append(g)}
 
+/* ---------- Sửa ý chính đã soạn ---------- */
+function relink(old,nw){for(const x of Object.values(own)){if(x.del||!x.body)continue;const b=x.body.replace(/\[\[([^\[\]|]+)((?:\|[^\[\]]*)?)\]\]/g,(m,t,a)=>low(t)===low(old)?"[["+nw+a+"]]":m);if(b!==x.body){own[x.id]={...x,body:b,updated:Date.now()};putOwn(x.id)}}}
+function fixForm(p,n){const eid="e:"+n.id,F={},L=new Map([...n.out].filter(([i])=>N.has(i))),was=new Map(L);
+  p.append(el("h2","fxh","Sửa ý này"));
+  const area=(par,label,v)=>{const l=el("label","fl",label),t=el("textarea","inp");t.value=v;t.rows=1;l.append(t);par.append(l);const fit=()=>{t.style.height="auto";t.style.height=t.scrollHeight+3+"px"};t.addEventListener("input",()=>{fit();eF=save});setTimeout(fit);return t};
+  F.title=area(p,"Tên ý",n.title);F.text=area(p,"Nội dung",n.x.text);F.example=area(p,"Ví dụ trong sách",n.x.example||"");
+  if(L.size){p.append(el("div","pt","Lý do nối với ý liên quan"));for(const [i,w] of L){const m=N.get(i),d=el("div","rel"),t=area(d,m.title+" ("+m.cn+")",w),b=el("button","bt","Bỏ nối");t.addEventListener("input",()=>L.set(i,t.value.trim()||was.get(i)));b.onclick=()=>{const off=L.get(i)==="";L.set(i,off?t.value.trim()||was.get(i):"");t.disabled=!off;d.style.opacity=off?"":".5";b.textContent=off?"Bỏ nối":"Nối lại";eF=save};d.append(b);p.append(d)}}
+  function save(){const f={text:F.text.value.trim()||n.x.text,example:F.example.value.trim()};let t=F.title.value.replace(/[\[\]|\n]/g," ").replace(/\s+/g," ").trim()||n.title;if(low(t)!==low(n.title))t=freeName(t);f.title=t===n.title?n.x.title:t;
+    const o=own[eid],l={...(o&&!o.del&&o.edit?o.edit.l:{})};for(const [i,w] of L)if(w!==was.get(i))l[i]=w;
+    own[eid]={id:eid,title:"",body:"",edit:{f,l},created:o&&o.created||Date.now(),updated:Date.now()};putOwn(eid);if(t!==n.title)relink(n.title,t);build()}
+  const r=el("div","rw"),c=el("button","bt","Huỷ"),k=el("button","bt pri","Lưu");
+  if(eOf(n.id)){const g=el("button","bt","Về bản gốc");g.style.marginRight="auto";g.onclick=()=>{eF=null;const old=n.title;own[eid]={id:eid,title:"",body:"",del:true,updated:Date.now()};putOwn(eid);build();const m=N.get(n.id);if(m&&m.title!==old){relink(old,m.title);syncOwn()}editing=null;render();toast("Đã trả về bản gốc")};r.append(g)}
+  c.onclick=()=>{eF=null;editing=null;render()};k.onclick=()=>{const ch=!!eF;flushEd();editing=null;render();if(ch)toast("Đã lưu")};r.append(c,k);p.append(r)}
+
 /* ---------- Nhập sách ---------- */
 function importBook(){if(FBA&&!user){toast("Đăng nhập trước để sách được lưu vào tài khoản");gate();return}
   const f=el("input");f.type="file";f.accept=".json,application/json";f.style.display="none";document.body.append(f);f.oncancel=()=>f.remove();
   f.onchange=async()=>{const x=f.files[0];f.remove();if(!x)return;let b;try{if(x.size>5e6)throw new Error("File quá lớn.");let j;try{j=JSON.parse(await x.text())}catch(e){throw new Error("File này không đọc được, có thể đã bị lỗi khi tải về.")}
       b=readBook(j);if(new TextEncoder().encode(JSON.stringify(b)).length>9e5)throw new Error("Sách quá lớn để lưu vào tài khoản. Thử file có ảnh bìa nhỏ hơn.")}
     catch(e){const d=el("div","box pad");d.style.maxWidth="420px";d.append(el("h3","","Chưa nhập được sách"),el("p","",e.message));const r=el("div","rw"),c=el("button","bt","Đóng");r.append(c);d.append(r);const z=over(d);c.onclick=()=>z();c.focus();return}
-    const old=books[b.id]&&!books[b.id].del,d=el("div","box pad");d.style.maxWidth="420px";d.append(el("h3","","Nhập “"+b.title+"”?"),el("p","",(b.author?b.author+" · ":"")+b.chapters.length+" chương · "+nIdeas(b)+" ý chính"),el("p","",(old?"Sách này đã có trên kệ, bản mới sẽ thay bản cũ. Ghi chú bạn tự viết vẫn được giữ. ":"")+(user?"Lưu vào tài khoản "+(user.email||"của bạn")+".":"Chỉ lưu trên máy này.")));
+    const old=books[b.id]&&!books[b.id].del,d=el("div","box pad");d.style.maxWidth="420px";d.append(el("h3","","Nhập “"+b.title+"”?"),el("p","",(b.author?b.author+" · ":"")+b.chapters.length+" chương · "+nIdeas(b)+" ý chính"),el("p","",(old?"Sách này đã có trên kệ, bản mới sẽ thay bản cũ. Ghi chú bạn tự viết và các ý bạn đã sửa vẫn được giữ. ":"")+(user?"Lưu vào tài khoản "+(user.email||"của bạn")+".":"Chỉ lưu trên máy này.")));
     const r=el("div","rw"),c=el("button","bt","Để sau"),k=el("button","bt pri",old?"Thay bản cũ":"Nhập sách");r.append(c,k);d.append(r);const z=over(d);c.onclick=()=>z();k.focus();
     k.onclick=()=>{z();books[b.id]={...b,updated:Date.now()};putBook(b.id);openF.add("b:"+b.id);LSs("kv-lib-open",[...openF]);build();go("b:"+b.id);toast("Đã nhập "+nIdeas(b)+" ý chính")}};f.click()}
 function render(opt={}){flushEd();if(G){G.stop();G=null}popHide();const V=$("view"),id=cur();V.textContent="";V.scrollTop=0;
@@ -185,7 +201,8 @@ function render(opt={}){flushEd();if(G){G.stop();G=null}popHide();const V=$("vie
     if(!n){if(id==="start")startDom(p);else p.append(el("p","",built&&!loading?"Không còn ghi chú này.":"Đang mở…"))}
     else if(n.kind==="me"){if(editing){const t=el("input","ttl");t.value=n.title;t.setAttribute("aria-label","Tên ghi chú");t.onchange=()=>rename(n.id,t);t.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();p.querySelector("textarea").focus()}};p.append(t);editor(p,n.id);if(opt.name){t.focus();t.select()}}
       else{p.append(el("h1","",n.title));const b=bodyDom(n);if(!own[n.id].body.trim())b.append(el("p","lead","Ghi chú trống. Bấm nút bút chì để viết."));p.append(b)}}
-    else{if(n.kind==="bk"){const c=el("div","bcv");c.append(cover(n.bk));p.append(c)}p.append(el("h1","",n.title),props(n),bodyDom(n));const x=xOf(n.id),w=el("section","own"),h=el("div","oh");h.append("Ghi chú của bạn");w.append(h);
+    else{if(n.kind==="bk"){const c=el("div","bcv");c.append(cover(n.bk));p.append(c)}if(editing==="fix"&&n.kind==="k"){fixForm(p,n);renderTabs();markFile();renderRight();return}
+      p.append(el("h1","",n.title),props(n));if(n.kind==="k"){const f=el("button","bt fixb");f.append(ic("edit")," Sửa ý này");f.onclick=()=>{flushEd();editing="fix";render()};p.querySelector(".prop").append(f)}p.append(bodyDom(n));const x=xOf(n.id),w=el("section","own"),h=el("div","oh");h.append("Ghi chú của bạn");w.append(h);
       if(editing)editor(w,"x:"+n.id);else{const has=x&&!x.del&&x.body.trim();if(has){const d=el("div");d.innerHTML=md(x.body);w.append(d)}const b=el("button","bt",has?"Sửa":"Viết thêm bằng lời của bạn");b.dataset.a="edit";has?h.append(b):w.append(b)}
       p.append(w);if(editing)setTimeout(()=>w.scrollIntoView({block:"center"}))}
     mj(p);
@@ -337,7 +354,7 @@ function picker(ph,get){if(document.querySelector(".ov"))return;const b=el("div"
   const dr=()=>{L=get(i.value);at=0;l.textContent="";L.forEach((r,k)=>{const p=el("button","pi"+(k?"":" on"));p.append(el("span","",r.t),el("small","",r.s||""));p.onclick=e=>{x();r.f(e)};l.append(p)})};i.oninput=dr;
   i.onkeydown=e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!L.length)return;l.children[at].classList.remove("on");at=(at+(e.key==="ArrowDown"?1:-1)+L.length)%L.length;l.children[at].classList.add("on");l.children[at].scrollIntoView({block:"nearest"})}else if(e.key==="Enter"&&L[at]&&!e.isComposing){e.preventDefault();x();L[at].f(e)}};dr();i.focus()}
 const sw=()=>picker("Tìm hoặc tạo ghi chú…",q=>{const R=find(q,30).map(n=>({t:n.title,s:place(n),f:e=>go(n.id,{nt:e.ctrlKey||e.metaKey})}));if(q.trim()&&!resolve(q))R.push({t:q.trim(),s:"Tạo ghi chú mới",f:()=>create(q)});return R});
-function delBook(n){const b=el("div","box pad");b.style.maxWidth="420px";b.append(el("h3","","Xoá “"+n.title+"” khỏi kệ?"),el("p","","Các ý chính của sách sẽ bị xoá trên mọi thiết bị. Ghi chú bạn tự viết vẫn được giữ và hiện lại nếu bạn nhập lại sách này."));const r=el("div","rw"),c=el("button","bt","Giữ lại"),d=el("button","bt","Xoá sách");d.style.color="#c0392b";r.append(c,d);b.append(r);const x=over(b);c.onclick=()=>x();c.focus();
+function delBook(n){const b=el("div","box pad");b.style.maxWidth="420px";b.append(el("h3","","Xoá “"+n.title+"” khỏi kệ?"),el("p","","Các ý chính của sách sẽ bị xoá trên mọi thiết bị. Ghi chú và phần bạn đã sửa vẫn được giữ và hiện lại nếu bạn nhập lại sách này."));const r=el("div","rw"),c=el("button","bt","Giữ lại"),d=el("button","bt","Xoá sách");d.style.color="#c0392b";r.append(c,d);b.append(r);const x=over(b);c.onclick=()=>x();c.focus();
   d.onclick=()=>{x();const id=n.bk.id;books[id]={id,del:true,updated:Date.now()};putBook(id);build();go("start");toast("Đã xoá sách khỏi kệ")}}
 /* Chọn giao diện: đổi ngay khi bấm, nhớ cho cả Notes và Library */
 const repaint=()=>{const t=kvTheme();document.querySelectorAll('[data-a=theme] .ti').forEach(i=>i.className="ti ti-"+(document.documentElement.dataset.th==="dark"?"moon":"sun"));if(G)G.draw();if(LG)LG.draw();return t};
@@ -372,7 +389,7 @@ async function start(u){const g=++ag;flushEd();if(unsub){unsub();unsub=null}col=
   build();if(!h&&cur()!=="start")go("start");else if(h&&(N.has(h)||h==="graph")&&h!==cur())go(h);else render();
   if(!u){if(FBA){status(N.size?"Chưa đăng nhập":"Đăng nhập để xem sách");let l=false;try{l=sessionStorage.getItem("kv-lib-later");sessionStorage.setItem("kv-lib-later","1")}catch(e){}if(!l)gate()}return}
   col=FBA.db.collection("users").doc(u.uid).collection("lumora");
-  const wait={book:1,note:1},done=(k,ch)=>{const was=loading;delete wait[k];loading=!!Object.keys(wait).length;if(ch){k==="book"?(kset(DN,"books@"+acct,books).catch(()=>{}),build()):(kset(DN,"own@"+acct,own).catch(()=>{}),syncOwn())}
+  const wait={book:1,note:1},done=(k,ch)=>{const was=loading;delete wait[k];loading=!!Object.keys(wait).length;if(ch){k==="book"?(kset(DN,"books@"+acct,books).catch(()=>{}),build()):(kset(DN,"own@"+acct,own).catch(()=>{}),build())}
     if(was&&!loading&&h&&h!==cur()&&(N.has(h)||h==="graph")){const t=h;h="";go(t);return}
     if((ch||was!==loading)&&!editing&&!(G&&!ch)){const y=$("view").scrollTop;render();$("view").scrollTop=y}};
   const each=(q,f)=>{let ch=false;q.docChanges().forEach(c=>{if(c.type==="removed")return;const d=c.doc.data();let o=null;try{o=JSON.parse(d.data)}catch(e){}if(o&&f(o,d))ch=true});return ch};
