@@ -85,8 +85,11 @@ textarea.ed{display:block;width:100%;min-height:45vh;border:0;background:none;re
 .etb button{min-width:38px;height:36px;border-radius:5px;text-align:center;color:var(--soft);font-size:14px;font-weight:600}.etb button:hover{background:var(--hov)}
 .stat{flex:none;display:flex;justify-content:flex-end;gap:16px;font-size:12px;color:var(--soft);background:var(--bg2);border-top:1px solid var(--line);padding:3px 12px}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-.gp{position:absolute;right:10px;top:10px;width:240px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;max-height:calc(100% - 20px);overflow:auto}
-.gp label{display:flex;align-items:center;gap:8px;min-height:30px}.gp label input[type=range]{flex:1}.gp summary{font-weight:600;cursor:pointer;padding:3px 0}.gp input[type=checkbox]{accent-color:var(--acb);width:16px;height:16px}.gp input[type=range]{accent-color:var(--acb)}.dot{width:11px;height:11px;border-radius:50%;flex:none}
+.gp{position:absolute;right:10px;top:56px;width:240px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;max-height:calc(100% - 66px);overflow:auto}
+.gp label{display:flex;align-items:center;gap:8px;min-height:30px}.gp label input[type=range]{flex:1}.gp summary{font-weight:600;cursor:pointer;padding:3px 0}.gp input[type=checkbox]{accent-color:var(--acb);width:16px;height:16px}.gp input[type=range]{accent-color:var(--acb)}.gbar{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:8px;pointer-events:none}.gbar>*{pointer-events:auto}.gbar select{width:auto;max-width:230px;min-width:0;padding:6px 8px;font-size:14px}
+.seg{display:flex;flex:none;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--bg)}.seg button{padding:7px 11px;font-size:13px;color:var(--soft);min-height:36px}.seg button[aria-pressed=true]{background:var(--sel);color:var(--ink);font-weight:600}
+.tsel{position:absolute;left:10px;right:10px;bottom:10px;margin:auto;max-width:560px;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px 8px 14px;font-size:14px;font-weight:600}.tsel>span{flex:1;line-height:1.4}.tsel .hint{font-weight:400;color:var(--soft);font-size:13px}.tsel .bt{flex:none}
+.dot{width:11px;height:11px;border-radius:50%;flex:none}
 #lg{height:230px;border:1px solid var(--line);border-radius:6px;background:var(--bg);margin:2px 4px 4px;overflow:hidden}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:60;display:flex;justify-content:center;align-items:flex-start;padding:10vh 12px 12px}
 .box{background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);width:min(600px,100%);max-height:75vh;display:flex;flex-direction:column;overflow:hidden}
@@ -137,6 +140,6 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <aside class="side" id="R" aria-label="Liên kết và dàn ý"><div class="sh"><span style="font-weight:600;font-size:13px;padding-left:8px">Liên kết</span><span class="sp"></span><button class="ib" data-a="right" aria-label="Đóng cột phải"><i class="ti ti-x"></i></button></div><div class="sb" id="rb"></div></aside>
 </div>
 <div id="toast" role="status" hidden></div>
-<script src="notes.js"></script>
+<script src="notes.js?v=2"></script>
 </body>
 </html>

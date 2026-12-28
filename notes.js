@@ -54,10 +54,11 @@ const lessonDom=l=>flat(parse(l.html.replace(/<\/(p|li|h[1-6]|div|td|th|summary|
 const cleanTitle=t=>t.replace(/\s*\(ghi chép\)\s*$/i,"").trim();
 const plain=e=>e.textContent.replace(/\s+/g," ").trim();
 
+const headT=h=>{const c=h.cloneNode(true);c.querySelectorAll(".cn-en,.cn-e").forEach(x=>x.remove());return plain(c)};
 /* Tách khái niệm: dòng dạng "<b>Tên</b> (tiếng Anh): định nghĩa" */
 function defsOf(root){const out=[];let sec="";
   for(const e of root.querySelectorAll("h2,p,li")){
-    if(e.tagName==="H2"){sec=plain(e);continue}
+    if(e.tagName==="H2"){sec=headT(e);continue}
     if(e.closest("details,.ex,td"))continue;
     const kids=[...e.childNodes].filter(n=>n.nodeType!==3||n.data.trim()),b=kids[0];
     if(!b||b.nodeType!==1||!/^(B|STRONG)$/.test(b.tagName))continue;
@@ -108,9 +109,9 @@ let gen=0;
 async function build(){const g=++gen,N2=new Map(),con=new Map(),ids=Object.keys(lessons).filter(id=>valid(lessons[id])&&!lessons[id+"-ghichep"]);
   const nm=new Set(),doms=[];let k=0;
   for(const id of ids){const l=lessons[id];let t=cleanTitle(l.title),subj=l.subject||NOSUB;if(nm.has(low(t)))t+=" ("+subj+")";while(nm.has(low(t)))t+=" ·";nm.add(low(t));
-    const dom=lessonDom(l),cid="c:"+id;N2.set(cid,{id:cid,kind:"ch",title:t,subj,lid:id,created:l.created||0});doms.push([cid,dom]);
+    const dom=lessonDom(l),cid="c:"+id,secs=[...dom.querySelectorAll("h2")].filter(h=>!h.closest("details")).map(h=>({t:headT(h),ks:[]})).filter(x=>x.t&&!/^(tổng quan|luyện tập|câu hỏi ôn tập|ôn tập cuối chương|tóm tắt chương)$/i.test(x.t));N2.set(cid,{id:cid,kind:"ch",title:t,subj,lid:id,created:l.created||0,secs:/^Bài tập/i.test(t)?[]:secs});doms.push([cid,dom]);
     for(const d of defsOf(dom)){const key=low(d.name),kid="k:"+key;if(!con.has(kid))con.set(kid,{id:kid,kind:"k",title:d.name[0].toUpperCase()+d.name.slice(1),subj,en:[],defs:[]});
-      const c=con.get(kid);if(!c.en.some(x=>low(x)===low(d.en)))c.en.push(d.en);if(!c.defs.some(x=>x.ch===cid&&x.html===d.html))c.defs.push({ch:cid,subj,html:d.html})}
+      const sc=secs.find(x=>x.t===d.sec);if(sc&&!sc.ks.includes(kid))sc.ks.push(kid);const c=con.get(kid);if(!c.en.some(x=>low(x)===low(d.en)))c.en.push(d.en);if(!c.defs.some(x=>x.ch===cid&&x.html===d.html))c.defs.push({ch:cid,subj,html:d.html})}
     if(++k%6===0){if(!built)status("Đang nối ghi chú… "+k+"/"+ids.length);await pause();if(g!==gen)return}}
   for(const [i,c] of con){if(nm.has(low(c.title)))c.title+=" (khái niệm)";N2.set(i,c)}
   T=con;trie=new Map();
@@ -253,6 +254,7 @@ function render(opt={}){flushEd();if(G){G.stop();G=null}popHide();const V=$("vie
       if(editing)editor(w,"x:"+n.id);else{const has=x&&!x.del&&x.body.trim();if(has){const d=el("div");d.innerHTML=md(x.body);w.append(d)}const b=el("button","bt",has?"Sửa":"Viết thêm bằng lời của bạn");b.dataset.a="edit";has?h.append(b):w.append(b)}
       p.append(w);if(editing)setTimeout(()=>w.scrollIntoView({block:"center"}))}
     imgs(p);mj(p);
+    if(opt.sec)setTimeout(()=>{const h=[...p.querySelectorAll("h2")].find(x=>headT(x)===opt.sec);if(h)h.scrollIntoView({block:"start"})},80);
     if(opt.flash||opt.find)setTimeout(()=>{let t=opt.flash&&[...p.querySelectorAll("a.il")].find(a=>a.dataset.id===opt.flash&&!a.closest(".prop"));if(!t&&opt.find){const w=document.createTreeWalker(p,4);let z;while(z=w.nextNode())if(z.data.toLowerCase().includes(opt.find.toLowerCase())){t=z.parentElement;break}}
       if(t){for(let d=t.closest("details");d;d=d.parentElement.closest("details"))d.open=true;t.scrollIntoView({block:"center"});if(t.classList.contains("il"))t.classList.add("flash")}},60)}
   renderTabs();markFile();renderRight()}
@@ -332,10 +334,58 @@ class Graph{constructor(cv,ids,edges,o){this.cv=cv;this.o=o;this.x=cv.getContext
       const o=P.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1];P.set(e.pointerId,[e.clientX,e.clientY]);
       if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)this.zoom(d/pd,(a[0]+b[0])/2,(a[1]+b[1])/2);pd=d;this.tx+=dx/2;this.ty+=dy/2;this.draw();return}
       mv+=Math.abs(dx)+Math.abs(dy);if(mv<6)return;if(dn){const [,X,Y]=this.at(e);dn.fx=X;dn.fy=Y;if(this.sim.alpha()<.1||!this.on){this.on=1;this.sim.alphaTarget(.25).restart()}}else{this.tx+=dx;this.ty+=dy;this.draw()}};
-    c.onpointerup=c.onpointercancel=e=>{P.delete(e.pointerId);pd=0;if(P.size)return;this.on=0;this.sim.alphaTarget(0);if(dn){dn.fx=dn.fy=null;if(mv<6&&e.type==="pointerup"){const id=dn.id;dn=null;if(this.o.small&&narrow())showR(false);go(id,{nt:e.ctrlKey||e.metaKey});return}}dn=null;if(e.pointerType==="touch"){this.h=null;this.draw()}};
+    c.onpointerup=c.onpointercancel=e=>{P.delete(e.pointerId);pd=0;if(P.size)return;this.on=0;this.sim.alphaTarget(0);if(dn){dn.fx=dn.fy=null;if(mv<6&&e.type==="pointerup"){const id=dn.id;if(this.tap){const n=dn;dn=null;this.tap(n);return}dn=null;if(this.o.small&&narrow())showR(false);go(id,{nt:e.ctrlKey||e.metaKey});return}}dn=null;if(e.pointerType==="touch"){this.h=null;this.draw()}};
     c.onpointerleave=()=>{if(!P.size&&this.h){this.h=null;this.draw()}}}}
-const GF=Object.assign({k:true,ch:true,me:true,all:false,rep:110,dist:60,off:[]},LSg("kv-notes-graph",{}));
+/* ---------- Dạng cây: môn → chương → mục → khái niệm, bấm để mở từng nhánh ---------- */
+const LV=["root","ch","sec","k"],TC=["","#c23fd3","#5b5bf0","#2f9e55"],TS={};
+class Tree{constructor(cv,subj,onSel){this.cv=cv;this.x=cv.getContext("2d");this.subj=subj;this.onSel=onSel;this.o={};this.S=TS[subj]||(TS[subj]={open:new Set(),pos:{},v:null,sel:null});this.h=null;this.k=1;this.tx=this.ty=0;
+    this.sim=window.d3.forceSimulation([]).on("tick",()=>this.draw()).stop();this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv.parentNode);
+    const b=cv.parentNode.getBoundingClientRect();this.w=b.width;this.hh=b.height;this.make();if(this.S.v)[this.k,this.tx,this.ty]=this.S.v;else this.fit(this.nodes,true);this.size();this.bind();this.pick(this.nodes.find(n=>n.id===this.S.sel)||null)}
+  stop(){this.keep();this.dead=true;this.sim.stop();this.ro.disconnect()}
+  keep(){for(const n of this.nodes)this.S.pos[n.id]=[n.x,n.y];this.S.v=[this.k,this.tx,this.ty]}
+  size(){const b=this.cv.parentNode.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!b.width)return;this.w=b.width;this.hh=b.height;this.cv.width=b.width*d;this.cv.height=b.height*d;this.d=d;this.draw()}
+  make(){const vi=new Intl.Collator("vi",{numeric:true}),O=this.S.open,P=this.S.pos,ns=[],ls=[];
+    const add=(id,t,lv,par,x)=>{const n={id,t,lv,par,r:[13,9,6.5,5][lv],...x};ns.push(n);if(par)ls.push({source:par,target:n});return n};
+    const root=add("root",this.subj,0,null,{});
+    for(const c of [...N.values()].filter(n=>n.kind==="ch"&&n.subj===this.subj).sort((a,b)=>vi.compare(a.title,b.title))){const m=add(c.id,c.title.replace(/^(Chương \d+) – /,"$1. "),1,root,{ch:c.id,more:c.secs.length});
+      if(O.has(c.id))c.secs.forEach((s,i)=>{const z=add(c.id+"#"+i,s.t,2,m,{ch:c.id,sec:s.t,more:s.ks.length});if(O.has(z.id))s.ks.forEach(k=>N.has(k)&&add(z.id+">"+k,N.get(k).title,3,z,{kid:k,more:0}))})}
+    /* chỗ đứng ban đầu: nhánh mới toả ra phía ngoài, xa gốc */
+    const kids=new Map();for(const n of ns)if(n.par){if(!kids.has(n.par))kids.set(n.par,[]);kids.get(n.par).push(n)}
+    for(const n of ns){if(P[n.id]){[n.x,n.y]=P[n.id];continue}if(!n.par){n.x=n.y=0;continue}const L=kids.get(n.par),i=L.indexOf(n),p=n.par,out=Math.atan2(p.y,p.x),a=p.lv===0?i/L.length*2*Math.PI-Math.PI/2:out+((i+.5)/L.length-.5)*Math.PI*1.7;const d=p.lv===0?150:110;n.x=p.x+Math.cos(a)*d;n.y=p.y+Math.sin(a)*d}
+    root.fx=root.fy=0;this.nodes=ns;this.links=ls;const d3=window.d3;
+    this.sim.stop().nodes(ns).force("l",d3.forceLink(ls).distance(l=>l.target.lv===1?(O.has(l.target.id)?250:150):l.target.lv===2?(O.has(l.target.id)?190:115):95).strength(.7)).force("c",d3.forceManyBody().strength(n=>n.lv?-520:-900).distanceMax(700)).force("o",d3.forceCollide(n=>n.lv?50:62).iterations(2)).force("x",d3.forceX().strength(.012)).force("y",d3.forceY().strength(.012)).alpha(.9).alphaTarget(0);this.sim.tick(220)}
+  fit(L,now){const X=L.map(n=>n.x),Y=L.map(n=>n.y),a=Math.min(...X),z=Math.max(...X),c=Math.min(...Y),e=Math.max(...Y),top=78,bot=132,H=this.hh-top-bot,k=Math.max(.25,Math.min(1.25,(this.w-124)/(z-a+1),H/(e-c+1))),to=[k,-(a+z)/2*k,-(c+e)/2*k+(top-bot)/2];if(now){[this.k,this.tx,this.ty]=to;return}return to}
+  /* chuyển từ vị trí cũ sang vị trí mới */
+  move(focus){const from=this.S.pos,L=this.nodes.map(n=>{const p=from[n.id]||(n.par&&from[n.par.id])||[n.x,n.y];return[n,p[0],p[1],n.x,n.y]}),v=[this.k,this.tx,this.ty],to=this.fit(focus),end=()=>{for(const [n,,,x,y] of L){n.x=x;n.y=y}[this.k,this.tx,this.ty]=to;this.draw();this.keep()};
+    cancelAnimationFrame(this.af);if(matchMedia("(prefers-reduced-motion: reduce)").matches){end();return}const t0=performance.now(),f=t=>{if(this.dead)return;const q=Math.min(1,Math.max(0,(t-t0)/420)),e=1-Math.pow(1-q,3);if(q===1){end();return}for(const [n,a,b,x,y] of L){n.x=a+(x-a)*e;n.y=b+(y-b)*e}[this.k,this.tx,this.ty]=v.map((o,i)=>o+(to[i]-o)*e);this.draw();this.af=requestAnimationFrame(f)};this.af=requestAnimationFrame(f)}
+  tap(n){this.h=null;if(n.kid){this.keep();go(n.kid);return}const O=this.S.open;this.keep();
+    if(n.lv===0){this.pick(null);this.move(this.nodes);return}
+    if(!n.more){this.pick(n);return}
+    if(O.has(n.id)){O.delete(n.id);for(const i of [...O])if(i.startsWith(n.id+"#"))O.delete(i)}else O.add(n.id);
+    this.make();const m=this.nodes.find(x=>x.id===n.id);this.pick(m);this.move(O.has(n.id)?[m,...this.nodes.filter(x=>x.par===m)]:n.lv===2?[m.par,...this.nodes.filter(x=>x.par===m.par)]:this.nodes)}
+  all(on){this.keep();const O=this.S.open;O.clear();if(on)for(const n of N.values())if(n.kind==="ch"&&n.subj===this.subj&&n.secs.length)O.add(n.id);this.S.pos={};const old={root:[0,0]};this.S.pos=old;this.make();this.pick(null);this.move(this.nodes)}
+  pick(n){this.S.sel=n&&n.id;this.sel=n;this.onSel(n);this.draw()}
+  draw(){if(!this.d||!this.nodes)return;const x=this.x,cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue("--ink"),soft=cs.getPropertyValue("--soft"),edge=cs.getPropertyValue("--node"),bg=cs.getPropertyValue("--bg"),k=this.k;x.setTransform(this.d,0,0,this.d,0,0);x.clearRect(0,0,this.w,this.hh);
+    const X=n=>n.x*k+this.tx+this.w/2,Y=n=>n.y*k+this.ty+this.hh/2,R=n=>Math.max(3.5,n.r*Math.min(1.1,Math.max(.6,k)));
+    x.lineWidth=1.3;x.strokeStyle=x.fillStyle=edge;for(const l of this.links){const a=X(l.source),b=Y(l.source),c=X(l.target),d=Y(l.target),q=Math.atan2(d-b,c-a),e=R(l.target)+2,c2=c-Math.cos(q)*e,d2=d-Math.sin(q)*e;x.globalAlpha=.5;x.beginPath();x.moveTo(a,b);x.lineTo(c2,d2);x.stroke();x.globalAlpha=.85;x.beginPath();x.moveTo(c2,d2);x.lineTo(c2-Math.cos(q-.4)*7,d2-Math.sin(q-.4)*7);x.lineTo(c2-Math.cos(q+.4)*7,d2-Math.sin(q+.4)*7);x.fill()}x.globalAlpha=1;
+    for(const n of this.nodes){const a=X(n),b=Y(n),c=n.lv?TC[n.lv]:ink;x.fillStyle=c;x.beginPath();x.arc(a,b,R(n),0,7);x.fill();if(n.more&&!this.S.open.has(n.id)){x.strokeStyle=c;x.globalAlpha=.35;x.lineWidth=3;x.beginPath();x.arc(a,b,R(n)+3.5,0,7);x.stroke();x.globalAlpha=1}if(n===this.h||n===this.sel){x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.arc(a,b,R(n)+(n.more&&!this.S.open.has(n.id)?6.5:3),0,7);x.stroke()}}
+    x.textAlign="center";x.textBaseline="top";x.lineJoin="round";const used=[],F=n=>(n===this.h?0:n===this.sel?1:n.par&&n.par===this.sel?2:3+n.lv);
+    for(const n of [...this.nodes].sort((a,b)=>F(a)-F(b))){const a=X(n),b=Y(n)+R(n)+4;if(a<-90||b<-60||a>this.w+90||b>this.hh+10)continue;const fs=n.lv===0?14:n.lv===1?12.5:12;x.font=`${n.lv<2?600:400} ${fs}px "Segoe UI","Noto Sans",sans-serif`;
+      if(!n.ln||n.lh!==fs){const W=n.t.split(" "),L=[""];for(const w of W){const t=(L[L.length-1]+" "+w).trim();if(L[L.length-1]&&x.measureText(t).width>108)L.push(w);else L[L.length-1]=t}n.ln=L.length>3?[L[0],L[1],L[2]+"…"]:L;n.lh=fs;n.tw=Math.max(...n.ln.map(t=>x.measureText(t).width))/2}
+      const hb=[a-n.tw,b,a+n.tw,b+n.ln.length*(fs+2.5)];if(n!==this.h&&used.some(u=>u[0]<hb[2]&&u[2]>hb[0]&&u[1]<hb[3]&&u[3]>hb[1]))continue;used.push(hb);
+      n.ln.forEach((t,i)=>{x.strokeStyle=bg;x.lineWidth=3.5;x.strokeText(t,a,b+i*(fs+2.5));x.fillStyle=ink;x.fillText(t,a,b+i*(fs+2.5))})}}}
+for(const m of ["at","zoom","bind"])Tree.prototype[m]=Graph.prototype[m];
+function treeView(w,c){const sb=el("div","tsel"),t=el("span"),ex=el("button","bt"),go1=el("button","bt pri","Mở bài");const show=n=>{t.textContent=n?n.t:"Bấm vào một chương để mở các mục. Bấm chấm xanh lá để đọc định nghĩa.";t.classList.toggle("hint",!n);go1.hidden=!n;const o=G?G.S.open.size:(TS[GF.subj]&&TS[GF.subj].open.size);ex.textContent=o?"Thu gọn":"Mở hết mục";ex.hidden=!!n;go1.onclick=()=>go(n.ch,{sec:n.sec})};
+  sb.append(t,ex,go1);w.append(sb);G=null;const g=new Tree(c,GF.subj,show);G=g;ex.onclick=()=>g.all(!g.S.open.size);show(g.sel||null);
+  c.setAttribute("aria-label","Dạng cây môn "+GF.subj+". Có thể mở cùng nội dung này trong danh sách ghi chú ở cột trái.")}
+const GF=Object.assign({mode:"tree",subj:"",k:true,ch:true,me:true,all:false,rep:110,dist:60,off:[]},LSg("kv-notes-graph",{}));
 function graphView(V){const w=el("div");w.style.cssText="position:absolute;inset:0;overflow:hidden";const c=el("canvas");c.setAttribute("role","img");w.append(c);V.append(w);
+  if(!N.size){w.append(el("div","empty",built?"Chưa có ghi chú nào để vẽ.":"Đang nối ghi chú…"));return}
+  const subs=[...new Set([...N.values()].filter(n=>n.kind==="ch").map(n=>n.subj))].sort(new Intl.Collator("vi").compare),bar=el("div","gbar"),re=()=>{LSs("kv-notes-graph",GF);if(G){G.stop();G=null}V.textContent="";graphView(V)};
+  if(subs.length&&!subs.includes(GF.subj))GF.subj=subs[0];
+  const sg=el("div","seg");for(const [m,l] of [["tree","Dạng cây"],["net","Dạng mạng"]]){const b=el("button","",l);b.setAttribute("aria-pressed",GF.mode===m);b.onclick=()=>{if(GF.mode!==m){GF.mode=m;re()}};sg.append(b)}bar.append(sg);
+  if(GF.mode==="tree"&&subs.length){const se=el("select","inp");se.setAttribute("aria-label","Chọn môn");for(const x of subs){const o=el("option","",x);o.value=x;o.selected=x===GF.subj;se.append(o)}se.onchange=()=>{GF.subj=se.value;re()};bar.append(se)}w.append(bar);
+  if(GF.mode==="tree"&&subs.length){treeView(w,c);return}
   const d=el("details","gp");d.open=!phone();const C=subjCol(),make=()=>{if(G)G.stop();const ids=[...N.values()].filter(n=>GF[n.kind]&&!GF.off.includes(n.subj)).map(n=>n.id),E=edgesIn(new Set(ids),GF.all);const v=G&&[G.k,G.tx,G.ty];G=new Graph(c,ids,E,{rep:GF.rep,dist:GF.dist});if(v)[G.k,G.tx,G.ty]=v;G.q=fold(q.value.trim());c.setAttribute("aria-label",`Bản đồ ${ids.length} ghi chú, ${E.length} đường nối`);LSs("kv-notes-graph",GF)};
   d.append(el("summary","","Bộ lọc và màu"));const q=el("input","inp");q.placeholder="Tìm trên bản đồ…";q.setAttribute("aria-label","Tìm trên bản đồ");q.oninput=()=>{G.q=fold(q.value.trim());G.draw()};d.append(q);
   const ck=(l,on,f,col)=>{const a=el("label"),i=el("input");i.type="checkbox";i.checked=on;i.onchange=()=>{f(i.checked);make()};a.append(i);if(col){const s=el("i","dot");s.style.background=col;a.append(s)}a.append(l);d.append(a)};
@@ -372,7 +422,7 @@ let gx=null;function gate(){if(gx)return;const f=el("form","box pad");f.style.ma
 $("acc").onclick=()=>{if(!FBA){toast("Chưa kết nối được, đang xem dữ liệu trên máy này");return}if(!user){gate();return}const b=el("div","box pad");b.style.maxWidth="420px";b.append(el("h3","","Tài khoản"),el("div","",user.email||""));const r=el("div","rw"),c=el("button","bt","Đóng"),d=el("button","bt","Đăng xuất");r.append(d,c);b.append(r);const x=over(b);c.onclick=()=>x();c.focus();d.onclick=()=>{x();flushEd();FBA.auth.signOut()}};
 const sig=L=>Object.keys(L).sort().map(i=>i+":"+(L[i].updated||0)+":"+(L[i].v||0)+":"+String(L[i].html||"").length+":"+L[i].title+":"+(L[i].subject||"")).join("|");
 let ag=0;
-async function start(u){const g=++ag;flushEd();if(unsub){unsub();unsub=null}col=null;user=u;acct=u?u.uid:"guest";gen++;built=false;lessons={};own={};N=new Map();back=new Map();editing=null;pend=new Set(LSg("kv-notes-pend@"+acct,[]));status("Đang mở…");
+async function start(u){const g=++ag;flushEd();if(unsub){unsub();unsub=null}col=null;user=u;acct=u?u.uid:"guest";gen++;built=false;for(const k in TS)delete TS[k];lessons={};own={};N=new Map();back=new Map();editing=null;pend=new Set(LSg("kv-notes-pend@"+acct,[]));status("Đang mở…");
   let L=await kget(DV,"lessons@"+acct);if(!L||!Object.keys(L).length)L=await kget(DN,"lessons@"+acct);const O=await kget(DN,"own@"+acct);if(g!==ag)return;
   lessons=L||{};own=O||{};const s=LSg("kv-notes-tabs@"+acct,null);tabs=s&&Array.isArray(s.tabs)&&s.tabs.length?s.tabs.filter(t=>t&&Array.isArray(t.h)&&t.h[t.p]):[];if(!tabs.length)tabs=[{h:["start"],p:0}];ti=Math.min(s&&s.ti||0,tabs.length-1);
   let h="";try{h=decodeURIComponent(location.hash.replace(/^#\/?/,""))}catch(e){}
