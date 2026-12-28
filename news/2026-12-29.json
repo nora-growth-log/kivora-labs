@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-29",
+ "title": "Vietnam breaks ground on $1.16-billion LNG terminal",
+ "src": {
+  "name": "VNA (VietnamPlus)",
+  "url": "https://en.vietnamplus.vn/construction-begins-on-vung-ang-lng-terminal-project-in-ha-tinh-post357920.vnp"
+ },
+ "en": [
+  "PetroVietnam Gas (PV GAS) broke ground on Saturday on a liquefied natural gas terminal in the central province of Ha Tinh, a project carrying a price tag of about 30.2 trillion dong, or 1.16 billion USD.",
+  "Slated to come on stream in the first quarter of 2030, the facility will be able to handle 3 million tonnes of LNG a year and is set to become the cornerstone of a planned LNG hub for the North Central region.",
+  "At the outset, the terminal will feed three power plants, including the 1,500-megawatt Vung Ang III, with plans to extend supply to other power centres, economic zones and industrial parks down the line.",
+  "Under the revised Power Development Plan VIII, LNG-fired power is earmarked as a flexible baseload source, and provincial leaders are banking on the terminal to underpin gas-based industries, data centres and green industries."
+ ],
+ "vi": [
+  "Tổng công ty Khí Việt Nam (PV GAS) hôm thứ Bảy đã khởi công kho cảng khí thiên nhiên hóa lỏng tại tỉnh Hà Tĩnh ở miền Trung, một dự án có tổng mức đầu tư khoảng 30.200 tỷ đồng, tương đương 1,16 tỷ USD.",
+  "Dự kiến đi vào vận hành trong quý I năm 2030, kho cảng có công suất 3 triệu tấn LNG mỗi năm và sẽ trở thành hạt nhân của trung tâm LNG khu vực Bắc Trung Bộ đang được quy hoạch.",
+  "Giai đoạn đầu, kho cảng sẽ cấp khí cho ba nhà máy điện, trong đó có nhà máy Vũng Áng III công suất 1.500 MW, và về sau sẽ mở rộng nguồn cung sang các trung tâm điện lực, khu kinh tế và khu công nghiệp khác.",
+  "Theo Quy hoạch điện VIII điều chỉnh, điện khí LNG được xác định là nguồn điện nền linh hoạt, và lãnh đạo tỉnh đang đặt kỳ vọng vào kho cảng này để làm nền tảng cho các ngành công nghiệp sử dụng khí, trung tâm dữ liệu và công nghiệp xanh."
+ ],
+ "k": [
+  [
+   "broke ground on",
+   "liquefied natural gas terminal",
+   "price tag",
+   "trillion dong"
+  ],
+  [
+   "Slated to",
+   "come on stream",
+   "the first quarter of 2030",
+   "cornerstone",
+   "LNG hub"
+  ],
+  [
+   "At the outset",
+   "feed",
+   "1,500-megawatt",
+   "extend supply",
+   "economic zones",
+   "industrial parks",
+   "down the line"
+  ],
+  [
+   "Power Development Plan VIII",
+   "earmarked as",
+   "baseload",
+   "banking on",
+   "underpin",
+   "data centres"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "break ground on …",
+   "k": "Thành ngữ",
+   "vi": "khởi công, động thổ (dự án)",
+   "note": "Dùng khi chính thức bắt đầu xây dựng một công trình, nhà máy, dự án. Quá khứ: broke ground; danh từ: groundbreaking (lễ khởi công).",
+   "ex": "The carmaker will break ground on its second factory in Hai Phong next spring.",
+   "exVi": "Hãng xe sẽ khởi công nhà máy thứ hai tại Hải Phòng vào mùa xuân tới."
+  },
+  {
+   "t": "price tag",
+   "k": "Cụm từ",
+   "vi": "mức giá, tổng chi phí",
+   "note": "Cách nói báo chí cho tổng vốn đầu tư hoặc giá của một thương vụ lớn; hay đi với carry/come with a price tag of.",
+   "ex": "The acquisition comes with a price tag of nearly 2 billion USD.",
+   "exVi": "Thương vụ thâu tóm có giá gần 2 tỷ USD."
+  },
+  {
+   "t": "be slated to …",
+   "k": "Cụm từ",
+   "vi": "dự kiến sẽ, được lên lịch để",
+   "note": "Tương đương scheduled to, hay dùng cho tiến độ dự án hoặc sự kiện. Đầu câu có thể rút gọn thành 'Slated to…'.",
+   "ex": "The new metro line is slated to open by the end of 2027.",
+   "exVi": "Tuyến metro mới dự kiến khai trương trước cuối năm 2027."
+  },
+  {
+   "t": "come on stream",
+   "k": "Thành ngữ",
+   "vi": "đi vào vận hành, bắt đầu hoạt động",
+   "note": "Thường dùng cho nhà máy, mỏ, nhà máy điện, đường ống bắt đầu sản xuất. Có thể nói come onstream hoặc go on stream.",
+   "ex": "Prices could ease once new production capacity comes on stream next year.",
+   "exVi": "Giá có thể hạ nhiệt khi công suất sản xuất mới đi vào vận hành năm sau."
+  },
+  {
+   "t": "cornerstone",
+   "k": "Từ",
+   "vi": "nền tảng, hạt nhân, trụ cột",
+   "note": "Nghĩa bóng: phần quan trọng nhất mà cả hệ thống dựa vào. Cấu trúc: the cornerstone of something.",
+   "ex": "Exports remain the cornerstone of the country's growth model.",
+   "exVi": "Xuất khẩu vẫn là trụ cột trong mô hình tăng trưởng của đất nước."
+  },
+  {
+   "t": "at the outset",
+   "k": "Cụm từ",
+   "vi": "lúc đầu, giai đoạn đầu",
+   "note": "Chỉ thời điểm bắt đầu của một quá trình; trang trọng hơn at first.",
+   "ex": "At the outset, the fund will invest mainly in renewable energy projects.",
+   "exVi": "Giai đoạn đầu, quỹ sẽ đầu tư chủ yếu vào các dự án năng lượng tái tạo."
+  },
+  {
+   "t": "feed",
+   "k": "Từ",
+   "vi": "cấp (nhiên liệu, nguyên liệu) cho",
+   "note": "Trong năng lượng, feed + nhà máy nghĩa là cung cấp khí, nhiên liệu cho nhà máy đó. Cũng dùng nghĩa bóng: feed into inflation (đẩy lạm phát lên).",
+   "ex": "The pipeline feeds gas to several fertiliser plants in the south.",
+   "exVi": "Đường ống cấp khí cho một số nhà máy phân bón ở miền Nam."
+  },
+  {
+   "t": "down the line",
+   "k": "Thành ngữ",
+   "vi": "về sau, trong tương lai",
+   "note": "Dùng ở cuối câu để nói việc sẽ xảy ra sau này, không xác định chính xác lúc nào.",
+   "ex": "The bank may consider further rate cuts down the line if inflation keeps cooling.",
+   "exVi": "Ngân hàng có thể tính đến việc giảm lãi suất thêm về sau nếu lạm phát tiếp tục hạ nhiệt."
+  },
+  {
+   "t": "be earmarked as/for …",
+   "k": "Cụm từ",
+   "vi": "được xác định là, được dành riêng cho",
+   "note": "earmark: chỉ định, dành riêng (vốn, đất, vai trò) cho một mục đích. Hay dùng: funds earmarked for infrastructure.",
+   "ex": "About 40% of the budget is earmarked for transport infrastructure.",
+   "exVi": "Khoảng 40% ngân sách được dành riêng cho hạ tầng giao thông."
+  },
+  {
+   "t": "baseload",
+   "k": "Từ",
+   "vi": "(nguồn) điện nền",
+   "note": "Nguồn điện chạy ổn định liên tục để đáp ứng mức nhu cầu tối thiểu; hay đi với baseload power/source/capacity.",
+   "ex": "Coal still provides most of the country's baseload capacity.",
+   "exVi": "Than vẫn cung cấp phần lớn công suất điện nền của đất nước."
+  },
+  {
+   "t": "bank on …",
+   "k": "Cụm động từ",
+   "vi": "trông cậy vào, đặt cược vào",
+   "note": "Đặt kỳ vọng rằng điều gì sẽ xảy ra hoặc sẽ mang lại kết quả. Thường dùng ở dạng banking on.",
+   "ex": "Retailers are banking on strong Tet demand to lift fourth-quarter sales.",
+   "exVi": "Các nhà bán lẻ đang trông vào sức mua mạnh dịp Tết để kéo doanh số quý IV đi lên."
+  },
+  {
+   "t": "underpin",
+   "k": "Từ",
+   "vi": "làm nền tảng cho, hỗ trợ, củng cố",
+   "note": "Động từ hay gặp trong báo kinh tế: underpin growth/demand/prices. Danh từ: underpinning.",
+   "ex": "Robust public investment helped underpin growth in the second half.",
+   "exVi": "Đầu tư công mạnh mẽ đã giúp nâng đỡ tăng trưởng trong nửa cuối năm."
+  }
+ ]
+}
