@@ -16,7 +16,7 @@
 <script src="lib/d3-force.min.js"></script>
 <script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["$$","$$"]]},chtml:{mtextInheritFont:true},startup:{typeset:false}};</script>
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
-<script>try{document.documentElement.dataset.th=localStorage.getItem("kv-lib-theme")||"light"}catch(e){}</script>
+<script>/* giao diện dùng chung cho Notes và Library: light, dark hoặc auto (theo máy) */function kvTheme(){let t="light";try{t=localStorage.getItem("kv-notes-theme")||"light"}catch(e){}document.documentElement.dataset.th=t==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;return t}kvTheme();</script>
 <style>
 /* Library: kho ghi chú sách, giao diện lấy từ tab Notes */
 :root{color-scheme:light;--bg:#fff;--bg2:#f6f6f6;--bg3:#ebebeb;--line:#e2e2e2;--ink:#222;--soft:#5f5f5f;--ac:#6d3fdc;--acb:#7f56e8;--hov:rgba(0,0,0,.06);--sel:rgba(127,86,232,.14);--mark:#fff3a3;--sh:0 8px 30px rgba(0,0,0,.18);--node:#6f6f6f;--edge:rgba(0,0,0,.13)}
@@ -100,10 +100,11 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 #ac{position:fixed;z-index:55;width:300px;max-height:230px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;box-shadow:var(--sh);padding:4px}
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#333;color:#fff;border-radius:8px;padding:9px 16px;font-size:14px;z-index:80;max-width:90vw}
 .empty{padding:15vh 24px;text-align:center;color:var(--soft)}.empty button{color:var(--ac);display:block;margin:10px auto;padding:6px}
-#mb,#scrim{display:none}
+#mb,#scrim,.ph{display:none}
+.pi .ti{font-size:19px;color:var(--soft)}
 @media(max-width:900px){#R{position:absolute;right:0;top:0;bottom:0;z-index:30;box-shadow:var(--sh)}}
 @media(max-width:700px){.rib,.stat,.tabs{display:none}.side,#R{position:absolute;top:0;bottom:0;z-index:30;width:min(86vw,330px);box-shadow:var(--sh)}#L{left:0}
-.pg{padding:14px 18px 40vh}.tr{min-height:38px;font-size:15px}.vh{height:44px}.ib{width:40px;height:40px;font-size:21px}
+.ph{display:inline-flex}.pg{padding:14px 18px 40vh}.tr{min-height:38px;font-size:15px}.vh{height:44px}.ib{width:40px;height:40px;font-size:21px}
 #mb{display:flex;flex:none;justify-content:space-around;background:var(--bg2);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}#mb .ib{width:48px;height:42px}
 .gp{width:210px}.prop div>span:nth-child(2){width:78px}}
 @media(max-width:900px){#scrim.on{display:block;position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:25}}
@@ -131,7 +132,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     <button class="ib" data-a="random" title="Mở ngẫu nhiên một ý" aria-label="Mở ngẫu nhiên một ý"><i class="ti ti-dice-3"></i></button>
     <button class="ib" data-a="cmd" title="Bảng lệnh (Ctrl+P)" aria-label="Bảng lệnh"><i class="ti ti-terminal-2"></i></button>
     <span class="sp"></span>
-    <button class="ib" data-a="theme" title="Sáng hoặc tối" aria-label="Đổi nền sáng hoặc tối"><i class="ti ti-moon"></i></button>
+    <button class="ib" data-a="theme" title="Giao diện sáng, tối" aria-label="Chọn giao diện sáng hoặc tối"><i class="ti ti-moon"></i></button>
   </div>
   <div id="scrim"></div>
   <aside class="side" id="L" aria-label="Danh sách ghi chú">
@@ -142,7 +143,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   </aside>
   <main id="M">
     <div class="tabs"><div id="tabl" role="tablist"></div><button class="ib" data-a="tab" title="Thẻ mới" aria-label="Thẻ mới"><i class="ti ti-plus"></i></button><span class="sp"></span><button class="ib" data-a="right" title="Ẩn hoặc hiện cột phải" aria-label="Ẩn hoặc hiện cột phải"><i class="ti ti-layout-sidebar-right"></i></button></div>
-    <div class="vh"><button class="ib" data-a="back" id="bB" aria-label="Quay lại"><i class="ti ti-arrow-left"></i></button><button class="ib" data-a="fwd" id="bF" aria-label="Đi tới"><i class="ti ti-arrow-right"></i></button><div id="crumb"></div><button class="ib" data-a="edit" id="bE" title="Viết hoặc đọc (Ctrl+E)" aria-label="Viết hoặc đọc"><i class="ti ti-pencil"></i></button><button class="ib" data-a="more" id="bM" aria-label="Lựa chọn khác"><i class="ti ti-dots-vertical"></i></button></div>
+    <div class="vh"><button class="ib" data-a="back" id="bB" aria-label="Quay lại"><i class="ti ti-arrow-left"></i></button><button class="ib" data-a="fwd" id="bF" aria-label="Đi tới"><i class="ti ti-arrow-right"></i></button><div id="crumb"></div><button class="ib ph" data-a="theme" aria-label="Chọn giao diện sáng hoặc tối"><i class="ti ti-moon"></i></button><button class="ib" data-a="edit" id="bE" title="Viết hoặc đọc (Ctrl+E)" aria-label="Viết hoặc đọc"><i class="ti ti-pencil"></i></button><button class="ib" data-a="more" id="bM" aria-label="Lựa chọn khác"><i class="ti ti-dots-vertical"></i></button></div>
     <div id="view"></div>
     <div class="stat"><span id="sB"></span><span id="sW"></span></div>
     <div id="mb"><button class="ib" data-a="left" aria-label="Danh sách ghi chú"><i class="ti ti-menu-2"></i></button><button class="ib" data-a="home" aria-label="Kệ sách"><i class="ti ti-books"></i></button><button class="ib" data-a="switch" aria-label="Mở nhanh"><i class="ti ti-search"></i></button><button class="ib" data-a="new" aria-label="Ghi chú mới"><i class="ti ti-plus"></i></button><button class="ib" data-a="graph" aria-label="Bản đồ ghi chú"><i class="ti ti-topology-star-3"></i></button><button class="ib" data-a="right" aria-label="Liên kết ngược"><i class="ti ti-link"></i></button></div>
@@ -150,6 +151,6 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <aside class="side" id="R" aria-label="Liên kết và dàn ý"><div class="sh"><span style="font-weight:600;font-size:13px;padding-left:8px">Liên kết</span><span class="sp"></span><button class="ib" data-a="right" aria-label="Đóng cột phải"><i class="ti ti-x"></i></button></div><div class="sb" id="rb"></div></aside>
 </div>
 <div id="toast" role="status" hidden></div>
-<script src="library.js?v=1"></script>
+<script src="library.js?v=2"></script>
 </body>
 </html>
