@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-30",
+ "title": "Tech pullback drags Wall Street lower",
+ "src": {
+  "name": "AP (via CP24)",
+  "url": "https://www.cp24.com/news/money/2026/12/29/stocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on-market/"
+ },
+ "en": [
+  "Wall Street ended Tuesday on the back foot as another pullback in big tech shares weighed on the market, with the S&P 500 shedding 0.3% to 7,393.40 and the tech-heavy Nasdaq composite giving up 0.6%.",
+  "Chipmakers bore the brunt of the selling, with Micron sliding 4.5% ahead of a U.S. law, set to take effect on Friday, that further tightens China's access to advanced American chips and chipmaking equipment.",
+  "In the bond market, the yield on the 10-year Treasury crept up to 5.06% from 5.04%, after briefly touching 5.10%, its highest level in nearly four weeks.",
+  "All eyes now turn to Wednesday's release of minutes from the Federal Reserve's early-December meeting, at which policymakers raised interest rates and left the door open to further hikes."
+ ],
+ "vi": [
+  "Phố Wall khép lại phiên thứ Ba trong thế yếu khi cổ phiếu các tập đoàn công nghệ lớn lại một lần nữa điều chỉnh giảm, đè nặng lên thị trường; chỉ số S&P 500 mất 0,3% xuống 7.393,40 điểm, còn chỉ số Nasdaq tổng hợp vốn nặng tỷ trọng công nghệ để mất 0,6%.",
+  "Nhóm cổ phiếu chip chịu áp lực bán nặng nề nhất, trong đó Micron trượt 4,5%, trước thềm một đạo luật của Mỹ có hiệu lực từ thứ Sáu nhằm siết chặt thêm khả năng Trung Quốc tiếp cận chip tiên tiến và thiết bị sản xuất chip của Mỹ.",
+  "Trên thị trường trái phiếu, lợi suất trái phiếu kho bạc Mỹ kỳ hạn 10 năm nhích lên 5,06% từ mức 5,04%, sau khi có lúc chạm 5,10%, mức cao nhất trong gần bốn tuần.",
+  "Giờ đây mọi sự chú ý đổ dồn vào biên bản cuộc họp đầu tháng 12 của Cục Dự trữ Liên bang Mỹ (Fed) sẽ được công bố vào thứ Tư, cuộc họp mà tại đó các nhà hoạch định chính sách đã nâng lãi suất và để ngỏ khả năng tăng tiếp."
+ ],
+ "k": [
+  [
+   "on the back foot",
+   "pullback",
+   "weighed on",
+   "shedding",
+   "tech-heavy",
+   "giving up"
+  ],
+  [
+   "bore the brunt of",
+   "sliding",
+   "take effect",
+   "tightens China's access to"
+  ],
+  [
+   "crept up",
+   "briefly touching",
+   "its highest level in nearly four weeks"
+  ],
+  [
+   "All eyes now turn to",
+   "minutes",
+   "raised interest rates",
+   "left the door open to"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "on the back foot",
+   "k": "Thành ngữ",
+   "vi": "ở thế yếu, thế phòng thủ",
+   "note": "Dùng khi thị trường/doanh nghiệp đang bị dồn ép, suy yếu; thường đi với end, start, be.",
+   "ex": "European shares started the week on the back foot after weak factory data from Germany.",
+   "exVi": "Cổ phiếu châu Âu mở đầu tuần trong thế yếu sau số liệu sản xuất kém khả quan từ Đức."
+  },
+  {
+   "t": "pullback",
+   "k": "Từ",
+   "vi": "đợt điều chỉnh giảm",
+   "note": "Danh từ chỉ sự giảm giá tạm thời sau một đợt tăng; nhẹ hơn 'correction' hay 'crash'.",
+   "ex": "Analysts see the latest pullback in bank stocks as a buying opportunity.",
+   "exVi": "Giới phân tích xem đợt điều chỉnh giảm mới nhất của cổ phiếu ngân hàng là cơ hội mua vào."
+  },
+  {
+   "t": "weigh on",
+   "k": "Cụm động từ",
+   "vi": "đè nặng lên, gây sức ép lên",
+   "note": "Chủ ngữ là yếu tố tiêu cực, tân ngữ là thị trường/giá/tăng trưởng: X weighs on Y.",
+   "ex": "Higher borrowing costs continue to weigh on the housing market.",
+   "exVi": "Chi phí vay cao hơn tiếp tục đè nặng lên thị trường nhà ở."
+  },
+  {
+   "t": "shed",
+   "k": "Từ",
+   "vi": "mất, giảm (điểm, giá trị)",
+   "note": "Động từ bất quy tắc (shed-shed-shed), thường dùng cho chỉ số giảm điểm hoặc công ty cắt giảm việc làm.",
+   "ex": "The yen shed nearly 1% against the dollar after the central bank kept rates unchanged.",
+   "exVi": "Đồng yên mất gần 1% so với USD sau khi ngân hàng trung ương giữ nguyên lãi suất."
+  },
+  {
+   "t": "tech-heavy",
+   "k": "Từ",
+   "vi": "nặng tỷ trọng công nghệ",
+   "note": "Tính từ ghép mô tả chỉ số/danh mục có nhiều cổ phiếu công nghệ; mẫu tương tự: export-heavy, debt-heavy.",
+   "ex": "The tech-heavy index has outperformed the broader market this year.",
+   "exVi": "Chỉ số nặng tỷ trọng công nghệ đã vượt trội thị trường chung trong năm nay."
+  },
+  {
+   "t": "give up …",
+   "k": "Cụm động từ",
+   "vi": "để mất (mức tăng, điểm số)",
+   "note": "Trong tin thị trường, 'give up 0.6%' = giảm 0,6%; 'give up earlier gains' = mất hết mức tăng trước đó.",
+   "ex": "Oil gave up its early gains as traders took profits.",
+   "exVi": "Giá dầu để mất mức tăng đầu phiên khi giới giao dịch chốt lời."
+  },
+  {
+   "t": "bear the brunt of",
+   "k": "Thành ngữ",
+   "vi": "hứng chịu phần nặng nề nhất",
+   "note": "bear - bore - borne; đi với danh từ chỉ áp lực: the selling, the slowdown, the tariffs.",
+   "ex": "Small exporters are bearing the brunt of the new tariffs.",
+   "exVi": "Các doanh nghiệp xuất khẩu nhỏ đang hứng chịu nặng nề nhất từ mức thuế mới."
+  },
+  {
+   "t": "take effect",
+   "k": "Cụm từ",
+   "vi": "có hiệu lực",
+   "note": "Dùng cho luật, quy định, thuế; thường đi với 'on + ngày' hoặc 'from'.",
+   "ex": "The new minimum wage will take effect from January 1.",
+   "exVi": "Mức lương tối thiểu mới sẽ có hiệu lực từ ngày 1 tháng 1."
+  },
+  {
+   "t": "tighten …'s access to",
+   "k": "Cụm từ",
+   "vi": "siết chặt khả năng tiếp cận … của ai",
+   "note": "Phần giữa thay bằng chủ thể bị hạn chế; trái nghĩa: ease/broaden access to.",
+   "ex": "Regulators plan to tighten small firms' access to cheap credit.",
+   "exVi": "Cơ quan quản lý dự định siết chặt khả năng tiếp cận tín dụng giá rẻ của doanh nghiệp nhỏ."
+  },
+  {
+   "t": "creep up",
+   "k": "Cụm động từ",
+   "vi": "nhích lên, tăng từ từ",
+   "note": "Diễn tả mức tăng nhỏ, chậm (lợi suất, lạm phát, thất nghiệp); quá khứ: crept up.",
+   "ex": "Unemployment crept up to 4.6% in November.",
+   "exVi": "Tỷ lệ thất nghiệp nhích lên 4,6% trong tháng 11."
+  },
+  {
+   "t": "all eyes turn to",
+   "k": "Thành ngữ",
+   "vi": "mọi sự chú ý đổ dồn vào",
+   "note": "Mở đầu câu nói về sự kiện sắp tới mà thị trường đang chờ; biến thể: all eyes are on.",
+   "ex": "All eyes now turn to Friday's jobs report for clues on the Fed's next move.",
+   "exVi": "Giờ đây mọi sự chú ý đổ dồn vào báo cáo việc làm thứ Sáu để tìm manh mối về động thái tiếp theo của Fed."
+  },
+  {
+   "t": "leave the door open to",
+   "k": "Thành ngữ",
+   "vi": "để ngỏ khả năng",
+   "note": "Dùng khi ngân hàng trung ương/chính phủ chưa loại trừ một hành động; theo sau là danh từ hoặc V-ing.",
+   "ex": "The central bank held rates steady but left the door open to a cut in March.",
+   "exVi": "Ngân hàng trung ương giữ nguyên lãi suất nhưng để ngỏ khả năng cắt giảm vào tháng 3."
+  }
+ ]
+}
