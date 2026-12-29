@@ -53,8 +53,8 @@ function build(){const N2=new Map(),nm=new Set(),uniq=(t,b)=>{let x=t;if(nm.has(
   for(const b of L){const bid="b:"+b.id,B=N2.get(bid);
     for(const c of b.chapters){const cid="c:"+b.id+":"+c.n,cn="Chương "+c.n;const C={id:cid,kind:"ch",title:uniq(cn+" – "+c.title,b.title),cn,no:c.n,subj:B.title,bid,out:new Map(),src:new Set([bid]),text:"",ks:[]};N2.set(cid,C);B.ks.push(cid);
       for(const x0 of c.notes){const id="i:"+b.id+":"+x0.id,ed=eOf(id),x=ed?{...x0,...ed.edit.f}:x0;N2.set(id,{id,kind:"k",title:uniq(x.title,b.title),subj:B.title,bid,cid,cn,x,sh:x.short||"",out:new Map(),src:new Set([cid]),text:x.text+" "+x.example+(x.short?" "+x.short:"")});C.ks.push(id);ni++}}
-    /* mối liên quan là hai chiều nên ghi lý do ở cả hai đầu */
-    for(const c of b.chapters)for(const x of c.notes)for(const l of x.links){const a=N2.get("i:"+b.id+":"+x.id),z=N2.get("i:"+b.id+":"+l.to);if(!z||z===a)continue;a.out.set(z.id,l.why);z.out.set(a.id,l.why)}}
+    /* mối liên quan là hai chiều nên ghi lý do ở cả hai đầu; "to" dạng "<sách>:<ý>" là nối sang sách khác, sách đó chưa có trên kệ thì bỏ qua */
+    for(const c of b.chapters)for(const x of c.notes)for(const l of x.links){const a=N2.get("i:"+b.id+":"+x.id),z=N2.get("i:"+(l.to.includes(":")?l.to:b.id+":"+l.to));if(!z||z===a)continue;a.out.set(z.id,l.why);z.out.set(a.id,l.why)}}
   /* phần người dùng sửa ở các mối nối: bản sửa sau cùng được dùng, chuỗi rỗng nghĩa là bỏ nối */
   for(const o of Object.values(own).filter(o=>o.edit&&!o.del).sort((a,b)=>a.updated-b.updated)){const a=N2.get(o.id.slice(2));if(!a)continue;for(const [i,w] of Object.entries(o.edit.l||{})){const z=N2.get(i);if(!z)continue;if(w){a.out.set(i,w);z.out.set(a.id,w)}else{a.out.delete(i);z.out.delete(a.id)}}}
   for(const n of N2.values())if(n.kind==="k"&&n.out.size)n.text+=" "+[...n.out.values()].join(" ");
@@ -75,6 +75,8 @@ const lab=n=>n.sh||n.title;
 /* các phần của sách, mỗi phần gồm vài chương; sách không chia phần thì trả về null */
 const partsOf=B=>{const P=(B.bk.parts||[]).map((p,i)=>({id:B.id+"/p"+i,t:p.title,ks:B.ks.filter(k=>p.chapters.includes(N.get(k).no))})).filter(p=>p.ks.length);if(!P.length)return null;const got=new Set(P.flatMap(p=>p.ks)),rest=B.ks.filter(k=>!got.has(k));if(rest.length)P.push({id:B.id+"/px",t:"Chương khác",ks:rest});return P};
 const chap=n=>n.kind==="k"?lab(n):n.cn||n.title;
+/* chỗ của ý m khi đứng ở ý n: khác sách thì ghi thêm tên sách */
+const whereK=(m,n)=>m.cn+(m.bid!==n.bid?" · "+m.subj:"");
 const place=n=>n.kind==="me"?MINE:n.kind==="k"?n.cn+(live().length>1?" · "+n.subj:""):n.kind==="ch"?n.subj:"Sách";
 
 /* ---------- Cột trái ---------- */
@@ -166,7 +168,7 @@ const hasOwn=id=>{const x=xOf(id);return x&&!x.del&&x.body.trim()};
 function bodyDom(n){const w=el("div");
   if(n.kind==="me"){w.innerHTML=md(own[n.id].body);return w}
   if(n.kind==="k"){w.append(el("p","",n.x.text));const fd=figDom(n.x.fig);if(fd)w.append(fd);if(n.x.example)w.append(exBox(n.x.example));
-    const L=[...n.out].filter(([i])=>N.has(i));if(L.length){w.append(el("h2","","Ý liên quan"));for(const [i,why] of L){const m=N.get(i),d=el("div","rel"),t=el("div");const a=ilink(i,lab(m));a.title=m.title;t.append(a," ",el("small","",m.cn));d.append(t,el("p","",why));w.append(d)}}
+    const L=[...n.out].filter(([i])=>N.has(i));if(L.length){w.append(el("h2","","Ý liên quan"));for(const [i,why] of L){const m=N.get(i),d=el("div","rel"),t=el("div");const a=ilink(i,lab(m));a.title=m.title;t.append(a," ",el("small","",whereK(m,n)));d.append(t,el("p","",why));w.append(d)}}
     return w}
   if(n.kind==="ch"){const cf=figDom((N.get(n.bid).bk.chapters.find(c=>c.n===n.no)||{}).fig);if(cf)w.append(cf);for(const i of n.ks){const m=N.get(i),h=el("h2","ih",m.title);h.dataset.sh=lab(m);const k=el("p","kick");k.append(ilink(i,m.sh||"Mở ý này"));w.append(h,k,el("p","",m.x.text));const mf=figDom(m.x.fig);if(mf)w.append(mf);if(m.x.example)w.append(exBox(m.x.example));if(hasOwn(i)){const o=el("p","lead");o.append(ic("pencil")," Bạn đã viết thêm ở ý này");w.append(o)}}return w}
   const bf=figDom(n.bk.fig);if(bf)w.append(bf);w.append(el("h2","","Các chương"));
@@ -186,7 +188,7 @@ function fixForm(p,n){const eid="e:"+n.id,F={},L=new Map([...n.out].filter(([i])
   p.append(el("h2","fxh","Sửa ý này"));
   const area=(par,label,v)=>{const l=el("label","fl",label),t=el("textarea","inp");t.value=v;t.rows=1;l.append(t);par.append(l);const fit=()=>{t.style.height="auto";t.style.height=t.scrollHeight+3+"px"};t.addEventListener("input",()=>{fit();eF=save});setTimeout(fit);return t};
   F.title=area(p,"Tên ý",n.title);F.sh=area(p,"Tên ngắn, dùng cho liên kết và bản đồ",n.sh);F.text=area(p,"Nội dung",n.x.text);F.example=area(p,"Ví dụ trong sách",n.x.example||"");
-  if(L.size){p.append(el("div","pt","Lý do nối với ý liên quan"));for(const [i,w] of L){const m=N.get(i),d=el("div","rel"),t=area(d,m.title+" ("+m.cn+")",w),b=el("button","bt","Bỏ nối");t.addEventListener("input",()=>L.set(i,t.value.trim()||was.get(i)));b.onclick=()=>{const off=L.get(i)==="";L.set(i,off?t.value.trim()||was.get(i):"");t.disabled=!off;d.style.opacity=off?"":".5";b.textContent=off?"Bỏ nối":"Nối lại";eF=save};d.append(b);p.append(d)}}
+  if(L.size){p.append(el("div","pt","Lý do nối với ý liên quan"));for(const [i,w] of L){const m=N.get(i),d=el("div","rel"),t=area(d,m.title+" ("+whereK(m,n)+")",w),b=el("button","bt","Bỏ nối");t.addEventListener("input",()=>L.set(i,t.value.trim()||was.get(i)));b.onclick=()=>{const off=L.get(i)==="";L.set(i,off?t.value.trim()||was.get(i):"");t.disabled=!off;d.style.opacity=off?"":".5";b.textContent=off?"Bỏ nối":"Nối lại";eF=save};d.append(b);p.append(d)}}
   function save(){const f={text:F.text.value.trim()||n.x.text,example:F.example.value.trim()};let t=F.title.value.replace(/[\[\]|\n]/g," ").replace(/\s+/g," ").trim()||n.title;if(low(t)!==low(n.title))t=freeName(t);f.title=t===n.title?n.x.title:t;let h=F.sh.value.replace(/[\[\]|\s]+/g," ").trim()||n.sh;if(low(h)!==low(n.sh))h=freeName(h);if(h)f.short=h;
     const o=own[eid],l={...(o&&!o.del&&o.edit?o.edit.l:{})};for(const [i,w] of L)if(w!==was.get(i))l[i]=w;
     own[eid]={id:eid,title:"",body:"",edit:{f,l},created:o&&o.created||Date.now(),updated:Date.now()};putOwn(eid);if(t!==n.title)relink(n.title,t);if(n.sh&&h!==n.sh)relink(n.sh,h);build()}
