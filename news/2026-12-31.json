@@ -1,0 +1,150 @@
+{
+ "date": "2026-12-31",
+ "title": "VinaCapital sees Vietnam growing 9-10% in 2027 on infrastructure push",
+ "src": {
+  "name": "VNA (VietnamPlus)",
+  "url": "https://en.vietnamplus.vn/infrastructure-foreign-capital-fiscal-stimulus-to-keep-vietnam-growing-at-9-10-in-2027-vinacapital-post358108.vnp"
+ },
+ "en": [
+  "Vietnam's economy is on course to expand by 9-10% in 2027, fund manager VinaCapital said in an outlook released on Wednesday, betting that infrastructure spending will pick up the slack as export growth cools.",
+  "The firm flagged a US economic slowdown, rather than Washington's tariff policy, as the bigger threat to exports next year, but said the government's investment push and other fiscal stimulus should largely offset the hit.",
+  "Infrastructure investment jumped about 50% in 2026 to roughly 6% of GDP, and the government wants to ramp that up to around 10% in the years ahead, part of a drive to raise some $1.5 trillion by 2030 that will have to tap foreign borrowing as well as domestic capital.",
+  "On the macro front, VinaCapital expects inflation to remain in check and the dong to stay relatively stable, while deposit rates may begin to edge down from mid-year, paving the way for cheaper home loans that could shore up consumer confidence and the property market."
+ ],
+ "vi": [
+  "Nền kinh tế Việt Nam đang trên đà tăng trưởng 9–10% trong năm 2027, công ty quản lý quỹ VinaCapital cho biết trong báo cáo triển vọng công bố hôm thứ Tư, với kỳ vọng chi tiêu cho hạ tầng sẽ bù đắp phần thiếu hụt khi tăng trưởng xuất khẩu hạ nhiệt.",
+  "Công ty này cảnh báo rằng chính đà suy giảm của kinh tế Mỹ, chứ không phải chính sách thuế quan của Washington, mới là mối đe dọa lớn hơn đối với xuất khẩu năm tới, nhưng cho rằng cú hích đầu tư của Chính phủ cùng các biện pháp kích thích tài khóa khác sẽ phần lớn bù lại được tác động đó.",
+  "Đầu tư hạ tầng tăng khoảng 50% trong năm 2026, lên mức xấp xỉ 6% GDP, và Chính phủ muốn nâng tỷ lệ này lên khoảng 10% trong những năm tới, nằm trong nỗ lực huy động khoảng 1.500 tỷ USD đến năm 2030 – một mục tiêu sẽ phải dựa vào cả vốn vay nước ngoài lẫn vốn trong nước.",
+  "Về mặt vĩ mô, VinaCapital dự kiến lạm phát vẫn được kiểm soát và tiền đồng tương đối ổn định, trong khi lãi suất huy động có thể bắt đầu nhích giảm từ giữa năm, mở đường cho lãi vay mua nhà rẻ hơn, qua đó có thể củng cố niềm tin của người tiêu dùng và thị trường bất động sản."
+ ],
+ "k": [
+  [
+   "on course to",
+   "expand by",
+   "outlook",
+   "pick up the slack",
+   "cools"
+  ],
+  [
+   "flagged",
+   "rather than",
+   "the bigger threat",
+   "investment push",
+   "fiscal stimulus",
+   "offset the hit"
+  ],
+  [
+   "jumped",
+   "ramp that up",
+   "in the years ahead",
+   "a drive to",
+   "tap",
+   "as well as"
+  ],
+  [
+   "On the macro front",
+   "remain in check",
+   "edge down",
+   "paving the way for",
+   "shore up"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "on course to",
+   "k": "Cụm từ",
+   "vi": "đang trên đà (đạt được điều gì)",
+   "note": "Dùng khi dự báo một kết quả có khả năng xảy ra nếu xu hướng hiện tại tiếp diễn; theo sau là động từ nguyên mẫu.",
+   "ex": "The company is on course to post its first annual profit since the pandemic.",
+   "exVi": "Công ty đang trên đà báo lãi cả năm lần đầu tiên kể từ đại dịch."
+  },
+  {
+   "t": "pick up the slack",
+   "k": "Thành ngữ",
+   "vi": "bù đắp phần thiếu hụt, gánh thay phần việc bị hụt",
+   "note": "Dùng khi một động lực/bộ phận khác bù vào chỗ một động lực cũ đang yếu đi.",
+   "ex": "Economists hope domestic consumption can pick up the slack as foreign demand fades.",
+   "exVi": "Giới kinh tế hy vọng tiêu dùng nội địa có thể bù đắp khi nhu cầu nước ngoài suy giảm."
+  },
+  {
+   "t": "flag … as",
+   "k": "Cụm động từ",
+   "vi": "nêu ra, cảnh báo (điều gì) là …",
+   "note": "'Flag' trong báo chí nghĩa là chỉ ra, lưu ý tới một rủi ro hay vấn đề; cấu trúc flag something as something.",
+   "ex": "The central bank flagged rising household debt as a key risk to financial stability.",
+   "exVi": "Ngân hàng trung ương cảnh báo nợ hộ gia đình tăng là rủi ro chính với ổn định tài chính."
+  },
+  {
+   "t": "investment push",
+   "k": "Cụm từ",
+   "vi": "cú hích/đợt đẩy mạnh đầu tư",
+   "note": "'Push' là danh từ chỉ nỗ lực mạnh mẽ nhằm thúc đẩy điều gì; hay gặp: export push, green push.",
+   "ex": "The government's investment push has kept construction firms busy all year.",
+   "exVi": "Đợt đẩy mạnh đầu tư của Chính phủ đã giữ các doanh nghiệp xây dựng bận rộn suốt cả năm."
+  },
+  {
+   "t": "fiscal stimulus",
+   "k": "Cụm từ",
+   "vi": "kích thích tài khóa",
+   "note": "Biện pháp tăng chi tiêu công hoặc giảm thuế để hỗ trợ tăng trưởng; phân biệt với monetary easing (nới lỏng tiền tệ).",
+   "ex": "Beijing unveiled fresh fiscal stimulus to revive flagging demand.",
+   "exVi": "Bắc Kinh công bố gói kích thích tài khóa mới để vực dậy nhu cầu đang yếu."
+  },
+  {
+   "t": "offset the hit",
+   "k": "Cụm từ",
+   "vi": "bù lại tác động tiêu cực",
+   "note": "'Hit' là danh từ chỉ cú đánh/tổn thất; offset = bù trừ. Hay dùng: offset the hit from/to …",
+   "ex": "Higher selling prices helped offset the hit from rising raw material costs.",
+   "exVi": "Giá bán cao hơn đã giúp bù lại tác động từ chi phí nguyên liệu tăng."
+  },
+  {
+   "t": "ramp … up",
+   "k": "Cụm động từ",
+   "vi": "đẩy mạnh, nâng dần lên",
+   "note": "Tăng quy mô/sản lượng/mức chi; tân ngữ là đại từ thì đặt giữa: ramp it up, ramp that up.",
+   "ex": "Samsung plans to ramp up chip output at its northern Vietnam plants.",
+   "exVi": "Samsung dự định đẩy mạnh sản lượng chip tại các nhà máy ở miền Bắc Việt Nam."
+  },
+  {
+   "t": "tap",
+   "k": "Từ",
+   "vi": "khai thác, huy động (nguồn vốn)",
+   "note": "Động từ dùng với nguồn tiền/thị trường: tap the bond market, tap foreign lenders.",
+   "ex": "The lender is looking to tap international bond markets early next year.",
+   "exVi": "Ngân hàng này đang tính huy động vốn trên thị trường trái phiếu quốc tế vào đầu năm sau."
+  },
+  {
+   "t": "in check",
+   "k": "Thành ngữ",
+   "vi": "trong tầm kiểm soát",
+   "note": "Hay đi với keep/hold/remain: keep inflation in check.",
+   "ex": "Tight credit policy has kept price pressures in check.",
+   "exVi": "Chính sách tín dụng thắt chặt đã giữ áp lực giá trong tầm kiểm soát."
+  },
+  {
+   "t": "edge down",
+   "k": "Cụm động từ",
+   "vi": "nhích giảm, giảm nhẹ",
+   "note": "Chỉ mức giảm nhỏ, từ từ; trái nghĩa edge up. Hay dùng cho lãi suất, chỉ số, giá.",
+   "ex": "Mortgage rates edged down for a third straight week.",
+   "exVi": "Lãi suất vay mua nhà nhích giảm tuần thứ ba liên tiếp."
+  },
+  {
+   "t": "pave the way for",
+   "k": "Thành ngữ",
+   "vi": "mở đường cho",
+   "note": "Tạo điều kiện để điều gì xảy ra sau đó; trong câu dùng dạng V-ing: paving the way for.",
+   "ex": "The new law paves the way for foreign investors to own more of local banks.",
+   "exVi": "Luật mới mở đường cho nhà đầu tư nước ngoài sở hữu nhiều hơn tại các ngân hàng trong nước."
+  },
+  {
+   "t": "shore up",
+   "k": "Cụm động từ",
+   "vi": "củng cố, chống đỡ",
+   "note": "Làm vững lại thứ đang yếu: shore up confidence, shore up the currency, shore up finances.",
+   "ex": "The firm sold a stake in its unit to shore up its balance sheet.",
+   "exVi": "Công ty bán bớt cổ phần ở công ty con để củng cố bảng cân đối kế toán."
+  }
+ ]
+}
