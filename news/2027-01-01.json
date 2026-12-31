@@ -1,0 +1,152 @@
+{
+ "date": "2027-01-01",
+ "title": "Oil posts biggest yearly gain in five years as Iran strike fears flare",
+ "src": {
+  "name": "Forbes",
+  "url": "https://forbes.com/sites/gauravsharma/2026/12/31/oil-futures-end-2026-up-47-in-london-whats-in-store-for-2027"
+ },
+ "en": [
+  "Oil prices spiked roughly 6% on the final trading day of 2026 after reports that President Donald Trump was weighing fresh strikes on Iran, capping crude's strongest annual run in five years.",
+  "Brent crude settled at $89.97 a barrel in London, leaving the global benchmark up nearly 48% for the year, while U.S. West Texas Intermediate was on track for a gain of more than 40%.",
+  "The rally has its roots in the U.S.-Iran war that broke out in March, which choked off Middle East exports and sent Brent as high as about $120 in May, before rerouted shipments and naval escorts left prices treading water through the fourth quarter.",
+  "Looking ahead, the International Energy Agency still expects supply to outstrip demand by 2.5 million barrels per day in 2027, but with Trump saying he has yet to make a decision, analysts reckon a geopolitical premium is set to linger in prices well into the new year."
+ ],
+ "vi": [
+  "Giá dầu vọt tăng khoảng 6% trong phiên giao dịch cuối cùng của năm 2026 sau các thông tin cho biết Tổng thống Donald Trump đang cân nhắc những đợt không kích mới nhằm vào Iran, khép lại năm tăng mạnh nhất của dầu thô trong 5 năm qua.",
+  "Giá dầu Brent chốt phiên ở mức 89,97 USD/thùng tại London, đưa mức tăng cả năm của loại dầu chuẩn toàn cầu này lên gần 48%, trong khi dầu WTI của Mỹ đang trên đà tăng hơn 40%.",
+  "Đà tăng giá này bắt nguồn từ cuộc chiến Mỹ – Iran nổ ra hồi tháng Ba, khiến xuất khẩu từ Trung Đông bị bóp nghẹt và đẩy giá Brent lên tới khoảng 120 USD vào tháng Năm, trước khi việc chuyển hướng các chuyến hàng và hộ tống bằng hải quân khiến giá đi ngang suốt quý IV.",
+  "Nhìn về phía trước, Cơ quan Năng lượng Quốc tế (IEA) vẫn dự báo nguồn cung sẽ vượt cầu 2,5 triệu thùng/ngày trong năm 2027, nhưng khi ông Trump cho biết vẫn chưa ra quyết định, giới phân tích cho rằng mức 'phần bù địa chính trị' nhiều khả năng sẽ còn đeo bám giá dầu đến tận năm mới."
+ ],
+ "k": [
+  [
+   "spiked",
+   "final trading day",
+   "weighing",
+   "fresh strikes",
+   "capping",
+   "annual run"
+  ],
+  [
+   "settled at",
+   "benchmark",
+   "on track for",
+   "a gain of more than"
+  ],
+  [
+   "has its roots in",
+   "broke out",
+   "choked off",
+   "as high as",
+   "rerouted",
+   "treading water"
+  ],
+  [
+   "Looking ahead",
+   "outstrip",
+   "has yet to",
+   "reckon",
+   "geopolitical premium",
+   "is set to",
+   "linger",
+   "well into"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "spike",
+   "k": "Từ",
+   "vi": "vọt tăng, tăng đột biến",
+   "note": "Động từ (hoặc danh từ) chỉ mức tăng mạnh và đột ngột trong thời gian ngắn; hay dùng cho giá cả, lợi suất, nhu cầu.",
+   "ex": "Bond yields spiked after the inflation data came in hotter than expected.",
+   "exVi": "Lợi suất trái phiếu vọt tăng sau khi số liệu lạm phát cao hơn dự kiến."
+  },
+  {
+   "t": "cap",
+   "k": "Từ",
+   "vi": "khép lại, đánh dấu kết thúc (một giai đoạn)",
+   "note": "Trong báo chí, 'cap' (thường ở dạng capping …) nghĩa là làm điểm kết cho một chuỗi sự kiện; khác nghĩa 'giới hạn' (cap prices).",
+   "ex": "Shares rose 2% on Friday, capping their best week since March.",
+   "exVi": "Cổ phiếu tăng 2% hôm thứ Sáu, khép lại tuần tốt nhất kể từ tháng Ba."
+  },
+  {
+   "t": "settle at",
+   "k": "Cụm động từ",
+   "vi": "chốt phiên ở mức",
+   "note": "Dùng cho giá hợp đồng tương lai, hàng hóa khi đóng cửa phiên; settle higher/lower = chốt phiên tăng/giảm.",
+   "ex": "Gold futures settled at a record high of $2,950 an ounce.",
+   "exVi": "Hợp đồng vàng tương lai chốt phiên ở mức cao kỷ lục 2.950 USD/ounce."
+  },
+  {
+   "t": "benchmark",
+   "k": "Từ",
+   "vi": "(loại/chỉ số) chuẩn, tham chiếu",
+   "note": "Danh từ chỉ mức giá hay chỉ số dùng làm thước đo cho cả thị trường: benchmark index, benchmark yield.",
+   "ex": "The VN-Index, the country's benchmark, fell 1.2% in early trade.",
+   "exVi": "VN-Index, chỉ số chuẩn của thị trường trong nước, giảm 1,2% đầu phiên."
+  },
+  {
+   "t": "on track for",
+   "k": "Cụm từ",
+   "vi": "đang trên đà (đạt), đang hướng tới",
+   "note": "Theo sau là danh từ (on track for a gain); nếu theo sau là động từ thì dùng on track to.",
+   "ex": "Exports are on track for a record year despite weaker orders from Europe.",
+   "exVi": "Xuất khẩu đang trên đà đạt một năm kỷ lục dù đơn hàng từ châu Âu yếu đi."
+  },
+  {
+   "t": "have its roots in",
+   "k": "Thành ngữ",
+   "vi": "bắt nguồn từ",
+   "note": "Dùng để giải thích nguồn gốc sâu xa của một hiện tượng; chủ ngữ thay đổi thì đổi đại từ: have their roots in.",
+   "ex": "The banking crisis had its roots in years of reckless property lending.",
+   "exVi": "Cuộc khủng hoảng ngân hàng bắt nguồn từ nhiều năm cho vay bất động sản thiếu thận trọng."
+  },
+  {
+   "t": "choke off",
+   "k": "Cụm động từ",
+   "vi": "bóp nghẹt, cắt đứt (dòng chảy)",
+   "note": "Làm một dòng chảy (hàng hóa, vốn, tín dụng, nhu cầu) bị chặn hoặc giảm mạnh.",
+   "ex": "Steep rate hikes risk choking off credit to small businesses.",
+   "exVi": "Việc tăng lãi suất mạnh có nguy cơ bóp nghẹt dòng tín dụng cho doanh nghiệp nhỏ."
+  },
+  {
+   "t": "as high as",
+   "k": "Cụm từ",
+   "vi": "lên tới, cao tới mức",
+   "note": "Nhấn mạnh mức đỉnh đạt được; tương tự as low as cho mức đáy.",
+   "ex": "The dong weakened to as high as 26,500 per dollar during the session.",
+   "exVi": "Tiền đồng suy yếu, có lúc lên tới 26.500 đồng đổi một USD trong phiên."
+  },
+  {
+   "t": "tread water",
+   "k": "Thành ngữ",
+   "vi": "đi ngang, giậm chân tại chỗ",
+   "note": "Nghĩa đen là đạp nước giữ người nổi; nghĩa bóng là không tiến không lùi. Trong câu dùng dạng treading water.",
+   "ex": "Home prices have been treading water as buyers wait for lower mortgage rates.",
+   "exVi": "Giá nhà đi ngang khi người mua chờ lãi suất vay thấp hơn."
+  },
+  {
+   "t": "outstrip",
+   "k": "Từ",
+   "vi": "vượt, vượt quá",
+   "note": "Thường dùng trong cụm supply outstrips demand (cung vượt cầu) hoặc khi so sánh tốc độ tăng.",
+   "ex": "Wage growth has outstripped inflation for six straight months.",
+   "exVi": "Tăng trưởng tiền lương đã vượt lạm phát sáu tháng liên tiếp."
+  },
+  {
+   "t": "geopolitical premium",
+   "k": "Cụm từ",
+   "vi": "phần bù (rủi ro) địa chính trị",
+   "note": "Phần giá cao hơn mức cung cầu cơ bản do lo ngại xung đột, chiến tranh; còn gọi là risk premium.",
+   "ex": "Traders said the geopolitical premium in gold could fade if peace talks succeed.",
+   "exVi": "Giới giao dịch cho rằng phần bù địa chính trị trong giá vàng có thể mất đi nếu đàm phán hòa bình thành công."
+  },
+  {
+   "t": "linger",
+   "k": "Từ",
+   "vi": "còn đeo bám, kéo dài dai dẳng",
+   "note": "Chỉ thứ gì (lo ngại, áp lực, rủi ro) còn tồn tại lâu hơn mong đợi; hay đi với: concerns linger, lingering inflation.",
+   "ex": "Lingering worries about bad debt weighed on bank shares.",
+   "exVi": "Những lo ngại dai dẳng về nợ xấu đè nặng lên cổ phiếu ngân hàng."
+  }
+ ]
+}
