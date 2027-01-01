@@ -1,0 +1,151 @@
+{
+ "date": "2027-01-02",
+ "title": "VN-Index ends 2026 in the green but still down over 11% for the year",
+ "src": {
+  "name": "VNA (VietnamPlus)",
+  "url": "https://www.vietnamplus.vn/chung-khoan-khep-nam-2026-trong-sac-xanh-vn-index-van-mat-hon-11-post1157732.vnp"
+ },
+ "en": [
+  "Vietnam's benchmark VN-Index closed out 2026 on a firmer footing, edging up 5.49 points, or 0.35%, to 1,579.95 in the year's final trading session on Thursday.",
+  "Bargain hunters fanned out across a broad swath of sectors, while banking stocks did much of the heavy lifting, with VBB and BAB both hitting their daily limit.",
+  "Foreign investors were net buyers for a fourth straight session, snapping up more than 300 billion dong worth of shares across both exchanges, with VCB, ACB and SSI topping their shopping list.",
+  "Still, the year-end bounce did little to paper over a bruising year: the index shed 204.54 points, or 11.46%, from its 2025 close of 1,784.49, giving back part of the nearly 41% rally it had notched the year before."
+ ],
+ "vi": [
+  "Chỉ số chuẩn VN-Index của Việt Nam khép lại năm 2026 với tâm thế vững vàng hơn, nhích tăng 5,49 điểm, tương đương 0,35%, lên 1.579,95 điểm trong phiên giao dịch cuối cùng của năm vào thứ Năm.",
+  "Lực cầu bắt đáy lan tỏa ra nhiều nhóm ngành, trong khi cổ phiếu ngân hàng gánh vác phần lớn vai trò nâng đỡ chỉ số, với VBB và BAB cùng tăng kịch trần.",
+  "Khối ngoại mua ròng phiên thứ tư liên tiếp, gom hơn 300 tỷ đồng cổ phiếu trên cả hai sàn, trong đó VCB, ACB và SSI đứng đầu danh sách mua của họ.",
+  "Dù vậy, nhịp hồi phục cuối năm chẳng thể che lấp một năm đầy khó khăn: chỉ số mất 204,54 điểm, tương đương 11,46%, so với mức đóng cửa 1.784,49 điểm của năm 2025, trả lại một phần đợt tăng gần 41% mà nó đạt được năm trước đó."
+ ],
+ "k": [
+  [
+   "benchmark",
+   "closed out",
+   "on a firmer footing",
+   "edging up",
+   "final trading session"
+  ],
+  [
+   "Bargain hunters",
+   "fanned out",
+   "a broad swath of",
+   "did much of the heavy lifting",
+   "hitting their daily limit"
+  ],
+  [
+   "net buyers",
+   "a fourth straight session",
+   "snapping up",
+   "worth of shares",
+   "topping their shopping list"
+  ],
+  [
+   "Still",
+   "did little to",
+   "paper over",
+   "bruising",
+   "shed",
+   "giving back",
+   "rally",
+   "notched"
+  ]
+ ],
+ "vocab": [
+  {
+   "t": "close out",
+   "k": "Cụm động từ",
+   "vi": "khép lại, kết thúc (một giai đoạn)",
+   "note": "Dùng khi một chỉ số/doanh nghiệp kết thúc tuần, quý, năm ở trạng thái nào đó: close out the year higher.",
+   "ex": "Gold closed out the quarter with its biggest gain since 2020.",
+   "exVi": "Vàng khép lại quý với mức tăng lớn nhất kể từ năm 2020."
+  },
+  {
+   "t": "on a firmer footing",
+   "k": "Thành ngữ",
+   "vi": "với nền tảng/tâm thế vững vàng hơn",
+   "note": "Diễn tả trạng thái ổn định, chắc chắn hơn trước; có thể thay bằng on a solid/shaky footing.",
+   "ex": "The central bank said the banking system is now on a firmer footing after the clean-up.",
+   "exVi": "Ngân hàng trung ương cho biết hệ thống ngân hàng nay đã vững vàng hơn sau đợt làm sạch."
+  },
+  {
+   "t": "edge up",
+   "k": "Cụm động từ",
+   "vi": "nhích tăng (nhẹ)",
+   "note": "Tăng rất ít, từ từ; ngược lại là edge down/edge lower.",
+   "ex": "Consumer prices edged up 0.2% in December from the previous month.",
+   "exVi": "Giá tiêu dùng tháng 12 nhích tăng 0,2% so với tháng trước."
+  },
+  {
+   "t": "bargain hunter",
+   "k": "Cụm từ",
+   "vi": "người bắt đáy, nhà đầu tư săn hàng giá rẻ",
+   "note": "Chỉ nhà đầu tư mua vào khi giá đã giảm sâu; hoạt động này gọi là bargain hunting.",
+   "ex": "Bargain hunters piled into property stocks after a two-week sell-off.",
+   "exVi": "Giới bắt đáy ồ ạt mua cổ phiếu bất động sản sau hai tuần bán tháo."
+  },
+  {
+   "t": "a broad swath of",
+   "k": "Cụm từ",
+   "vi": "một phạm vi rộng, rất nhiều",
+   "note": "Nhấn mạnh độ lan rộng (ngành, nhóm dân số, khu vực); swath = một dải rộng.",
+   "ex": "The new tariffs will hit a broad swath of consumer goods.",
+   "exVi": "Mức thuế mới sẽ tác động tới rất nhiều mặt hàng tiêu dùng."
+  },
+  {
+   "t": "do the heavy lifting",
+   "k": "Thành ngữ",
+   "vi": "gánh vác phần việc chính, đóng vai trò chủ lực",
+   "note": "Trong tin chứng khoán chỉ nhóm cổ phiếu đóng góp nhiều nhất cho đà tăng; có thể thêm much of/most of.",
+   "ex": "Exports have done most of the heavy lifting for growth this year.",
+   "exVi": "Xuất khẩu gánh phần lớn vai trò động lực tăng trưởng năm nay."
+  },
+  {
+   "t": "net buyer",
+   "k": "Cụm từ",
+   "vi": "bên mua ròng",
+   "note": "Giá trị mua vào lớn hơn bán ra; ngược lại là net seller. Thường dùng cho khối ngoại.",
+   "ex": "Pension funds turned net buyers of government bonds in November.",
+   "exVi": "Các quỹ hưu trí chuyển sang mua ròng trái phiếu chính phủ trong tháng 11."
+  },
+  {
+   "t": "… straight session",
+   "k": "Cụm từ",
+   "vi": "phiên … liên tiếp",
+   "note": "straight = liên tiếp, đứng sau số thứ tự: a third straight session, five straight months.",
+   "ex": "The dong weakened for a sixth straight session against the dollar.",
+   "exVi": "Tiền đồng mất giá phiên thứ sáu liên tiếp so với USD."
+  },
+  {
+   "t": "snap up",
+   "k": "Cụm động từ",
+   "vi": "gom mua nhanh, tranh mua",
+   "note": "Mua nhanh và nhiều vì thấy hấp dẫn; dùng cho cổ phiếu, tài sản, hàng hóa.",
+   "ex": "Investors snapped up the new bond issue within hours.",
+   "exVi": "Nhà đầu tư gom sạch đợt phát hành trái phiếu mới chỉ trong vài giờ."
+  },
+  {
+   "t": "paper over",
+   "k": "Cụm động từ",
+   "vi": "che lấp, che đậy (vấn đề)",
+   "note": "Làm một vấn đề trông có vẻ ổn trong khi thực chất chưa giải quyết; hay đi với do little to/cannot.",
+   "ex": "Strong holiday sales cannot paper over the retailer's mounting debt.",
+   "exVi": "Doanh số mùa lễ khả quan không thể che lấp khoản nợ ngày càng chồng chất của nhà bán lẻ."
+  },
+  {
+   "t": "bruising",
+   "k": "Từ",
+   "vi": "nặng nề, đầy tổn thất",
+   "note": "Tính từ chỉ giai đoạn/cuộc cạnh tranh gây nhiều thiệt hại: a bruising year, a bruising price war.",
+   "ex": "Airlines are still recovering from a bruising price war.",
+   "exVi": "Các hãng bay vẫn đang hồi phục sau cuộc chiến giá đầy tổn thất."
+  },
+  {
+   "t": "give back",
+   "k": "Cụm động từ",
+   "vi": "trả lại (mức tăng trước đó), mất đi thành quả",
+   "note": "Dùng khi giá giảm làm mất một phần mức tăng trước đó: give back early gains.",
+   "ex": "The Nasdaq gave back its morning gains as chip stocks slid.",
+   "exVi": "Nasdaq trả lại mức tăng buổi sáng khi cổ phiếu chip đi xuống."
+  }
+ ]
+}
