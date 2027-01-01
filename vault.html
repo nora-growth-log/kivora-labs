@@ -221,6 +221,12 @@ body.edit .doc table.bd-none td,body.edit .doc table.bd-none th,body.edit .doc t
 .doc details.q>summary::-webkit-details-marker{display:none}
 .doc details.q[open]>summary{border-bottom:2px dashed var(--line)}
 .doc details.q>div{padding:8px 14px;background:#FCFEFD;border-radius:0 0 12px 12px}
+/* Bài tập: lời giải không dấu hỏi, nền rất nhạt, công thức không in đậm */
+.doc .btg details.q>summary{padding-left:14px}
+.doc .btg details.q>summary::before{content:none}
+.doc .btg details.q>div{background:#F5FBF8}
+body:not(.acad,.corn) .doc .btg mjx-container[jax="CHTML"] :is(mjx-mi,mjx-mn,mjx-mo,mjx-mtext,mjx-ms):not(mjx-surd>*)>mjx-c:not(.TEX-S1,.TEX-S2,.TEX-S3,.TEX-S4,.TEX-A),.doc .btg mjx-container[jax="CHTML"] mjx-utext{font-weight:400}
+.doc .btg mjx-mpadded>mjx-block{width:auto!important;padding-right:.3em}.doc .btg mjx-mpadded>mjx-block>mjx-rbox{max-width:none!important}
 .doc mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .doc mjx-container[display="true"]{padding:.35em 0!important}
 .doc mjx-container:not([display="true"]){padding:.2em 0;margin:-.2em 0}
@@ -1187,7 +1193,7 @@ const valid=l=>l&&typeof l==="object"&&typeof l.title==="string"&&typeof l.html=
 
 /* ---------- Làm sạch HTML (chỉ giữ thẻ an toàn) ---------- */
 const OK_TAGS=new Set("P H2 H3 H4 B STRONG I EM U MARK SPAN BR UL OL LI DIV TABLE THEAD TBODY TR TH TD COLGROUP COL DETAILS SUMMARY A SUB SUP CODE BLOCKQUOTE HR FIGURE FIGCAPTION IMG".split(" "));
-const OK_CLS=new Set(["key","remember","more","pts","vd","oq","cm","def","ex","event","note","fx","tip","intro","q","tb","num","hl","tbw","fig","al-l","al-c","al-r","al-j","tal-l","tal-c","tal-r","va-m","va-b","bd-thick","bd-dash","bd-h","bd-out","bd-none","cols","col","shp","sht",
+const OK_CLS=new Set(["btg","key","remember","more","pts","vd","oq","cm","def","ex","event","note","fx","tip","intro","q","tb","num","hl","tbw","fig","al-l","al-c","al-r","al-j","tal-l","tal-c","tal-r","va-m","va-b","bd-thick","bd-dash","bd-h","bd-out","bd-none","cols","col","shp","sht",
   /* giao diện giáo trình số */"acad","sn","ic","exm","gv","ask","hd","step","res","nx","solo","sum","syms","sy","sx","rq","rqn","qn","ref","tl",
   /* giao diện ghi chép Cornell */"cn-c","cn-cue","cn-cv","cn-d","cn-de","cn-e","cn-en","cn-f","cn-fb","cn-fm","cn-g","cn-gh","nb","nb1","nb2","nb3","nb4","nb5","nb6","nb-t","nb-v","nb-h","nb-n","nb-f","nb-nr","nb-3","nb-cum","nb-g1","nb-noi","nb-ten","nb-cach","nb-bang","nb-meo","nb-dk","nb-tbk","nb-deu","nb-hgiua","nb-hep","nb-hang","nb-mc","nb-ngang","nb-hinh","nb-g2","nb-g3","nb-kh","nb-len","nb-cot","nb-no","nb-y","nb-giua","nb-duoi","nb-2","nb-chu","nb-ox","nb-tr","nb-s","nb-ch","nb-ttl","nb-dau","nb-m","nb-so","cn-gi","cn-gs","cn-hdg","cn-k","cn-ld","cn-lp","cn-nho","cn-np","cn-nt","cn-old","cn-s304","cn-s340","cn-s500","cn-s560","cn-sh","cn-u","cn-v","cn-vdz","cn-z-ask","cn-z-hd","cn-z-hl","cn-z-nx","cn-z-step","cn-z-t","cn-z-tdl","corn","lg","tdl","tdo"]);
 function clean(html,noCm){const d=new DOMParser().parseFromString("<div>"+html+"</div>","text/html").body.firstChild;d.querySelectorAll("span.mchip").forEach(x=>x.replaceWith(chipText(x)));
