@@ -507,7 +507,7 @@ body.acad .doc .rq:not(.rqn) details.q>summary::before{content:counter(q)}
 body.acad .doc .rq:not(.rqn) details.q>summary::before,body.acad .doc .qn{position:absolute;left:14px;top:12px;min-width:30px;height:28px;border-radius:3px;background:var(--sky);color:#2B63B5;font:700 15px/28px var(--sans);text-align:center}
 body.acad .doc details.q[open]>summary{border-bottom:1px solid var(--line)}
 body.acad .doc details.q>div{padding:16px 20px;background:#FBFDFF;border-radius:0 0 4px 4px}
-body.acad .doc details.q:not(.ref)>div::before{content:"Solution";color:var(--mintD);margin-bottom:6px}
+body.acad .doc details.q:not(.ref)>div::before{content:"Lời giải";color:var(--mintD);margin-bottom:6px}
 body.acad .doc details.q>div>p{margin:8px 0}
 body.acad .doc details.tl{border-left:4px solid #A9CBF5;margin:22px 0}
 /* bảng, hình */
@@ -617,7 +617,7 @@ body.corn .doc .rq:not(.rqn) details.q>summary::before{content:counter(q)}
 body.corn .doc .rq:not(.rqn) details.q>summary::before,body.corn .doc .qn{position:absolute;left:14px;top:12px;min-width:30px;height:28px;border-radius:3px;background:var(--sky);color:#2B63B5;font:700 15px/28px var(--sans);text-align:center}
 body.corn .doc details.q[open]>summary{border-bottom:1px solid var(--line)}
 body.corn .doc details.q>div{padding:16px 20px;background:#FBFDFF;border-radius:0 0 4px 4px}
-body.corn .doc details.q:not(.ref)>div::before{content:"Solution";color:var(--mintD);margin-bottom:6px}
+body.corn .doc details.q:not(.ref)>div::before{content:"Lời giải";color:var(--mintD);margin-bottom:6px}
 body.corn .doc details.q>div>p{margin:8px 0}
 body.corn .doc details.tl{border-left:4px solid #A9CBF5;margin:22px 0}
 body.corn .doc table{font-size:16px;line-height:1.5;margin:18px auto}
@@ -1202,7 +1202,7 @@ let mwT=0,mwW=innerWidth;addEventListener("resize",()=>{if(innerWidth===mwW)retu
 function exView(){const v=$("exV"),p=exPart(cur);if(!p){location.replace("#/"+encodeURIComponent(cur));return}
   v.innerHTML=`<p class="exs">Lấy từ file bài tập chung của môn. <a href="#/${encodeURIComponent(p.from)}">Mở file để sửa</a></p><div class="doc" id="exDoc"></div>`;
   const d=$("exDoc");d.innerHTML=kimgIn(p.html);prepCaps(d);d.querySelectorAll("table").forEach(t=>{if(!t.parentElement.classList.contains("tbw")){const w=document.createElement("div");w.className="tbw";t.replaceWith(w);w.append(t)}});
-  shRender(d);abcify(d);foldWork(d);solLabel(d);let i=0;d.querySelectorAll("h2,h3,h4").forEach(h=>h.id="x"+(++i));
+  shRender(d);abcify(d);foldWork(d);let i=0;d.querySelectorAll("h2,h3,h4").forEach(h=>h.id="x"+(++i));
   $("toc").innerHTML="<b>MỤC LỤC</b>"+[...d.querySelectorAll("h2,h3,h4")].map(h=>`<a href="#${h.id}" class="${h.tagName.toLowerCase()}" data-toc="${h.id}">${esc(h.textContent.trim())}</a>`).join("");
   typeset(d);imgShow(d)}
 
@@ -1404,8 +1404,6 @@ function foldWork(doc){doc.querySelectorAll(".ex").forEach(x=>{const h=x.firstEl
 function tocText(h){const c=h.cloneNode(true);c.querySelectorAll(".cn-en").forEach(x=>x.remove());if(document.body.classList.contains("acad"))c.querySelectorAll(".ic").forEach(x=>x.remove());return c.textContent.trim()}
 /* Nút che: bài ghi chép Cornell che câu trả lời ở cột phải, các bài khác che định nghĩa */
 function qzLabel(){const c=document.body.classList.contains("corn"),on=document.body.classList.contains("quiz"),t=(on?"Hiện ":"Che ")+(c?"câu trả lời":"định nghĩa");$("quizBtn").innerHTML=(on?"👀":"🙈")+`<span class="lb"> ${t}</span>`;$("quizBtn").setAttribute("aria-label",t);$("quizBtn").title=c?"Che cột phải để tự trả lời câu gợi nhớ":"Che phần giải thích của định nghĩa để tự nhớ lại"}
-/* Nhãn "Lời giải" hiện là "Solution" khi đọc; nội dung bài đã lưu giữ nguyên */
-function solLabel(el){el.querySelectorAll("summary").forEach(s=>{if(/^\s*(✅\s*)?lời giải\s*$/i.test(s.textContent.normalize("NFC")))s.textContent=s.textContent.normalize("NFC").replace(/lời giải/i,"Solution")})}
 function renderLesson(){shPick(null);cmPopHide();imgBarHide();lnkHide();if(cmEdit){cmEdit=null;document.body.classList.remove("cmedit")}if(!editing)frClose();const l=lessons[cur];if(!l)return;
   $("ttl").textContent=l.title;$("ttl").contentEditable=editing?"plaintext-only":"false";
   if(editing&&$("ttl").contentEditable!=="plaintext-only")$("ttl").contentEditable="true";
@@ -1415,7 +1413,7 @@ function renderLesson(){shPick(null);cmPopHide();imgBarHide();lnkHide();if(cmEdi
   const OLDC={"#1f6fb2":"#3B7DD6","#c0392b":"#C0392B","#1e8449":"#2A9A6E","#d35400":"#CC6830","#b7950b":"#A87900","#7d3c98":"#7A58D6","#3b3342":"#4A3856"};
   const doc=$("doc");try{window.MathJax&&MathJax.typesetClear&&MathJax.typesetClear([doc])}catch(e){}imgSwap(l.html);doc.innerHTML=kimgIn(l.html).replace(/#(1f6fb2|c0392b|1e8449|d35400|b7950b|7d3c98|3b3342)\b/gi,m=>OLDC[m.toLowerCase()]||m);doc.contentEditable=editing?"true":"false";document.body.classList.toggle("acad",!!doc.querySelector(".acad"));{const cn=!!doc.querySelector("h2.corn");document.body.classList.toggle("corn",cn);document.body.classList.toggle("ghi",!cn&&!/^\s*bài tập/i.test((lessons[cur]||{}).title||"")&&!document.body.classList.contains("acad")&&doc.querySelectorAll(".def").length>1);qzLabel()}prepCaps(doc);
   doc.querySelectorAll("table").forEach(t=>{if(!t.parentElement.classList.contains("tbw")){const w=document.createElement("div");w.className="tbw";t.replaceWith(w);w.append(t)}});
-  shRender(doc);if(!editing){abcify(doc);foldWork(doc);solLabel(doc)}
+  shRender(doc);if(!editing){abcify(doc);foldWork(doc)}
   let i=0;doc.querySelectorAll("h2,h3,h4").forEach(h=>h.id="s"+(++i));
   $("toc").innerHTML=`<b>MỤC LỤC</b>`+[...doc.querySelectorAll(document.body.classList.contains("corn")?"h2":"h2,h3,h4")].map(h=>`<a href="#${h.id}" class="${h.tagName.toLowerCase()}" data-toc="${h.id}">${esc(tocText(h))}</a>`).join("");
   $("tbar").hidden=!editing;$("editBtn").hidden=editing;$("quizBtn").hidden=editing;$("qaBtn").hidden=editing;
