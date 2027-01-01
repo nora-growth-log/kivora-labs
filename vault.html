@@ -1086,6 +1086,7 @@ body.corn #doc .nb,body.corn #doc .nb :not(mjx-container,mjx-container *){font-f
     <span class="sp"></span>
     <button class="btn" id="quizBtn" title="Che phần giải thích của định nghĩa để tự nhớ lại" aria-label="Che định nghĩa"><svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3.5l14 13M8 8.3a2.6 2.6 0 0 0 3.7 3.6M5.3 5.9C3.6 7 2.5 8.6 2 10c1 2.700 4 5 8 5 1.400 0 2.600-.3 3.700-.8M8.700 5.100C9.100 5 9.600 5 10 5c4 0 7 2.300 8 5-.4 1-1 1.900-1.800 2.700"/></svg><span class="lb"> Che định nghĩa</span></button>
     <button class="btn" id="qaBtn" aria-label="Mở hết đáp án"><svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.500 10 3l5 4.500M5 12.500 10 17l5-4.500"/></svg><span class="lb"> Mở hết đáp án</span></button>
+    <button class="iconbtn" id="sfBtn" data-sf title="Tìm trong tab này" aria-label="Tìm kiếm"><svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.700" cy="8.700" r="5.200"/><path d="m12.600 12.600 4.400 4.400"/></svg></button>
     <button class="btn pri" id="editBtn"><svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l.7-3.300L13.300 4.100a1.300 1.300 0 0 1 1.900 0l.7.700a1.300 1.300 0 0 1 0 1.900L7.300 15.300 4 16Z"/></svg><span class="lb2"> Sửa</span></button>
     <div class="rel"><button class="iconbtn" id="lmBtn" aria-label="Thêm lựa chọn cho bài">⋯</button>
       <div class="menu" id="lmenu" hidden>
@@ -1115,6 +1116,11 @@ body.corn #doc .nb,body.corn #doc .nb :not(mjx-container,mjx-container *){font-f
     </article>
   </div>
 </section>
+</div>
+<div id="sf" role="search" hidden>
+  <div class="sf-r"><svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.700" cy="8.700" r="5.200"/><path d="m12.600 12.600 4.400 4.400"/></svg><input id="sfQ" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tìm trong tab này" aria-label="Từ cần tìm"><span id="sfN" role="status"></span>
+    <button id="sfU" aria-label="Kết quả trước"><svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.500 5-5 5 5"/></svg></button><button id="sfD" aria-label="Kết quả sau"><svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.500 5 5 5-5"/></svg></button><button id="sfX" aria-label="Đóng tìm kiếm"><svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><path d="m5.500 5.500 9 9M14.500 5.500l-9 9"/></svg></button></div>
+  <div id="sfL" hidden></div><p id="sfO" hidden></p>
 </div>
 <div id="toast" hidden></div>
 <div id="frp" hidden role="dialog" aria-label="Tìm và thay thế"><div class="frh"><b>Tìm và thay thế</b><button id="frX" aria-label="Đóng">✕</button></div><div class="frr"><input type="text" id="frF" placeholder="Tìm…" aria-label="Tìm"><span class="frc" id="frC"></span><button id="frUp" title="Kết quả trước (Shift + Enter)" aria-label="Kết quả trước">↑</button><button id="frDn" title="Kết quả sau (Enter)" aria-label="Kết quả sau">↓</button></div><div class="frr"><input type="text" id="frR" placeholder="Thay bằng…" aria-label="Thay bằng"><button id="frOne" title="Thay chỗ đang tô cam (Enter)">Thay</button><button id="frAll" title="Thay tất cả, kể cả trong ghi chú (Ctrl + Enter)">Thay tất cả</button></div><div class="fro"><label><input type="checkbox" id="frCase"> Phân biệt hoa, thường</label><label><input type="checkbox" id="frWord"> Chỉ khớp nguyên từ</label></div></div>
@@ -2875,6 +2881,21 @@ body.vw .ttl{font-size:clamp(21px,3.6vw,27px);font-weight:700;color:#3A2A78;marg
 #tb .su-i .ac{align-items:center}#tb .su-i .ac button{border-radius:5px}#tb .su-i .ac .b1{background:#4A3098;border-color:#4A3098;padding:9px 26px}#tb .su-i .ac .tx{border:0;color:#5B3BB0;background:none}
 @media(max-width:600px){#tb.su{padding:0 10px 30px}#tb .su-i{padding:6px 14px 24px}}
 #toast{z-index:10000}
+
+/* ---------- Tìm trong các tab ---------- */
+#sf{position:fixed;left:50%;transform:translateX(-50%);z-index:10001;width:min(560px,calc(100vw - 16px));background:#fff;border:1px solid #CFC2EC;border-radius:12px;box-shadow:0 14px 34px -16px rgba(60,40,110,.55);font:400 15px/1.5 'Segoe UI','Noto Sans',system-ui,sans-serif;color:#3F3148}
+#sf[hidden],#sf [hidden],body.edit #sfBtn{display:none!important}
+.sf-r{display:flex;align-items:center;gap:2px;padding:4px 4px 4px 12px}.sf-r>.bi{flex:none;color:#7A6A9C}
+#sfQ{flex:1;min-width:0;height:40px;border:0;outline:0;background:none;font:inherit;font-size:16px;color:inherit;padding:0 8px}
+#sf:focus-within{border-color:#8F74DB}#sfN{flex:none;font-size:13.5px;color:#6E6180;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:4px}
+.sf-r button{flex:none;width:38px;height:40px;border:0;border-radius:8px;background:none;color:#5D4E80;display:grid;place-items:center;cursor:pointer}.sf-r button:hover{background:#EFE9FB}.sf-r button:disabled{opacity:.35;cursor:default;background:none}
+#sf :is(button,a,summary):focus-visible{outline:2px solid #8F74DB;outline-offset:-2px}
+#sfO{margin:0;padding:7px 14px 9px;border-top:1px solid #E7E0F5;font-size:14px;color:#6E6180}#sfO a{color:#5B3BB0;font-weight:600;margin-left:8px}
+#sfL{max-height:min(62vh,560px);overflow:auto;overscroll-behavior:contain;border-top:1px solid #E7E0F5}
+#sfL details{border-bottom:1px solid #EEE8F8}#sfL summary{display:flex;gap:10px;padding:10px 14px;cursor:pointer;list-style:none}#sfL summary::-webkit-details-marker{display:none}#sfL summary b{flex:none;min-width:26px;color:#5B3BB0;font-weight:600}#sfL summary:hover{background:#F8F5FE}
+#sfL .da{padding:0 14px 12px 50px;font-size:14.5px}#sfL .da p{margin:0 0 4px}#sfL .da .dd{color:#1F7A54;font-weight:600}
+#tb.su .sb{display:flex;align-items:center}#tb .sb .sfb{margin-left:auto;display:grid;place-items:center;width:40px;min-height:40px;padding:0;border:0;border-radius:6px;background:none;color:#5D4E80}#tb .sb .sfb:hover{background:#E6DFF6;color:#3A2A78}
+@media print{#sf{display:none}}
 </style>
 <script>
 /* ---------- Test bank: trang trắc nghiệm riêng của một chương (#/test/<id bài>), câu hỏi nằm trong lessons[id].quiz ---------- */
@@ -2896,7 +2917,7 @@ const dau=(l,r,p)=>`<header><div class="hd"><button data-a="${l[0]}">← ${l[1]}
 const loc=()=>D.filter(q=>S.muc==='all'||q.m===S.muc);
 function batdau(ds){S.lam={ds,tl:{},v:0,che:S.che};luu();cau()}
 function dauvao(){const n=loc().length,L=S.lam,nut=(k,v,t,c)=>`<button data-c="${k}:${v}" aria-pressed="${String(S[k])===String(v)}"><span>${t}</span>${c==null?'':`<i>${c} câu</i>`}</button>`;
- h(`<div class="sb"><a href="#"><svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg><span>Thư viện</span></a></div>${opt.tabs?opt.tabs():''}<main>${opt.band?opt.band():`<h1>${esc(opt.title)}</h1>`}<div class="su-i">
+ h(`<div class="sb"><a href="#"><svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg><span>Thư viện</span></a><button class="sfb" data-sf title="Tìm câu hỏi" aria-label="Tìm kiếm"><svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.700" cy="8.700" r="5.200"/><path d="m12.600 12.600 4.400 4.400"/></svg></button></div>${opt.tabs?opt.tabs():''}<main>${opt.band?opt.band():`<h1>${esc(opt.title)}</h1>`}<div class="su-i">
  ${L?`<div class="ac" style="margin-top:14px"><button class="b1" data-a="tiep">Làm tiếp câu ${L.v+1}/${L.ds.length}</button></div>`:''}
  <h2>Chọn phần muốn làm</h2><div class="ch ml">${nut('muc','all','Cả chương',D.length)}${MUC.map(m=>nut('muc',m,`<b>${m}</b>${TEN[m]||''}`,D.filter(q=>q.m===m).length)).join('')}</div>
  <h2>Số câu</h2><div class="ch">${n>20?nut('so','20','20 câu ngẫu nhiên'):''}${nut('so','all',`Tất cả ${n} câu`)}</div>
@@ -2974,5 +2995,55 @@ function tbRoute(){const r=document.getElementById("tb");if(!r)return false;cons
   const D=JSON.parse(JSON.stringify(l.quiz));
   const TB_=TestBank(r,D,{id,title:l.title,tabs:()=>tabsHtml(id,"test"),band:()=>bandHtml(id),ve:()=>{location.hash="#/"+encodeURIComponent(id)},luu:d=>{const x=lessons[id];if(!x)return;x.quiz=JSON.parse(JSON.stringify(d));x.updated=Date.now();queueSave(id);toast("Đã lưu câu hỏi")}});TB_.mo();return true}
 document.getElementById("doc").addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#/test/"]');if(!a||editing||!cur)return;e.preventDefault();e.stopPropagation();location.hash="#/test/"+encodeURIComponent(cur)},true);
+/* ---------- Kính lúp: tìm trong tab đang mở. Không dấu vẫn tìm ra, gõ có dấu thì tìm đúng dấu ---------- */
+(()=>{const E=id=>document.getElementById(id),P=E("sf"),I=E("sfQ");let M=[],k=0,T=0,tab="doc",id=null;
+  const hl=()=>!!(window.Highlight&&window.CSS&&CSS.highlights);
+  const bo=c=>c.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[đĐ]/g,"d").toLowerCase()[0]||" ";
+  const cd=q=>/[đĐ]|[\u0300-\u036f]/.test(q.normalize("NFD"));
+  const gap=(s,d)=>{let o="";for(const c of s.split(""))o+=/\s/.test(c)?" ":d?(c.toLowerCase()[0]):bo(c);return o};
+  const rx=q=>new RegExp(gap(q.normalize("NFC").trim(),cd(q)).replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/ +/g," +"),"g");
+  const KH="P,LI,DIV,TD,TH,TR,TABLE,UL,OL,H1,H2,H3,H4,DETAILS,SUMMARY,FIGCAPTION,FIGURE,BR,BUTTON".split(",");
+  function quet(root,q){if(!root||!q.trim())return [];const w=document.createTreeWalker(root,NodeFilter.SHOW_ALL,{acceptNode:n=>n.nodeType===1?(/^(MJX-CONTAINER|SCRIPT|STYLE|INPUT|TEXTAREA)$/i.test(n.tagName)||n.classList.contains("mmb")||n.tagName==="BUTTON"&&!n.closest(".mmw")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT):n.nodeType===3?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+    let s="",A=[],khoi=null,n;const d=cd(q);
+    while((n=w.nextNode())){if(n.nodeType===1){if(KH.includes(n.tagName)&&s&&!s.endsWith("\n"))s+="\n";continue}
+      const e=n.parentElement;let b=e;while(b&&b!==root&&!KH.includes(b.tagName))b=b.parentElement;if(b!==khoi){khoi=b;if(s&&!s.endsWith("\n"))s+="\n"}
+      if(!n.nodeValue.trim()){s+=n.nodeValue?" ":"";continue}
+      if(!e.getClientRects().length&&!e.closest("details:not([open])"))continue;
+      A.push({n,s:s.length});s+=gap(n.nodeValue,d)}
+    const R=rx(q),out=[],at=p=>{let a=0,z=A.length-1;while(a<z){const m=(a+z+1)>>1;A[m].s<=p?a=m:z=m-1}return A[a]};
+    for(let m;(m=R.exec(s));){if(!m[0]){R.lastIndex++;continue}const a=at(m.index),b=at(m.index+m[0].length-1);if(!a)break;
+      const r=document.createRange();try{r.setStart(a.n,Math.min(m.index-a.s,a.n.length));r.setEnd(b.n,Math.min(m.index+m[0].length-b.s,b.n.length));out.push(r)}catch(x){}}
+    return out}
+  const goc=()=>tab==="test"?E("sfL"):E({doc:"doc",mind:"mindV",ex:"exV"}[tab]);
+  function to(){if(!hl())return;try{CSS.highlights.set("kvf",new Highlight(...M));CSS.highlights.set("kvfc",new Highlight(...(M[k]&&tab!=="test"?[M[k]]:[])))}catch(e){}}
+  function den(){const r=M[k];if(!r)return;let d=r.startContainer.parentElement.closest("details:not([open])");while(d){d.open=true;d=d.parentElement.closest("details:not([open])")}
+    const di=()=>{const b=r.getBoundingClientRect(),t=P.getBoundingClientRect().bottom+30;if(b.top<t||b.bottom>innerHeight-70)scrollBy({top:b.top-Math.max(t+40,innerHeight*.33),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+      const o=r.startContainer.parentElement.closest(".tbw,.mmw");if(o&&o.scrollWidth>o.clientWidth){const x=o.getBoundingClientRect();if(b.left<x.left||b.right>x.right)o.scrollLeft+=b.left-x.left-40}};di();
+    if(!hl()){const s=getSelection();s.removeAllRanges();s.addRange(r)}}
+  const chu=t=>String(t||"").replace(/([\^_])\{([^{}]*)\}/g,(m,a,b)=>a==="^"?"^"+b:b).replace(/\{([^{}|]*)\|([^{}]*)\}/g,"($1)/($2)").replace(/[{}]/g,"");
+  const hop=(t,q)=>rx(q).test(gap(String(t).normalize("NFC"),cd(q)));
+  const cau=q=>{const l=lessons[id];return (l&&Array.isArray(l.quiz)?l.quiz:[]).map((x,i)=>({x,i})).filter(({x})=>hop([x.q,...x.o,...(x.g||[]),x.n||""].map(chu).join("\n"),q))};
+  const khac=q=>{const l=lessons[id],o=[],tx=h=>{const d=new DOMParser().parseFromString(h.replace(/<(?=\/?(p|li|div|t[dhr]|h\d|br)\b)/gi,"\n<"),"text/html").body.textContent;return d.replace(/\$\$[\s\S]+?\$\$/g," ")};if(!l||!tabsHtml(id,tab))return o;
+    if(tab!=="doc"&&hop(tx(l.html),q))o.push(["Lesson","#/"]);const p=tab!=="ex"&&exPart(id);if(p&&hop(tx(p.html),q))o.push(["Exercises","#/ex/"]);if(tab!=="test"&&cau(q).length)o.push(["Test Bank","#/test/"]);return o};
+  const moNhanh=()=>{try{if(!E("mindV").querySelector(".mmw"))return;const a=mindAll(mTree),o=mOpen[cur];if(!a.every(i=>o.has(i))){mOpen[cur]=new Set(a);mindDraw()}}catch(e){}};
+  function chay(nhay){const q=I.value,co=!!q.trim(),t=tab==="test",A=E("sfL"),O=E("sfO");
+    if(t){const c=co?cau(q):[];A.innerHTML=c.map(({x,i})=>`<details><summary><b>${i+1}</b><span>${esc(chu(x.q))}</span></summary><div class="da"><p class="dd">Đáp án ${"ABCDE"[x.a]}: ${esc(chu(x.o[x.a]))}</p>${(x.g||[]).map(y=>`<p>${esc(chu(y))}</p>`).join("")}${x.n?`<p>${esc(chu(x.n))}</p>`:""}</div></details>`).join("");A.hidden=!c.length;A.scrollTop=0;M=quet(A,q);E("sfN").textContent=co?(c.length?c.length+" câu":"Không có"):""}
+    else{A.hidden=true;if(co&&tab==="mind")moNhanh();M=quet(goc(),q);if(nhay){k=M.findIndex(r=>{const b=r.getBoundingClientRect();return b.height&&b.top>=60});if(k<0)k=0}if(k>=M.length)k=0;E("sfN").textContent=co?(M.length?(k+1)+"/"+M.length:"Không có"):""}
+    E("sfU").hidden=E("sfD").hidden=t;E("sfU").disabled=E("sfD").disabled=M.length<2;
+    const K=co&&q.trim().length>1?khac(q):[];O.hidden=!K.length;O.innerHTML=K.length?"Cũng có trong"+K.map(([n,h])=>`<a href="${h+encodeURIComponent(id)}">${n}</a>`).join(""):"";
+    to();if(nhay&&!t)den()}
+  const buoc=d=>{if(tab==="test")return;const n=M.length;M=quet(goc(),I.value);if(!M.length){chay();return}if(M.length===n)k=(k+d+n)%n;else k=Math.min(k,M.length-1);E("sfN").textContent=(k+1)+"/"+M.length;to();den()};
+  const dau=()=>{const m=location.hash.match(/^#\/(?:(mind|ex|test)\/)?(.+)$/);if(!m)return false;try{id=decodeURIComponent(m[2])}catch(e){id=m[2]}tab=m[1]||"doc";return !!lessons[id]};
+  const nhan=()=>{I.placeholder={doc:"Tìm trong bài",mind:"Tìm trong sơ đồ",ex:"Tìm trong bài tập",test:"Tìm câu hỏi"}[tab]};
+  const dat=()=>{const n=document.querySelector(".appnav");P.style.top=Math.max(0,n?n.getBoundingClientRect().bottom:0)+8+"px"};addEventListener("scroll",()=>{if(!P.hidden)dat()},{passive:true});
+  function mo(){if(editing||!dau())return;nhan();dat();P.hidden=false;I.focus();I.select();if(I.value)chay(true)}
+  function dong(){if(P.hidden)return;P.hidden=true;clearTimeout(T);M=[];E("sfL").innerHTML="";try{if(hl()){CSS.highlights.delete("kvf");CSS.highlights.delete("kvfc")}}catch(e){}}
+  document.addEventListener("click",e=>{if(e.target.closest("[data-sf]")){P.hidden?mo():dong()}else if(!P.hidden&&e.target.closest("#editBtn,#tb [data-a],#tb [data-e]"))dong()},true);
+  I.addEventListener("input",()=>{clearTimeout(T);T=setTimeout(()=>chay(true),160)});
+  I.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();clearTimeout(T);buoc(e.shiftKey?-1:1)}});
+  P.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();e.stopPropagation();dong();const b=[...document.querySelectorAll("[data-sf]")].find(x=>x.offsetParent);b&&b.focus()}});
+  E("sfL").addEventListener("toggle",()=>{M=quet(E("sfL"),I.value);to()},true);
+  E("sfU").onclick=()=>buoc(-1);E("sfD").onclick=()=>buoc(1);E("sfX").onclick=dong;
+  addEventListener("hashchange",()=>{if(P.hidden)return;const c=id;if(!dau()||id!==c){dong();return}nhan();clearTimeout(T);T=setTimeout(()=>{k=0;chay(true)},700)})})();
 </script>
 </body>
