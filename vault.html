@@ -1434,6 +1434,11 @@ function abcify(doc){const RX=/^(\s*)(\(?(?:[a-zđ]|\d{1,2}|[ivx]{1,4})\)|\d{1,2
 function foldWork(doc){doc.querySelectorAll(".ex").forEach(x=>{const h=x.firstElementChild;if(!h||!/^\s*(✍️\s*)?Bài làm/i.test(h.textContent))return;
   const has=[...x.children].slice(1).some(cellHas)||h.textContent.replace(/^\s*(✍️\s*)?Bài làm\s*:?/i,"").replace(/\u00a0/g," ").trim()!=="";
   {const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());)if(/Bài làm\s*:/i.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(/(Bài làm)\s*:/i,"$1");break}}x.classList.add("bl","fold");x.classList.toggle("done",has);h.classList.add("blh");h.tabIndex=0;h.setAttribute("role","button");h.setAttribute("aria-expanded","false")})}
+/* Mục lục bài ghi chép: mục lớn, đề mục con, rồi các giấy note ở cột trái. Bỏ ví dụ và các note "(tiếp)" trùng tên */
+function tocCorn(doc){let i=0,seen=new Set();const L=[];doc.querySelectorAll("h2,.cn-sh,.nb-h,.cn-cue").forEach(el=>{
+    if(el.tagName==="H2"){seen=new Set();L.push([el,"h2",tocText(el)]);return}
+    if(el.closest("details,.cn-old")||el.matches(".cn-cv,.nb-l,.nb-c0")||el.querySelector(".nb-v,.nb-ch")||el.matches(".nb-h")&&el.closest(".cn-sh"))return;
+    const t=mLabel(el).replace(/\s*\((tiếp|tt|tiếp theo)\)\s*$/i,"");if(!t||seen.has(t))return;seen.add(t);el.id="c"+(++i);L.push([el,el.matches(".cn-cue")?"h4":"h3",t])});return L}
 function tocText(h){const c=h.cloneNode(true);c.querySelectorAll(".cn-en").forEach(x=>x.remove());if(document.body.classList.contains("acad"))c.querySelectorAll(".ic").forEach(x=>x.remove());return c.textContent.trim()}
 /* Nút che: bài ghi chép Cornell che câu trả lời ở cột phải, các bài khác che định nghĩa */
 function qzLabel(){const c=document.body.classList.contains("corn"),on=document.body.classList.contains("quiz"),t=(on?"Hiện ":"Che ")+(c?"câu trả lời":"định nghĩa");$("quizBtn").innerHTML=(on?'<svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10c1-2.700 4-5 8-5s7 2.300 8 5c-1 2.700-4 5-8 5s-7-2.300-8-5ZM10 7.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Z"/></svg>':'<svg class="bi" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3.5l14 13M8 8.3a2.6 2.6 0 0 0 3.7 3.6M5.3 5.9C3.6 7 2.5 8.6 2 10c1 2.700 4 5 8 5 1.400 0 2.600-.3 3.700-.8M8.700 5.100C9.100 5 9.600 5 10 5c4 0 7 2.300 8 5-.4 1-1 1.900-1.800 2.700"/></svg>')+`<span class="lb"> ${t}</span>`;$("quizBtn").setAttribute("aria-label",t);$("quizBtn").title=c?"Che cột phải để tự trả lời câu gợi nhớ":"Che phần giải thích của định nghĩa để tự nhớ lại"}
@@ -1448,7 +1453,7 @@ function renderLesson(){shPick(null);cmPopHide();imgBarHide();lnkHide();if(cmEdi
   doc.querySelectorAll("table").forEach(t=>{if(!t.parentElement.classList.contains("tbw")){const w=document.createElement("div");w.className="tbw";t.replaceWith(w);w.append(t)}});
   shRender(doc);if(!editing){abcify(doc);foldWork(doc)}
   let i=0;doc.querySelectorAll("h2,h3,h4").forEach(h=>h.id="s"+(++i));
-  $("toc").innerHTML=`<b>MỤC LỤC</b>`+[...doc.querySelectorAll(document.body.classList.contains("corn")?"h2":"h2,h3,h4")].map(h=>`<a href="#${h.id}" class="${h.tagName.toLowerCase()}" data-toc="${h.id}">${esc(tocText(h))}</a>`).join("");
+  $("toc").innerHTML=`<b>MỤC LỤC</b>`+(document.body.classList.contains("corn")?tocCorn(doc):[...doc.querySelectorAll("h2,h3,h4")].map(h=>[h,h.tagName.toLowerCase(),tocText(h)])).map(([h,c,t])=>`<a href="#${h.id}" class="${c}" data-toc="${h.id}">${esc(t)}</a>`).join("");
   $("tbar").hidden=!editing;$("editBtn").hidden=editing;$("quizBtn").hidden=editing;$("qaBtn").hidden=editing;
   document.body.classList.toggle("edit",editing);
   if(editing){doc.querySelectorAll("details.q").forEach(d=>d.open=true);chipify(doc);syncGaps()}else typeset(doc);
@@ -1511,7 +1516,7 @@ function prepCaps(doc){capNodes(doc).forEach(x=>{if(capEmpty(x)){if(editing)x.in
   if(editing){doc.querySelectorAll("figure.fig").forEach(f=>{if(!f.querySelector(":scope>figcaption"))f.appendChild(document.createElement("figcaption"))});
     doc.querySelectorAll(".fx").forEach(b=>{if(!b.querySelector(":scope>p"))b.appendChild(document.createElement("p"))})}}
 function docHtml(){const doc=$("doc");untypeset(doc);
-  const c=doc.cloneNode(true);c.querySelectorAll("[data-pm],[data-gap],.shp>svg,.sht:empty").forEach(x=>x.remove());c.querySelectorAll(".tbw").forEach(w=>w.replaceWith(...w.childNodes));c.querySelectorAll("h2[id],h3[id]").forEach(h=>h.removeAttribute("id"));c.querySelectorAll("details").forEach(d=>d.removeAttribute("open"));capNodes(c).forEach(x=>{if(capEmpty(x))x.remove()});
+  const c=doc.cloneNode(true);c.querySelectorAll("[data-pm],[data-gap],.shp>svg,.sht:empty").forEach(x=>x.remove());c.querySelectorAll(".tbw").forEach(w=>w.replaceWith(...w.childNodes));c.querySelectorAll("h2[id],h3[id],.cn-cue[id],.cn-sh[id],.nb-h[id]").forEach(h=>h.removeAttribute("id"));c.querySelectorAll("details").forEach(d=>d.removeAttribute("open"));capNodes(c).forEach(x=>{if(capEmpty(x))x.remove()});
   return clean(c.innerHTML)}
 function collect(){if(cmEdit)return false;const l=lessons[cur];if(!l)return false;const html=docHtml();
   if(exEd){if(html===exEd.last)return false;exEd.last=html;l.html=exJoin(html);l.updated=Date.now();l.edited=true;queueSave(cur);return true}
@@ -2854,6 +2859,7 @@ body.vw .ttl{font-size:clamp(21px,3.6vw,27px);font-weight:700;color:#3A2A78;marg
 .mme textarea{display:block;width:100%;min-height:52vh;border:1.5px solid #DCD0F7;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.6;resize:vertical;white-space:pre;overflow-x:auto}
 .mme .mmb{margin:12px 0 0}
 #exV .exs{margin:0 0 12px;font-size:14px}#exV .exs a{color:#6A48C4}
+body.corn #doc :is(.cn-cue,.cn-sh,.nb-h)[id]{scroll-margin-top:70px}body.corn .toc a.h3{color:#4B3391}body.corn .toc a.h4{padding-left:34px;font-size:13px}
 .vflash{animation:vfl 2s ease-out}@keyframes vfl{0%,40%{background-color:#FFF2C4;box-shadow:0 0 0 6px #FFF2C4}100%{background-color:transparent;box-shadow:0 0 0 6px transparent}}
 @media(prefers-reduced-motion:reduce){.vflash{animation-duration:.01s}}
 </style>
